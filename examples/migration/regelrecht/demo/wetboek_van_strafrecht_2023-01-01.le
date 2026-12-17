@@ -1,5 +1,5 @@
 % wetboek_van_strafrecht — a twin of the RegelRecht law wetboek_van_strafrecht (valid from 2023-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
-% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wetboek_van_strafrecht/JUSTID-2023-01-01.yaml (sha256 3e5568ce23ea721a513bee24aa0ff7e04073f74b46c4bb0a035f966e0b328dd0).
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit aab17467: corpus/demo/regulation/nl/wetboek_van_strafrecht/JUSTID-2023-01-01.yaml (sha256 3e5568ce23ea721a513bee24aa0ff7e04073f74b46c4bb0a035f966e0b328dd0).
 % RegelRecht law: {"$id":"wetboek_van_strafrecht","bwb_id":"BWBR0001854","name":"Bepalen uitsluiting kiesrecht","publication_date":"2023-01-01","regulatory_layer":"WET","source":"sources/wetboek_van_strafrecht/JUSTID-2023-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0001854/2023-01-01","valid_from":"2023-01-01"}
 % Translated by LE2 migration/regelrecht.
 %
@@ -19,7 +19,7 @@ the templates are:
     *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen; scenario element.
     the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text*; scenario element.
     the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text*; scenario element.
-    *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 6.
+    *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 9.
     the stemrecht uitsluitingen item is *a value*; scenario element.
 
 the knowledge base rr_wetboek_van_strafrecht includes:
@@ -36,19 +36,19 @@ the rule heeft stemrecht uitsluiting holds if
         a stemrecht_uitsluitingen_item S is in stemrecht uitsluitingen
     and N > 0
     and a number K is the count of each M such that
-        a stemrecht_uitsluitingen_item M is in stemrecht uitsluitingen 6
+        a stemrecht_uitsluitingen_item M is in stemrecht uitsluitingen 9
     and K > 0.
 
-rule is_in_stemrecht_uitsluitingen_6_1 with provenance "wetboek_van_strafrecht":
-a stemrecht_uitsluitingen_item is in stemrecht uitsluitingen 6 if
+rule is_in_stemrecht_uitsluitingen_9_1 with provenance "wetboek_van_strafrecht":
+a stemrecht_uitsluitingen_item is in stemrecht uitsluitingen 9 if
     the stemrecht_uitsluitingen_item is in stemrecht uitsluitingen
     and the stemrecht uitsluitingen startdatum of the stemrecht_uitsluitingen_item is a text T
     and the calculation date is a date D
     and T <= D
     and it is not the case that the stemrecht uitsluitingen einddatum of the stemrecht_uitsluitingen_item is a second text.
 
-rule is_in_stemrecht_uitsluitingen_6_2 with provenance "wetboek_van_strafrecht":
-a stemrecht_uitsluitingen_item is in stemrecht uitsluitingen 6 if
+rule is_in_stemrecht_uitsluitingen_9_2 with provenance "wetboek_van_strafrecht":
+a stemrecht_uitsluitingen_item is in stemrecht uitsluitingen 9 if
     the stemrecht_uitsluitingen_item is in stemrecht uitsluitingen
     and the stemrecht uitsluitingen startdatum of the stemrecht_uitsluitingen_item is a text T
     and the calculation date is a date D

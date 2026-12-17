@@ -388,7 +388,7 @@ rules:
       > 0) and ((bedrijfsinkomen_in_eurocent / participatiewet_bijstand_amsterdam_maanden_per_jaar)
       < (participatiewet_bijstand_basisbedrag_in_eurocent * kostendelersnorm))): ((bedrijfsinkomen_in_eurocent
       / participatiewet_bijstand_amsterdam_maanden_per_jaar) * zzp_inkomen_vrijlating_percentage)
-      else: 0) + 0))'
+      else: 0)))'
 - dtype: Decimal
   kind: derived
   name: woonkostentoeslag_in_eurocent

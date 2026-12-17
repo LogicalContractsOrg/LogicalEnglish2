@@ -27,11 +27,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:handelsregisterwet#is_in_inschrijvingen | input | encoded | input -> a fact the scenario states | *an inschrijvingen_item* is in inschrijvingen |  |
 | rr:handelsregisterwet#inschrijvingen_rechtsvorm | input | encoded | input -> a fact the scenario states | the inschrijvingen rechtsvorm of *an inschrijvingen_item* is *a text* |  |
 | rr:handelsregisterwet#inschrijvingen_status | input | encoded | input -> a fact the scenario states | the inschrijvingen status of *an inschrijvingen_item* is *a text* |  |
-| rr:handelsregisterwet#is_in_inschrijvingen_4 | derived | encoded | derived judgment -> a rule concluding a sentence | *an inschrijvingen_item* is in inschrijvingen 4 |  |
+| rr:handelsregisterwet#is_in_inschrijvingen_7 | derived | encoded | derived judgment -> a rule concluding a sentence | *an inschrijvingen_item* is in inschrijvingen 7 |  |
 | rr:handelsregisterwet#is_in_posities | input | encoded | input -> a fact the scenario states | *a posities_item* is in posities |  |
 | rr:handelsregisterwet#posities_functie | input | encoded | input -> a fact the scenario states | the posities functie of *a posities_item* is *a text* |  |
 | rr:handelsregisterwet#posities_status | input | encoded | input -> a fact the scenario states | the posities status of *a posities_item* is *a text* |  |
-| rr:handelsregisterwet#is_in_posities_5 | derived | encoded | derived judgment -> a rule concluding a sentence | *a posities_item* is in posities 5 |  |
+| rr:handelsregisterwet#is_in_posities_8 | derived | encoded | derived judgment -> a rule concluding a sentence | *a posities_item* is in posities 8 |  |
 | input inschrijvingen_item | input | encoded | a name no rule defines -> a fact the scenario states | the inschrijvingen item is *a value* |  |
 | input posities_item | input | encoded | a name no rule defines -> a fact the scenario states | the posities item is *a value* |  |
 

@@ -1,0 +1,248 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen
+rules:
+- dtype: Decimal
+  kind: input
+  name: aantal_uren
+- dtype: Decimal
+  kind: input
+  name: bedrag_kosten_en_uitgaven
+- dtype: Judgment
+  kind: input
+  name: drijft_onderneming
+- dtype: Judgment
+  kind: input
+  name: heeft_s_en_o_verklaring_in_referentiejaar
+- dtype: Judgment
+  kind: input
+  name: is_inhoudingsplichtige
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: is_publieke_kennisinstelling
+- dtype: Judgment
+  kind: input
+  name: is_s_en_o_belastingplichtige
+- dtype: Decimal
+  kind: input
+  name: jaren_met_s_en_o_verklaring_in_die_periode
+- dtype: Judgment
+  kind: input
+  name: kiest_forfaitaire_kosten
+- dtype: Decimal
+  kind: input
+  name: lonen_s_en_o_werknemers_referentiejaar
+- dtype: Decimal
+  kind: input
+  name: som_eerdere_perioden_kalenderjaar
+- dtype: Decimal
+  kind: input
+  name: uren_eerdere_perioden_kalenderjaar
+- dtype: Decimal
+  kind: input
+  name: verloonde_uren_referentiejaar
+- dtype: Judgment
+  kind: input
+  name: voornemens_s_en_o_te_verrichten
+- dtype: Judgment
+  kind: input
+  name: was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+- dtype: Judgment
+  kind: input
+  name: werk_gericht_op_technisch_nieuwe_ontwikkeling
+- dtype: Judgment
+  kind: input
+  name: werk_gericht_op_technisch_wetenschappelijk_onderzoek
+- dtype: Judgment
+  kind: input
+  name: werk_systematisch_georganiseerd
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: werk_valt_onder_vierde_lid
+- dtype: Judgment
+  kind: input
+  name: werk_verricht_in_lidstaat_eu
+- dtype: Decimal
+  kind: derived
+  name: factor_verloonde_uren
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 0.85
+- dtype: Decimal
+  kind: derived
+  name: forfait_per_uur_boven_grens
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 400
+- dtype: Decimal
+  kind: derived
+  name: forfait_per_uur_tot_grens
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 1000
+- dtype: Decimal
+  kind: derived
+  name: gemiddeld_uurloon_zonder_referentiejaar
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 2900
+- dtype: Decimal
+  kind: derived
+  name: grens_vermeerdering
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 39102000
+- dtype: Decimal
+  kind: derived
+  name: maximum_jaren_met_verklaring_starter
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 2
+- dtype: Decimal
+  kind: derived
+  name: percentage_afdrachtvermindering
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 16
+- dtype: Decimal
+  kind: derived
+  name: percentage_vermeerdering
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 20
+- dtype: Decimal
+  kind: derived
+  name: percentage_vermeerdering_starter
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 34
+- dtype: Decimal
+  kind: derived
+  name: urengrens_forfait
+  source: wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 1800
+- dtype: Judgment
+  kind: derived
+  name: is_s_en_o_inhoudingsplichtige
+  overridable: true
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 1
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel1
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((is_inhoudingsplichtige == true) and (drijft_onderneming == true) and
+      (not is_publieke_kennisinstelling))
+- dtype: Judgment
+  kind: derived
+  name: is_speur_en_ontwikkelingswerk
+  overridable: true
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 1
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (((is_s_en_o_inhoudingsplichtige == true) or (is_s_en_o_belastingplichtige
+      == true)) and (werk_systematisch_georganiseerd == true) and (werk_verricht_in_lidstaat_eu
+      == true) and ((werk_gericht_op_technisch_wetenschappelijk_onderzoek == true)
+      or (werk_gericht_op_technisch_nieuwe_ontwikkeling == true)) and (not werk_valt_onder_vierde_lid))
+- dtype: Judgment
+  kind: derived
+  name: verstrekt_s_en_o_verklaring
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((is_s_en_o_inhoudingsplichtige == true) and (voornemens_s_en_o_te_verrichten
+      == true) and (is_speur_en_ontwikkelingswerk == true))
+- dtype: Decimal
+  kind: derived
+  name: gemiddeld_uurloon_in_eurocent
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (heeft_s_en_o_verklaring_in_referentiejaar == true): (ceil((lonen_s_en_o_werknemers_referentiejaar
+      / (verloonde_uren_referentiejaar * factor_verloonde_uren)) / 100) * 100) else:
+      gemiddeld_uurloon_zonder_referentiejaar)'
+- dtype: Decimal
+  kind: derived
+  name: uren_onder_urengrens
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (kiest_forfaitaire_kosten == true): min(aantal_uren, max(0, (urengrens_forfait
+      - uren_eerdere_perioden_kalenderjaar))) else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: kosten_en_uitgaven_in_eurocent
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (kiest_forfaitaire_kosten == true): ((forfait_per_uur_tot_grens
+      * uren_onder_urengrens) + (forfait_per_uur_boven_grens * (aantal_uren - uren_onder_urengrens)))
+      else: bedrag_kosten_en_uitgaven)'
+- dtype: Judgment
+  kind: derived
+  name: is_starter
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren == true) and
+      (jaren_met_s_en_o_verklaring_in_die_periode <= maximum_jaren_met_verklaring_starter))
+- dtype: Decimal
+  kind: derived
+  name: s_en_o_afdrachtvermindering_in_eurocent
+  source: Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen,
+    article 23
+  source_document: https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (verstrekt_s_en_o_verklaring == true): round((((percentage_afdrachtvermindering
+      * ((aantal_uren * gemiddeld_uurloon_in_eurocent) + kosten_en_uitgaven_in_eurocent))
+      / 100) + (((if (is_starter == true): percentage_vermeerdering_starter else:
+      percentage_vermeerdering) * min(((aantal_uren * gemiddeld_uurloon_in_eurocent)
+      + kosten_en_uitgaven_in_eurocent), max(0, (grens_vermeerdering - som_eerdere_perioden_kalenderjaar))))
+      / 100))))'

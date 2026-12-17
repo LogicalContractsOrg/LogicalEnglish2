@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 10 |
+| encoded | 13 |
 | approximated | 0 |
-| residue | 1 |
-| **total** | 11 |
+| residue | 0 |
+| **total** | 13 |
 
 Fidelity: **8 of 8** source test expectation(s) reproduced (100%).
 
@@ -22,21 +22,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
+| rr:regeling_gehandicaptenparkeerkaart#aanvrager_eerder_gehandicaptenparkeerkaart_verstrekt | input | encoded | input -> a fact the scenario states | the rule aanvrager eerder gehandicaptenparkeerkaart verstrekt holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#bekend_dat_aanvrager_nog_steeds_voldoet | input | encoded | input -> a fact the scenario states | the rule bekend dat aanvrager nog steeds voldoet holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#continu_afhankelijk_van_hulp_bestuurder | input | encoded | input -> a fact the scenario states | the rule continu afhankelijk van hulp bestuurder holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#ernstige_beperkingen_andere_dan_loopbeperkingen | input | encoded | input -> a fact the scenario states | the rule ernstige beperkingen andere dan loopbeperkingen holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_achterwege_gelaten | input | encoded | input -> a fact the scenario states | the rule geneeskundig onderzoek achterwege gelaten holds |  |
+| rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_heeft_plaatsgehad | input | encoded | input -> a fact the scenario states | the rule geneeskundig onderzoek heeft plaatsgehad holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet | input | encoded | input -> a fact the scenario states | the rule keurende instantie oordeelt dat aanvrager nog steeds voldoet holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#langdurige_loopbeperking | input | encoded | input -> a fact the scenario states | the rule langdurige loopbeperking holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#permanent_rolstoelgebonden | input | encoded | input -> a fact the scenario states | the rule permanent rolstoelgebonden holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_bestuurder | derived | encoded | derived judgment -> a rule concluding a sentence | the rule komt in aanmerking als bestuurder holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#komt_in_aanmerking_als_passagier | derived | encoded | derived judgment -> a rule concluding a sentence | the rule komt in aanmerking als passagier holds |  |
-| rr:regeling_gehandicaptenparkeerkaart#gehandicaptenparkeerkaart_mag_worden_afgegeven | derived | residue | residue block r1 with the rule's YAML | the rule gehandicaptenparkeerkaart mag worden afgegeven holds |  |
+| rr:regeling_gehandicaptenparkeerkaart#gehandicaptenparkeerkaart_mag_worden_afgegeven | derived | encoded | derived judgment -> a rule concluding a sentence | the rule gehandicaptenparkeerkaart mag worden afgegeven holds |  |
 | rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_heeft_plaatsgehad | derived | encoded | derived judgment -> a rule concluding a sentence | the rule geneeskundig onderzoek heeft plaatsgehad holds |  |
-
-## Residue
-
-- **rr:regeling_gehandicaptenparkeerkaart#gehandicaptenparkeerkaart_mag_worden_afgegeven** (derived) — residue block r1 with the rule's YAML; in the program: the rule gehandicaptenparkeerkaart mag worden afgegeven holds. 
 
 ## Source tests
 

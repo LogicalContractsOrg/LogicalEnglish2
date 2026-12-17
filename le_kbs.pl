@@ -4678,7 +4678,7 @@ run_one_test_body(KBmodule, QueryName, ScenarioName, ExpectedStrings, ExpectedUn
                         %  an answer proved without unknowns subsumes the same answer
                         %  proved on condition (`X holds` makes `X holds, if Y`
                         %  redundant: an `or` with one branch proved and one open)
-                        exclude([S1-U1]>>( U1 \== [], memberchk(S1-[], ActualResults) ), ActualResults, ActualResults1),
+                        exclude({ActualResults}/[S1-U1]>>( U1 \== [], memberchk(S1-[], ActualResults) ), ActualResults, ActualResults1),
                         pairs_keys_values(ActualResults1, ActualStrings, ActualUnknownsLists),
                         flatten(ActualUnknownsLists, FlatActualUnknowns),
                         sort(FlatActualUnknowns, SortedActualUnknowns),
@@ -4730,7 +4730,7 @@ run_one_test_body(KBmodule, QueryName, ScenarioName, ExpectedStrings, ExpectedUn
                         %  an answer proved without unknowns subsumes the same answer
                         %  proved on condition (`X holds` makes `X holds, if Y`
                         %  redundant: an `or` with one branch proved and one open)
-                        exclude([S1-U1]>>( U1 \== [], memberchk(S1-[], ActualResults) ), ActualResults, ActualResults1),
+                        exclude({ActualResults}/[S1-U1]>>( U1 \== [], memberchk(S1-[], ActualResults) ), ActualResults, ActualResults1),
                         pairs_keys_values(ActualResults1, ActualStrings, ActualUnknownsLists),
                         flatten(ActualUnknownsLists, FlatActualUnknowns),
                         sort(FlatActualUnknowns, SortedActualUnknowns),

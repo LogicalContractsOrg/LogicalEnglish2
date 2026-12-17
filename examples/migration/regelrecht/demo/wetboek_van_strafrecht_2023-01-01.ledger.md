@@ -26,7 +26,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen | input | encoded | input -> a fact the scenario states | *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen |  |
 | rr:wetboek_van_strafrecht#stemrecht_uitsluitingen_startdatum | input | encoded | input -> a fact the scenario states | the stemrecht uitsluitingen startdatum of *a stemrecht_uitsluitingen_item* is *a text* |  |
 | rr:wetboek_van_strafrecht#stemrecht_uitsluitingen_einddatum | input | encoded | input -> a fact the scenario states | the stemrecht uitsluitingen einddatum of *a stemrecht_uitsluitingen_item* is *a text* |  |
-| rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen_6 | derived | encoded | derived judgment -> a rule concluding a sentence | *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 6 |  |
+| rr:wetboek_van_strafrecht#is_in_stemrecht_uitsluitingen_9 | derived | encoded | derived judgment -> a rule concluding a sentence | *a stemrecht_uitsluitingen_item* is in stemrecht uitsluitingen 9 |  |
 | input stemrecht_uitsluitingen_item | input | encoded | a name no rule defines -> a fact the scenario states | the stemrecht uitsluitingen item is *a value* |  |
 | article 28: iteratie over variabel aantal stemrecht-uitsluitingen | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal uitsluitingen is dynamisch en kan niet vooraf worden uitgerold |
 

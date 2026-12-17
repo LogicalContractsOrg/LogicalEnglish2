@@ -1,0 +1,336 @@
+% alcoholwet_vergunning_rotterdam — a twin of the RegelRecht law alcoholwet/vergunning/rotterdam (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit aab17467: corpus/demo/regulation/nl/alcoholwet/vergunning/gemeenten/GEMEENTE_ROTTERDAM-2024-01-01.yaml (sha256 2b0bf8b6d8ace7e0f7274cb7fc42fbfacd015f2fc70f1888410f39f514b7860a).
+% RegelRecht law: {"$id":"alcoholwet/vergunning/rotterdam","bwb_id":"BWBR0002458","name":"Alcoholwetvergunning Horeca Rotterdam","publication_date":"2024-01-01","regulatory_layer":"WET","source":"sources/alcoholwet/vergunning/rotterdam/GEMEENTE_ROTTERDAM-2024-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0002458/2024-01-01","valid_from":"2024-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_alcoholwet_vergunning_rotterdam includes these resources:
+    "alcoholwet_register_sociale_hygiene_2024-01-01",
+    "alcoholwet_vergunning_2024-01-01",
+    "burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01",
+    "handelsregisterwet_bedrijfsgegevens_2024-01-01",
+    "wet_bibob_2024-01-01",
+    "wet_brp_2020-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres is *a text*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the adres straat is *a text*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a text*; scenario element.
+    the advies mate van gevaar is *a text*; scenario element.
+    the rule advies uitgebracht holds; unknown.
+    the bsn is *a text*; scenario element.
+    the rule financieringsrisico holds; unknown.
+    the geboortedatum is *a date*; scenario element.
+    the rule heeft alcoholvergunning holds; unknown.
+    the rule heeft bemoeienis bedrijfsvoering holds; unknown.
+    *a curatele_als_curandus_item* is in curatele als curandus; scenario element.
+    *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    the case is onder curatele; unknown.
+    the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
+    the land verblijf is *a text*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the organisatie gegevens aantal werknemers is *a number*; scenario element.
+    the organisatie gegevens datum aanvang is *a date*; scenario element.
+    the organisatie gegevens rechtsvorm is *a text*; scenario element.
+    the organisatie gegevens status is *a text*; scenario element.
+    the organisatie gegevens vestigingsadres is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the registratie is geregistreerd is *a text*; scenario element.
+    the registratie naam is *a text*; scenario element.
+    the registratie registratiedatum is *a date*; scenario element.
+    the registratie registratienummer is *a text*; scenario element.
+    the rule relatie tot strafbare feiten holds; unknown.
+    the rule schriftelijke verklaring bevestigd holds; unknown.
+    the rule slecht levensgedrag bij verlening holds; unknown.
+    the type bedrijf is *a text*; scenario element.
+    the vloeroppervlakte horecalokaliteit is *a number*; scenario element.
+    the rule voorschriften geadviseerd holds; unknown.
+    the alcoholwet vergunning rotterdam bibob beschikking type is *a text*.
+    the alcoholwet vergunning rotterdam bibob ernstig gevaar is *a text*.
+    the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds.
+    the rule alcoholwet vergunning rotterdam heeft recht op vergunning holds.
+    the rule alcoholwet vergunning rotterdam heeft actieve vergunning holds.
+    the alcoholwet vergunning rotterdam weigeringsgrond is *a text*.
+    the referentiedatum is *a date*.
+    the leeftijd leidinggevende is *a number*.
+    the vloeroppervlakte is *a number*.
+    the case is van slecht levensgedrag.
+    the case is ingeschreven svh register.
+    the beschikking type is *a text*.
+
+the knowledge base rr_alcoholwet_vergunning_rotterdam includes:
+
+
+% Alcoholwetvergunning Horeca Rotterdam — rr:alcoholwet/vergunning/rotterdam
+the text of "alcoholwet/vergunning/rotterdam, article 3" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel3".
+
+the text of "Alcoholwet, article 27" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk3_Artikel27".
+
+the text of "Alcoholwet, article 3" is at "https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel3".
+
+the text of "alcoholwet/vergunning/rotterdam, what it passes to a law it reads" is at "sources/rr/alcoholwet/vergunning/rotterdam.yaml".
+
+rule alcoholwet_vergunning_rotterdam_bibob_beschikking_type with provenance "alcoholwet/vergunning/rotterdam, article 3":
+the alcoholwet vergunning rotterdam bibob beschikking type is a text if
+    the text is equal to "vergunning".
+
+rule alcoholwet_vergunning_rotterdam_bibob_ernstig_gevaar with provenance "alcoholwet/vergunning/rotterdam, article 3":
+the alcoholwet vergunning rotterdam bibob ernstig gevaar is a text if
+    the text is equal to "ernstig_gevaar".
+
+rule alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden_1 with provenance "alcoholwet/vergunning/rotterdam, article 3":
+the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds if
+    the handelsregisterwet bedrijfsgegevens status is a text
+    and the text is equal to "Actief"
+    and the rule alcoholwet register sociale hygiene is geregistreerd holds
+    and the rule voldoet aan nationale eisen holds
+    and it is not the case that the mate van gevaar is a second text.
+
+rule alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden_2 with provenance "alcoholwet/vergunning/rotterdam, article 3":
+the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds if
+    the handelsregisterwet bedrijfsgegevens status is a text
+    and the text is equal to "Actief"
+    and the rule alcoholwet register sociale hygiene is geregistreerd holds
+    and the rule voldoet aan nationale eisen holds
+    and the mate van gevaar is a text T
+    and the alcoholwet vergunning rotterdam bibob ernstig gevaar is a text N
+    and it is not the case that T = N.
+
+rule alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning with provenance "Alcoholwet, article 27":
+the rule alcoholwet vergunning rotterdam heeft recht op vergunning holds if
+    the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds.
+
+rule alcoholwet_vergunning_rotterdam_heeft_actieve_vergunning with provenance "Alcoholwet, article 3":
+the rule alcoholwet vergunning rotterdam heeft actieve vergunning holds if
+    the rule heeft alcoholvergunning holds.
+
+rule alcoholwet_vergunning_rotterdam_weigeringsgrond with provenance "Alcoholwet, article 27":
+the alcoholwet vergunning rotterdam weigeringsgrond is a text if
+    the handelsregisterwet bedrijfsgegevens status is a second text
+    and the second text is not equal to "Actief"
+    and the text is equal to "Onderneming is niet actief in het handelsregister"
+    otherwise it is not the case that the rule voldoet aan nationale eisen holds
+    and the weigeringsgrond nationaal is the text
+    otherwise the mate van gevaar is a text T
+    and the alcoholwet vergunning rotterdam bibob ernstig gevaar is a text N
+    and T = N
+    and the text is equal to "Ernstig gevaar volgens Bibob-advies"
+    otherwise the text is equal to "".
+
+rule referentiedatum with provenance "alcoholwet/vergunning/rotterdam, what it passes to a law it reads":
+the referentiedatum is a date if
+    the calculation date is the date.
+
+rule leeftijd_leidinggevende with provenance "alcoholwet/vergunning/rotterdam, what it passes to a law it reads":
+the leeftijd leidinggevende is a number if
+    the wet brp leeftijd is the number.
+
+rule vloeroppervlakte with provenance "alcoholwet/vergunning/rotterdam, what it passes to a law it reads":
+the vloeroppervlakte is a number if
+    the vloeroppervlakte horecalokaliteit is the number.
+
+rule is_van_slecht_levensgedrag with provenance "alcoholwet/vergunning/rotterdam, what it passes to a law it reads":
+the case is van slecht levensgedrag if
+    the rule slecht levensgedrag bij verlening holds.
+
+rule is_ingeschreven_svh_register with provenance "alcoholwet/vergunning/rotterdam, what it passes to a law it reads":
+the case is ingeschreven svh register if
+    the rule alcoholwet register sociale hygiene is geregistreerd holds.
+
+rule beschikking_type with provenance "alcoholwet/vergunning/rotterdam, what it passes to a law it reads":
+the beschikking type is a text if
+    the alcoholwet vergunning rotterdam bibob beschikking type is the text.
+
+scenario Succesvolle_aanvraag___alle_eisen_artikel_8_en_10_voldaan is, as stated in "sources/rr/alcoholwet/vergunning/rotterdam.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the bsn is 999999990.
+    it is not the case that the rule financieringsrisico holds.
+    the geboortedatum is 1999-01-01.
+    it is not the case that the rule heeft alcoholvergunning holds.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "absent".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the registratie is geregistreerd is 1.
+    the registratie naam is "absent".
+    the registratie registratienummer is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the type bedrijf is "horecabedrijf".
+    the vloeroppervlakte horecalokaliteit is 50.
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning expects answers ["the rule alcoholwet vergunning rotterdam heeft recht op vergunning holds"] and any unknowns.
+    q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden expects answers ["the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds"] and any unknowns.
+
+scenario Succesvolle_aanvraag___precies_21_jaar__grenswaarde_artikel_8_lid_1_onder_a_ is, as stated in "sources/rr/alcoholwet/vergunning/rotterdam.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the bsn is 999999990.
+    it is not the case that the rule financieringsrisico holds.
+    the geboortedatum is 2003-06-01.
+    it is not the case that the rule heeft alcoholvergunning holds.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "Eenmanszaak".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "absent".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the registratie is geregistreerd is 1.
+    the registratie naam is "absent".
+    the registratie registratienummer is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the type bedrijf is "horecabedrijf".
+    the vloeroppervlakte horecalokaliteit is 40.
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning expects answers ["the rule alcoholwet vergunning rotterdam heeft recht op vergunning holds"] and any unknowns.
+    q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden expects answers ["the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds"] and any unknowns.
+
+scenario Succesvolle_aanvraag___precies_35_m2_vloeroppervlakte__grenswaarde_artikel_10_lid_2_ is, as stated in "sources/rr/alcoholwet/vergunning/rotterdam.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the bsn is 999999990.
+    it is not the case that the rule financieringsrisico holds.
+    the geboortedatum is 1990-01-01.
+    it is not the case that the rule heeft alcoholvergunning holds.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "Eenmanszaak".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "absent".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the registratie is geregistreerd is 1.
+    the registratie naam is "absent".
+    the registratie registratienummer is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the type bedrijf is "horecabedrijf".
+    the vloeroppervlakte horecalokaliteit is 35.
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning expects answers ["the rule alcoholwet vergunning rotterdam heeft recht op vergunning holds"] and any unknowns.
+    q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden expects answers ["the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds"] and any unknowns.
+
+scenario Afwijzing___ernstig_gevaar_volgens_Bibob_advies is, as stated in "sources/rr/alcoholwet/vergunning/rotterdam.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    the advies mate van gevaar is "ernstig_gevaar".
+    the rule advies uitgebracht holds.
+    the bsn is 999999990.
+    it is not the case that the rule financieringsrisico holds.
+    the geboortedatum is 1980-01-01.
+    it is not the case that the rule heeft alcoholvergunning holds.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "BV".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "absent".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the registratie is geregistreerd is 1.
+    the registratie naam is "absent".
+    the registratie registratienummer is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    it is not the case that the rule slecht levensgedrag bij verlening holds.
+    the type bedrijf is "horecabedrijf".
+    the vloeroppervlakte horecalokaliteit is 100.
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning expects answers [].
+    q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden expects answers [].
+    % pending — it reads residue (is_onder_curatele of the twin burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01), which the translation does not write:
+    % q_alcoholwet_vergunning_rotterdam_weigeringsgrond expects answers ["the alcoholwet vergunning rotterdam weigeringsgrond is Ernstig gevaar volgens Bibob-advies"].
+
+scenario Controle___zelfde_gegevens_zonder_Bibob_advies_voldoen_aan_alle_voorwaarden is, as stated in "sources/rr/alcoholwet/vergunning/rotterdam.test.yaml" at case 5:
+    the calculation date is 2024-06-01.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the bsn is 999999990.
+    it is not the case that the rule financieringsrisico holds.
+    the geboortedatum is 1980-01-01.
+    it is not the case that the rule heeft alcoholvergunning holds.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "BV".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "absent".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the registratie is geregistreerd is 1.
+    the registratie naam is "absent".
+    the registratie registratienummer is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    it is not the case that the rule slecht levensgedrag bij verlening holds.
+    the type bedrijf is "horecabedrijf".
+    the vloeroppervlakte horecalokaliteit is 100.
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden expects answers ["the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds"].
+
+scenario Afwijzing___onderneming_is_uitgeschreven_uit_handelsregister is, as stated in "sources/rr/alcoholwet/vergunning/rotterdam.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the bsn is 999999990.
+    it is not the case that the rule financieringsrisico holds.
+    the geboortedatum is 1990-01-01.
+    it is not the case that the rule heeft alcoholvergunning holds.
+    the land verblijf is "".
+    the nationaliteit is "".
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "Eenmanszaak".
+    the organisatie gegevens status is "Uitgeschreven".
+    the organisatie gegevens vestigingsadres is "absent".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    the registratie is geregistreerd is 1.
+    the registratie naam is "absent".
+    the registratie registratienummer is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    it is not the case that the rule slecht levensgedrag bij verlening holds.
+    the type bedrijf is "horecabedrijf".
+    the vloeroppervlakte horecalokaliteit is 50.
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning expects answers [].
+    q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden expects answers [].
+    % pending — it reads residue (is_onder_curatele of the twin burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01), which the translation does not write:
+    % q_alcoholwet_vergunning_rotterdam_weigeringsgrond expects answers ["the alcoholwet vergunning rotterdam weigeringsgrond is Onderneming is niet actief in het handelsregister"].
+
+query q_alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning is:
+    the rule alcoholwet vergunning rotterdam heeft recht op vergunning holds.
+
+query q_alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden is:
+    the rule alcoholwet vergunning rotterdam voldoet aan voorwaarden holds.
+
+query q_alcoholwet_vergunning_rotterdam_weigeringsgrond is:
+    the alcoholwet vergunning rotterdam weigeringsgrond is which text.
+

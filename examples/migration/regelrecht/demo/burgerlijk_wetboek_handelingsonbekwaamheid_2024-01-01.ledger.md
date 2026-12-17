@@ -27,7 +27,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele | derived | residue | residue block r1 with the rule's YAML | the burgerlijk wetboek handelingsonbekwaamheid actieve curatele is *a number* |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele | derived | residue | residue block r2 with the rule's YAML | the case is onder curatele |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_handelingsonbekwaam | derived | approximated | derived judgment -> a rule concluding a sentence | the case is handelingsonbekwaam | it reads residue (is_onder_curatele), which the translation does not write |
-| rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn | derived | residue | residue block r3 with the rule's YAML | the curator bsn is *a text* |  |
+| rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn | derived | residue | residue block r3 with the rule's YAML | the curator bsn is *a number* |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions | derived | residue | residue block r4 with the rule's YAML | the burgerlijk wetboek handelingsonbekwaamheid base permissions is *a number* |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_heeft_delegaties | derived | encoded | derived judgment -> a rule concluding a sentence | the rule burgerlijk wetboek handelingsonbekwaamheid heeft delegaties holds |  |
 | rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_ids | derived | residue | residue block r5 with the rule's YAML | the burgerlijk wetboek handelingsonbekwaamheid subject ids is *a number* |  |
@@ -44,7 +44,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 - **rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_actieve_curatele** (derived) — residue block r1 with the rule's YAML; in the program: the burgerlijk wetboek handelingsonbekwaamheid actieve curatele is *a number*. 
 - **rr:burgerlijk_wetboek_handelingsonbekwaamheid#is_onder_curatele** (derived) — residue block r2 with the rule's YAML; in the program: the case is onder curatele. 
-- **rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn** (derived) — residue block r3 with the rule's YAML; in the program: the curator bsn is *a text*. 
+- **rr:burgerlijk_wetboek_handelingsonbekwaamheid#curator_bsn** (derived) — residue block r3 with the rule's YAML; in the program: the curator bsn is *a number*. 
 - **rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_base_permissions** (derived) — residue block r4 with the rule's YAML; in the program: the burgerlijk wetboek handelingsonbekwaamheid base permissions is *a number*. 
 - **rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_ids** (derived) — residue block r5 with the rule's YAML; in the program: the burgerlijk wetboek handelingsonbekwaamheid subject ids is *a number*. 
 - **rr:burgerlijk_wetboek_handelingsonbekwaamheid#burgerlijk_wetboek_handelingsonbekwaamheid_subject_names** (derived) — residue block r6 with the rule's YAML; in the program: the burgerlijk wetboek handelingsonbekwaamheid subject names is *a number*. 

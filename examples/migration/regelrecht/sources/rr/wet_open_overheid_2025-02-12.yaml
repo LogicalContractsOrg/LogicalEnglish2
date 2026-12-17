@@ -128,7 +128,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: add_days(verzoek_ontvangst_datum, (beslistermijn_weken * 7) + opschorting_dagen)
 - dtype: Date
   kind: derived
   name: uiterste_openbaarmaking_datum
@@ -136,7 +136,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: '(if (heeft_derde_belanghebbende == true): add_days(wet_open_overheid_uiterste_beslisdatum,
+      (2 * 7)) else: wet_open_overheid_uiterste_beslisdatum)'
 - dtype: Judgment
   kind: derived
   name: heeft_absolute_weigeringsgrond

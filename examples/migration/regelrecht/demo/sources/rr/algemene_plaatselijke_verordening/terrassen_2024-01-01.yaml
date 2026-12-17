@@ -1,0 +1,395 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Terrasvergunning APV Rotterdam 2024
+rules:
+- dtype: Text
+  kind: input
+  name: adres_huisnummer
+- dtype: Text
+  kind: input
+  name: adres_postcode
+- dtype: Text
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Text
+  kind: input
+  name: adres_woonplaats
+- dtype: Text
+  kind: input
+  name: advies_mate_van_gevaar
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: advies_uitgebracht
+- dtype: Decimal
+  kind: input
+  name: afwijkende_vergunningsduur
+- dtype: Judgment
+  kind: input
+  name: alcoholwet_register_sociale_hygiene_is_geregistreerd
+- dtype: Judgment
+  kind: input
+  name: alcoholwet_vergunning_rotterdam_heeft_actieve_vergunning
+- dtype: Judgment
+  kind: input
+  name: algemene_plaatselijke_verordening_exploitatievergunning_heeft_actieve_vergunning
+- dtype: Text
+  entity: beheerders_item
+  kind: input
+  name: beheerders_heeft_vog
+- dtype: Text
+  entity: beheerders_item
+  kind: input
+  name: beheerders_is_onder_curatele
+- dtype: Text
+  entity: beheerders_item
+  kind: input
+  name: beheerders_leeftijd
+- dtype: Decimal
+  kind: input
+  name: beschikbare_oppervlakte
+- dtype: Text
+  kind: input
+  name: bsn_eigenaar
+- dtype: Text
+  kind: input
+  name: categorie
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: categorie_toegestaan
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: feitelijke_toestand_conform_aanvraag
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: financieringsrisico
+- dtype: Text
+  kind: input
+  name: functie_oppervlak
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Text
+  kind: input
+  name: gebruiksdoel
+- dtype: Decimal
+  kind: input
+  name: gewenste_sluitingstijd_doordeweeks
+- dtype: Decimal
+  kind: input
+  name: gewenste_sluitingstijd_weekend
+- dtype: Text
+  kind: input
+  name: handelsregisterwet_bedrijfsgegevens_status
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_alcoholvergunning
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_bemoeienis_bedrijfsvoering
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_exploitatievergunning
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_geldige_vog
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_svh_diploma
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: horeca_toegestaan
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: ingetrokken_slecht_levensgedrag
+- dtype: Judgment
+  entity: beheerders_item
+  kind: input
+  name: is_in_beheerders
+- dtype: Judgment
+  entity: curatele_als_curandus_item
+  kind: input
+  name: is_in_curatele_als_curandus
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: input
+  name: is_in_kinderen_gegevens
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners
+- dtype: Judgment
+  kind: input
+  name: is_onder_curatele
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: is_openbare_weg
+- dtype: Date
+  entity: kinderen_gegevens_item
+  kind: input
+  name: kinderen_gegevens_geboortedatum
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: kvk_inschrijving_geldig
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: mate_van_gevaar
+- dtype: Decimal
+  kind: input
+  name: max_sluitingstijd_doordeweeks
+- dtype: Decimal
+  kind: input
+  name: max_sluitingstijd_weekend
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Decimal
+  kind: input
+  name: obstakelvrije_ruimte
+- dtype: Decimal
+  kind: input
+  name: organisatie_gegevens_aantal_werknemers
+- dtype: Date
+  kind: input
+  name: organisatie_gegevens_datum_aanvang
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_rechtsvorm
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_status
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_vestigingsadres
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Text
+  kind: input
+  name: registratie_is_geregistreerd
+- dtype: Text
+  kind: input
+  name: registratie_naam
+- dtype: Date
+  kind: input
+  name: registratie_registratiedatum
+- dtype: Text
+  kind: input
+  name: registratie_registratienummer
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: relatie_tot_strafbare_feiten
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: schenkt_alcohol
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: schriftelijke_verklaring_bevestigd
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: slecht_levensgedrag_bij_verlening
+- dtype: Decimal
+  kind: input
+  name: tarief_per_m2
+- dtype: Decimal
+  kind: input
+  name: terras_oppervlakte
+- dtype: Text
+  kind: input
+  name: type_bedrijf
+- dtype: Text
+  kind: input
+  name: verblijfsobject_gebruiksdoel
+- dtype: Decimal
+  kind: input
+  name: verblijfsobject_oppervlakte
+- dtype: Text
+  kind: input
+  name: verblijfsobject_status
+- dtype: Judgment
+  kind: input
+  name: verstrekt_alcoholhoudende_dranken
+- dtype: Text
+  kind: input
+  name: vestigingsadres
+- dtype: Decimal
+  kind: input
+  name: vloeroppervlakte_horecalokaliteit
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: voldoet_aan_horecabeleid
+- dtype: Judgment
+  kind: input
+  name: voldoet_aan_nationale_eisen
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: voorschriften_geadviseerd
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: voorschriften_overtreden
+- approximated: it reads residue (is_onder_curatele of the twin burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01),
+    which the translation does not write
+  dtype: Text
+  kind: input
+  name: weigeringsgrond_nationaal
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Decimal
+  kind: derived
+  name: minimale_obstakelvrije_ruimte
+  source: algemene_plaatselijke_verordening/terrassen, article 2:30b
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR373493/11#artikel_2:30b
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 1.8
+- dtype: Judgment
+  kind: derived
+  name: algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden
+  source: algemene_plaatselijke_verordening/terrassen, article 2:30b
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR373493/11#artikel_2:30b
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((algemene_plaatselijke_verordening_exploitatievergunning_heeft_actieve_vergunning
+      == true) and (gebruiksdoel == "bijeenkomstfunctie" or gebruiksdoel == "celfunctie"
+      or gebruiksdoel == "winkelfunctie" or gebruiksdoel == "overige gebruiksfunctie")
+      and (obstakelvrije_ruimte >= minimale_obstakelvrije_ruimte) and (terras_oppervlakte
+      <= beschikbare_oppervlakte) and (functie_oppervlak == "voetpad" or functie_oppervlak
+      == "voetgangersgebied" or functie_oppervlak == "woonerf" or functie_oppervlak
+      == "inrit") and (gewenste_sluitingstijd_doordeweeks <= max_sluitingstijd_doordeweeks)
+      and (gewenste_sluitingstijd_weekend <= max_sluitingstijd_weekend) and ((verstrekt_alcoholhoudende_dranken
+      == false) or (heeft_alcoholvergunning == true)))
+- dtype: Judgment
+  kind: derived
+  name: heeft_recht_op_terrasvergunning
+  source: Algemene plaatselijke verordening Rotterdam 2012, article 2:30b
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR373493/11
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((algemene_plaatselijke_verordening_exploitatievergunning_heeft_actieve_vergunning
+      == true) and (gebruiksdoel == "bijeenkomstfunctie" or gebruiksdoel == "celfunctie"
+      or gebruiksdoel == "winkelfunctie" or gebruiksdoel == "overige gebruiksfunctie")
+      and (obstakelvrije_ruimte >= minimale_obstakelvrije_ruimte) and (terras_oppervlakte
+      <= beschikbare_oppervlakte) and (functie_oppervlak == "voetpad" or functie_oppervlak
+      == "voetgangersgebied" or functie_oppervlak == "woonerf" or functie_oppervlak
+      == "inrit") and (gewenste_sluitingstijd_doordeweeks <= max_sluitingstijd_doordeweeks)
+      and (gewenste_sluitingstijd_weekend <= max_sluitingstijd_weekend) and ((verstrekt_alcoholhoudende_dranken
+      == false) or (heeft_alcoholvergunning == true)))
+- dtype: Judgment
+  kind: derived
+  name: algemene_plaatselijke_verordening_terrassen_heeft_actieve_vergunning
+  source: Algemene plaatselijke verordening Rotterdam 2012, article 2:30b
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR373493/11
+  versions:
+  - effective_from: 1900-01-01
+    formula: algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden
+- dtype: Text
+  kind: derived
+  name: algemene_plaatselijke_verordening_terrassen_weigeringsgrond
+  source: Algemene plaatselijke verordening Rotterdam 2012, article 2:30b
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR373493/11
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (not (algemene_plaatselijke_verordening_exploitatievergunning_heeft_actieve_vergunning
+      == true)): "Geen geldige exploitatievergunning" elif (gebruiksdoel != "bijeenkomstfunctie"
+      and gebruiksdoel != "celfunctie" and gebruiksdoel != "winkelfunctie" and gebruiksdoel
+      != "overige gebruiksfunctie"): "Pand heeft geen horecagerelateerd gebruiksdoel"
+      elif (obstakelvrije_ruimte < minimale_obstakelvrije_ruimte): "Obstakelvrije
+      ruimte is minder dan 1,8 meter" elif absent(beschikbare_oppervlakte): "Geen
+      terraslocatie beschikbaar op dit adres en deze plek" elif (terras_oppervlakte
+      > beschikbare_oppervlakte): "Gevraagde oppervlakte groter dan beschikbare ruimte"
+      elif (functie_oppervlak != "voetpad" and functie_oppervlak != "voetgangersgebied"
+      and functie_oppervlak != "woonerf" and functie_oppervlak != "inrit"): "Locatie
+      niet geschikt voor terras (verkeerde BGT-functie)" elif (absent(max_sluitingstijd_doordeweeks)
+      or absent(max_sluitingstijd_weekend)): "Geen terrassenbeleid voor dit gebied
+      in het gevraagde seizoen" elif (gewenste_sluitingstijd_doordeweeks > max_sluitingstijd_doordeweeks):
+      "Gevraagde sluitingstijd doordeweeks (zo-do) later dan toegestaan in dit gebied"
+      elif (gewenste_sluitingstijd_weekend > max_sluitingstijd_weekend): "Gevraagde
+      sluitingstijd weekend (vr-za) later dan toegestaan in dit gebied" elif ((not
+      (verstrekt_alcoholhoudende_dranken == false)) and (not (heeft_alcoholvergunning
+      == true))): "Geen alcoholvergunning terwijl alcohol wordt geschonken" else:
+      "")'
+- dtype: Decimal
+  kind: derived
+  name: vergunde_oppervlakte
+  source: Algemene plaatselijke verordening Rotterdam 2012, article 2:30b
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR373493/11
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if absent(beschikbare_oppervlakte): 0 else: min(terras_oppervlakte,
+      beschikbare_oppervlakte))'
+- dtype: Decimal
+  kind: derived
+  name: vergunde_sluitingstijd_doordeweeks
+  source: Terrassenbeleid Rotterdam 2023, article 5
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR717301/1
+  versions:
+  - effective_from: 1900-01-01
+    formula: min(gewenste_sluitingstijd_doordeweeks, max_sluitingstijd_doordeweeks)
+- dtype: Decimal
+  kind: derived
+  name: vergunde_sluitingstijd_weekend
+  source: Terrassenbeleid Rotterdam 2023, article 5
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR717301/1
+  versions:
+  - effective_from: 1900-01-01
+    formula: min(gewenste_sluitingstijd_weekend, max_sluitingstijd_weekend)
+- dtype: Judgment
+  kind: derived
+  name: precariobelasting_verschuldigd
+  source: Verordening precariobelasting Rotterdam 2024, article 2
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR719500/1
+  versions:
+  - effective_from: 1900-01-01
+    formula: is_openbare_weg
+- dtype: Decimal
+  kind: derived
+  name: precariobelasting_per_jaar
+  source: Verordening precario- en reclamebelasting Rotterdam 2024, article 5
+  source_document: https://lokaleregelgeving.overheid.nl/CVDR704478/1
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if ((is_openbare_weg == true) and (not absent(beschikbare_oppervlakte))
+      and (not absent(tarief_per_m2))): (max((min(terras_oppervlakte, beschikbare_oppervlakte)
+      - 50), 0) * tarief_per_m2) else: 0)'
+- dtype: Text
+  kind: derived
+  name: adres
+  source: algemene_plaatselijke_verordening/terrassen, what it passes to a law it
+    reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: vestigingsadres

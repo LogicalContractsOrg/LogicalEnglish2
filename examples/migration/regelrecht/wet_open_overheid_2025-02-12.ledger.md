@@ -9,9 +9,9 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 40 |
+| encoded | 42 |
 | approximated | 0 |
-| residue | 2 |
+| residue | 0 |
 | **total** | 42 |
 
 Fidelity: **16 of 16** source test expectation(s) reproduced (100%).
@@ -54,8 +54,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_open_overheid#wet_open_overheid_wet_naam | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet open overheid wet naam is *a number* |  |
 | rr:wet_open_overheid#wet_open_overheid_bevoegd_gezag | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet open overheid bevoegd gezag is *a number* |  |
 | rr:wet_open_overheid#beslistermijn_weken | derived | encoded | derived value -> a rule, the formula's names as conditions | the beslistermijn weken is *a number* |  |
-| rr:wet_open_overheid#wet_open_overheid_uiterste_beslisdatum | derived | residue | residue block r1 with the rule's YAML | the wet open overheid uiterste beslisdatum is *a date* |  |
-| rr:wet_open_overheid#uiterste_openbaarmaking_datum | derived | residue | residue block r2 with the rule's YAML | the uiterste openbaarmaking datum is *a date* |  |
+| rr:wet_open_overheid#wet_open_overheid_uiterste_beslisdatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet open overheid uiterste beslisdatum is *a date* |  |
+| rr:wet_open_overheid#uiterste_openbaarmaking_datum | derived | encoded | derived value -> a rule, the formula's names as conditions | the uiterste openbaarmaking datum is *a date* |  |
 | rr:wet_open_overheid#heeft_absolute_weigeringsgrond | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft absolute weigeringsgrond holds |  |
 | rr:wet_open_overheid#heeft_relatieve_weigeringsgrond | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft relatieve weigeringsgrond holds |  |
 | rr:wet_open_overheid#heeft_lid5_weigeringsgrond | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft lid5 weigeringsgrond holds |  |
@@ -64,11 +64,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_open_overheid#verzwaarde_motiveringsplicht | derived | encoded | derived judgment -> a rule concluding a sentence | the rule verzwaarde motiveringsplicht holds |  |
 | rr:wet_open_overheid#dwangsom_van_toepassing | derived | encoded | derived judgment -> a rule concluding a sentence | the rule dwangsom van toepassing holds |  |
 | rr:wet_open_overheid#not_heeft_lid5_weigeringsgrond | derived | encoded | derived judgment -> a rule concluding a sentence | the rule not heeft lid5 weigeringsgrond holds |  |
-
-## Residue
-
-- **rr:wet_open_overheid#wet_open_overheid_uiterste_beslisdatum** (derived) — residue block r1 with the rule's YAML; in the program: the wet open overheid uiterste beslisdatum is *a date*. 
-- **rr:wet_open_overheid#uiterste_openbaarmaking_datum** (derived) — residue block r2 with the rule's YAML; in the program: the uiterste openbaarmaking datum is *a date*. 
 
 ## Source tests
 

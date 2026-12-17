@@ -25,6 +25,75 @@
   period:
     start: 2026-03-12
 - input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs:
+      bestreden_besluit_herroepen: false
+      bezwaar_ontvankelijk: true
+      heroverweging_geeft_aanleiding: false
+      nieuw_besluit: null
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: false
+    rr:algemene_wet_bestuursrecht#input.indiener_beroepschrift_niet_in_verzuim: false
+  name: A late appeal is not admissible when the appellant is at fault
+  output:
+    rr:algemene_wet_bestuursrecht#beroep_ontvankelijk: false
+    rr:algemene_wet_bestuursrecht#bestreden_besluit_vernietigd: false
+    rr:algemene_wet_bestuursrecht#primair_besluit_in_de_plaats: $no_answer
+    rr:algemene_wet_bestuursrecht#uitspraak_strekt_tot: niet-ontvankelijkverklaring
+      van het beroep
+  period:
+    start: 2027-01-11
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs:
+      bestreden_besluit_herroepen: false
+      bezwaar_ontvankelijk: true
+      heroverweging_geeft_aanleiding: false
+      nieuw_besluit: null
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: false
+    rr:algemene_wet_bestuursrecht#input.indiener_beroepschrift_niet_in_verzuim: true
+    rr:algemene_wet_bestuursrecht#input.indiener_is_belanghebbende: true
+    rr:algemene_wet_bestuursrecht#input.rechtsregel_geschonden: false
+  name: A late appeal is admissible when the appellant is not at fault
+  output:
+    rr:algemene_wet_bestuursrecht#beroep_ontvankelijk: true
+    rr:algemene_wet_bestuursrecht#primair_besluit_in_de_plaats: $no_answer
+    rr:algemene_wet_bestuursrecht#uitspraak_in_de_plaats: $no_answer
+    rr:algemene_wet_bestuursrecht#uitspraak_strekt_tot: ongegrondverklaring van het
+      beroep
+  period:
+    start: 2027-01-11
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs:
+      bestreden_besluit_herroepen: false
+      bezwaar_ontvankelijk: true
+      heroverweging_geeft_aanleiding: false
+      nieuw_besluit: null
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: true
+    rr:algemene_wet_bestuursrecht#input.indiener_is_belanghebbende: true
+    rr:algemene_wet_bestuursrecht#input.rechtsregel_geschonden: false
+  name: An appeal on time needs no assessment of fault
+  output:
+    rr:algemene_wet_bestuursrecht#beroep_ontvankelijk: true
+  period:
+    start: 2027-01-11
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs:
+      bestreden_besluit_herroepen: false
+      bezwaar_ontvankelijk: true
+      heroverweging_geeft_aanleiding: false
+      nieuw_besluit: null
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: true
+    rr:algemene_wet_bestuursrecht#input.geschonden_rechtsregel: artikel 7:12, eerste
+      lid, van de Algemene wet bestuursrecht
+    rr:algemene_wet_bestuursrecht#input.indiener_is_belanghebbende: true
+    rr:algemene_wet_bestuursrecht#input.rechtsgevolgen_in_stand: true
+    rr:algemene_wet_bestuursrecht#input.rechtsregel_geschonden: true
+  name: A well-founded appeal whose legal effects stay puts no decision in place
+  output:
+    rr:algemene_wet_bestuursrecht#bestreden_besluit_vernietigd: true
+    rr:algemene_wet_bestuursrecht#primair_besluit_in_de_plaats: $no_answer
+    rr:algemene_wet_bestuursrecht#uitspraak_in_de_plaats: $no_answer
+  period:
+    start: 2027-01-11
+- input:
     rr:algemene_wet_bestuursrecht#input.elektronisch_bereikbaar_kenbaar_gemaakt: true
   name: An addressee who made it known may receive the message electronically
   output:
@@ -51,6 +120,53 @@
       of "elektronisch_bereikbaar_kenbaar_gemaakt"
   period:
     start: 2026-03-02
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs: {}
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: true
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_is_belanghebbende: true
+  name: An objection on time by an interested party is admissible
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk: true
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs: {}
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: false
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_is_belanghebbende: true
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_niet_in_verzuim: true
+  name: A late objection is admissible when the objector is not at fault
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk: true
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs: {}
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: false
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_is_belanghebbende: true
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_niet_in_verzuim: false
+  name: A late objection is not admissible when the objector is at fault
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk: false
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs: {}
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: true
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_is_belanghebbende: false
+  name: An objection by someone who is no interested party is not admissible
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk: false
+  period:
+    start: 2026-03-12
+- input:
+    rr:algemene_wet_bestuursrecht#input.bestreden_besluit_outputs: {}
+    rr:algemene_wet_bestuursrecht#input.bezwaar_of_beroepschrift_tijdig_ingediend: true
+    rr:algemene_wet_bestuursrecht#input.indiener_bezwaarschrift_is_belanghebbende: true
+  name: No objection against a decision taken on objection
+  output:
+    rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk: false
+  period:
+    start: 2026-03-12
 - input:
     rr:algemene_wet_bestuursrecht#input.bekendmaking_datum: 2026-03-12
   name: The objection term ends six weeks after the decision is made known

@@ -200,10 +200,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0007795/2026-01-01#Artikel14
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
-- approximated: it reads residue (heeft_kind_onder_18), which the translation does
-    not write
-  dtype: Judgment
+    formula: (count_over(kinderen_gegevens_item, is_in_kinderen_gegevens_1) > 0)
+- dtype: Judgment
   kind: derived
   name: algemene_nabestaandenwet_voldoet_aan_voorwaarden
   source: algemene_nabestaandenwet, article 14
@@ -213,9 +211,7 @@ rules:
     formula: ((partner_verzekerd == true) and (not absent(overlijdensdatum_partner))
       and (wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((heeft_kind_onder_18 == true) or (ao_percentage >= ao_drempel)))
-- approximated: it reads residue (heeft_kind_onder_18), which the translation does
-    not write
-  dtype: Judgment
+- dtype: Judgment
   kind: derived
   name: algemene_nabestaandenwet_is_gerechtigd
   source: Algemene nabestaandenwet, article 14
@@ -255,3 +251,12 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: period_start
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: derived
+  name: is_in_kinderen_gegevens_1
+  source: algemene_nabestaandenwet
+  versions:
+  - effective_from: 1900-01-01
+    formula: (is_in_kinderen_gegevens and true and (whole_years(kinderen_gegevens_geboortedatum,
+      period_start) < 18))

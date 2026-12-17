@@ -341,15 +341,16 @@ scenario custom_and_pediatric is:
 
 % One month's rental of a standard wheelchair (K0001) while the
 % beneficiary's own wheelchair is repaired: covered on that ground alone
-% (the second answer is the general path, conditional on the six findings
-% nobody has recorded).
+% (the general path, conditional on the six findings nobody has recorded,
+% gives the same answer, which the outright one makes redundant).
 scenario loaner_during_repair is:
     claim 1 is for the loaner wheelchair.
     the HCPCS code of the loaner wheelchair is "K0001".
     the loaner wheelchair is furnished to Ola.
     the rental month of claim 1 is 1.
     Ola owns a wheelchair that is being repaired.
-    rn expects answers ["claim 1 is reasonable and necessary", "claim 1 is reasonable and necessary"] and unknowns ["the finding significant mobility limitation about Ola is established", "the finding walking aids insufficient about Ola is established", "the finding home accommodates manual wheelchair about Ola is established", "the finding manual wheelchair will significantly improve daily activities about Ola is established", "the finding willing to use manual wheelchair at home about Ola is established", "the finding manual wheelchair can be propelled about Ola is established"].
+    % (the same answer also follows on condition of the six findings; an answer proved outright makes that one redundant)
+    rn expects answers ["claim 1 is reasonable and necessary"].
 
 % Reasonable and necessary, but the home assessment is not documented
 % (Policy Article A52497): payable fails at the remedy.

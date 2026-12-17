@@ -1,0 +1,407 @@
+% wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen — a twin of the RegelRecht law wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit aab17467: corpus/regulation/nl/wet/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen/2026-01-01.yaml (sha256 0c13aa98ad89f3e2a0cc755503b862e56425c257851d09ffd94a1ec21bc92254).
+% RegelRecht law: {"$id":"wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen","bwb_id":"BWBR0007746","publication_date":"2020-12-23","regulatory_layer":"WET","source":"sources/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen/2026-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0007746/2026-01-01","valid_from":"2026-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the aantal uren is *a number*; scenario element.
+    the bedrag kosten en uitgaven is *a number*; scenario element.
+    the rule drijft onderneming holds; scenario element.
+    the rule heeft s en o verklaring in referentiejaar holds; scenario element.
+    the case is inhoudingsplichtige; scenario element.
+    the case is publieke kennisinstelling; unknown.
+    the case is s en o belastingplichtige; scenario element.
+    the jaren met s en o verklaring in die periode is *a number*; scenario element.
+    the rule kiest forfaitaire kosten holds; scenario element.
+    the lonen s en o werknemers referentiejaar is *a number*; scenario element.
+    the som eerdere perioden kalenderjaar is *a number*; scenario element.
+    the uren eerdere perioden kalenderjaar is *a number*; scenario element.
+    the verloonde uren referentiejaar is *a number*; scenario element.
+    the rule voornemens s en o te verrichten holds; scenario element.
+    the case was geen inhoudingsplichtige in vijf voorafgaande jaren; scenario element.
+    the rule werk gericht op technisch nieuwe ontwikkeling holds; scenario element.
+    the rule werk gericht op technisch wetenschappelijk onderzoek holds; scenario element.
+    the rule werk systematisch georganiseerd holds; scenario element.
+    the rule werk valt onder vierde lid holds; unknown.
+    the rule werk verricht in lidstaat eu holds; scenario element.
+    the factor verloonde uren is *a number*.
+    the forfait per uur boven grens is *a number*.
+    the forfait per uur tot grens is *a number*.
+    the gemiddeld uurloon zonder referentiejaar is *a number*.
+    the grens vermeerdering is *a number*.
+    the maximum jaren met verklaring starter is *a number*.
+    the percentage afdrachtvermindering is *a number*.
+    the percentage vermeerdering is *a number*.
+    the percentage vermeerdering starter is *a number*.
+    the urengrens forfait is *a number*.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the rule verstrekt s en o verklaring holds.
+    the gemiddeld uurloon in eurocent is *a number*.
+    the uren onder urengrens is *a number*.
+    the kosten en uitgaven in eurocent is *a number*.
+    the case is starter.
+    the s en o afdrachtvermindering in eurocent is *a number*.
+
+the knowledge base rr_wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen includes:
+
+
+% wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen — rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen
+the text of "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23" is at "https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23".
+
+the text of "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 1" is at "https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel1".
+
+the text of "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23" is at "https://wetten.overheid.nl/BWBR0007746/2026-01-01#Artikel23".
+
+rule factor_verloonde_uren with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the factor verloonde uren is a number N if
+    N = 0.85.
+
+rule forfait_per_uur_boven_grens with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the forfait per uur boven grens is a number N if
+    N = 400.
+
+rule forfait_per_uur_tot_grens with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the forfait per uur tot grens is a number N if
+    N = 1000.
+
+rule gemiddeld_uurloon_zonder_referentiejaar with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the gemiddeld uurloon zonder referentiejaar is a number N if
+    N = 2900.
+
+rule grens_vermeerdering with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the grens vermeerdering is a number N if
+    N = 39102000.
+
+rule maximum_jaren_met_verklaring_starter with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the maximum jaren met verklaring starter is a number N if
+    N = 2.
+
+rule percentage_afdrachtvermindering with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the percentage afdrachtvermindering is a number N if
+    N = 16.
+
+rule percentage_vermeerdering with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the percentage vermeerdering is a number N if
+    N = 20.
+
+rule percentage_vermeerdering_starter with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the percentage vermeerdering starter is a number N if
+    N = 34.
+
+rule urengrens_forfait with provenance "wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen, article 23":
+the urengrens forfait is a number N if
+    N = 1800.
+
+rule is_s_en_o_inhoudingsplichtige with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 1":
+the case is s en o inhoudingsplichtige if
+    the case is inhoudingsplichtige
+    and the rule drijft onderneming holds
+    and it is not the case that the case is publieke kennisinstelling.
+
+rule is_speur_en_ontwikkelingswerk_1 with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 1":
+the case is speur en ontwikkelingswerk if
+    the case is s en o inhoudingsplichtige
+    and the rule werk systematisch georganiseerd holds
+    and the rule werk verricht in lidstaat eu holds
+    and the rule werk gericht op technisch wetenschappelijk onderzoek holds
+    and it is not the case that the rule werk valt onder vierde lid holds.
+
+rule is_speur_en_ontwikkelingswerk_2 with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 1":
+the case is speur en ontwikkelingswerk if
+    the case is s en o inhoudingsplichtige
+    and the rule werk systematisch georganiseerd holds
+    and the rule werk verricht in lidstaat eu holds
+    and the rule werk gericht op technisch nieuwe ontwikkeling holds
+    and it is not the case that the rule werk valt onder vierde lid holds.
+
+rule is_speur_en_ontwikkelingswerk_3 with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 1":
+the case is speur en ontwikkelingswerk if
+    the case is s en o belastingplichtige
+    and the rule werk systematisch georganiseerd holds
+    and the rule werk verricht in lidstaat eu holds
+    and the rule werk gericht op technisch wetenschappelijk onderzoek holds
+    and it is not the case that the rule werk valt onder vierde lid holds.
+
+rule is_speur_en_ontwikkelingswerk_4 with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 1":
+the case is speur en ontwikkelingswerk if
+    the case is s en o belastingplichtige
+    and the rule werk systematisch georganiseerd holds
+    and the rule werk verricht in lidstaat eu holds
+    and the rule werk gericht op technisch nieuwe ontwikkeling holds
+    and it is not the case that the rule werk valt onder vierde lid holds.
+
+rule verstrekt_s_en_o_verklaring with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23":
+the rule verstrekt s en o verklaring holds if
+    the case is s en o inhoudingsplichtige
+    and the rule voornemens s en o te verrichten holds
+    and the case is speur en ontwikkelingswerk.
+
+rule gemiddeld_uurloon_in_eurocent with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23":
+the gemiddeld uurloon in eurocent is a number N if
+    the rule heeft s en o verklaring in referentiejaar holds
+    and the lonen s en o werknemers referentiejaar is a number M
+    and the verloonde uren referentiejaar is a number K
+    and the factor verloonde uren is a number P
+    and N = ceiling(M / (K * P) / 100) * 100
+    otherwise the gemiddeld uurloon zonder referentiejaar is N.
+
+rule uren_onder_urengrens with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23":
+the uren onder urengrens is a number N if
+    the rule kiest forfaitaire kosten holds
+    and the aantal uren is a number M
+    and the urengrens forfait is a number K
+    and the uren eerdere perioden kalenderjaar is a number P
+    and a number Q = K - P
+    and the maximum of 0 and Q is a number R
+    and the minimum of M and R is N
+    otherwise N = 0.
+
+rule kosten_en_uitgaven_in_eurocent with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23":
+the kosten en uitgaven in eurocent is a number N if
+    the rule kiest forfaitaire kosten holds
+    and the forfait per uur tot grens is a number M
+    and the uren onder urengrens is a number K
+    and the forfait per uur boven grens is a number P
+    and the aantal uren is a number Q
+    and N = M * K + P * (Q - K)
+    otherwise the bedrag kosten en uitgaven is N.
+
+rule is_starter with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23":
+the case is starter if
+    the case was geen inhoudingsplichtige in vijf voorafgaande jaren
+    and the jaren met s en o verklaring in die periode is a number N
+    and the maximum jaren met verklaring starter is a number M
+    and N <= M.
+
+rule s_en_o_afdrachtvermindering_in_eurocent with provenance "Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen, article 23":
+the s en o afdrachtvermindering in eurocent is a number N if
+    the rule verstrekt s en o verklaring holds
+    and the percentage afdrachtvermindering is a number M
+    and the aantal uren is a number K
+    and the gemiddeld uurloon in eurocent is a number P
+    and the kosten en uitgaven in eurocent is a number Q
+    and the case is starter
+        and the percentage vermeerdering starter is a number R
+        otherwise the percentage vermeerdering is R
+    and the grens vermeerdering is a number T
+    and the som eerdere perioden kalenderjaar is a number U
+    and a number V = K * P + Q
+    and a number W = T - U
+    and the maximum of 0 and W is a number X
+    and the minimum of V and X is a number Y
+    and N = round(M * (K * P + Q) / 100 + R * Y / 100).
+
+scenario Gemiddeld_uurloon_uit_het_referentiejaar_en_forfaitaire_kosten is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 1:
+    the aantal uren is 1000.
+    the rule heeft s en o verklaring in referentiejaar holds.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the rule kiest forfaitaire kosten holds.
+    the lonen s en o werknemers referentiejaar is 8000000.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 0.
+    the verloonde uren referentiejaar is 2000.
+    the rule voornemens s en o te verrichten holds.
+    q_gemiddeld_uurloon_in_eurocent expects answers ["the gemiddeld uurloon in eurocent is 4800"].
+    q_kosten_en_uitgaven_in_eurocent expects answers ["the kosten en uitgaven in eurocent is 1000000"].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 2088000"].
+    q_verstrekt_s_en_o_verklaring expects answers ["the rule verstrekt s en o verklaring holds"].
+
+scenario Een_starter_krijgt_34_percent_in_plaats_van_20 is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 2:
+    the aantal uren is 1000.
+    the rule heeft s en o verklaring in referentiejaar holds.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 1.
+    the rule kiest forfaitaire kosten holds.
+    the lonen s en o werknemers referentiejaar is 8000000.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 0.
+    the verloonde uren referentiejaar is 2000.
+    the rule voornemens s en o te verrichten holds.
+    the case was geen inhoudingsplichtige in vijf voorafgaande jaren.
+    q_is_starter expects answers ["the case is starter"].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 2900000"].
+
+scenario Zonder_S_O_verklaring_in_het_referentiejaar_geldt___29_per_uur is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 3:
+    the aantal uren is 1000.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the rule kiest forfaitaire kosten holds.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 0.
+    the rule voornemens s en o te verrichten holds.
+    q_gemiddeld_uurloon_in_eurocent expects answers ["the gemiddeld uurloon in eurocent is 2900"].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 1404000"].
+
+scenario Boven_1_800_uur_telt_het_forfait___4_per_uur_en_de_vermeerdering_stopt_bij_de_grens is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 4:
+    the aantal uren is 2000.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the rule kiest forfaitaire kosten holds.
+    the som eerdere perioden kalenderjaar is 37000000.
+    the uren eerdere perioden kalenderjaar is 0.
+    the rule voornemens s en o te verrichten holds.
+    q_kosten_en_uitgaven_in_eurocent expects answers ["the kosten en uitgaven in eurocent is 1880000"].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 1649200"].
+
+scenario Zonder_S_O_inhoudingsplichtige_geen_verklaring_en_geen_bedrag is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 5:
+    the aantal uren is 1000.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the rule kiest forfaitaire kosten holds.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 0.
+    the rule voornemens s en o te verrichten holds.
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers [].
+    q_verstrekt_s_en_o_verklaring expects answers [].
+
+scenario Zonder_forfait_telt_het_bedrag_aan_kosten_en_uitgaven is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 6:
+    the aantal uren is 1000.
+    the bedrag kosten en uitgaven is 500000.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the som eerdere perioden kalenderjaar is 0.
+    the rule voornemens s en o te verrichten holds.
+    q_kosten_en_uitgaven_in_eurocent expects answers ["the kosten en uitgaven in eurocent is 500000"].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 1224000"].
+    q_uren_onder_urengrens expects answers ["the uren onder urengrens is 0"].
+
+scenario Het_forfait_telt_de_uren_van_eerdere_perioden_van_het_kalenderjaar_mee is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 7:
+    the aantal uren is 1000.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the rule kiest forfaitaire kosten holds.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 1500.
+    the rule voornemens s en o te verrichten holds.
+    q_kosten_en_uitgaven_in_eurocent expects answers ["the kosten en uitgaven in eurocent is 580000"].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 1252800"].
+
+scenario Met_drie_jaren_met_een_verklaring_is_er_geen_starterspercentage is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 8:
+    the aantal uren is 1000.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 3.
+    the rule kiest forfaitaire kosten holds.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 0.
+    the rule voornemens s en o te verrichten holds.
+    the case was geen inhoudingsplichtige in vijf voorafgaande jaren.
+    q_is_starter expects answers [].
+    q_s_en_o_afdrachtvermindering_in_eurocent expects answers ["the s en o afdrachtvermindering in eurocent is 1404000"].
+
+scenario Zonder_voornemen_geen_verklaring is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 9:
+    the aantal uren is 1000.
+    the case is s en o inhoudingsplichtige.
+    the case is speur en ontwikkelingswerk.
+    the jaren met s en o verklaring in die periode is 0.
+    the rule kiest forfaitaire kosten holds.
+    the som eerdere perioden kalenderjaar is 0.
+    the uren eerdere perioden kalenderjaar is 0.
+    q_verstrekt_s_en_o_verklaring expects answers [].
+
+scenario Een_onderneming_met_personeel_die_programmatuur_ontwikkelt is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 10:
+    the rule drijft onderneming holds.
+    the case is inhoudingsplichtige.
+    it is not the case that the case is publieke kennisinstelling.
+    the rule werk gericht op technisch nieuwe ontwikkeling holds.
+    the rule werk systematisch georganiseerd holds.
+    it is not the case that the rule werk valt onder vierde lid holds.
+    the rule werk verricht in lidstaat eu holds.
+    q_is_s_en_o_inhoudingsplichtige expects answers ["the case is s en o inhoudingsplichtige"].
+    q_is_speur_en_ontwikkelingswerk expects answers ["the case is speur en ontwikkelingswerk"].
+
+scenario Een_publieke_kennisinstelling_is_geen_S_O_inhoudingsplichtige is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 11:
+    the rule drijft onderneming holds.
+    the case is inhoudingsplichtige.
+    the case is publieke kennisinstelling.
+    the rule werk gericht op technisch wetenschappelijk onderzoek holds.
+    the rule werk systematisch georganiseerd holds.
+    it is not the case that the rule werk valt onder vierde lid holds.
+    the rule werk verricht in lidstaat eu holds.
+    q_is_s_en_o_inhoudingsplichtige expects answers [].
+    q_is_speur_en_ontwikkelingswerk expects answers [].
+
+scenario Marktonderzoek_is_geen_speur__en_ontwikkelingswerk is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 12:
+    the rule drijft onderneming holds.
+    the case is inhoudingsplichtige.
+    it is not the case that the case is publieke kennisinstelling.
+    the rule werk gericht op technisch wetenschappelijk onderzoek holds.
+    the rule werk systematisch georganiseerd holds.
+    the rule werk valt onder vierde lid holds.
+    the rule werk verricht in lidstaat eu holds.
+    q_is_s_en_o_inhoudingsplichtige expects answers ["the case is s en o inhoudingsplichtige"].
+    q_is_speur_en_ontwikkelingswerk expects answers [].
+
+scenario Het_werk_van_een_S_O_belastingplichtige_zonder_personeel_telt_mee is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 13:
+    the rule drijft onderneming holds.
+    it is not the case that the case is publieke kennisinstelling.
+    the case is s en o belastingplichtige.
+    the rule werk gericht op technisch wetenschappelijk onderzoek holds.
+    the rule werk systematisch georganiseerd holds.
+    it is not the case that the rule werk valt onder vierde lid holds.
+    the rule werk verricht in lidstaat eu holds.
+    q_is_s_en_o_inhoudingsplichtige expects answers [].
+    q_is_speur_en_ontwikkelingswerk expects answers ["the case is speur en ontwikkelingswerk"].
+
+scenario Werk_buiten_de_Europese_Unie_telt_niet_mee is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 14:
+    the rule drijft onderneming holds.
+    the case is inhoudingsplichtige.
+    it is not the case that the case is publieke kennisinstelling.
+    the rule werk gericht op technisch wetenschappelijk onderzoek holds.
+    the rule werk systematisch georganiseerd holds.
+    it is not the case that the rule werk valt onder vierde lid holds.
+    q_is_s_en_o_inhoudingsplichtige expects answers ["the case is s en o inhoudingsplichtige"].
+    q_is_speur_en_ontwikkelingswerk expects answers [].
+
+scenario Werk_dat_niet_systematisch_is_georganiseerd_telt_niet_mee is, as stated in "sources/rr/wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen.test.yaml" at case 15:
+    the rule drijft onderneming holds.
+    the case is inhoudingsplichtige.
+    it is not the case that the case is publieke kennisinstelling.
+    the rule werk gericht op technisch wetenschappelijk onderzoek holds.
+    it is not the case that the rule werk valt onder vierde lid holds.
+    the rule werk verricht in lidstaat eu holds.
+    q_is_s_en_o_inhoudingsplichtige expects answers ["the case is s en o inhoudingsplichtige"].
+    q_is_speur_en_ontwikkelingswerk expects answers [].
+
+query q_gemiddeld_uurloon_in_eurocent is:
+    the gemiddeld uurloon in eurocent is which number.
+
+query q_is_s_en_o_inhoudingsplichtige is:
+    the case is s en o inhoudingsplichtige.
+
+query q_is_speur_en_ontwikkelingswerk is:
+    the case is speur en ontwikkelingswerk.
+
+query q_is_starter is:
+    the case is starter.
+
+query q_kosten_en_uitgaven_in_eurocent is:
+    the kosten en uitgaven in eurocent is which number.
+
+query q_s_en_o_afdrachtvermindering_in_eurocent is:
+    the s en o afdrachtvermindering in eurocent is which number.
+
+query q_uren_onder_urengrens is:
+    the uren onder urengrens is which number.
+
+query q_verstrekt_s_en_o_verklaring is:
+    the rule verstrekt s en o verklaring holds.
+

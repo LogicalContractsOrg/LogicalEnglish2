@@ -1,0 +1,250 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: Alcoholwetvergunning Horeca Rotterdam
+rules:
+- dtype: Text
+  kind: input
+  name: adres
+- dtype: Text
+  kind: input
+  name: adres_huisnummer
+- dtype: Text
+  kind: input
+  name: adres_postcode
+- dtype: Text
+  kind: input
+  name: adres_straat
+- dtype: Text
+  kind: input
+  name: adres_type
+- dtype: Text
+  kind: input
+  name: adres_woonplaats
+- dtype: Text
+  kind: input
+  name: advies_mate_van_gevaar
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: advies_uitgebracht
+- dtype: Judgment
+  kind: input
+  name: alcoholwet_register_sociale_hygiene_is_geregistreerd
+- dtype: Text
+  kind: input
+  name: bsn
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: financieringsrisico
+- dtype: Date
+  kind: input
+  name: geboortedatum
+- dtype: Text
+  kind: input
+  name: handelsregisterwet_bedrijfsgegevens_status
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_alcoholvergunning
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: heeft_bemoeienis_bedrijfsvoering
+- dtype: Judgment
+  entity: curatele_als_curandus_item
+  kind: input
+  name: is_in_curatele_als_curandus
+- dtype: Judgment
+  entity: kinderen_gegevens_item
+  kind: input
+  name: is_in_kinderen_gegevens
+- dtype: Judgment
+  entity: medebewoners_item
+  kind: input
+  name: is_in_medebewoners
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: is_onder_curatele
+- dtype: Date
+  entity: kinderen_gegevens_item
+  kind: input
+  name: kinderen_gegevens_geboortedatum
+- dtype: Text
+  kind: input
+  name: land_verblijf
+- dtype: Text
+  kind: input
+  name: mate_van_gevaar
+- dtype: Text
+  kind: input
+  name: nationaliteit
+- dtype: Decimal
+  kind: input
+  name: organisatie_gegevens_aantal_werknemers
+- dtype: Date
+  kind: input
+  name: organisatie_gegevens_datum_aanvang
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_rechtsvorm
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_status
+- dtype: Text
+  kind: input
+  name: organisatie_gegevens_vestigingsadres
+- dtype: Text
+  kind: input
+  name: partner_bsn
+- dtype: Date
+  kind: input
+  name: partner_geboortedatum
+- dtype: Text
+  kind: input
+  name: partnerschap_type
+- dtype: Text
+  kind: input
+  name: registratie_is_geregistreerd
+- dtype: Text
+  kind: input
+  name: registratie_naam
+- dtype: Date
+  kind: input
+  name: registratie_registratiedatum
+- dtype: Text
+  kind: input
+  name: registratie_registratienummer
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: relatie_tot_strafbare_feiten
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: schriftelijke_verklaring_bevestigd
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: slecht_levensgedrag_bij_verlening
+- dtype: Text
+  kind: input
+  name: type_bedrijf
+- dtype: Decimal
+  kind: input
+  name: vloeroppervlakte_horecalokaliteit
+- dtype: Judgment
+  kind: input
+  name: voldoet_aan_nationale_eisen
+- assumable: true
+  dtype: Judgment
+  kind: input
+  name: voorschriften_geadviseerd
+- approximated: it reads residue (is_onder_curatele of the twin burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01),
+    which the translation does not write
+  dtype: Text
+  kind: input
+  name: weigeringsgrond_nationaal
+- dtype: Decimal
+  kind: input
+  name: wet_brp_leeftijd
+- dtype: Text
+  kind: derived
+  name: alcoholwet_vergunning_rotterdam_bibob_beschikking_type
+  source: alcoholwet/vergunning/rotterdam, article 3
+  source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel3
+  versions:
+  - effective_from: 1900-01-01
+    formula: '"vergunning"'
+- dtype: Text
+  kind: derived
+  name: alcoholwet_vergunning_rotterdam_bibob_ernstig_gevaar
+  source: alcoholwet/vergunning/rotterdam, article 3
+  source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel3
+  versions:
+  - effective_from: 1900-01-01
+    formula: '"ernstig_gevaar"'
+- dtype: Judgment
+  kind: derived
+  name: alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden
+  source: alcoholwet/vergunning/rotterdam, article 3
+  source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel3
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((handelsregisterwet_bedrijfsgegevens_status == "Actief") and (alcoholwet_register_sociale_hygiene_is_geregistreerd
+      == true) and (voldoet_aan_nationale_eisen == true) and (absent(mate_van_gevaar)
+      or (mate_van_gevaar != alcoholwet_vergunning_rotterdam_bibob_ernstig_gevaar)))
+- dtype: Judgment
+  kind: derived
+  name: alcoholwet_vergunning_rotterdam_heeft_recht_op_vergunning
+  source: Alcoholwet, article 27
+  source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk3_Artikel27
+  versions:
+  - effective_from: 1900-01-01
+    formula: alcoholwet_vergunning_rotterdam_voldoet_aan_voorwaarden
+- dtype: Judgment
+  kind: derived
+  name: alcoholwet_vergunning_rotterdam_heeft_actieve_vergunning
+  source: Alcoholwet, article 3
+  source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel3
+  versions:
+  - effective_from: 1900-01-01
+    formula: heeft_alcoholvergunning
+- approximated: it reads residue (is_onder_curatele of the twin burgerlijk_wetboek_handelingsonbekwaamheid_2024-01-01),
+    which the translation does not write
+  dtype: Text
+  kind: derived
+  name: alcoholwet_vergunning_rotterdam_weigeringsgrond
+  source: Alcoholwet, article 27
+  source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk3_Artikel27
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (handelsregisterwet_bedrijfsgegevens_status != "Actief"): "Onderneming
+      is niet actief in het handelsregister" elif (voldoet_aan_nationale_eisen ==
+      false): weigeringsgrond_nationaal elif (mate_van_gevaar == alcoholwet_vergunning_rotterdam_bibob_ernstig_gevaar):
+      "Ernstig gevaar volgens Bibob-advies" else: "")'
+- dtype: Date
+  kind: derived
+  name: referentiedatum
+  source: alcoholwet/vergunning/rotterdam, what it passes to a law it reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: period_start
+- dtype: Decimal
+  kind: derived
+  name: leeftijd_leidinggevende
+  source: alcoholwet/vergunning/rotterdam, what it passes to a law it reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: wet_brp_leeftijd
+- dtype: Decimal
+  kind: derived
+  name: vloeroppervlakte
+  source: alcoholwet/vergunning/rotterdam, what it passes to a law it reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: vloeroppervlakte_horecalokaliteit
+- dtype: Judgment
+  kind: derived
+  name: is_van_slecht_levensgedrag
+  source: alcoholwet/vergunning/rotterdam, what it passes to a law it reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: slecht_levensgedrag_bij_verlening
+- dtype: Judgment
+  kind: derived
+  name: is_ingeschreven_svh_register
+  source: alcoholwet/vergunning/rotterdam, what it passes to a law it reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: alcoholwet_register_sociale_hygiene_is_geregistreerd
+- dtype: Text
+  kind: derived
+  name: beschikking_type
+  source: alcoholwet/vergunning/rotterdam, what it passes to a law it reads
+  versions:
+  - effective_from: 1900-01-01
+    formula: alcoholwet_vergunning_rotterdam_bibob_beschikking_type

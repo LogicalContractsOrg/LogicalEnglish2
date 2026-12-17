@@ -14,6 +14,14 @@ rules:
     formula: !!str 365.25
 - dtype: Decimal
   kind: derived
+  name: een_dag
+  source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
+  source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 1
+- dtype: Decimal
+  kind: derived
   name: uren_per_dag
   source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
   source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
@@ -40,9 +48,9 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
   versions:
   - effective_from: 1900-01-01
-    formula: '(sum_over(dienstverbandperiodes_item, is_in_dienstverbandperiodes, days_between(dienstverbandperiodes_start_date,
-      (if absent(dienstverbandperiodes_end_date): period_start else: dienstverbandperiodes_end_date)))
-      * uren_per_dag)'
+    formula: '((sum_over(dienstverbandperiodes_item, is_in_dienstverbandperiodes,
+      days_between(dienstverbandperiodes_start_date, (if absent(dienstverbandperiodes_end_date):
+      period_start else: dienstverbandperiodes_end_date))) / een_dag) * uren_per_dag)'
 - dtype: Judgment
   entity: dienstverbandperiodes_item
   kind: input

@@ -9,14 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 59 |
-| approximated | 3 |
-| residue | 1 |
-| **total** | 63 |
+| encoded | 64 |
+| approximated | 1 |
+| residue | 0 |
+| **total** | 65 |
 
-Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
-
-**10 further expectation(s) are pending** (it reads residue (heeft_kind_onder_18), which the translation does not write; waits for residue r1): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+Fidelity: **15 of 15** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -79,33 +77,41 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions | the bruto uitkering is *a number* |  |
 | rr:algemene_nabestaandenwet#algemene_nabestaandenwet_maanden_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene nabestaandenwet maanden per jaar is *a number* |  |
 | rr:algemene_nabestaandenwet#vrijlating_maandelijks | derived | encoded | derived value -> a rule, the formula's names as conditions | the vrijlating maandelijks is *a number* |  |
-| rr:algemene_nabestaandenwet#heeft_kind_onder_18 | derived | residue | residue block r1 with the rule's YAML | the rule heeft kind onder 18 holds |  |
-| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_voldoet_aan_voorwaarden | derived | approximated | derived judgment -> a rule concluding a sentence | the rule algemene nabestaandenwet voldoet aan voorwaarden holds | it reads residue (heeft_kind_onder_18), which the translation does not write |
-| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_is_gerechtigd | derived | approximated | derived judgment -> a rule concluding a sentence | the rule algemene nabestaandenwet is gerechtigd holds | it reads residue (heeft_kind_onder_18), which the translation does not write |
+| rr:algemene_nabestaandenwet#heeft_kind_onder_18 | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft kind onder 18 holds |  |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_voldoet_aan_voorwaarden | derived | encoded | derived judgment -> a rule concluding a sentence | the rule algemene nabestaandenwet voldoet aan voorwaarden holds |  |
+| rr:algemene_nabestaandenwet#algemene_nabestaandenwet_is_gerechtigd | derived | encoded | derived judgment -> a rule concluding a sentence | the rule algemene nabestaandenwet is gerechtigd holds |  |
 | rr:algemene_nabestaandenwet#bruto_uitkering | derived | encoded | derived value -> a rule, the formula's names as conditions | the bruto uitkering is *a number* |  |
 | rr:algemene_nabestaandenwet#inkomenskorting_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the inkomenskorting in eurocent is *a number* |  |
 | rr:algemene_nabestaandenwet#netto_uitkering_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the netto uitkering in eurocent is *a number* |  |
 | rr:algemene_nabestaandenwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
+| rr:algemene_nabestaandenwet#is_in_kinderen_gegevens_1 | derived | encoded | derived judgment -> a rule concluding a sentence | *a kinderen_gegevens_item* is in kinderen gegevens 1 |  |
+| input kinderen_gegevens_item | input | encoded | a name no rule defines -> a fact the scenario states | the kinderen gegevens item is *a value* |  |
 | article 14: "ongehuwd" en "niet tot het huishouden van een ander behoort" als eisen aan het kind (art. 14 lid 1 onder a) | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | De Wet BRP levert per kind alleen kind_bsn en geboortedatum (zie bindings.yaml "kinderen_gegevens"); er is geen bronveld voor de burgerlijke staat van een kind, en geen bronveld voor de vraag of een kind tot het huishouden van een ander (dan de nabestaande) behoort. De leeftijdstoets (AGE < 18) is wel gemodelleerd (output heeft_kind_onder_18). |
-
-## Residue
-
-- **rr:algemene_nabestaandenwet#heeft_kind_onder_18** (derived) — residue block r1 with the rule's YAML; in the program: the rule heeft kind onder 18 holds. 
 
 ## Source tests
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_algemene_nabestaandenwet_is_gerechtigd | pass |  |
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_algemene_nabestaandenwet_voldoet_aan_voorwaarden | pass |  |
+| Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_heeft_kind_onder_18 | pass |  |
 | Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_inkomenskorting_in_eurocent | pass |  |
 | Nabestaande_met_kind_onder_18_jaar_zonder_inkomen | q_netto_uitkering_in_eurocent | pass |  |
+| Nabestaande_met_arbeidsongeschiktheid_45__of_meer | q_algemene_nabestaandenwet_is_gerechtigd | pass |  |
+| Nabestaande_met_arbeidsongeschiktheid_45__of_meer | q_algemene_nabestaandenwet_voldoet_aan_voorwaarden | pass |  |
 | Nabestaande_met_arbeidsongeschiktheid_45__of_meer | q_netto_uitkering_in_eurocent | pass |  |
+| Nabestaande_met_inkomen_boven_vrijlating | q_algemene_nabestaandenwet_is_gerechtigd | pass |  |
+| Nabestaande_met_inkomen_boven_vrijlating | q_algemene_nabestaandenwet_voldoet_aan_voorwaarden | pass |  |
 | Nabestaande_met_inkomen_boven_vrijlating | q_inkomenskorting_in_eurocent | pass |  |
 | Nabestaande_met_inkomen_boven_vrijlating | q_netto_uitkering_in_eurocent | pass |  |
+| Nabestaande_zonder_kinderen_en_zonder_arbeidsongeschiktheid | q_algemene_nabestaandenwet_voldoet_aan_voorwaarden | pass |  |
+| Nabestaande_van_niet_verzekerde_partner | q_algemene_nabestaandenwet_voldoet_aan_voorwaarden | pass |  |
+| Nabestaande_die_AOW_leeftijd_heeft_bereikt | q_algemene_nabestaandenwet_voldoet_aan_voorwaarden | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 5 (5 pass, 0 fail) and keeps 10 as pending comments.
+The law's feature files state 16 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 15 (15 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|

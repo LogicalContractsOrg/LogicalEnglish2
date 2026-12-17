@@ -89,7 +89,7 @@ rules:
       != "BELEIDSREGEL" and wet_decision_type != "VOORBEREIDINGSBESLUIT" and wet_decision_type
       != "ANDERE_HANDELING") and (wet_legal_character == "BESCHIKKING" or wet_legal_character
       == "BESLUIT_VAN_ALGEMENE_STREKKING") and ((wet_voorbereidingsprocedure == "UITGEBREID")
-      or ((count_over(gebeurtenissen_item, is_in_gebeurtenissen_1) > 0) and ((zaak_status
+      or ((count_over(gebeurtenissen_item, is_in_gebeurtenissen_4) > 0) and ((zaak_status
       == "DECIDED") and (zaak_approved == false)))))
 - dtype: Text
   kind: derived
@@ -103,9 +103,9 @@ rules:
       == "ANDERE_HANDELING"): "tegen dit type besluit is geen beroep mogelijk" elif
       (wet_legal_character != "BESCHIKKING" and wet_legal_character != "BESLUIT_VAN_ALGEMENE_STREKKING"):
       "dit is geen besluit in de zin van de AWB" elif ((wet_voorbereidingsprocedure
-      != "UITGEBREID") and (count_over(gebeurtenissen_item, is_in_gebeurtenissen_2)
+      != "UITGEBREID") and (count_over(gebeurtenissen_item, is_in_gebeurtenissen_5)
       == 0)): "er moet eerst bezwaar worden gemaakt" elif ((count_over(gebeurtenissen_item,
-      is_in_gebeurtenissen_3) > 0) and ((zaak_status != "DECIDED") or (not (zaak_approved
+      is_in_gebeurtenissen_6) > 0) and ((zaak_status != "DECIDED") or (not (zaak_approved
       == false)))): "er is nog geen afwijzende beslissing op bezwaar")'
 - dtype: Decimal
   kind: derived
@@ -144,7 +144,7 @@ rules:
 - dtype: Judgment
   entity: gebeurtenissen_item
   kind: derived
-  name: is_in_gebeurtenissen_1
+  name: is_in_gebeurtenissen_4
   source: awb/beroep
   versions:
   - effective_from: 1900-01-01
@@ -153,7 +153,7 @@ rules:
 - dtype: Judgment
   entity: gebeurtenissen_item
   kind: derived
-  name: is_in_gebeurtenissen_2
+  name: is_in_gebeurtenissen_5
   source: awb/beroep
   versions:
   - effective_from: 1900-01-01
@@ -162,7 +162,7 @@ rules:
 - dtype: Judgment
   entity: gebeurtenissen_item
   kind: derived
-  name: is_in_gebeurtenissen_3
+  name: is_in_gebeurtenissen_6
   source: awb/beroep
   versions:
   - effective_from: 1900-01-01

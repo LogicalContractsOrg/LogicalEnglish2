@@ -1,0 +1,155 @@
+format: rulespec/v1
+module:
+  summary: A RegelRecht law, lowered for the twin builder (migration/regelrecht/rr_twin.pl);
+    the laws it reads are twins of their own, which it includes.
+  title: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023
+rules:
+- dtype: Decimal
+  kind: input
+  name: contractueel_leveringstarief_elektriciteit
+- dtype: Decimal
+  kind: input
+  name: contractueel_leveringstarief_gas
+- dtype: Decimal
+  kind: input
+  name: geleverd_gas
+- dtype: Decimal
+  kind: input
+  name: geleverde_elektriciteit
+- dtype: Judgment
+  kind: input
+  name: is_kleinverbruikaansluiting_elektriciteit
+- dtype: Judgment
+  kind: input
+  name: is_kleinverbruikaansluiting_gas
+- dtype: Decimal
+  kind: derived
+  name: geleverde_elektriciteit_tot_volumeplafond
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (is_kleinverbruikaansluiting_elektriciteit == true): min(max(0,
+      geleverde_elektriciteit), volumeplafond_elektriciteit) else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: geleverd_gas_tot_volumeplafond
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (is_kleinverbruikaansluiting_gas == true): min(max(0, geleverd_gas),
+      volumeplafond_gas) else: 0)'
+- dtype: Decimal
+  kind: derived
+  name: plafondtarief_elektriciteit
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 0.24755
+- dtype: Decimal
+  kind: derived
+  name: plafondtarief_gas
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 0.85734
+- dtype: Decimal
+  kind: derived
+  name: plafondtarief_warmte
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 47.38
+- dtype: Decimal
+  kind: derived
+  name: volumeplafond_elektriciteit
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.3
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.3
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 2900
+- dtype: Decimal
+  kind: derived
+  name: volumeplafond_gas
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.3
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.3
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 1200
+- dtype: Decimal
+  kind: derived
+  name: volumeplafond_warmte
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 2.3
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.3
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 37.0
+- dtype: Judgment
+  kind: derived
+  name: prijsplafond_toegepast_elektriciteit
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel5.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: (plafondtarief_elektriciteit < contractueel_leveringstarief_elektriciteit)
+- dtype: Judgment
+  kind: derived
+  name: prijsplafond_toegepast_gas
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel5.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: (plafondtarief_gas < contractueel_leveringstarief_gas)
+- dtype: Decimal
+  kind: derived
+  name: aanpassing_eindfactuur_elektriciteit_in_eurocent
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel5.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: 'round((if (prijsplafond_toegepast_elektriciteit == true): (geleverde_elektriciteit_tot_volumeplafond
+      * (contractueel_leveringstarief_elektriciteit - plafondtarief_elektriciteit)
+      * 100) else: 0))'
+- dtype: Decimal
+  kind: derived
+  name: aanpassing_eindfactuur_gas_in_eurocent
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel5.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: 'round((if (prijsplafond_toegepast_gas == true): (geleverd_gas_tot_volumeplafond
+      * (contractueel_leveringstarief_gas - plafondtarief_gas) * 100) else: 0))'
+- dtype: Decimal
+  kind: derived
+  name: aanpassing_eindfactuur_in_eurocent
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel5.2
+  versions:
+  - effective_from: 1900-01-01
+    formula: (aanpassing_eindfactuur_elektriciteit_in_eurocent + aanpassing_eindfactuur_gas_in_eurocent)
+- dtype: Date
+  kind: derived
+  name: vervaldatum
+  source: subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023,
+    article 8.1
+  source_document: https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel8.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: date("2027-01-01")

@@ -1,5 +1,5 @@
 % algemene_wet_bestuursrecht — a twin of the RegelRecht law algemene_wet_bestuursrecht (valid from 1994-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
-% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/algemene_wet_bestuursrecht/artikel_1_1_bestuursorgaan/AWB-1994-01-01.yaml (sha256 876f3fd0e9791e21dea6a3cfac7f4ac71417aa1d3e696d026ef1e47826ce9f9c).
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit aab17467: corpus/demo/regulation/nl/algemene_wet_bestuursrecht/artikel_1_1_bestuursorgaan/AWB-1994-01-01.yaml (sha256 876f3fd0e9791e21dea6a3cfac7f4ac71417aa1d3e696d026ef1e47826ce9f9c).
 % RegelRecht law: {"$id":"algemene_wet_bestuursrecht","bwb_id":"BWBR0005537","name":"Algemene wet bestuursrecht","publication_date":"1994-01-01","regulatory_layer":"WET","source":"sources/algemene_wet_bestuursrecht/AWB-1994-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0005537/1994-01-01","valid_from":"1994-01-01"}
 % Translated by LE2 migration/regelrecht.
 %
@@ -188,37 +188,17 @@ rule algemene_wet_bestuursrecht_termijn_weken with provenance "algemene_wet_best
 the algemene wet bestuursrecht termijn weken is a number N if
     N = 6.
 
-% RESIDUE r1 BEGIN: rr:algemene_wet_bestuursrecht#termijn_startdatum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the termijn startdatum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: termijn_startdatum
-%   | source: algemene_wet_bestuursrecht, article 6:8
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule termijn_startdatum with provenance "algemene_wet_bestuursrecht, article 6:8":
+the termijn startdatum is a date if
+    the bekendmaking datum is a second date
+    and the date is 1 days after the second date.
 
-% RESIDUE r2 BEGIN: rr:algemene_wet_bestuursrecht#termijn_einddatum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the termijn einddatum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: termijn_einddatum
-%   | source: algemene_wet_bestuursrecht, article 6:8
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r2 END
+rule termijn_einddatum with provenance "algemene_wet_bestuursrecht, article 6:8":
+the termijn einddatum is a date if
+    the bekendmaking datum is a second date
+    and the algemene wet bestuursrecht termijn weken is a number N
+    and a number M = N * 7
+    and the date is M days after the second date.
 
 rule not_is_excluded with provenance "algemene_wet_bestuursrecht, article 1":
 the rule not is excluded holds if
@@ -806,10 +786,8 @@ scenario Voor_het_leven_benoemde_ambtenaar_bij_de_Raad_van_State_blijft_uitgezon
 
 scenario De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 28:
     the bekendmaking datum is 2026-03-12.
-    % pending — waits for residue r2:
-    % q_termijn_einddatum expects answers ["the termijn einddatum is 2026-04-23"].
-    % pending — waits for residue r1:
-    % q_termijn_startdatum expects answers ["the termijn startdatum is 2026-03-13"].
+    q_termijn_einddatum expects answers ["the termijn einddatum is 2026-04-23"].
+    q_termijn_startdatum expects answers ["the termijn startdatum is 2026-03-13"].
 
 query q_exclusion_reason is:
     the exclusion reason is which text.

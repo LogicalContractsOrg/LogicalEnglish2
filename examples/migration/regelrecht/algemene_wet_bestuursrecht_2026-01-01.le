@@ -1,5 +1,5 @@
 % algemene_wet_bestuursrecht — a twin of the RegelRecht law algemene_wet_bestuursrecht (valid from 2026-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
-% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/algemene_wet_bestuursrecht/2026-01-01.yaml (sha256 38c593f58f26daaf196a1691132508fe27792990a55e3255bf06c0c9496399d5).
+% From the central test corpus (corpus/regulation) at commit aab17467: corpus/regulation/nl/wet/algemene_wet_bestuursrecht/2026-01-01.yaml (sha256 38c593f58f26daaf196a1691132508fe27792990a55e3255bf06c0c9496399d5).
 % RegelRecht law: {"$id":"algemene_wet_bestuursrecht","bwb_id":"BWBR0005537","name":"Algemene wet bestuursrecht","publication_date":"2025-12-23","regulatory_layer":"WET","source":"sources/algemene_wet_bestuursrecht/2026-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0005537/2026-01-01","valid_from":"2026-01-01"}
 % Translated by LE2 migration/regelrecht.
 %
@@ -26,13 +26,22 @@ the templates are:
     the datum ontvangst is *a date*; scenario element.
     the datum ontvangst bezwaar of beroepschrift is *a date*; scenario element.
     the rule elektronisch bereikbaar kenbaar gemaakt holds; scenario element.
+    the geschonden rechtsregel is *a text*; scenario element.
     the gevraagde beschikking is *a text*; scenario element.
     the grond afzien van horen is *a text*; scenario element.
     the gronden bezwaar of beroep is *a text*; scenario element.
     the heroverweging outputs is *a text*; scenario element.
+    the rule indiener beroepschrift niet in verzuim holds; open textured.
+    the rule indiener bezwaarschrift is belanghebbende holds; open textured.
+    the rule indiener bezwaarschrift niet in verzuim holds; open textured.
+    the rule indiener is belanghebbende holds; open textured.
     the naam aanvrager is *a text*; scenario element.
     the naam indiener is *a text*; scenario element.
     the omschrijving bestreden besluit is *a text*; scenario element.
+    the rule rechtsgevolgen in stand holds; open textured.
+    the rule rechtsregel geschonden holds; open textured.
+    the termijn nieuw besluit is *a date*; scenario element.
+    the rule uitspraak treedt in de plaats holds; open textured.
     the rule elektronisch verzenden toegestaan holds.
     the bekendmaking datum is *a date*.
     the rechtsmiddel is *a text*.
@@ -74,6 +83,8 @@ the templates are:
     the gestelde termijn nieuw besluit is *a date*.
     the namens bestuursorgaan is *a text*.
     the wettelijke beslistermijn is *a number*.
+    the rule not bezwaar gaat voor holds.
+    the rule not beroep ontvankelijk holds.
     the bekendmaking datum given is *a date*; scenario element.
     the termijn einddatum given is *a date*; scenario element.
     the uitspraak strekt tot given is *a text*; scenario element.
@@ -187,21 +198,11 @@ rule algemene_wet_bestuursrecht_uiterste_beslisdatum with provenance "algemene_w
 the algemene wet bestuursrecht uiterste beslisdatum is a date if
     the wettelijke beslistermijn is the date.
 
-% RESIDUE r2 BEGIN: rr:algemene_wet_bestuursrecht#redelijke_beslistermijn_einddatum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the redelijke beslistermijn einddatum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: redelijke_beslistermijn_einddatum
-%   | source: algemene_wet_bestuursrecht, article 4:13
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r2 END
+rule redelijke_beslistermijn_einddatum with provenance "algemene_wet_bestuursrecht, article 4:13":
+the redelijke beslistermijn einddatum is a date if
+    the datum ontvangst is a second date
+    and a number N = 8 * 7
+    and the date is N days after the second date.
 
 rule bezwaar_of_beroepschrift_bevat_wat_artikel_6_5_eist with provenance "algemene_wet_bestuursrecht, article 6:5":
 the rule bezwaar of beroepschrift bevat wat artikel 6 5 eist holds if
@@ -216,37 +217,17 @@ rule algemene_wet_bestuursrecht_termijn_weken with provenance "algemene_wet_best
 the algemene wet bestuursrecht termijn weken is a number N if
     N = 6.
 
-% RESIDUE r3 BEGIN: rr:algemene_wet_bestuursrecht#termijn_startdatum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the termijn startdatum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: termijn_startdatum
-%   | source: algemene_wet_bestuursrecht, article 6:8
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel68
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r3 END
+rule termijn_startdatum with provenance "algemene_wet_bestuursrecht, article 6:8":
+the termijn startdatum is a date if
+    the bekendmaking datum is a second date
+    and the date is 1 days after the second date.
 
-% RESIDUE r4 BEGIN: rr:algemene_wet_bestuursrecht#laatste_dag_termijn
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the laatste dag termijn is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: laatste_dag_termijn
-%   | source: algemene_wet_bestuursrecht, article 6:8
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel68
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r4 END
+rule laatste_dag_termijn with provenance "algemene_wet_bestuursrecht, article 6:8":
+the laatste dag termijn is a date if
+    the bekendmaking datum is a second date
+    and the algemene wet bestuursrecht termijn weken is a number N
+    and a number M = N * 7
+    and the date is M days after the second date.
 
 rule bezwaar_of_beroepschrift_tijdig_ingediend with provenance "algemene_wet_bestuursrecht, article 6:9":
 the rule bezwaar of beroepschrift tijdig ingediend holds if
@@ -255,7 +236,7 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
     and the second date is a number N days after the date
     and N >= 0.
 
-% RESIDUE r5 BEGIN: rr:algemene_wet_bestuursrecht#rechtsmiddel
+% RESIDUE r2 BEGIN: rr:algemene_wet_bestuursrecht#rechtsmiddel
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the rechtsmiddel is *a text*.
@@ -269,9 +250,9 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r5 END
+% RESIDUE r2 END
 
-% RESIDUE r6 BEGIN: rr:algemene_wet_bestuursrecht#rechtsmiddel_door
+% RESIDUE r3 BEGIN: rr:algemene_wet_bestuursrecht#rechtsmiddel_door
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the rechtsmiddel door is *a text*.
@@ -285,9 +266,9 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r6 END
+% RESIDUE r3 END
 
-% RESIDUE r7 BEGIN: rr:algemene_wet_bestuursrecht#rechtsmiddel_bij
+% RESIDUE r4 BEGIN: rr:algemene_wet_bestuursrecht#rechtsmiddel_bij
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the rechtsmiddel bij is *a text*.
@@ -301,7 +282,7 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r7 END
+% RESIDUE r4 END
 
 rule termijn_einddatum with provenance "algemene_wet_bestuursrecht, article 6:23":
 the termijn einddatum is a date if
@@ -313,37 +294,23 @@ the rule bezwaar gaat voor holds if
     the besluit taken on is a text
     and the text is not equal to "algemene_wet_bestuursrecht#7:11".
 
-% RESIDUE r8 BEGIN: rr:algemene_wet_bestuursrecht#beslistermijn_bezwaar_einddatum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the beslistermijn bezwaar einddatum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: beslistermijn_bezwaar_einddatum
-%   | source: algemene_wet_bestuursrecht, article 7:10
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel710
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r8 END
+rule beslistermijn_bezwaar_einddatum with provenance "algemene_wet_bestuursrecht, article 7:10":
+the beslistermijn bezwaar einddatum is a date if
+    the termijn einddatum is a second date
+    and a number N = 6 * 7
+    and the date is N days after the second date.
 
-% RESIDUE r9 BEGIN: rr:algemene_wet_bestuursrecht#bezwaar_ontvankelijk
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
-% Conclude: the rule bezwaar ontvankelijk holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: bezwaar_ontvankelijk
-%   | source: algemene_wet_bestuursrecht, article 7:11
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r9 END
+rule bezwaar_ontvankelijk_1 with provenance "algemene_wet_bestuursrecht, article 7:11":
+the rule bezwaar ontvankelijk holds if
+    the rule bezwaar of beroepschrift tijdig ingediend holds
+    and the rule bezwaar gaat voor holds
+    and the rule indiener bezwaarschrift is belanghebbende holds.
+
+rule bezwaar_ontvankelijk_2 with provenance "algemene_wet_bestuursrecht, article 7:11":
+the rule bezwaar ontvankelijk holds if
+    the rule indiener bezwaarschrift niet in verzuim holds
+    and the rule bezwaar gaat voor holds
+    and the rule indiener bezwaarschrift is belanghebbende holds.
 
 rule heroverweging_geeft_aanleiding with provenance "algemene_wet_bestuursrecht, article 7:11":
 the rule heroverweging geeft aanleiding holds if
@@ -356,7 +323,7 @@ rule bestreden_besluit_herroepen with provenance "algemene_wet_bestuursrecht, ar
 the rule bestreden besluit herroepen holds if
     the rule heroverweging geeft aanleiding holds.
 
-% RESIDUE r10 BEGIN: rr:algemene_wet_bestuursrecht#nieuw_besluit
+% RESIDUE r5 BEGIN: rr:algemene_wet_bestuursrecht#nieuw_besluit
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the nieuw besluit is *a number*.
@@ -370,72 +337,43 @@ the rule bestreden besluit herroepen holds if
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r10 END
+% RESIDUE r5 END
 
 rule grond_afzien_van_horen_vermelden with provenance "algemene_wet_bestuursrecht, article 7:12":
 the grond afzien van horen vermelden is a text if
     the grond afzien van horen is the text.
 
-% RESIDUE r11 BEGIN: rr:algemene_wet_bestuursrecht#beroep_ontvankelijk
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
-% Conclude: the rule beroep ontvankelijk holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: beroep_ontvankelijk
-%   | source: algemene_wet_bestuursrecht, article 8:70
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r11 END
+rule beroep_ontvankelijk_1 with provenance "algemene_wet_bestuursrecht, article 8:70":
+the rule beroep ontvankelijk holds if
+    the rule bezwaar of beroepschrift tijdig ingediend holds
+    and the rule not bezwaar gaat voor holds
+    and the rule indiener is belanghebbende holds.
 
-% RESIDUE r12 BEGIN: rr:algemene_wet_bestuursrecht#beroep_gegrond
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
-% Conclude: the rule beroep gegrond holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: beroep_gegrond
-%   | source: algemene_wet_bestuursrecht, article 8:70
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r12 END
+rule beroep_ontvankelijk_2 with provenance "algemene_wet_bestuursrecht, article 8:70":
+the rule beroep ontvankelijk holds if
+    the rule indiener beroepschrift niet in verzuim holds
+    and the rule not bezwaar gaat voor holds
+    and the rule indiener is belanghebbende holds.
+
+rule beroep_gegrond with provenance "algemene_wet_bestuursrecht, article 8:70":
+the rule beroep gegrond holds if
+    the rule beroep ontvankelijk holds
+    and the rule rechtsregel geschonden holds.
 
 rule uitspraak_strekt_tot with provenance "algemene_wet_bestuursrecht, article 8:70":
 the uitspraak strekt tot is a text if
     the uitspraak strekt tot given is the text
-    otherwise it is not the case that the rule beroep ontvankelijk holds
+    otherwise the rule not beroep ontvankelijk holds
     and the text is equal to "niet-ontvankelijkverklaring van het beroep"
     otherwise the rule beroep gegrond holds
     and the text is equal to "gegrondverklaring van het beroep"
     otherwise the text is equal to "ongegrondverklaring van het beroep".
 
-% RESIDUE r13 BEGIN: rr:algemene_wet_bestuursrecht#geschonden_geoordeelde_rechtsregel
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the geschonden geoordeelde rechtsregel is *a text*.
-%   RuleSpec:
-%   | dtype: Text
-%   | kind: derived
-%   | name: geschonden_geoordeelde_rechtsregel
-%   | overridable: true
-%   | source: algemene_wet_bestuursrecht, article 8:70
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r13 END
-
+rule geschonden_geoordeelde_rechtsregel with provenance "algemene_wet_bestuursrecht, article 8:70":
 the geschonden geoordeelde rechtsregel is a text if
-    the geschonden geoordeelde rechtsregel given is the text.
+    the geschonden geoordeelde rechtsregel given is the text
+    otherwise the rule beroep gegrond holds
+    and the geschonden rechtsregel is the text.
 
 rule bestreden_besluit_vernietigd with provenance "algemene_wet_bestuursrecht, article 8:70":
 the rule bestreden besluit vernietigd holds if
@@ -473,23 +411,11 @@ the primair besluit in de plaats is a number if
 rule vernietiging_bestreden_besluit with provenance "algemene_wet_bestuursrecht, article 8:72":
 the rule vernietiging bestreden besluit holds.
 
-% RESIDUE r14 BEGIN: rr:algemene_wet_bestuursrecht#vernietiging_rechtsgevolgen
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: a condition this translator does not read: call(regelrecht_expression_untranslated,[num(0)]).
-% Conclude: the rule vernietiging rechtsgevolgen holds.
-%   RuleSpec:
-%   | dtype: Judgment
-%   | kind: derived
-%   | name: vernietiging_rechtsgevolgen
-%   | source: algemene_wet_bestuursrecht, article 8:72
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r14 END
+rule vernietiging_rechtsgevolgen with provenance "algemene_wet_bestuursrecht, article 8:72":
+the rule vernietiging rechtsgevolgen holds if
+    it is not the case that the rule rechtsgevolgen in stand holds.
 
-% RESIDUE r15 BEGIN: rr:algemene_wet_bestuursrecht#in_de_plaats_gesteld_besluit
+% RESIDUE r6 BEGIN: rr:algemene_wet_bestuursrecht#in_de_plaats_gesteld_besluit
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the in de plaats gesteld besluit is *a number*.
@@ -503,9 +429,9 @@ the rule vernietiging bestreden besluit holds.
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r15 END
+% RESIDUE r6 END
 
-% RESIDUE r16 BEGIN: rr:algemene_wet_bestuursrecht#in_de_plaats_gesteld_primair_besluit
+% RESIDUE r7 BEGIN: rr:algemene_wet_bestuursrecht#in_de_plaats_gesteld_primair_besluit
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the in de plaats gesteld primair besluit is *a number*.
@@ -519,30 +445,19 @@ the rule vernietiging bestreden besluit holds.
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r16 END
+% RESIDUE r7 END
 
 rule opdracht_tot_nieuw_besluit with provenance "algemene_wet_bestuursrecht, article 8:72":
 the rule opdracht tot nieuw besluit holds if
     the rule vernietiging rechtsgevolgen holds
     and it is not the case that the in de plaats gesteld besluit is a number.
 
-% RESIDUE r17 BEGIN: rr:algemene_wet_bestuursrecht#gestelde_termijn_nieuw_besluit
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the gestelde termijn nieuw besluit is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: gestelde_termijn_nieuw_besluit
-%   | source: algemene_wet_bestuursrecht, article 8:72
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r17 END
+rule gestelde_termijn_nieuw_besluit with provenance "algemene_wet_bestuursrecht, article 8:72":
+the gestelde termijn nieuw besluit is a date if
+    the rule opdracht tot nieuw besluit holds
+    and the termijn nieuw besluit is the date.
 
-% RESIDUE r18 BEGIN: rr:algemene_wet_bestuursrecht#namens_bestuursorgaan
+% RESIDUE r8 BEGIN: rr:algemene_wet_bestuursrecht#namens_bestuursorgaan
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
 % Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
 % Conclude: the namens bestuursorgaan is *a text*.
@@ -556,23 +471,31 @@ the rule opdracht tot nieuw besluit holds if
 %   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
-% RESIDUE r18 END
+% RESIDUE r8 END
 
-% RESIDUE r19 BEGIN: rr:algemene_wet_bestuursrecht#wettelijke_beslistermijn
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the wettelijke beslistermijn is *a number*.
-%   RuleSpec:
-%   | dtype: Decimal
-%   | kind: derived
-%   | name: wettelijke_beslistermijn
-%   | source: algemene_wet_bestuursrecht, article 4:13
-%   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r19 END
+rule wettelijke_beslistermijn with provenance "algemene_wet_bestuursrecht, article 4:13":
+the wettelijke beslistermijn is a number if
+    the datum ontvangst is a date
+    and a number N = 8 * 7
+    and the number is N days after the date.
+
+rule not_bezwaar_gaat_voor with provenance "algemene_wet_bestuursrecht, article 7:1":
+the rule not bezwaar gaat voor holds if
+    the besluit taken on is a text
+    and the text is equal to "algemene_wet_bestuursrecht#7:11".
+
+rule not_beroep_ontvankelijk_1 with provenance "algemene_wet_bestuursrecht, article 8:70":
+the rule not beroep ontvankelijk holds if
+    it is not the case that the rule bezwaar of beroepschrift tijdig ingediend holds
+    and it is not the case that the rule indiener beroepschrift niet in verzuim holds.
+
+rule not_beroep_ontvankelijk_2 with provenance "algemene_wet_bestuursrecht, article 8:70":
+the rule not beroep ontvankelijk holds if
+    the rule bezwaar gaat voor holds.
+
+rule not_beroep_ontvankelijk_3 with provenance "algemene_wet_bestuursrecht, article 8:70":
+the rule not beroep ontvankelijk holds if
+    it is not the case that the rule indiener is belanghebbende holds.
 
 scenario Objection_comes_first_against_a_decision_not_taken_on_objection is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 1:
     the besluit basis is "fictieve_vergunningswet#3".
@@ -588,48 +511,141 @@ scenario The_announcement_states_the_statutory_basis_and_the_last_day_of_the_per
     the bekendmaking datum given is 2026-03-12.
     the besluit basis is "fictieve_vergunningswet#3".
     the besluit taken on is "fictieve_vergunningswet#3".
-    % pending — it reads residue (laatste_dag_termijn), which the translation does not write:
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
     % q_termijn_einddatum expects answers ["the termijn einddatum is 2026-04-23"].
     q_wettelijk_voorschrift expects answers ["the wettelijk voorschrift is fictieve_vergunningswet#3"].
 
-scenario An_addressee_who_made_it_known_may_receive_the_message_electronically is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 4:
+scenario A_late_appeal_is_not_admissible_when_the_appellant_is_at_fault is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 4:
+    the bestreden besluit outputs is "yaml{bestreden_besluit_herroepen:false,bezwaar_ontvankelijk:true,heroverweging_geeft_aanleiding:false,nieuw_besluit:null}".
+    it is not the case that the rule indiener beroepschrift niet in verzuim holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_beroep_ontvankelijk expects answers [].
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bestreden_besluit_vernietigd expects answers [].
+    % pending — it reads residue (bekendmaking_datum, in_de_plaats_gesteld_primair_besluit), which the translation does not write:
+    % q_primair_besluit_in_de_plaats expects answers [].
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_uitspraak_strekt_tot expects answers ["the uitspraak strekt tot is niet-ontvankelijkverklaring van het beroep"].
+
+scenario A_late_appeal_is_admissible_when_the_appellant_is_not_at_fault is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 5:
+    the bestreden besluit outputs is "yaml{bestreden_besluit_herroepen:false,bezwaar_ontvankelijk:true,heroverweging_geeft_aanleiding:false,nieuw_besluit:null}".
+    the rule indiener beroepschrift niet in verzuim holds.
+    the rule indiener is belanghebbende holds.
+    it is not the case that the rule rechtsregel geschonden holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_beroep_ontvankelijk expects answers ["the rule beroep ontvankelijk holds"].
+    % pending — it reads residue (bekendmaking_datum, in_de_plaats_gesteld_primair_besluit), which the translation does not write:
+    % q_primair_besluit_in_de_plaats expects answers [].
+    % pending — it reads residue (bekendmaking_datum, in_de_plaats_gesteld_besluit), which the translation does not write:
+    % q_uitspraak_in_de_plaats expects answers [].
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_uitspraak_strekt_tot expects answers ["the uitspraak strekt tot is ongegrondverklaring van het beroep"].
+
+scenario An_appeal_on_time_needs_no_assessment_of_fault is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 6:
+    the bestreden besluit outputs is "yaml{bestreden_besluit_herroepen:false,bezwaar_ontvankelijk:true,heroverweging_geeft_aanleiding:false,nieuw_besluit:null}".
+    the rule bezwaar of beroepschrift tijdig ingediend holds.
+    the rule indiener is belanghebbende holds.
+    it is not the case that the rule rechtsregel geschonden holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_beroep_ontvankelijk expects answers ["the rule beroep ontvankelijk holds"].
+
+scenario A_well_founded_appeal_whose_legal_effects_stay_puts_no_decision_in_place is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 7:
+    the bestreden besluit outputs is "yaml{bestreden_besluit_herroepen:false,bezwaar_ontvankelijk:true,heroverweging_geeft_aanleiding:false,nieuw_besluit:null}".
+    the rule bezwaar of beroepschrift tijdig ingediend holds.
+    the geschonden rechtsregel is "artikel 7:12, eerste lid, van de Algemene wet bestuursrecht".
+    the rule indiener is belanghebbende holds.
+    the rule rechtsgevolgen in stand holds.
+    the rule rechtsregel geschonden holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bestreden_besluit_vernietigd expects answers ["the rule bestreden besluit vernietigd holds"].
+    % pending — it reads residue (bekendmaking_datum, in_de_plaats_gesteld_primair_besluit), which the translation does not write:
+    % q_primair_besluit_in_de_plaats expects answers [].
+    % pending — it reads residue (bekendmaking_datum, in_de_plaats_gesteld_besluit), which the translation does not write:
+    % q_uitspraak_in_de_plaats expects answers [].
+
+scenario An_addressee_who_made_it_known_may_receive_the_message_electronically is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 8:
     the rule elektronisch bereikbaar kenbaar gemaakt holds.
     q_elektronisch_verzenden_toegestaan expects answers ["the rule elektronisch verzenden toegestaan holds"].
 
-scenario An_addressee_who_did_not_make_it_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 5:
+scenario An_addressee_who_did_not_make_it_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 9:
     q_elektronisch_verzenden_toegestaan expects answers [].
 
-scenario An_addressee_of_whom_it_is_not_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 6:
+scenario An_addressee_of_whom_it_is_not_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 10:
     q_elektronisch_verzenden_toegestaan expects answers [].
 
-scenario Whether_the_addressee_made_it_known_is_a_fact_the_caller_supplies is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 7:
+scenario Whether_the_addressee_made_it_known_is_a_fact_the_caller_supplies is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 11:
     q_elektronisch_verzenden_toegestaan expects answers [].
 
-scenario The_objection_term_ends_six_weeks_after_the_decision_is_made_known is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 8:
+scenario An_objection_on_time_by_an_interested_party_is_admissible is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 12:
+    the bestreden besluit outputs is "yaml{}".
+    the rule bezwaar of beroepschrift tijdig ingediend holds.
+    the rule indiener bezwaarschrift is belanghebbende holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bezwaar_ontvankelijk expects answers ["the rule bezwaar ontvankelijk holds"].
+
+scenario A_late_objection_is_admissible_when_the_objector_is_not_at_fault is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 13:
+    the bestreden besluit outputs is "yaml{}".
+    the rule indiener bezwaarschrift is belanghebbende holds.
+    the rule indiener bezwaarschrift niet in verzuim holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bezwaar_ontvankelijk expects answers ["the rule bezwaar ontvankelijk holds"].
+
+scenario A_late_objection_is_not_admissible_when_the_objector_is_at_fault is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 14:
+    the bestreden besluit outputs is "yaml{}".
+    the rule indiener bezwaarschrift is belanghebbende holds.
+    it is not the case that the rule indiener bezwaarschrift niet in verzuim holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bezwaar_ontvankelijk expects answers [].
+
+scenario An_objection_by_someone_who_is_no_interested_party_is_not_admissible is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 15:
+    the bestreden besluit outputs is "yaml{}".
+    the rule bezwaar of beroepschrift tijdig ingediend holds.
+    it is not the case that the rule indiener bezwaarschrift is belanghebbende holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bezwaar_ontvankelijk expects answers [].
+
+scenario No_objection_against_a_decision_taken_on_objection_2 is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 16:
+    the bestreden besluit outputs is "yaml{}".
+    the rule bezwaar of beroepschrift tijdig ingediend holds.
+    the rule indiener bezwaarschrift is belanghebbende holds.
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
+    % q_bezwaar_ontvankelijk expects answers [].
+
+scenario The_objection_term_ends_six_weeks_after_the_decision_is_made_known is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 17:
     the bekendmaking datum given is 2026-03-12.
-    % pending — waits for residue r4:
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
     % q_laatste_dag_termijn expects answers ["the laatste dag termijn is 2026-04-23"].
-    % pending — waits for residue r3:
+    % pending — it reads residue (bekendmaking_datum), which the translation does not write:
     % q_termijn_startdatum expects answers ["the termijn startdatum is 2026-03-13"].
 
-scenario Without_a_term_set_by_statutory_provision_the_decision_is_due_eight_weeks_after_receipt is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 9:
+scenario Without_a_term_set_by_statutory_provision_the_decision_is_due_eight_weeks_after_receipt is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 18:
     the datum ontvangst is 2026-01-05.
-    % pending — it reads residue (wettelijke_beslistermijn), which the translation does not write:
-    % q_algemene_wet_bestuursrecht_uiterste_beslisdatum expects answers ["the algemene wet bestuursrecht uiterste beslisdatum is 2026-03-02"].
-    % pending — waits for residue r2:
-    % q_redelijke_beslistermijn_einddatum expects answers ["the redelijke beslistermijn einddatum is 2026-03-02"].
+    q_algemene_wet_bestuursrecht_uiterste_beslisdatum expects answers ["the algemene wet bestuursrecht uiterste beslisdatum is 2026-03-02"].
+    q_redelijke_beslistermijn_einddatum expects answers ["the redelijke beslistermijn einddatum is 2026-03-02"].
 
 query q_algemene_wet_bestuursrecht_uiterste_beslisdatum is:
     the algemene wet bestuursrecht uiterste beslisdatum is which date.
 
+query q_beroep_ontvankelijk is:
+    the rule beroep ontvankelijk holds.
+
+query q_bestreden_besluit_vernietigd is:
+    the rule bestreden besluit vernietigd holds.
+
 query q_bezwaar_gaat_voor is:
     the rule bezwaar gaat voor holds.
+
+query q_bezwaar_ontvankelijk is:
+    the rule bezwaar ontvankelijk holds.
 
 query q_elektronisch_verzenden_toegestaan is:
     the rule elektronisch verzenden toegestaan holds.
 
 query q_laatste_dag_termijn is:
     the laatste dag termijn is which date.
+
+query q_primair_besluit_in_de_plaats is:
+    the primair besluit in de plaats is which number.
 
 query q_redelijke_beslistermijn_einddatum is:
     the redelijke beslistermijn einddatum is which date.
@@ -639,6 +655,12 @@ query q_termijn_einddatum is:
 
 query q_termijn_startdatum is:
     the termijn startdatum is which date.
+
+query q_uitspraak_in_de_plaats is:
+    the uitspraak in de plaats is which number.
+
+query q_uitspraak_strekt_tot is:
+    the uitspraak strekt tot is which text.
 
 query q_wettelijk_voorschrift is:
     the wettelijk voorschrift is which text.

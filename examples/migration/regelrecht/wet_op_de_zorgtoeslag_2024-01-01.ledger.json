@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":64,"residue":0},
+  "counts": {"approximated":0,"encoded":65,"residue":0},
   "entries": [
     {
       "element":"rr:wet_op_de_zorgtoeslag#aanslag_of_navorderingsaanslag_vastgesteld",
@@ -188,6 +188,14 @@
     {
       "element":"rr:wet_op_de_zorgtoeslag#verzamelinkomen_in_eurocent",
       "in_program":"the verzamelinkomen in eurocent is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#voorschot",
+      "in_program":"the voorschot is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",

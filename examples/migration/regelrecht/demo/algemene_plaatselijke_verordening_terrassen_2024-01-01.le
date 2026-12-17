@@ -1,0 +1,711 @@
+% algemene_plaatselijke_verordening_terrassen — a twin of the RegelRecht law algemene_plaatselijke_verordening/terrassen (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit aab17467: corpus/demo/regulation/nl/algemene_plaatselijke_verordening/terrassen/GEMEENTE_ROTTERDAM-2024-01-01.yaml (sha256 cdbf4395a785bddb794bfda7099b20b5362cc5985912bca775b673b1585692fb).
+% RegelRecht law: {"$id":"algemene_plaatselijke_verordening/terrassen","gemeente_code":"GM0599","name":"Terrasvergunning APV Rotterdam 2024","officiele_titel":"Terrasvergunning APV Rotterdam 2024","publication_date":"2024-01-01","regulatory_layer":"GEMEENTELIJKE_VERORDENING","source":"sources/algemene_plaatselijke_verordening/terrassen/GEMEENTE_ROTTERDAM-2024-01-01.yaml","url":"https://lokaleregelgeving.overheid.nl/CVDR373493/11","valid_from":"2024-01-01"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the knowledge base rr_algemene_plaatselijke_verordening_terrassen includes these resources:
+    "algemene_plaatselijke_verordening_exploitatievergunning_2024-01-01".
+
+the templates are:
+    the calculation date is *a date*; scenario element.
+    the adres huisnummer is *a text*; scenario element.
+    the adres postcode is *a text*; scenario element.
+    the adres straat is *a text*; scenario element.
+    the adres type is *a text*; scenario element.
+    the adres woonplaats is *a text*; scenario element.
+    the advies mate van gevaar is *a text*; scenario element.
+    the rule advies uitgebracht holds; unknown.
+    the afwijkende vergunningsduur is *a number*; scenario element.
+    the rule alcoholwet register sociale hygiene is geregistreerd holds; scenario element.
+    the rule alcoholwet vergunning rotterdam heeft actieve vergunning holds; scenario element.
+    the beheerders heeft vog of *a beheerders_item* is *a text*; scenario element.
+    the beheerders is onder curatele of *a beheerders_item* is *a text*; scenario element.
+    the beheerders leeftijd of *a beheerders_item* is *a text*; scenario element.
+    the beschikbare oppervlakte is *a number*; scenario element.
+    the bsn eigenaar is *a text*; scenario element.
+    the categorie is *a text*; scenario element.
+    the rule categorie toegestaan holds; unknown.
+    the rule feitelijke toestand conform aanvraag holds; unknown.
+    the rule financieringsrisico holds; unknown.
+    the functie oppervlak is *a text*; scenario element.
+    the geboortedatum is *a date*; scenario element.
+    the gewenste sluitingstijd doordeweeks is *a number*; scenario element.
+    the gewenste sluitingstijd weekend is *a number*; scenario element.
+    the handelsregisterwet bedrijfsgegevens status is *a text*; scenario element.
+    the rule heeft alcoholvergunning holds; unknown.
+    the rule heeft bemoeienis bedrijfsvoering holds; unknown.
+    the rule heeft exploitatievergunning holds; unknown.
+    the rule heeft geldige vog holds; unknown.
+    the rule heeft svh diploma holds; unknown.
+    the rule horeca toegestaan holds; unknown.
+    the rule ingetrokken slecht levensgedrag holds; unknown.
+    *a beheerders_item* is in beheerders; scenario element.
+    *a curatele_als_curandus_item* is in curatele als curandus; scenario element.
+    *a kinderen_gegevens_item* is in kinderen gegevens; scenario element.
+    *a medebewoners_item* is in medebewoners; scenario element.
+    the case is onder curatele; scenario element.
+    the case is openbare weg; unknown.
+    the kinderen gegevens geboortedatum of *a kinderen_gegevens_item* is *a date*; scenario element.
+    the rule kvk inschrijving geldig holds; unknown.
+    the land verblijf is *a text*; scenario element.
+    the mate van gevaar is *a text*; scenario element.
+    the max sluitingstijd doordeweeks is *a number*; scenario element.
+    the max sluitingstijd weekend is *a number*; scenario element.
+    the nationaliteit is *a text*; scenario element.
+    the obstakelvrije ruimte is *a number*; scenario element.
+    the organisatie gegevens aantal werknemers is *a number*; scenario element.
+    the organisatie gegevens datum aanvang is *a date*; scenario element.
+    the organisatie gegevens rechtsvorm is *a text*; scenario element.
+    the organisatie gegevens status is *a text*; scenario element.
+    the organisatie gegevens vestigingsadres is *a text*; scenario element.
+    the partner bsn is *a text*; scenario element.
+    the partner geboortedatum is *a date*; scenario element.
+    the partnerschap type is *a text*; scenario element.
+    the registratie is geregistreerd is *a text*; scenario element.
+    the registratie naam is *a text*; scenario element.
+    the registratie registratiedatum is *a date*; scenario element.
+    the registratie registratienummer is *a text*; scenario element.
+    the rule relatie tot strafbare feiten holds; unknown.
+    the rule schenkt alcohol holds; unknown.
+    the rule schriftelijke verklaring bevestigd holds; unknown.
+    the rule slecht levensgedrag bij verlening holds; unknown.
+    the tarief per m2 is *a number*; scenario element.
+    the terras oppervlakte is *a number*; scenario element.
+    the type bedrijf is *a text*; scenario element.
+    the verblijfsobject gebruiksdoel is *a text*; scenario element.
+    the verblijfsobject oppervlakte is *a number*; scenario element.
+    the verblijfsobject status is *a text*; scenario element.
+    the vloeroppervlakte horecalokaliteit is *a number*; scenario element.
+    the rule voldoet aan horecabeleid holds; unknown.
+    the rule voldoet aan nationale eisen holds; scenario element.
+    the rule voorschriften geadviseerd holds; unknown.
+    the rule voorschriften overtreden holds; unknown.
+    the weigeringsgrond nationaal is *a text*; scenario element.
+    the wet brp leeftijd is *a number*; scenario element.
+    the minimale obstakelvrije ruimte is *a number*.
+    the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds.
+    the rule heeft recht op terrasvergunning holds.
+    the rule algemene plaatselijke verordening terrassen heeft actieve vergunning holds.
+    the algemene plaatselijke verordening terrassen weigeringsgrond is *a text*.
+    the vergunde oppervlakte is *a number*.
+    the vergunde sluitingstijd doordeweeks is *a number*.
+    the vergunde sluitingstijd weekend is *a number*.
+    the rule precariobelasting verschuldigd holds.
+    the precariobelasting per jaar is *a number*.
+    the adres is *a text*.
+
+the knowledge base rr_algemene_plaatselijke_verordening_terrassen includes:
+
+
+% Terrasvergunning APV Rotterdam 2024 — rr:algemene_plaatselijke_verordening/terrassen
+the text of "algemene_plaatselijke_verordening/terrassen, article 2:30b" is at "https://lokaleregelgeving.overheid.nl/CVDR373493/11#artikel_2:30b".
+
+the text of "Algemene plaatselijke verordening Rotterdam 2012, article 2:30b" is at "https://lokaleregelgeving.overheid.nl/CVDR373493/11".
+
+the text of "Terrassenbeleid Rotterdam 2023, article 5" is at "https://lokaleregelgeving.overheid.nl/CVDR717301/1".
+
+the text of "Verordening precariobelasting Rotterdam 2024, article 2" is at "https://lokaleregelgeving.overheid.nl/CVDR719500/1".
+
+the text of "Verordening precario- en reclamebelasting Rotterdam 2024, article 5" is at "https://lokaleregelgeving.overheid.nl/CVDR704478/1".
+
+the text of "algemene_plaatselijke_verordening/terrassen, what it passes to a law it reads" is at "sources/rr/algemene_plaatselijke_verordening/terrassen.yaml".
+
+rule minimale_obstakelvrije_ruimte with provenance "algemene_plaatselijke_verordening/terrassen, article 2:30b":
+the minimale obstakelvrije ruimte is a number N if
+    N = 1.8.
+
+rule algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden_1 with provenance "algemene_plaatselijke_verordening/terrassen, article 2:30b":
+the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds if
+    the rule algemene plaatselijke verordening exploitatievergunning heeft actieve vergunning holds
+    and the gebruiksdoel is a text
+    and the text is in ["bijeenkomstfunctie", "celfunctie", "winkelfunctie", "overige gebruiksfunctie"]
+    and the obstakelvrije ruimte is a number N
+    and the minimale obstakelvrije ruimte is a number M
+    and N >= M
+    and the terras oppervlakte is a number K
+    and the beschikbare oppervlakte is a number P
+    and K <= P
+    and the functie oppervlak is a second text
+    and the second text is in ["voetpad", "voetgangersgebied", "woonerf", "inrit"]
+    and the gewenste sluitingstijd doordeweeks is a number Q
+    and the max sluitingstijd doordeweeks is a number R
+    and Q <= R
+    and the gewenste sluitingstijd weekend is a number S
+    and the max sluitingstijd weekend is a number T
+    and S <= T
+    and it is not the case that the rule verstrekt alcoholhoudende dranken holds.
+
+rule algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden_2 with provenance "algemene_plaatselijke_verordening/terrassen, article 2:30b":
+the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds if
+    the rule algemene plaatselijke verordening exploitatievergunning heeft actieve vergunning holds
+    and the gebruiksdoel is a text
+    and the text is in ["bijeenkomstfunctie", "celfunctie", "winkelfunctie", "overige gebruiksfunctie"]
+    and the obstakelvrije ruimte is a number N
+    and the minimale obstakelvrije ruimte is a number M
+    and N >= M
+    and the terras oppervlakte is a number K
+    and the beschikbare oppervlakte is a number P
+    and K <= P
+    and the functie oppervlak is a second text
+    and the second text is in ["voetpad", "voetgangersgebied", "woonerf", "inrit"]
+    and the gewenste sluitingstijd doordeweeks is a number Q
+    and the max sluitingstijd doordeweeks is a number R
+    and Q <= R
+    and the gewenste sluitingstijd weekend is a number S
+    and the max sluitingstijd weekend is a number T
+    and S <= T
+    and the rule heeft alcoholvergunning holds.
+
+rule heeft_recht_op_terrasvergunning_1 with provenance "Algemene plaatselijke verordening Rotterdam 2012, article 2:30b":
+the rule heeft recht op terrasvergunning holds if
+    the rule algemene plaatselijke verordening exploitatievergunning heeft actieve vergunning holds
+    and the gebruiksdoel is a text
+    and the text is in ["bijeenkomstfunctie", "celfunctie", "winkelfunctie", "overige gebruiksfunctie"]
+    and the obstakelvrije ruimte is a number N
+    and the minimale obstakelvrije ruimte is a number M
+    and N >= M
+    and the terras oppervlakte is a number K
+    and the beschikbare oppervlakte is a number P
+    and K <= P
+    and the functie oppervlak is a second text
+    and the second text is in ["voetpad", "voetgangersgebied", "woonerf", "inrit"]
+    and the gewenste sluitingstijd doordeweeks is a number Q
+    and the max sluitingstijd doordeweeks is a number R
+    and Q <= R
+    and the gewenste sluitingstijd weekend is a number S
+    and the max sluitingstijd weekend is a number T
+    and S <= T
+    and it is not the case that the rule verstrekt alcoholhoudende dranken holds.
+
+rule heeft_recht_op_terrasvergunning_2 with provenance "Algemene plaatselijke verordening Rotterdam 2012, article 2:30b":
+the rule heeft recht op terrasvergunning holds if
+    the rule algemene plaatselijke verordening exploitatievergunning heeft actieve vergunning holds
+    and the gebruiksdoel is a text
+    and the text is in ["bijeenkomstfunctie", "celfunctie", "winkelfunctie", "overige gebruiksfunctie"]
+    and the obstakelvrije ruimte is a number N
+    and the minimale obstakelvrije ruimte is a number M
+    and N >= M
+    and the terras oppervlakte is a number K
+    and the beschikbare oppervlakte is a number P
+    and K <= P
+    and the functie oppervlak is a second text
+    and the second text is in ["voetpad", "voetgangersgebied", "woonerf", "inrit"]
+    and the gewenste sluitingstijd doordeweeks is a number Q
+    and the max sluitingstijd doordeweeks is a number R
+    and Q <= R
+    and the gewenste sluitingstijd weekend is a number S
+    and the max sluitingstijd weekend is a number T
+    and S <= T
+    and the rule heeft alcoholvergunning holds.
+
+rule algemene_plaatselijke_verordening_terrassen_heeft_actieve_vergunning with provenance "Algemene plaatselijke verordening Rotterdam 2012, article 2:30b":
+the rule algemene plaatselijke verordening terrassen heeft actieve vergunning holds if
+    the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds.
+
+rule algemene_plaatselijke_verordening_terrassen_weigeringsgrond with provenance "Algemene plaatselijke verordening Rotterdam 2012, article 2:30b":
+the algemene plaatselijke verordening terrassen weigeringsgrond is a text if
+    it is not the case that the rule algemene plaatselijke verordening exploitatievergunning heeft actieve vergunning holds
+    and the text is equal to "Geen geldige exploitatievergunning"
+    otherwise the gebruiksdoel is a second text
+    and the second text is not equal to "bijeenkomstfunctie"
+    and the gebruiksdoel is a third text
+    and the third text is not equal to "celfunctie"
+    and the gebruiksdoel is a fourth text
+    and the fourth text is not equal to "winkelfunctie"
+    and the gebruiksdoel is a fifth text
+    and the fifth text is not equal to "overige gebruiksfunctie"
+    and the text is equal to "Pand heeft geen horecagerelateerd gebruiksdoel"
+    otherwise the obstakelvrije ruimte is a number N
+    and the minimale obstakelvrije ruimte is a number M
+    and N < M
+    and the text is equal to "Obstakelvrije ruimte is minder dan 1,8 meter"
+    otherwise it is not the case that the beschikbare oppervlakte is a third number
+    and the text is equal to "Geen terraslocatie beschikbaar op dit adres en deze plek"
+    otherwise the terras oppervlakte is a number K
+    and the beschikbare oppervlakte is a number P
+    and K > P
+    and the text is equal to "Gevraagde oppervlakte groter dan beschikbare ruimte"
+    otherwise the functie oppervlak is a sixth text
+    and the sixth text is not equal to "voetpad"
+    and the functie oppervlak is a text T
+    and T is not equal to "voetgangersgebied"
+    and the functie oppervlak is a text Q
+    and Q is not equal to "woonerf"
+    and the functie oppervlak is a text R
+    and R is not equal to "inrit"
+    and the text is equal to "Locatie niet geschikt voor terras (verkeerde BGT-functie)"
+    otherwise it is not the case that the max sluitingstijd doordeweeks is a sixth number
+    and the text is equal to "Geen terrassenbeleid voor dit gebied in het gevraagde seizoen"
+    otherwise it is not the case that the max sluitingstijd weekend is a number S
+    and the text is equal to "Geen terrassenbeleid voor dit gebied in het gevraagde seizoen"
+    otherwise the gewenste sluitingstijd doordeweeks is a number U
+    and the max sluitingstijd doordeweeks is a number V
+    and U > V
+    and the text is equal to "Gevraagde sluitingstijd doordeweeks (zo-do) later dan toegestaan in dit gebied"
+    otherwise the gewenste sluitingstijd weekend is a number W
+    and the max sluitingstijd weekend is a number X
+    and W > X
+    and the text is equal to "Gevraagde sluitingstijd weekend (vr-za) later dan toegestaan in dit gebied"
+    otherwise the rule verstrekt alcoholhoudende dranken holds
+    and it is not the case that the rule heeft alcoholvergunning holds
+    and the text is equal to "Geen alcoholvergunning terwijl alcohol wordt geschonken"
+    otherwise the text is equal to "".
+
+rule vergunde_oppervlakte with provenance "Algemene plaatselijke verordening Rotterdam 2012, article 2:30b":
+the vergunde oppervlakte is a number N if
+    it is not the case that the beschikbare oppervlakte is a second number
+    and N = 0
+    otherwise the terras oppervlakte is a number M
+    and the beschikbare oppervlakte is a number K
+    and the minimum of M and K is N.
+
+rule vergunde_sluitingstijd_doordeweeks with provenance "Terrassenbeleid Rotterdam 2023, article 5":
+the vergunde sluitingstijd doordeweeks is a number N if
+    the gewenste sluitingstijd doordeweeks is a number M
+    and the max sluitingstijd doordeweeks is a number K
+    and the minimum of M and K is N.
+
+rule vergunde_sluitingstijd_weekend with provenance "Terrassenbeleid Rotterdam 2023, article 5":
+the vergunde sluitingstijd weekend is a number N if
+    the gewenste sluitingstijd weekend is a number M
+    and the max sluitingstijd weekend is a number K
+    and the minimum of M and K is N.
+
+rule precariobelasting_verschuldigd with provenance "Verordening precariobelasting Rotterdam 2024, article 2":
+the rule precariobelasting verschuldigd holds if
+    the case is openbare weg.
+
+rule precariobelasting_per_jaar with provenance "Verordening precario- en reclamebelasting Rotterdam 2024, article 5":
+the precariobelasting per jaar is a number N if
+    the case is openbare weg
+    and the beschikbare oppervlakte is a second number
+    and the tarief per m2 is a third number
+    and the terras oppervlakte is a number M
+    and the beschikbare oppervlakte is a number K
+    and the tarief per m2 is a number P
+    and the minimum of M and K is a number Q
+    and a number R = Q - 50
+    and the maximum of R and 0 is a number S
+    and N = S * P
+    otherwise N = 0.
+
+rule adres with provenance "algemene_plaatselijke_verordening/terrassen, what it passes to a law it reads":
+the adres is a text if
+    the vestigingsadres is the text.
+
+scenario Succesvolle_aanvraag___standaard_terras_voor_het_pand is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 1:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 24.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 2.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers ["the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds"].
+    q_heeft_recht_op_terrasvergunning expects answers ["the rule heeft recht op terrasvergunning holds"].
+    q_precariobelasting_per_jaar expects answers ["the precariobelasting per jaar is 0"].
+    q_precariobelasting_verschuldigd expects answers ["the rule precariobelasting verschuldigd holds"].
+    q_vergunde_oppervlakte expects answers ["the vergunde oppervlakte is 10"].
+    q_vergunde_sluitingstijd_doordeweeks expects answers ["the vergunde sluitingstijd doordeweeks is 23"].
+    q_vergunde_sluitingstijd_weekend expects answers ["the vergunde sluitingstijd weekend is 24"].
+
+scenario Succesvolle_aanvraag___grenswaarde_obstakelvrije_ruimte__precies_1_8m_ is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 2:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 24.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 1.8.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers ["the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds"].
+    q_heeft_recht_op_terrasvergunning expects answers ["the rule heeft recht op terrasvergunning holds"].
+
+scenario Afwijzing___geen_geldige_exploitatievergunning__artikel_2_28_ is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 3:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    it is not the case that the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 24.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 2.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers [].
+    q_heeft_recht_op_terrasvergunning expects answers [].
+
+scenario Afwijzing___onvoldoende_obstakelvrije_ruimte__1_5m___1_8m_minimum_ is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 4:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 24.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 1.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers [].
+    q_heeft_recht_op_terrasvergunning expects answers [].
+
+scenario Afwijzing___gevraagde_oppervlakte_groter_dan_beschikbare_ruimte is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 5:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 24.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 2.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 20.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers [].
+    q_heeft_recht_op_terrasvergunning expects answers [].
+
+scenario Afwijzing___verkeerde_BGT_functie_oppervlak__rijbaan_i_p_v__voetpad_ is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 6:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "rijbaan".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 24.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 2.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers [].
+    q_heeft_recht_op_terrasvergunning expects answers [].
+
+scenario Afwijzing___gewenste_sluitingstijd_weekend_later_dan_toegestaan is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 7:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 23.
+    the gewenste sluitingstijd weekend is 24.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 24.
+    the max sluitingstijd weekend is 23.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 2.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers [].
+    q_heeft_recht_op_terrasvergunning expects answers [].
+
+scenario Afwijzing___gewenste_sluitingstijd_01_00_doordeweeks_later_dan_toegestaan__23_00_ is, as stated in "sources/rr/algemene_plaatselijke_verordening/terrassen.test.yaml" at case 8:
+    the calculation date is 2024-06-01.
+    beheerders_item_1 is a beheerders_item.
+    beheerders_item_1 is in beheerders.
+    curatele_als_curandus_item_1 is a curatele_als_curandus_item.
+    curatele_als_curandus_item_1 is in curatele als curandus.
+    the advies mate van gevaar is "absent".
+    it is not the case that the rule advies uitgebracht holds.
+    the beschikbare oppervlakte is 15.
+    the bsn eigenaar is 999999990.
+    the categorie is "middelzwaar".
+    the rule categorie toegestaan holds.
+    it is not the case that the rule financieringsrisico holds.
+    the functie oppervlak is "voetpad".
+    the geboortedatum is 1990-01-01.
+    the gewenste sluitingstijd doordeweeks is 25.
+    the gewenste sluitingstijd weekend is 23.
+    the rule heeft alcoholvergunning holds.
+    the rule heeft exploitatievergunning holds.
+    the rule heeft geldige vog holds.
+    the rule heeft svh diploma holds.
+    the rule horeca toegestaan holds.
+    it is not the case that the rule ingetrokken slecht levensgedrag holds.
+    the case is openbare weg.
+    the land verblijf is "".
+    the max sluitingstijd doordeweeks is 23.
+    the max sluitingstijd weekend is 23.
+    the nationaliteit is "".
+    the obstakelvrije ruimte is 2.5.
+    the organisatie gegevens aantal werknemers is 0.
+    the organisatie gegevens rechtsvorm is "VOF".
+    the organisatie gegevens status is "Actief".
+    the organisatie gegevens vestigingsadres is "Witte de Withstraat 1".
+    the partner bsn is "absent".
+    the partner geboortedatum is "".
+    the partnerschap type is "absent".
+    it is not the case that the rule relatie tot strafbare feiten holds.
+    the rule schenkt alcohol holds.
+    the tarief per m2 is 25.
+    the terras oppervlakte is 10.
+    the verblijfsobject gebruiksdoel is "bijeenkomstfunctie".
+    the verblijfsobject oppervlakte is 0.
+    the verblijfsobject status is "absent".
+    it is not the case that the rule voorschriften geadviseerd holds.
+    q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden expects answers [].
+    q_algemene_plaatselijke_verordening_terrassen_weigeringsgrond expects answers ["the algemene plaatselijke verordening terrassen weigeringsgrond is Gevraagde sluitingstijd doordeweeks (zo-do) later dan toegestaan in dit gebied"].
+    q_heeft_recht_op_terrasvergunning expects answers [].
+
+query q_algemene_plaatselijke_verordening_terrassen_voldoet_aan_voorwaarden is:
+    the rule algemene plaatselijke verordening terrassen voldoet aan voorwaarden holds.
+
+query q_algemene_plaatselijke_verordening_terrassen_weigeringsgrond is:
+    the algemene plaatselijke verordening terrassen weigeringsgrond is which text.
+
+query q_heeft_recht_op_terrasvergunning is:
+    the rule heeft recht op terrasvergunning holds.
+
+query q_precariobelasting_per_jaar is:
+    the precariobelasting per jaar is which number.
+
+query q_precariobelasting_verschuldigd is:
+    the rule precariobelasting verschuldigd holds.
+
+query q_vergunde_oppervlakte is:
+    the vergunde oppervlakte is which number.
+
+query q_vergunde_sluitingstijd_doordeweeks is:
+    the vergunde sluitingstijd doordeweeks is which number.
+
+query q_vergunde_sluitingstijd_weekend is:
+    the vergunde sluitingstijd weekend is which number.
+

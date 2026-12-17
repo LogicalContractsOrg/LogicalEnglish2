@@ -7,7 +7,7 @@
 */
 :- module(regelrecht_corpus, [corpus_commit/1, corpus_dir/1, law_dirs/1]).
 
-corpus_commit('9a4d7c79c5e7ed0adf8b7ff12b1887a2913ec41d').   % main, 8 December 2026; schema latest v0.8.26
+corpus_commit('aab174671dde6b1bf05d34085df8b01126ea0530').   % main, 16 December 2026; schema latest v0.9.0 (previous pin 9a4d7c79, 8 December)
 
 corpus_dir(Dir) :-
     module_property(regelrecht_corpus, file(F)),

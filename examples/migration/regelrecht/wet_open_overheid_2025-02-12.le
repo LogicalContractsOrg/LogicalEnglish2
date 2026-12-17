@@ -1,5 +1,5 @@
 % wet_open_overheid — a twin of the RegelRecht law wet_open_overheid (valid from 2025-02-12; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
-% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/wet_open_overheid/2025-02-12.yaml (sha256 9877bcc21f84aba5068d5b4f00d605bfdd8f61aec6402aba9ebe08f792b3335e).
+% From the central test corpus (corpus/regulation) at commit aab17467: corpus/regulation/nl/wet/wet_open_overheid/2025-02-12.yaml (sha256 36bf819bde27e491d812ffc38156e2976e89d7c5a893c229478d12b5cdcaca6e).
 % RegelRecht law: {"$id":"wet_open_overheid","bwb_id":"BWBR0045754","name":"#wet_naam","publication_date":"2022-03-29","regulatory_layer":"WET","source":"sources/wet_open_overheid/2025-02-12.yaml","url":"https://wetten.overheid.nl/BWBR0045754/2025-02-12","valid_from":"2025-02-12"}
 % Translated by LE2 migration/regelrecht.
 %
@@ -85,37 +85,21 @@ the beslistermijn weken is a number N if
     and N = 6
     otherwise N = 4.
 
-% RESIDUE r1 BEGIN: rr:wet_open_overheid#wet_open_overheid_uiterste_beslisdatum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the wet open overheid uiterste beslisdatum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: wet_open_overheid_uiterste_beslisdatum
-%   | source: wet_open_overheid, article 4.4
-%   | source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r1 END
+rule wet_open_overheid_uiterste_beslisdatum with provenance "wet_open_overheid, article 4.4":
+the wet open overheid uiterste beslisdatum is a date if
+    the verzoek ontvangst datum is a second date
+    and the beslistermijn weken is a number N
+    and the opschorting dagen is a number M
+    and a number K = N * 7 + M
+    and the date is K days after the second date.
 
-% RESIDUE r2 BEGIN: rr:wet_open_overheid#uiterste_openbaarmaking_datum
-% TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
-% Not translated: the function regelrecht_expression_untranslated, which has no counterpart in this translation.
-% Conclude: the uiterste openbaarmaking datum is *a date*.
-%   RuleSpec:
-%   | dtype: Date
-%   | kind: derived
-%   | name: uiterste_openbaarmaking_datum
-%   | source: wet_open_overheid, article 4.4
-%   | source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
-%   | versions:
-%   | - effective_from: 1900-01-01
-%   |   formula: regelrecht_expression_untranslated(0)
-%   | 
-% RESIDUE r2 END
+rule uiterste_openbaarmaking_datum with provenance "wet_open_overheid, article 4.4":
+the uiterste openbaarmaking datum is a date if
+    the rule heeft derde belanghebbende holds
+    and the wet open overheid uiterste beslisdatum is a second date
+    and a number N = 2 * 7
+    and the date is N days after the second date
+    otherwise the wet open overheid uiterste beslisdatum is the date.
 
 rule heeft_absolute_weigeringsgrond_1 with provenance "wet_open_overheid, article 5.1":
 the rule heeft absolute weigeringsgrond holds if

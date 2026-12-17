@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":30,"residue":2},
+  "counts": {"approximated":0,"encoded":32,"residue":0},
   "entries": [
     {
       "element":"rr:algemene_wet_bestuursrecht#bekendmaking_datum",
@@ -237,17 +237,17 @@
       "element":"rr:algemene_wet_bestuursrecht#termijn_startdatum",
       "in_program":"the termijn startdatum is *a date*",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:algemene_wet_bestuursrecht#termijn_einddatum",
       "in_program":"the termijn einddatum is *a date*",
       "kind":"derived",
-      "mapping":"residue block r2 with the rule's YAML",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:algemene_wet_bestuursrecht#not_is_excluded",
@@ -261,7 +261,7 @@
   "fidelity": {
     "errors":0,
     "failed":0,
-    "passed":32,
+    "passed":34,
     "tests": [
       {
 	"detail":"",
@@ -454,6 +454,18 @@
 	"query":"q_is_bestuursorgaan",
 	"result":"pass",
 	"scenario":"Voor_het_leven_benoemde_ambtenaar_bij_de_Raad_van_State_blijft_uitgezonderd__lid_3_terug_uitzondering_"
+      },
+      {
+	"detail":"",
+	"query":"q_termijn_einddatum",
+	"result":"pass",
+	"scenario":"De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking"
+      },
+      {
+	"detail":"",
+	"query":"q_termijn_startdatum",
+	"result":"pass",
+	"scenario":"De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking"
       }
     ]
   },
@@ -465,18 +477,7 @@
     "source":"RegelRecht (NederlandseDigitaleDienst/regelrecht)",
     "translator":"LE2 migration/regelrecht"
   },
-  "pending": [
-    {
-      "query":"q_termijn_einddatum",
-      "reason":"waits for residue r2",
-      "scenario":"De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking"
-    },
-    {
-      "query":"q_termijn_startdatum",
-      "reason":"waits for residue r1",
-      "scenario":"De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking"
-    }
-  ],
-  "pending_expectations":2,
+  "pending": [],
+  "pending_expectations":0,
   "source_tests":28
 }

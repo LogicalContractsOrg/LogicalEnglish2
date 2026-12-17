@@ -1,5 +1,5 @@
 % wet_structuur_uitvoeringsorganisatie_werk_en_inkomen — a twin of the RegelRecht law wet_structuur_uitvoeringsorganisatie_werk_en_inkomen (valid from 2024-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
-% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit 9a4d7c79: corpus/demo/regulation/nl/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen/UWV-2024-01-01.yaml (sha256 d62fa609924d5da21669df99222fa744b93fa4647a1cd38f4b68c51bd26c7c8e).
+% From the demo corpus (corpus/demo: demo encodings for RegelRecht's tests, not its law corpus) at commit aab17467: corpus/demo/regulation/nl/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen/UWV-2024-01-01.yaml (sha256 27f6baa8d53540618c8bc79697212fbe3e0cc752c1babc9655f6e8cc50d7f60d).
 % RegelRecht law: {"$id":"wet_structuur_uitvoeringsorganisatie_werk_en_inkomen","bwb_id":"BWBR0013060","name":"Bepalen verzekerde jaren 2025","publication_date":"2024-01-01","regulatory_layer":"WET","source":"sources/wet_structuur_uitvoeringsorganisatie_werk_en_inkomen/UWV-2024-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0013060/2024-01-01","valid_from":"2024-01-01"}
 % Translated by LE2 migration/regelrecht.
 %
@@ -16,6 +16,7 @@ the target language is: prolog.
 the templates are:
     the calculation date is *a date*; scenario element.
     the dagen per jaar is *a number*.
+    the een dag is *a number*.
     the uren per dag is *a number*.
     the verzekerde jaren is *a number*.
     the gewerkte uren is *a number*.
@@ -37,6 +38,10 @@ the text of "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33" i
 rule dagen_per_jaar with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
 the dagen per jaar is a number N if
     N = 365.25.
+
+rule een_dag with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
+the een dag is a number N if
+    N = 1.
 
 rule uren_per_dag with provenance "wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33":
 the uren per dag is a number N if
@@ -70,6 +75,7 @@ the gewerkte uren is a number N if
             and it is not the case that the dienstverbandperiodes end date of the dienstverbandperiodes_item is a text
             otherwise the dienstverbandperiodes end date of the dienstverbandperiodes_item is a second date
         and the second date is a number M days after the date
-    and the uren per dag is a number P
-    and N = K * P.
+    and the een dag is a number P
+    and the uren per dag is a number Q
+    and N = K / P * Q.
 

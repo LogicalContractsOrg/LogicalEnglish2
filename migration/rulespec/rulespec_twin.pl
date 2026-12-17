@@ -969,6 +969,13 @@ template_item(N, input(scalar), info(_, _, E, _), template(F, Text, [undefined])
 template_item(N, input(judgment), info(_, R, E, _), template(F, Text, [assumable])) :-
     is_dict(R), get_dict(assumable, R, true), !,
     functor_of(N, F), judgment_text(N, E, Text).
+%   A value a person decides for each case (`judged: true`, rr_twin: an
+%   open term that RegelRecht leaves to an authority, `decided_per_case_by`,
+%   whose value a scenario gives as a finding): `; judged`.
+template_item(N, input(K), info(_, R, E, T), template(F, Text, [judged])) :-
+    is_dict(R), get_dict(judged, R, true), !,
+    functor_of(N, F),
+    (   K == judgment -> judgment_text(N, E, Text) ; value_text(N, E, T, Text) ).
 template_item(N, input(judgment), info(_, _, E, _), template(F, Text, [undefined])) :-
     functor_of(N, F), judgment_text(N, E, Text).
 template_item(N, relation(As), _, template(F, Text, Adds)) :-
@@ -1968,6 +1975,13 @@ scalar(call(add_months, [A, N]), Ctx, L, G0, G) :- !,
     (   ( var(XN0) ; number(XN0) ) -> XN = XN0, G2 = [le_is_months_after(L, XN, DA)|G]
     ;   G2 = [XN is XN0, le_is_months_after(L, XN, DA)|G]          % (a number of months computed: `N * 12`)
     ).
+%   A date a number of days after another (RegelRecht's DATE_ADD in days
+%   or weeks): LE's `*a date* is *a number* days after *a date*`.
+scalar(call(add_days, [A, N]), Ctx, L, G0, G) :- !,
+    scalar(A, Ctx, DA, G0, G1), scalar(N, Ctx, XN0, G1, G2),
+    (   ( var(XN0) ; number(XN0) ) -> XN = XN0, G2 = [le_is_days_after(L, XN, DA)|G]
+    ;   G2 = [XN is XN0, le_is_days_after(L, XN, DA)|G]
+    ).
 %   An age in whole years from a date to another: the whole months between
 %   them (LE's `*a date* is *a number* months after *a date*`), divided by 12.
 scalar(call(whole_years, [A, B]), Ctx, M // 12, G0, G) :- !,
@@ -2638,7 +2652,7 @@ input_fact(N, judgment, E, X, V, Facts) :-
     ;   Facts = []
     ).
 
-assumable_input(N) :- sym(N, input(judgment), info(_, R, _, _)), is_dict(R), get_dict(assumable, R, true), !.
+assumable_input(N) :- sym(N, input(judgment), info(_, R, _, _)), is_dict(R), ( get_dict(assumable, R, true) ; get_dict(judged, R, true) ), !.
 input_fact(N, scalar, E, X, V0, [L]) :-
     number_input_value(V0, V), head_args(E, X, [V], As), lit(N, As, L).
 

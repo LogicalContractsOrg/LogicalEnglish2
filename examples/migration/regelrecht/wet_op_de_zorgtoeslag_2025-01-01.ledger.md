@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 65 |
+| encoded | 66 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 65 |
+| **total** | 66 |
 
 Fidelity: **32 of 32** source test expectation(s) reproduced (100%).
 
@@ -47,6 +47,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_zorgtoeslag#verdragsinschrijving | input | encoded | input -> a fact the scenario states | the rule verdragsinschrijving holds |  |
 | rr:wet_op_de_zorgtoeslag#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
 | rr:wet_op_de_zorgtoeslag#verzamelinkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the verzamelinkomen in eurocent is *a number* |  |
+| rr:wet_op_de_zorgtoeslag#voorschot | input | encoded | input -> a fact the scenario states | the voorschot is *a number* |  |
 | rr:wet_op_de_zorgtoeslag#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the winst uit onderneming is *a number* |  |
 | rr:wet_op_de_zorgtoeslag#drempelinkomen_aanvrager_met_toeslagpartner | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the drempelinkomen aanvrager met toeslagpartner is *a number* |  |
 | rr:wet_op_de_zorgtoeslag#wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the wet op de zorgtoeslag drempelinkomen alleenstaande is *a number* |  |

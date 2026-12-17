@@ -1,6 +1,14 @@
 {
-  "counts": {"approximated":0,"encoded":10,"residue":1},
+  "counts": {"approximated":0,"encoded":13,"residue":0},
   "entries": [
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#aanvrager_eerder_gehandicaptenparkeerkaart_verstrekt",
+      "in_program":"the rule aanvrager eerder gehandicaptenparkeerkaart verstrekt holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
     {
       "element":"rr:regeling_gehandicaptenparkeerkaart#bekend_dat_aanvrager_nog_steeds_voldoet",
       "in_program":"the rule bekend dat aanvrager nog steeds voldoet holds",
@@ -28,6 +36,14 @@
     {
       "element":"rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_achterwege_gelaten",
       "in_program":"the rule geneeskundig onderzoek achterwege gelaten holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_heeft_plaatsgehad",
+      "in_program":"the rule geneeskundig onderzoek heeft plaatsgehad holds",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -77,9 +93,9 @@
       "element":"rr:regeling_gehandicaptenparkeerkaart#gehandicaptenparkeerkaart_mag_worden_afgegeven",
       "in_program":"the rule gehandicaptenparkeerkaart mag worden afgegeven holds",
       "kind":"derived",
-      "mapping":"residue block r1 with the rule's YAML",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
-      "verdict":"residue"
+      "verdict":"encoded"
     },
     {
       "element":"rr:regeling_gehandicaptenparkeerkaart#geneeskundig_onderzoek_heeft_plaatsgehad",

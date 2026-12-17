@@ -9,14 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 30 |
+| encoded | 32 |
 | approximated | 0 |
-| residue | 2 |
+| residue | 0 |
 | **total** | 32 |
 
-Fidelity: **32 of 32** source test expectation(s) reproduced (100%).
-
-**2 further expectation(s) are pending** (waits for residue r1; waits for residue r2): they are written as comments in their scenarios, and are not counted above. Each is restored when what it waits for is done.
+Fidelity: **34 of 34** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -53,14 +51,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_wet_bestuursrecht#exclusion_reason | derived | encoded | derived value -> a rule, the formula's names as conditions | the exclusion reason is *a text* |  |
 | rr:algemene_wet_bestuursrecht#motivering_vereist | derived | encoded | derived judgment -> a rule concluding a sentence | the rule motivering vereist holds |  |
 | rr:algemene_wet_bestuursrecht#algemene_wet_bestuursrecht_termijn_weken | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene wet bestuursrecht termijn weken is *a number* |  |
-| rr:algemene_wet_bestuursrecht#termijn_startdatum | derived | residue | residue block r1 with the rule's YAML | the termijn startdatum is *a date* |  |
-| rr:algemene_wet_bestuursrecht#termijn_einddatum | derived | residue | residue block r2 with the rule's YAML | the termijn einddatum is *a date* |  |
+| rr:algemene_wet_bestuursrecht#termijn_startdatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the termijn startdatum is *a date* |  |
+| rr:algemene_wet_bestuursrecht#termijn_einddatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the termijn einddatum is *a date* |  |
 | rr:algemene_wet_bestuursrecht#not_is_excluded | derived | encoded | derived judgment -> a rule concluding a sentence | the rule not is excluded holds |  |
-
-## Residue
-
-- **rr:algemene_wet_bestuursrecht#termijn_startdatum** (derived) — residue block r1 with the rule's YAML; in the program: the termijn startdatum is *a date*. 
-- **rr:algemene_wet_bestuursrecht#termijn_einddatum** (derived) — residue block r2 with the rule's YAML; in the program: the termijn einddatum is *a date*. 
 
 ## Source tests
 
@@ -98,11 +91,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | TIB_is_geen_bestuursorgaan__lid_2_onder_i_ | q_is_bestuursorgaan | pass |  |
 | Uitgezonderd_orgaan_is_toch_bestuursorgaan_voor_ambtenarenrechtelijk_besluit_over_eigen_personeel__lid_3_ | q_is_bestuursorgaan | pass |  |
 | Voor_het_leven_benoemde_ambtenaar_bij_de_Raad_van_State_blijft_uitgezonderd__lid_3_terug_uitzondering_ | q_is_bestuursorgaan | pass |  |
+| De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking | q_termijn_einddatum | pass |  |
+| De_bezwaartermijn_eindigt_zes_weken_na_de_bekendmaking | q_termijn_startdatum | pass |  |
 
 
 ## Coverage of the law's feature files
 
-The law's feature files state 34 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 32 (32 pass, 0 fail) and keeps 2 as pending comments.
+The law's feature files state 34 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 34 (34 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|

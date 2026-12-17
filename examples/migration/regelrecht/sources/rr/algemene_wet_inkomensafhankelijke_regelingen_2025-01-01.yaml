@@ -57,6 +57,9 @@ rules:
   name: verzamelinkomen_in_eurocent
 - dtype: Decimal
   kind: input
+  name: voorschot
+- dtype: Decimal
+  kind: input
   name: winst_uit_onderneming
 - dtype: Decimal
   kind: derived
@@ -95,6 +98,22 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: (inkomensgegeven_in_eurocent + niet_in_nederland_belastbaar_inkomen)
+- dtype: Decimal
+  kind: derived
+  name: aantal_termijnen_voorschot
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 22
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel22
+  versions:
+  - effective_from: 1900-01-01
+    formula: !!str 12
+- dtype: Decimal
+  kind: derived
+  name: termijnbedrag_voorschot_in_eurocent
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 22
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel22
+  versions:
+  - effective_from: 1900-01-01
+    formula: round((voorschot / aantal_termijnen_voorschot))
 - dtype: Text
   kind: derived
   name: algemene_wet_inkomensafhankelijke_regelingen_wet_naam

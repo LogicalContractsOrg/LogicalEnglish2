@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":24,"residue":0},
+  "counts": {"approximated":0,"encoded":27,"residue":0},
   "entries": [
     {
       "element":"rr:algemene_wet_inkomensafhankelijke_regelingen#aanslag_of_navorderingsaanslag_vastgesteld",
@@ -138,6 +138,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:algemene_wet_inkomensafhankelijke_regelingen#voorschot",
+      "in_program":"the voorschot is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:algemene_wet_inkomensafhankelijke_regelingen#winst_uit_onderneming",
       "in_program":"the winst uit onderneming is *a number*",
       "kind":"input",
@@ -178,6 +186,22 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:algemene_wet_inkomensafhankelijke_regelingen#aantal_termijnen_voorschot",
+      "in_program":"the aantal termijnen voorschot is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_wet_inkomensafhankelijke_regelingen#termijnbedrag_voorschot_in_eurocent",
+      "in_program":"the termijnbedrag voorschot in eurocent is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:algemene_wet_inkomensafhankelijke_regelingen#algemene_wet_inkomensafhankelijke_regelingen_wet_naam",
       "in_program":"the algemene wet inkomensafhankelijke regelingen wet naam is *a text*",
       "kind":"derived",
@@ -194,7 +218,31 @@
       "verdict":"encoded"
     }
   ],
-  "fidelity":null,
+  "fidelity": {
+    "errors":0,
+    "failed":0,
+    "passed":3,
+    "tests": [
+      {
+	"detail":"",
+	"query":"q_aantal_termijnen_voorschot",
+	"result":"pass",
+	"scenario":"Een_voorschot_dat_deelbaar_is_door_twaalf"
+      },
+      {
+	"detail":"",
+	"query":"q_termijnbedrag_voorschot_in_eurocent",
+	"result":"pass",
+	"scenario":"Een_voorschot_dat_deelbaar_is_door_twaalf"
+      },
+      {
+	"detail":"",
+	"query":"q_termijnbedrag_voorschot_in_eurocent",
+	"result":"pass",
+	"scenario":"Een_termijn_in_hele_centen"
+      }
+    ]
+  },
   "meta": {
     "artifacts": ["sources/rr/algemene_wet_inkomensafhankelijke_regelingen.yaml" ],
     "date":"2026-12-17",
@@ -205,5 +253,5 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":0
+  "source_tests":2
 }

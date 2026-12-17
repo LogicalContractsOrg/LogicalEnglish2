@@ -1,1 +1,15 @@
-[]
+- input:
+    rr:algemene_wet_inkomensafhankelijke_regelingen#input.voorschot: 120000
+  name: Een voorschot dat deelbaar is door twaalf
+  output:
+    rr:algemene_wet_inkomensafhankelijke_regelingen#aantal_termijnen_voorschot: 12
+    rr:algemene_wet_inkomensafhankelijke_regelingen#termijnbedrag_voorschot_in_eurocent: 10000
+  period:
+    start: 2025-01-01
+- input:
+    rr:algemene_wet_inkomensafhankelijke_regelingen#input.voorschot: 100000
+  name: Een termijn in hele centen
+  output:
+    rr:algemene_wet_inkomensafhankelijke_regelingen#termijnbedrag_voorschot_in_eurocent: 8333
+  period:
+    start: 2025-01-01

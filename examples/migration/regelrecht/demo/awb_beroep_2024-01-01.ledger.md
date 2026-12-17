@@ -44,9 +44,9 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:awb/beroep#reden_direct_beroep | derived | encoded | derived value -> a rule, the formula's names as conditions | the reden direct beroep is *a text* |  |
 | rr:awb/beroep#is_in_gebeurtenissen | input | encoded | input -> a fact the scenario states | *a gebeurtenissen_item* is in gebeurtenissen |  |
 | rr:awb/beroep#gebeurtenissen_event_type | input | encoded | input -> a fact the scenario states | the gebeurtenissen event type of *a gebeurtenissen_item* is *a text* |  |
-| rr:awb/beroep#is_in_gebeurtenissen_1 | derived | encoded | derived judgment -> a rule concluding a sentence | *a gebeurtenissen_item* is in gebeurtenissen 1 |  |
-| rr:awb/beroep#is_in_gebeurtenissen_2 | derived | encoded | derived judgment -> a rule concluding a sentence | *a gebeurtenissen_item* is in gebeurtenissen 2 |  |
-| rr:awb/beroep#is_in_gebeurtenissen_3 | derived | encoded | derived judgment -> a rule concluding a sentence | *a gebeurtenissen_item* is in gebeurtenissen 3 |  |
+| rr:awb/beroep#is_in_gebeurtenissen_4 | derived | encoded | derived judgment -> a rule concluding a sentence | *a gebeurtenissen_item* is in gebeurtenissen 4 |  |
+| rr:awb/beroep#is_in_gebeurtenissen_5 | derived | encoded | derived judgment -> a rule concluding a sentence | *a gebeurtenissen_item* is in gebeurtenissen 5 |  |
+| rr:awb/beroep#is_in_gebeurtenissen_6 | derived | encoded | derived judgment -> a rule concluding a sentence | *a gebeurtenissen_item* is in gebeurtenissen 6 |  |
 | input gebeurtenissen_item | input | encoded | a name no rule defines -> a fact the scenario states | the gebeurtenissen item is *a value* |  |
 | article 8:1: iteratie over variabel aantal gebeurtenissen voor beroepscheck | untranslatable | approximated | what the law file's authors list as not encoded (untranslatables): the twin does not encode it either |  | FOREACH niet beschikbaar in v0.5.1 schema; het aantal zaakgebeurtenissen is dynamisch en kan niet vooraf worden uitgerold |
 

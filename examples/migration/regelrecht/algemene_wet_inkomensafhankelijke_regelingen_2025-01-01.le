@@ -1,5 +1,5 @@
 % algemene_wet_inkomensafhankelijke_regelingen — a twin of the RegelRecht law algemene_wet_inkomensafhankelijke_regelingen (valid from 2025-01-01; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
-% From the central test corpus (corpus/regulation) at commit 9a4d7c79: corpus/regulation/nl/wet/algemene_wet_inkomensafhankelijke_regelingen/2025-01-01.yaml (sha256 5d5998088d2b56e3c15383ee01c69d40281ece11c1f703f1f405f8211c5918ef).
+% From the central test corpus (corpus/regulation) at commit aab17467: corpus/regulation/nl/wet/algemene_wet_inkomensafhankelijke_regelingen/2025-01-01.yaml (sha256 a93b1e3f71c8a0c8992902f756c0ef6172335852bd70d1abbe908359c7617306).
 % RegelRecht law: {"$id":"algemene_wet_inkomensafhankelijke_regelingen","bwb_id":"BWBR0018472","name":"#wet_naam","publication_date":"2022-12-27","regulatory_layer":"WET","source":"sources/algemene_wet_inkomensafhankelijke_regelingen/2025-01-01.yaml","url":"https://wetten.overheid.nl/BWBR0018472/2025-01-01","valid_from":"2025-01-01"}
 % Translated by LE2 migration/regelrecht.
 %
@@ -36,11 +36,14 @@ the templates are:
     the uitkeringen en pensioenen is *a number*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verzamelinkomen in eurocent is *a number*; scenario element.
+    the voorschot is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
     the algemene wet inkomensafhankelijke regelingen berekeningsjaar is *a number*.
     the rule heeft toeslagpartner holds.
     the bsn toeslagpartner is *a text*.
     the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is *a number*.
+    the aantal termijnen voorschot is *a number*.
+    the termijnbedrag voorschot in eurocent is *a number*.
     the algemene wet inkomensafhankelijke regelingen wet naam is *a text*.
     the kalenderjaar is *a number*.
 
@@ -53,6 +56,8 @@ the text of "algemene_wet_inkomensafhankelijke_regelingen, article 2" is at "htt
 the text of "algemene_wet_inkomensafhankelijke_regelingen, article 3" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel3".
 
 the text of "algemene_wet_inkomensafhankelijke_regelingen, article 8" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel8".
+
+the text of "algemene_wet_inkomensafhankelijke_regelingen, article 22" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel22".
 
 the text of "algemene_wet_inkomensafhankelijke_regelingen, article 51" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel51".
 
@@ -79,6 +84,16 @@ the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is
     and the niet in nederland belastbaar inkomen is a number K
     and N = M + K.
 
+rule aantal_termijnen_voorschot with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 22":
+the aantal termijnen voorschot is a number N if
+    N = 12.
+
+rule termijnbedrag_voorschot_in_eurocent with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 22":
+the termijnbedrag voorschot in eurocent is a number N if
+    the voorschot is a number M
+    and the aantal termijnen voorschot is a number K
+    and N = round(M / K).
+
 rule algemene_wet_inkomensafhankelijke_regelingen_wet_naam with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 51":
 the algemene wet inkomensafhankelijke regelingen wet naam is a text if
     the text is equal to "Algemene wet inkomensafhankelijke regelingen".
@@ -86,4 +101,21 @@ the algemene wet inkomensafhankelijke regelingen wet naam is a text if
 rule kalenderjaar with provenance "algemene_wet_inkomensafhankelijke_regelingen, what it passes to a law it reads":
 the kalenderjaar is a number if
     the algemene wet inkomensafhankelijke regelingen berekeningsjaar is the number.
+
+scenario Een_voorschot_dat_deelbaar_is_door_twaalf is, as stated in "sources/rr/algemene_wet_inkomensafhankelijke_regelingen.test.yaml" at case 1:
+    the calculation date is 2025-01-01.
+    the voorschot is 120000.
+    q_aantal_termijnen_voorschot expects answers ["the aantal termijnen voorschot is 12"].
+    q_termijnbedrag_voorschot_in_eurocent expects answers ["the termijnbedrag voorschot in eurocent is 10000"].
+
+scenario Een_termijn_in_hele_centen is, as stated in "sources/rr/algemene_wet_inkomensafhankelijke_regelingen.test.yaml" at case 2:
+    the calculation date is 2025-01-01.
+    the voorschot is 100000.
+    q_termijnbedrag_voorschot_in_eurocent expects answers ["the termijnbedrag voorschot in eurocent is 8333"].
+
+query q_aantal_termijnen_voorschot is:
+    the aantal termijnen voorschot is which number.
+
+query q_termijnbedrag_voorschot_in_eurocent is:
+    the termijnbedrag voorschot in eurocent is which number.
 

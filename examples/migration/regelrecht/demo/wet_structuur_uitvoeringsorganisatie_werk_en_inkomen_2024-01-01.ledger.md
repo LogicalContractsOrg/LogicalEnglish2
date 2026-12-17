@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 12 |
+| encoded | 13 |
 | approximated | 1 |
 | residue | 0 |
-| **total** | 13 |
+| **total** | 14 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -23,6 +23,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Source element | Kind | Verdict | Mapping | In the program | Note |
 |---|---|---|---|---|---|
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#dagen_per_jaar | derived | encoded | derived value -> a rule, the formula's names as conditions | the dagen per jaar is *a number* |  |
+| rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#een_dag | derived | encoded | derived value -> a rule, the formula's names as conditions | the een dag is *a number* |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#uren_per_dag | derived | encoded | derived value -> a rule, the formula's names as conditions | the uren per dag is *a number* |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#verzekerde_jaren | derived | encoded | derived value -> a rule, the formula's names as conditions | the verzekerde jaren is *a number* |  |
 | rr:wet_structuur_uitvoeringsorganisatie_werk_en_inkomen#gewerkte_uren | derived | encoded | derived value -> a rule, the formula's names as conditions | the gewerkte uren is *a number* |  |

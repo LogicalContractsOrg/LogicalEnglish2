@@ -1,0 +1,100 @@
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.74755
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 1.85734
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: 2500
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: true
+  name: Onder het volumeplafond telt alles wat geleverd is
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_elektriciteit_in_eurocent: 125000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_gas_in_eurocent: 100000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_in_eurocent: 225000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#geleverd_gas_tot_volumeplafond: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#geleverde_elektriciteit_tot_volumeplafond: 2500
+  period:
+    start: 2023-06-01
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.74755
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 1.85734
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1500
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: 4000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: true
+  name: Boven het volumeplafond telt alleen de hoeveelheid tot het plafond
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_in_eurocent: 265000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#geleverd_gas_tot_volumeplafond: 1200
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#geleverde_elektriciteit_tot_volumeplafond: 2900
+  period:
+    start: 2023-06-01
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.2
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 1.85734
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: 2500
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: true
+  name: Een contracttarief onder het plafondtarief krijgt geen prijsplafond
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_elektriciteit_in_eurocent: 0
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_in_eurocent: 100000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#prijsplafond_toegepast_elektriciteit: false
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#prijsplafond_toegepast_gas: true
+  period:
+    start: 2023-06-01
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.24755
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 0.85734
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: 2500
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: true
+  name: Een tarief gelijk aan het plafondtarief krijgt geen prijsplafond
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_in_eurocent: 0
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#prijsplafond_toegepast_elektriciteit: false
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#prijsplafond_toegepast_gas: false
+  period:
+    start: 2023-06-01
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.74755
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 1.85734
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: 2500
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: false
+  name: Zonder kleinverbruikaansluiting voor gas geldt het plafond alleen voor stroom
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_gas_in_eurocent: 0
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_in_eurocent: 125000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#geleverd_gas_tot_volumeplafond: 0
+  period:
+    start: 2023-06-01
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.74755
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 1.85734
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: -300
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: true
+  name: Meer teruggeleverd dan afgenomen telt als nul
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_elektriciteit_in_eurocent: 0
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#geleverde_elektriciteit_tot_volumeplafond: 0
+  period:
+    start: 2023-06-01
+- input:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_elektriciteit: 0.7
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.contractueel_leveringstarief_gas: 2.5
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverd_gas: 1000
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.geleverde_elektriciteit: 2500
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_elektriciteit: true
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#input.is_kleinverbruikaansluiting_gas: true
+  name: Een halve cent wordt op een hele cent afgerond
+  output:
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_elektriciteit_in_eurocent: 113113
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_gas_in_eurocent: 164266
+    rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023#aanpassing_eindfactuur_in_eurocent: 277379
+  period:
+    start: 2023-06-01

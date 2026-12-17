@@ -12,7 +12,7 @@ rules:
   versions:
   - effective_from: 1900-01-01
     formula: '(if (count_over(stemrecht_uitsluitingen_item, is_in_stemrecht_uitsluitingen)
-      > 0): (count_over(stemrecht_uitsluitingen_item, is_in_stemrecht_uitsluitingen_6)
+      > 0): (count_over(stemrecht_uitsluitingen_item, is_in_stemrecht_uitsluitingen_9)
       > 0) else: false)'
 - dtype: Judgment
   entity: stemrecht_uitsluitingen_item
@@ -29,7 +29,7 @@ rules:
 - dtype: Judgment
   entity: stemrecht_uitsluitingen_item
   kind: derived
-  name: is_in_stemrecht_uitsluitingen_6
+  name: is_in_stemrecht_uitsluitingen_9
   source: wetboek_van_strafrecht
   versions:
   - effective_from: 1900-01-01

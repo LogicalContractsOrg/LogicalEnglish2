@@ -1,0 +1,277 @@
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.lonen_s_en_o_werknemers_referentiejaar: 8000000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.verloonde_uren_referentiejaar: 2000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Gemiddeld uurloon uit het referentiejaar en forfaitaire kosten
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#gemiddeld_uurloon_in_eurocent: 4800
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#kosten_en_uitgaven_in_eurocent: 1000000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 2088000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#verstrekt_s_en_o_verklaring: true
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 1
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.lonen_s_en_o_werknemers_referentiejaar: 8000000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.verloonde_uren_referentiejaar: 2000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : true
+  name: Een starter krijgt 34 percent in plaats van 20
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_starter: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 2900000
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Zonder S&O-verklaring in het referentiejaar geldt € 29 per uur
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#gemiddeld_uurloon_in_eurocent: 2900
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 1404000
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 2000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 37000000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Boven 1.800 uur telt het forfait € 4 per uur en de vermeerdering stopt bij
+    de grens
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#kosten_en_uitgaven_in_eurocent: 1880000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 1649200
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Zonder S&O-inhoudingsplichtige geen verklaring en geen bedrag
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: $no_answer
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#verstrekt_s_en_o_verklaring: false
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.bedrag_kosten_en_uitgaven: 500000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Zonder forfait telt het bedrag aan kosten en uitgaven
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#kosten_en_uitgaven_in_eurocent: 500000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 1224000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#uren_onder_urengrens: 0
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 1500
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Het forfait telt de uren van eerdere perioden van het kalenderjaar mee
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#kosten_en_uitgaven_in_eurocent: 580000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 1252800
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 3
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : true
+  name: Met drie jaren met een verklaring is er geen starterspercentage
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_starter: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#s_en_o_afdrachtvermindering_in_eurocent: 1404000
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.aantal_uren: 1000
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.heeft_s_en_o_verklaring_in_referentiejaar: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_speur_en_ontwikkelingswerk: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.jaren_met_s_en_o_verklaring_in_die_periode: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.kiest_forfaitaire_kosten: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.som_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.uren_eerdere_perioden_kalenderjaar: 0
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.voornemens_s_en_o_te_verrichten: false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.was_geen_inhoudingsplichtige_in_vijf_voorafgaande_jaren
+    : false
+  name: Zonder voornemen geen verklaring
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#verstrekt_s_en_o_verklaring: false
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.drijft_onderneming: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_publieke_kennisinstelling: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_belastingplichtige: false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_nieuwe_ontwikkeling
+    : true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_wetenschappelijk_onderzoek
+    : false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_systematisch_georganiseerd: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_valt_onder_vierde_lid: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_verricht_in_lidstaat_eu: true
+  name: Een onderneming met personeel die programmatuur ontwikkelt
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_speur_en_ontwikkelingswerk: true
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.drijft_onderneming: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_publieke_kennisinstelling: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_belastingplichtige: false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_nieuwe_ontwikkeling
+    : false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_wetenschappelijk_onderzoek
+    : true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_systematisch_georganiseerd: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_valt_onder_vierde_lid: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_verricht_in_lidstaat_eu: true
+  name: Een publieke kennisinstelling is geen S&O-inhoudingsplichtige
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_s_en_o_inhoudingsplichtige: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_speur_en_ontwikkelingswerk: false
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.drijft_onderneming: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_publieke_kennisinstelling: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_belastingplichtige: false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_nieuwe_ontwikkeling
+    : false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_wetenschappelijk_onderzoek
+    : true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_systematisch_georganiseerd: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_valt_onder_vierde_lid: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_verricht_in_lidstaat_eu: true
+  name: Marktonderzoek is geen speur- en ontwikkelingswerk
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_speur_en_ontwikkelingswerk: false
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.drijft_onderneming: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_inhoudingsplichtige: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_publieke_kennisinstelling: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_belastingplichtige: true
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_nieuwe_ontwikkeling
+    : false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_wetenschappelijk_onderzoek
+    : true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_systematisch_georganiseerd: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_valt_onder_vierde_lid: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_verricht_in_lidstaat_eu: true
+  name: Het werk van een S&O-belastingplichtige zonder personeel telt mee
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_s_en_o_inhoudingsplichtige: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_speur_en_ontwikkelingswerk: true
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.drijft_onderneming: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_publieke_kennisinstelling: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_belastingplichtige: false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_nieuwe_ontwikkeling
+    : false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_wetenschappelijk_onderzoek
+    : true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_systematisch_georganiseerd: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_valt_onder_vierde_lid: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_verricht_in_lidstaat_eu: false
+  name: Werk buiten de Europese Unie telt niet mee
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_speur_en_ontwikkelingswerk: false
+  period:
+    start: 2026-03-01
+- input:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.drijft_onderneming: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_publieke_kennisinstelling: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.is_s_en_o_belastingplichtige: false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_nieuwe_ontwikkeling
+    : false
+    ? rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_gericht_op_technisch_wetenschappelijk_onderzoek
+    : true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_systematisch_georganiseerd: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_valt_onder_vierde_lid: false
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#input.werk_verricht_in_lidstaat_eu: true
+  name: Werk dat niet systematisch is georganiseerd telt niet mee
+  output:
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_s_en_o_inhoudingsplichtige: true
+    rr:wet_vermindering_afdracht_loonbelasting_en_premie_voor_de_volksverzekeringen#is_speur_en_ontwikkelingswerk: false
+  period:
+    start: 2026-03-01

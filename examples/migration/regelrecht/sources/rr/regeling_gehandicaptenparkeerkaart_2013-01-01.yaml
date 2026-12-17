@@ -4,6 +4,10 @@ module:
     the laws it reads are twins of their own, which it includes.
   title: regeling_gehandicaptenparkeerkaart
 rules:
+- dtype: Judgment
+  judged: true
+  kind: input
+  name: aanvrager_eerder_gehandicaptenparkeerkaart_verstrekt
 - assumable: true
   dtype: Judgment
   kind: input
@@ -18,6 +22,10 @@ rules:
   dtype: Judgment
   kind: input
   name: geneeskundig_onderzoek_achterwege_gelaten
+- dtype: Judgment
+  judged: true
+  kind: input
+  name: geneeskundig_onderzoek_heeft_plaatsgehad
 - assumable: true
   dtype: Judgment
   kind: input
@@ -52,7 +60,9 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel2
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: (((geneeskundig_onderzoek_achterwege_gelaten == true) and ((bekend_dat_aanvrager_nog_steeds_voldoet
+      == true) or (keurende_instantie_oordeelt_dat_aanvrager_nog_steeds_voldoet ==
+      true)) and aanvrager_eerder_gehandicaptenparkeerkaart_verstrekt) or geneeskundig_onderzoek_heeft_plaatsgehad)
 - dtype: Judgment
   kind: derived
   name: geneeskundig_onderzoek_heeft_plaatsgehad

@@ -188,7 +188,7 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: add_days(bekendmaking_datum, 1)
 - dtype: Date
   kind: derived
   name: termijn_einddatum
@@ -196,7 +196,8 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
   versions:
   - effective_from: 1900-01-01
-    formula: regelrecht_expression_untranslated(0)
+    formula: add_days(bekendmaking_datum, (algemene_wet_bestuursrecht_termijn_weken
+      * 7))
 - dtype: Judgment
   kind: derived
   name: not_is_excluded

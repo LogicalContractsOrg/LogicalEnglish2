@@ -1,0 +1,234 @@
+% subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023 — a twin of the RegelRecht law subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023 (valid from 2022-12-15; NederlandseDigitaleDienst/regelrecht, EUPL-1.2), with the scenarios of its .feature files.
+% From the central test corpus (corpus/regulation) at commit aab17467: corpus/regulation/nl/ministeriele_regeling/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023/2022-12-15.yaml (sha256 f36b45d549e35b13875c6eccbbef83ff9f060dfa8e5e72e2700e973cb6cfb6bc).
+% RegelRecht law: {"$id":"subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023","bwb_id":"BWBR0047628","publication_date":"2022-12-14","regulatory_layer":"MINISTERIELE_REGELING","source":"sources/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023/2022-12-15.yaml","url":"https://wetten.overheid.nl/BWBR0047628/2022-12-15","valid_from":"2022-12-15"}
+% Translated by LE2 migration/regelrecht.
+%
+% DISCLAIMER. This program was written by a translator from a program of another
+% system. It is provided "as is", without warranty of any kind, express or
+% implied, including any warranty that it is accurate, complete or fit for a
+% particular purpose. The translation may be wrong: check it against its source
+% before relying on it. It is not legal, tax, insurance, financial or other
+% professional advice. Its authors accept no liability for any loss or damage
+% arising from its use.
+
+the target language is: prolog.
+
+the templates are:
+    the contractueel leveringstarief elektriciteit is *a number*; scenario element.
+    the contractueel leveringstarief gas is *a number*; scenario element.
+    the geleverd gas is *a number*; scenario element.
+    the geleverde elektriciteit is *a number*; scenario element.
+    the case is kleinverbruikaansluiting elektriciteit; scenario element.
+    the case is kleinverbruikaansluiting gas; scenario element.
+    the geleverde elektriciteit tot volumeplafond is *a number*.
+    the geleverd gas tot volumeplafond is *a number*.
+    the plafondtarief elektriciteit is *a number*.
+    the plafondtarief gas is *a number*.
+    the plafondtarief warmte is *a number*.
+    the volumeplafond elektriciteit is *a number*.
+    the volumeplafond gas is *a number*.
+    the volumeplafond warmte is *a number*.
+    the rule prijsplafond toegepast elektriciteit holds.
+    the rule prijsplafond toegepast gas holds.
+    the aanpassing eindfactuur elektriciteit in eurocent is *a number*.
+    the aanpassing eindfactuur gas in eurocent is *a number*.
+    the aanpassing eindfactuur in eurocent is *a number*.
+    the vervaldatum is *a date*.
+
+the knowledge base rr_subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023 includes:
+
+
+% subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023 — rr:subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023
+the text of "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.1" is at "https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.1".
+
+the text of "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.2" is at "https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.2".
+
+the text of "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.3" is at "https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel2.3".
+
+the text of "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 5.2" is at "https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel5.2".
+
+the text of "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 8.1" is at "https://wetten.overheid.nl/BWBR0047628/2022-12-15#Artikel8.1".
+
+rule geleverde_elektriciteit_tot_volumeplafond with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.1":
+the geleverde elektriciteit tot volumeplafond is a number N if
+    the case is kleinverbruikaansluiting elektriciteit
+    and the geleverde elektriciteit is a number M
+    and the volumeplafond elektriciteit is a number K
+    and the maximum of 0 and M is a number P
+    and the minimum of P and K is N
+    otherwise N = 0.
+
+rule geleverd_gas_tot_volumeplafond with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.1":
+the geleverd gas tot volumeplafond is a number N if
+    the case is kleinverbruikaansluiting gas
+    and the geleverd gas is a number M
+    and the volumeplafond gas is a number K
+    and the maximum of 0 and M is a number P
+    and the minimum of P and K is N
+    otherwise N = 0.
+
+rule plafondtarief_elektriciteit with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.2":
+the plafondtarief elektriciteit is a number N if
+    N = 0.24755.
+
+rule plafondtarief_gas with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.2":
+the plafondtarief gas is a number N if
+    N = 0.85734.
+
+rule plafondtarief_warmte with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.2":
+the plafondtarief warmte is a number N if
+    N = 47.38.
+
+rule volumeplafond_elektriciteit with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.3":
+the volumeplafond elektriciteit is a number N if
+    N = 2900.
+
+rule volumeplafond_gas with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.3":
+the volumeplafond gas is a number N if
+    N = 1200.
+
+rule volumeplafond_warmte with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 2.3":
+the volumeplafond warmte is a number N if
+    N = 37.0.
+
+rule prijsplafond_toegepast_elektriciteit with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 5.2":
+the rule prijsplafond toegepast elektriciteit holds if
+    the plafondtarief elektriciteit is a number N
+    and the contractueel leveringstarief elektriciteit is a number M
+    and N < M.
+
+rule prijsplafond_toegepast_gas with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 5.2":
+the rule prijsplafond toegepast gas holds if
+    the plafondtarief gas is a number N
+    and the contractueel leveringstarief gas is a number M
+    and N < M.
+
+rule aanpassing_eindfactuur_elektriciteit_in_eurocent with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 5.2":
+the aanpassing eindfactuur elektriciteit in eurocent is a number N if
+    the rule prijsplafond toegepast elektriciteit holds
+        and the geleverde elektriciteit tot volumeplafond is a number M
+        and the contractueel leveringstarief elektriciteit is a number K
+        and the plafondtarief elektriciteit is a number P
+        and a thing T = M * (K - P) * 100
+        otherwise T = 0
+    and N = round(T).
+
+rule aanpassing_eindfactuur_gas_in_eurocent with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 5.2":
+the aanpassing eindfactuur gas in eurocent is a number N if
+    the rule prijsplafond toegepast gas holds
+        and the geleverd gas tot volumeplafond is a number M
+        and the contractueel leveringstarief gas is a number K
+        and the plafondtarief gas is a number P
+        and a thing T = M * (K - P) * 100
+        otherwise T = 0
+    and N = round(T).
+
+rule aanpassing_eindfactuur_in_eurocent with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 5.2":
+the aanpassing eindfactuur in eurocent is a number N if
+    the aanpassing eindfactuur elektriciteit in eurocent is a number M
+    and the aanpassing eindfactuur gas in eurocent is a number K
+    and N = M + K.
+
+rule vervaldatum with provenance "subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023, article 8.1":
+the vervaldatum is a date D if
+    D = 2027-01-01.
+
+scenario Onder_het_volumeplafond_telt_alles_wat_geleverd_is is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 1:
+    the contractueel leveringstarief elektriciteit is 0.74755.
+    the contractueel leveringstarief gas is 1.85734.
+    the geleverd gas is 1000.
+    the geleverde elektriciteit is 2500.
+    the case is kleinverbruikaansluiting elektriciteit.
+    the case is kleinverbruikaansluiting gas.
+    q_aanpassing_eindfactuur_elektriciteit_in_eurocent expects answers ["the aanpassing eindfactuur elektriciteit in eurocent is 125000"].
+    q_aanpassing_eindfactuur_gas_in_eurocent expects answers ["the aanpassing eindfactuur gas in eurocent is 100000"].
+    q_aanpassing_eindfactuur_in_eurocent expects answers ["the aanpassing eindfactuur in eurocent is 225000"].
+    q_geleverd_gas_tot_volumeplafond expects answers ["the geleverd gas tot volumeplafond is 1000"].
+    q_geleverde_elektriciteit_tot_volumeplafond expects answers ["the geleverde elektriciteit tot volumeplafond is 2500"].
+
+scenario Boven_het_volumeplafond_telt_alleen_de_hoeveelheid_tot_het_plafond is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 2:
+    the contractueel leveringstarief elektriciteit is 0.74755.
+    the contractueel leveringstarief gas is 1.85734.
+    the geleverd gas is 1500.
+    the geleverde elektriciteit is 4000.
+    the case is kleinverbruikaansluiting elektriciteit.
+    the case is kleinverbruikaansluiting gas.
+    q_aanpassing_eindfactuur_in_eurocent expects answers ["the aanpassing eindfactuur in eurocent is 265000"].
+    q_geleverd_gas_tot_volumeplafond expects answers ["the geleverd gas tot volumeplafond is 1200"].
+    q_geleverde_elektriciteit_tot_volumeplafond expects answers ["the geleverde elektriciteit tot volumeplafond is 2900"].
+
+scenario Een_contracttarief_onder_het_plafondtarief_krijgt_geen_prijsplafond is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 3:
+    the contractueel leveringstarief elektriciteit is 0.2.
+    the contractueel leveringstarief gas is 1.85734.
+    the geleverd gas is 1000.
+    the geleverde elektriciteit is 2500.
+    the case is kleinverbruikaansluiting elektriciteit.
+    the case is kleinverbruikaansluiting gas.
+    q_aanpassing_eindfactuur_elektriciteit_in_eurocent expects answers ["the aanpassing eindfactuur elektriciteit in eurocent is 0"].
+    q_aanpassing_eindfactuur_in_eurocent expects answers ["the aanpassing eindfactuur in eurocent is 100000"].
+    q_prijsplafond_toegepast_elektriciteit expects answers [].
+    q_prijsplafond_toegepast_gas expects answers ["the rule prijsplafond toegepast gas holds"].
+
+scenario Een_tarief_gelijk_aan_het_plafondtarief_krijgt_geen_prijsplafond is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 4:
+    the contractueel leveringstarief elektriciteit is 0.24755.
+    the contractueel leveringstarief gas is 0.85734.
+    the geleverd gas is 1000.
+    the geleverde elektriciteit is 2500.
+    the case is kleinverbruikaansluiting elektriciteit.
+    the case is kleinverbruikaansluiting gas.
+    q_aanpassing_eindfactuur_in_eurocent expects answers ["the aanpassing eindfactuur in eurocent is 0"].
+    q_prijsplafond_toegepast_elektriciteit expects answers [].
+    q_prijsplafond_toegepast_gas expects answers [].
+
+scenario Zonder_kleinverbruikaansluiting_voor_gas_geldt_het_plafond_alleen_voor_stroom is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 5:
+    the contractueel leveringstarief elektriciteit is 0.74755.
+    the contractueel leveringstarief gas is 1.85734.
+    the geleverd gas is 1000.
+    the geleverde elektriciteit is 2500.
+    the case is kleinverbruikaansluiting elektriciteit.
+    q_aanpassing_eindfactuur_gas_in_eurocent expects answers ["the aanpassing eindfactuur gas in eurocent is 0"].
+    q_aanpassing_eindfactuur_in_eurocent expects answers ["the aanpassing eindfactuur in eurocent is 125000"].
+    q_geleverd_gas_tot_volumeplafond expects answers ["the geleverd gas tot volumeplafond is 0"].
+
+scenario Meer_teruggeleverd_dan_afgenomen_telt_als_nul is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 6:
+    the contractueel leveringstarief elektriciteit is 0.74755.
+    the contractueel leveringstarief gas is 1.85734.
+    the geleverd gas is 1000.
+    the geleverde elektriciteit is -300.
+    the case is kleinverbruikaansluiting elektriciteit.
+    the case is kleinverbruikaansluiting gas.
+    q_aanpassing_eindfactuur_elektriciteit_in_eurocent expects answers ["the aanpassing eindfactuur elektriciteit in eurocent is 0"].
+    q_geleverde_elektriciteit_tot_volumeplafond expects answers ["the geleverde elektriciteit tot volumeplafond is 0"].
+
+scenario Een_halve_cent_wordt_op_een_hele_cent_afgerond is, as stated in "sources/rr/subsidieregeling_bekostiging_plafond_energietarieven_kleinverbruikers_2023.test.yaml" at case 7:
+    the contractueel leveringstarief elektriciteit is 0.7.
+    the contractueel leveringstarief gas is 2.5.
+    the geleverd gas is 1000.
+    the geleverde elektriciteit is 2500.
+    the case is kleinverbruikaansluiting elektriciteit.
+    the case is kleinverbruikaansluiting gas.
+    q_aanpassing_eindfactuur_elektriciteit_in_eurocent expects answers ["the aanpassing eindfactuur elektriciteit in eurocent is 113113"].
+    q_aanpassing_eindfactuur_gas_in_eurocent expects answers ["the aanpassing eindfactuur gas in eurocent is 164266"].
+    q_aanpassing_eindfactuur_in_eurocent expects answers ["the aanpassing eindfactuur in eurocent is 277379"].
+
+query q_aanpassing_eindfactuur_elektriciteit_in_eurocent is:
+    the aanpassing eindfactuur elektriciteit in eurocent is which number.
+
+query q_aanpassing_eindfactuur_gas_in_eurocent is:
+    the aanpassing eindfactuur gas in eurocent is which number.
+
+query q_aanpassing_eindfactuur_in_eurocent is:
+    the aanpassing eindfactuur in eurocent is which number.
+
+query q_geleverd_gas_tot_volumeplafond is:
+    the geleverd gas tot volumeplafond is which number.
+
+query q_geleverde_elektriciteit_tot_volumeplafond is:
+    the geleverde elektriciteit tot volumeplafond is which number.
+
+query q_prijsplafond_toegepast_elektriciteit is:
+    the rule prijsplafond toegepast elektriciteit holds.
+
+query q_prijsplafond_toegepast_gas is:
+    the rule prijsplafond toegepast gas holds.
+
