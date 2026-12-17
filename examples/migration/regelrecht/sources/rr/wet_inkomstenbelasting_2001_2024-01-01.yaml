@@ -43,7 +43,7 @@ rules:
   source: wet_inkomstenbelasting_2001, article 3.1
   source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel3.1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: (loon_uit_dienstbetrekking + uitkeringen_en_pensioenen + winst_uit_onderneming
       + resultaat_overige_werkzaamheden + eigen_woning)
@@ -53,7 +53,7 @@ rules:
   source: wet_inkomstenbelasting_2001, article 4.12
   source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel4.12
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: (reguliere_voordelen + vervreemdingsvoordelen)
 - dtype: Decimal
@@ -62,7 +62,7 @@ rules:
   source: wet_inkomstenbelasting_2001, article 5.2
   source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel5.2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: ((spaargeld + beleggingen + onroerend_goed) - schulden)
 - dtype: Decimal
@@ -71,6 +71,6 @@ rules:
   source: wet_inkomstenbelasting_2001, article 2.18
   source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel2.18
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: (wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent + wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent)

@@ -100,9 +100,6 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
-- dtype: Text
-  kind: input
-  name: partner_is_verzekerde
 - dtype: Decimal
   kind: input
   name: partner_loon_uit_dienstbetrekking
@@ -286,8 +283,8 @@ rules:
   - effective_from: 2025-01-01
     formula: '(if (zorgtoeslagwet_voldoet_aan_voorwaarden == true): round((if (wet_brp_heeft_partner
       == true): (if ((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_partner_inkomen_in_eurocent)
-      > drempelinkomen_toeslagpartner): 0 else: (if (partner_is_verzekerde == "no"):
-      (0.5 * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent
+      > drempelinkomen_toeslagpartner): 0 else: (if (is_verzekerde_for_partner_bsn
+      == false): (0.5 * ((zorgtoeslagwet_regelingen_regeling_vaststelling_standaardpremie_en_bestuursrechtelijke_premies_standaardpremie_in_eurocent
       * 2) - ((percentage_drempelinkomen_met_partner * min((wet_inkomstenbelasting_inkomen_in_eurocent
       + wet_inkomstenbelasting_partner_inkomen_in_eurocent), drempelinkomen_toeslagpartner))
       + (if ((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_partner_inkomen_in_eurocent)
@@ -313,3 +310,65 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: period_start
+- dtype: Text
+  kind: input
+  name: land_verblijf_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: status_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: inrichting_type_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: polis_status_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: registratie_for_partner_bsn
+- dtype: Judgment
+  kind: derived
+  name: heeft_verdragsverzekering_for_partner_bsn
+  source: Zorgverzekeringswet, article 9
+  source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel9
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((land_van_verblijf_for_partner_bsn == "BELGIE" or land_van_verblijf_for_partner_bsn
+      == "DUITSLAND" or land_van_verblijf_for_partner_bsn == "FRANKRIJK" or land_van_verblijf_for_partner_bsn
+      == "VERENIGD_KONINKRIJK" or land_van_verblijf_for_partner_bsn == "ZWITSERLAND")
+      and (registratie_for_partner_bsn == "ACTIEF"))
+- dtype: Judgment
+  kind: derived
+  name: heeft_verzekering_for_partner_bsn
+  source: Zorgverzekeringswet, article 2
+  source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((polis_status_for_partner_bsn == "ACTIEF" or polis_status_for_partner_bsn
+      == "GESCHORST_MET_TERUGWERKENDE_KRACHT"))
+- dtype: Judgment
+  kind: derived
+  name: is_gedetineerd_for_partner_bsn
+  source: Penitentiaire beginselenwet, article 2
+  source_document: https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((inrichting_type_for_partner_bsn == "PENITENTIAIRE_INRICHTING" or inrichting_type_for_partner_bsn
+      == "HUIS_VAN_BEWARING") and (status_for_partner_bsn == "INGESLOTEN" or status_for_partner_bsn
+      == "TIJDELIJK_AFWEZIG"))
+- dtype: Text
+  kind: derived
+  name: land_van_verblijf_for_partner_bsn
+  source: Wet basisregistratie personen, article 2.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
+  versions:
+  - effective_from: 1900-01-01
+    formula: land_verblijf_for_partner_bsn
+- dtype: Judgment
+  kind: derived
+  name: is_verzekerde_for_partner_bsn
+  source: Zorgverzekeringswet, article 1
+  source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk1_Artikel1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (((heeft_verzekering_for_partner_bsn == true) or (heeft_verdragsverzekering_for_partner_bsn
+      == true)) and (not (is_gedetineerd_for_partner_bsn == true)))

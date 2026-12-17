@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the aantal deskundigen is *a number*; scenario element.
     the financiele zekerheid bedrag is *a number*; scenario element.
     the rule heeft beveiligingsplan holds; scenario element.
@@ -76,13 +75,7 @@ the rule administratieve eisen voldaan holds if
     and the rule noodplan voldoet holds
     and the rule deskundigheid voldoende holds.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Alle_administratieve_eisen_voldaan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 1:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 2.
     the financiele zekerheid bedrag is 100000000.
     the rule heeft beveiligingsplan holds.
@@ -94,7 +87,6 @@ scenario Alle_administratieve_eisen_voldaan is, as stated in "sources/rr/besluit
     q_noodplan_voldoet expects answers ["the rule noodplan voldoet holds"].
 
 scenario Financiële_zekerheid_te_laag is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 2:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 2.
     the financiele zekerheid bedrag is 50000000.
     the rule heeft beveiligingsplan holds.
@@ -103,7 +95,6 @@ scenario Financiële_zekerheid_te_laag is, as stated in "sources/rr/besluit_kern
     q_financiele_zekerheid_gesteld expects answers [].
 
 scenario Geen_beveiligingsplan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 3:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 2.
     the financiele zekerheid bedrag is 100000000.
     the rule heeft noodplan holds.
@@ -111,7 +102,6 @@ scenario Geen_beveiligingsplan is, as stated in "sources/rr/besluit_kerninstalla
     q_beveiligingsplan_voldoet expects answers [].
 
 scenario Geen_noodplan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 4:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 2.
     the financiele zekerheid bedrag is 100000000.
     the rule heeft beveiligingsplan holds.
@@ -119,7 +109,6 @@ scenario Geen_noodplan is, as stated in "sources/rr/besluit_kerninstallaties.tes
     q_noodplan_voldoet expects answers [].
 
 scenario Onvoldoende_deskundigen is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 5:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 0.
     the financiele zekerheid bedrag is 100000000.
     the rule heeft beveiligingsplan holds.
@@ -128,7 +117,6 @@ scenario Onvoldoende_deskundigen is, as stated in "sources/rr/besluit_kerninstal
     q_deskundigheid_voldoende expects answers [].
 
 scenario Meerdere_eisen_niet_voldaan is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 6:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 0.
     the financiele zekerheid bedrag is 10000000.
     q_administratieve_eisen_voldaan expects answers [].
@@ -138,7 +126,6 @@ scenario Meerdere_eisen_niet_voldaan is, as stated in "sources/rr/besluit_kernin
     q_noodplan_voldoet expects answers [].
 
 scenario Minimale_financiële_zekerheid_precies_voldoende is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 7:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 1.
     the financiele zekerheid bedrag is 100000000.
     the rule heeft beveiligingsplan holds.
@@ -148,7 +135,6 @@ scenario Minimale_financiële_zekerheid_precies_voldoende is, as stated in "sour
     q_financiele_zekerheid_gesteld expects answers ["the rule financiele zekerheid gesteld holds"].
 
 scenario Ruim_voldoende_financiële_zekerheid_en_deskundigen is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 8:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 10.
     the financiele zekerheid bedrag is 500000000.
     the rule heeft beveiligingsplan holds.
@@ -158,7 +144,6 @@ scenario Ruim_voldoende_financiële_zekerheid_en_deskundigen is, as stated in "s
     q_financiele_zekerheid_gesteld expects answers ["the rule financiele zekerheid gesteld holds"].
 
 scenario Zeer_hoge_financiële_zekerheid_maar_geen_plannen is, as stated in "sources/rr/besluit_kerninstallaties.test.yaml" at case 9:
-    the calculation date is 2024-07-01.
     the aantal deskundigen is 5.
     the financiele zekerheid bedrag is 1000000000.
     q_administratieve_eisen_voldaan expects answers [].

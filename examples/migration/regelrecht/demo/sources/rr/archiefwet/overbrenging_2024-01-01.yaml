@@ -25,7 +25,7 @@ rules:
   source: archiefwet/overbrenging, article 12
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel12
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 10
 - dtype: Decimal
   kind: derived
@@ -33,7 +33,7 @@ rules:
   source: archiefwet/overbrenging, article 12
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel12
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 20
 - dtype: Decimal
   kind: derived
@@ -41,7 +41,7 @@ rules:
   source: archiefwet/overbrenging, article 12
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel12
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 30
 - dtype: Judgment
   kind: derived
@@ -49,7 +49,7 @@ rules:
   source: Archiefwet 1995, article 12
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel12
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((voor_vernietiging == "no") and (whole_years(aanmaakdatum, period_start)
       >= minimale_leeftijd_jaren) and (((opschortingsmachtiging != "yes") or absent(machtiging_datum)
       or (whole_years(machtiging_datum, period_start) >= maximale_termijn_machtiging_jaren))
@@ -60,6 +60,6 @@ rules:
   source: Archiefbesluit 1995, article 11
   source_document: https://wetten.overheid.nl/BWBR0007748/2020-01-01#Artikel11
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (moet_overgebracht_worden == true): add_months(aanmaakdatum, (uiterste_leeftijd_jaren
       * 12)))'

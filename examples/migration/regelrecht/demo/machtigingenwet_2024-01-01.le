@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule machtigingenwet voldoet aan voorwaarden holds.
     the bevoegde functionarissen is *a number*.
     the rule machtigingenwet heeft delegaties holds.
@@ -58,7 +57,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 2, article 240
 %   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -74,7 +73,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 2, article 240
 %   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -90,7 +89,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Handelsregisterwet 2007, article 18
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -106,7 +105,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Handelsregisterwet 2007, article 9
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel9
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -122,7 +121,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Handelsregisterwet 2007, article 9
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel9
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -138,7 +137,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Handelsregisterwet 2007, article 18
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -154,7 +153,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 2, article 240
 %   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -170,7 +169,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 2, article 240
 %   | source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel5_Afdeling4_Artikel240
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -186,7 +185,7 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Handelsregisterwet 2007, article 18
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
@@ -202,30 +201,22 @@ the rule machtigingenwet voldoet aan voorwaarden holds if
 %   | source: Handelsregisterwet 2007, article 18
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk3_Artikel18
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r10 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Ondernemer_met_actieve_inschrijving_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Persoon_zonder_inschrijvingen_heeft_geen_delegaties is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers [].
 
 scenario Ondernemer_met_meerdere_bedrijven_heeft_meerdere_delegaties is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     functionarissen_item_2 is a functionarissen_item.
@@ -234,7 +225,6 @@ scenario Ondernemer_met_meerdere_bedrijven_heeft_meerdere_delegaties is, as stat
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     functionarissen_item_2 is a functionarissen_item.
@@ -245,84 +235,72 @@ scenario Gemengde_rollen___alleen_bevoegde_functies_krijgen_delegatie is, as sta
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_BV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Gemachtigde_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 6:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 7:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Directeur_van_NV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 8:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_Stichting_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 9:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Stichting_met_beperkte_bevoegdheid is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 10:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 11:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Voorzitter_van_Vereniging_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 12:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Bestuurder_van_Coöperatie_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 13:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Maat_in_Maatschap_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 14:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Beherend_vennoot_van_CV_heeft_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 15:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:
     % q_machtigingenwet_heeft_delegaties expects answers ["the rule machtigingenwet heeft delegaties holds"].
 
 scenario Commanditair_vennoot_van_CV_heeft_GEEN_delegatie is, as stated in "sources/rr/machtigingenwet.test.yaml" at case 16:
-    the calculation date is 2025-03-01.
     functionarissen_item_1 is a functionarissen_item.
     functionarissen_item_1 is in functionarissen.
     % pending — waits for residue r2:

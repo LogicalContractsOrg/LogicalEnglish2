@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the inrichting type is *a text*; scenario element.
     the status is *a text*; scenario element.
     the case is gedetineerd.
@@ -52,9 +51,4 @@ the case is gedetineerd if
     and the text is equal to "HUIS_VAN_BEWARING"
     and the status is a second text
     and the second text is equal to "TIJDELIJK_AFWEZIG".
-
-% Every rule of the twin applies from 2022-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2022-01-01.
 

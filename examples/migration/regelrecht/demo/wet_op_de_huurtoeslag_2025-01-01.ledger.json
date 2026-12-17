@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":86,"residue":0},
+  "counts": {"approximated":0,"encoded":91,"residue":0},
   "entries": [
     {
       "element":"rr:wet_op_de_huurtoeslag#adres",
@@ -196,14 +196,6 @@
     {
       "element":"rr:wet_op_de_huurtoeslag#onroerend_goed",
       "in_program":"the onroerend goed is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:wet_op_de_huurtoeslag#partner_adres",
-      "in_program":"the partner adres is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -684,6 +676,54 @@
     {
       "element":"rr:wet_op_de_huurtoeslag#referentiedatum",
       "in_program":"the referentiedatum is *a date*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#adres_woonplaats_for_partner_bsn",
+      "in_program":"the adres woonplaats for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#adres_straat_for_partner_bsn",
+      "in_program":"the adres straat for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#adres_postcode_for_partner_bsn",
+      "in_program":"the adres postcode for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#adres_huisnummer_for_partner_bsn",
+      "in_program":"the adres huisnummer for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#adres_for_partner_bsn",
+      "in_program":"the adres for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_huurtoeslag#verblijfsadres_for_partner_bsn",
+      "in_program":"the verblijfsadres for partner bsn is *a text*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
       "note":"",

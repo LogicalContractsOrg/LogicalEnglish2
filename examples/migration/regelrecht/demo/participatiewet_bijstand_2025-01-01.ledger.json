@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":2,"encoded":88,"residue":0},
+  "counts": {"approximated":2,"encoded":105,"residue":0},
   "entries": [
     {
       "element":"rr:participatiewet/bijstand#aantal_studerend_gezin",
@@ -282,14 +282,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand#partner_bezittingen",
-      "in_program":"the partner bezittingen is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:participatiewet/bijstand#partner_bsn",
       "in_program":"the partner bsn is *a text*",
       "kind":"input",
@@ -322,14 +314,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/bijstand#partner_inkomen",
-      "in_program":"the partner inkomen is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:participatiewet/bijstand#partner_loon_uit_dienstbetrekking",
       "in_program":"the partner loon uit dienstbetrekking is *a number*",
       "kind":"input",
@@ -348,22 +332,6 @@
     {
       "element":"rr:participatiewet/bijstand#partner_onroerend_goed",
       "in_program":"the partner onroerend goed is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet/bijstand#partner_ouder1_inkomen",
-      "in_program":"the partner ouder1 inkomen is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet/bijstand#partner_ouder2_inkomen",
-      "in_program":"the partner ouder2 inkomen is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -420,14 +388,6 @@
     {
       "element":"rr:participatiewet/bijstand#partner_winst_uit_onderneming",
       "in_program":"the partner winst uit onderneming is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet/bijstand#partner_woonsituatie",
-      "in_program":"the partner woonsituatie is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -718,6 +678,182 @@
       "in_program":"the referentiedatum is *a date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#partnerschap_type_for_partner_bsn",
+      "in_program":"the partnerschap type for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#spaargeld_for_partner_bsn",
+      "in_program":"the spaargeld for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#schulden_for_partner_bsn",
+      "in_program":"the schulden for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#onroerend_goed_for_partner_bsn",
+      "in_program":"the onroerend goed for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#beleggingen_for_partner_bsn",
+      "in_program":"the beleggingen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#vervreemdingsvoordelen_for_partner_bsn",
+      "in_program":"the vervreemdingsvoordelen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#reguliere_voordelen_for_partner_bsn",
+      "in_program":"the reguliere voordelen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#winst_uit_onderneming_for_partner_bsn",
+      "in_program":"the winst uit onderneming for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#uitkeringen_en_pensioenen_for_partner_bsn",
+      "in_program":"the uitkeringen en pensioenen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#resultaat_overige_werkzaamheden_for_partner_bsn",
+      "in_program":"the resultaat overige werkzaamheden for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#loon_uit_dienstbetrekking_for_partner_bsn",
+      "in_program":"the loon uit dienstbetrekking for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#eigen_woning_for_partner_bsn",
+      "in_program":"the eigen woning for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#box3_bezittingen_for_partner_bsn",
+      "in_program":"the box3 bezittingen for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#wet_brp_heeft_partner_for_partner_bsn",
+      "in_program":"the rule wet brp heeft partner for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#box3_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the box3 inkomen in eurocent for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#maandelijks_inkomen_in_eurocent_for_partner_bsn",
+      "in_program":"the maandelijks inkomen in eurocent for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/bijstand#bezittingen_in_eurocent_for_partner_bsn",
+      "in_program":"the bezittingen in eurocent for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input box3_heffingsvrije_voet_partners",
+      "in_program":"the box3 heffingsvrije voet partners is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input box3_heffingsvrije_voet_alleenstaand",
+      "in_program":"the box3 heffingsvrije voet alleenstaand is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input box3_forfaitair_rendement",
+      "in_program":"the box3 forfaitair rendement is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     }

@@ -64,7 +64,7 @@ the rule vergunning vereist holds.
 %   | source: Kernenergiewet, article 15b
 %   | source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
 %   | versions:
-%   | - effective_from: 2024-07-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -80,7 +80,7 @@ the rule vergunning vereist holds.
 %   | source: Kernenergiewet, article 15b
 %   | source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
 %   | versions:
-%   | - effective_from: 2024-07-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -91,11 +91,6 @@ the rule verouderde technologie te beoordelen holds if
     and the text is equal to "inrichting_oprichten"
     and the case is nieuwe installatie
     and the technologie beschrijving is a second text.
-
-% Every rule of the twin applies from 2024-07-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-07-01.
 
 scenario Bezit_van_splijtstoffen_met_te_hoge_stralingsdosis is, as stated in "sources/rr/kernenergiewet.test.yaml" at case 1:
     the calculation date is 2024-07-01.

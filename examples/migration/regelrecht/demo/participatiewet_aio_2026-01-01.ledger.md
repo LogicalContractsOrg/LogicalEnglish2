@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 64 |
+| encoded | 63 |
 | approximated | 4 |
 | residue | 0 |
-| **total** | 68 |
+| **total** | 67 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -51,10 +51,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the partner buitenlands inkomen is *a number* |  |
 | rr:participatiewet/aio#partner_eigen_woning | input | encoded | input -> a fact the scenario states | the partner eigen woning is *a number* |  |
 | rr:participatiewet/aio#partner_geboortedatum | input | encoded | input -> a fact the scenario states | the partner geboortedatum is *a date* |  |
-| rr:participatiewet/aio#partner_leeftijd | input | encoded | input -> a fact the scenario states | the partner leeftijd is *a number* |  |
 | rr:participatiewet/aio#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
 | rr:participatiewet/aio#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
-| rr:participatiewet/aio#partner_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the partner pensioenleeftijd is *a number* |  |
 | rr:participatiewet/aio#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
 | rr:participatiewet/aio#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the partner resultaat overige werkzaamheden is *a number* |  |
 | rr:participatiewet/aio#partner_schulden | input | encoded | input -> a fact the scenario states | the partner schulden is *a number* |  |
@@ -72,6 +70,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/aio#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
 | rr:participatiewet/aio#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
 | rr:participatiewet/aio#verwachting_65 | input | encoded | input -> a fact the scenario states | the verwachting 65 is *a number* |  |
+| rr:participatiewet/aio#verwachting_65_for_partner_geboortedatum | input | encoded | input -> a fact the scenario states | the verwachting 65 for partner geboortedatum is *a number* |  |
 | rr:participatiewet/aio#verzekerde_jaren | input | encoded | input -> a fact the scenario states | the verzekerde jaren is *a number* |  |
 | rr:participatiewet/aio#wet_brp_heeft_partner | input | encoded | input -> a fact the scenario states | the rule wet brp heeft partner holds |  |
 | rr:participatiewet/aio#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | the wet brp leeftijd is *a number* |  |

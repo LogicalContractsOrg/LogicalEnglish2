@@ -602,11 +602,6 @@ rule referentiedatum with provenance "wet_inkomstenbelasting, what it passes to 
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2001-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2001-01-01.
-
 scenario Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen is, as stated in "sources/rr/wet_inkomstenbelasting.test.yaml" at case 1:
     the calculation date is 2025-03-01.
     the beleggingen is 5000000.

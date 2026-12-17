@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule minister is bevoegd holds.
     the vreemdelingenwet 2000 termijn weken is *a number*.
 
@@ -33,18 +32,11 @@ rule vreemdelingenwet_2000_termijn_weken with provenance "vreemdelingenwet_2000,
 the vreemdelingenwet 2000 termijn weken is a number N if
     N = 4.
 
-% Every rule of the twin applies from 2000-11-23: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2000-11-23.
-
 scenario Vreemdelingenwet_beschikking_triggers_AWB_hooks_with_override is, as stated in "sources/rr/vreemdelingenwet_2000.test.yaml" at case 1:
-    the calculation date is 2026-01-01.
     q_minister_is_bevoegd expects answers ["the rule minister is bevoegd holds"].
     q_vreemdelingenwet_2000_termijn_weken expects answers ["the vreemdelingenwet 2000 termijn weken is 4"].
 
 scenario Vreemdelingenwet_Art_14___minister_is_bevoegd_is_always_true is, as stated in "sources/rr/vreemdelingenwet_2000.test.yaml" at case 2:
-    the calculation date is 2026-01-01.
     q_minister_is_bevoegd expects answers ["the rule minister is bevoegd holds"].
 
 query q_minister_is_bevoegd is:

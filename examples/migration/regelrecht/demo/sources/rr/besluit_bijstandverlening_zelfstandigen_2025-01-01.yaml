@@ -57,6 +57,9 @@ rules:
   name: beleggingen
 - dtype: Decimal
   kind: input
+  name: beleggingen_for_partner_bsn
+- dtype: Decimal
+  kind: input
   name: bezittingen_in_eurocent
 - dtype: Text
   kind: input
@@ -67,6 +70,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: eigen_woning
+- dtype: Decimal
+  kind: input
+  name: eigen_woning_for_partner_bsn
 - dtype: Text
   kind: input
   name: eu_inschrijving_type
@@ -154,6 +160,9 @@ rules:
   name: loon_uit_dienstbetrekking
 - dtype: Decimal
   kind: input
+  name: loon_uit_dienstbetrekking_for_partner_bsn
+- dtype: Decimal
+  kind: input
   name: maandelijks_inkomen_in_eurocent
 - dtype: Text
   kind: input
@@ -164,6 +173,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: onroerend_goed
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed_for_partner_bsn
 - approximated: it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which
     the translation does not write
   dtype: Judgment
@@ -178,9 +190,6 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_beleggingen
-- dtype: Decimal
-  kind: input
-  name: partner_bezittingen
 - dtype: Text
   kind: input
   name: partner_bsn
@@ -193,12 +202,6 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
-- dtype: Text
-  kind: input
-  name: partner_heeft_ww_uitkering
-- dtype: Decimal
-  kind: input
-  name: partner_inkomen
 - dtype: Decimal
   kind: input
   name: partner_loon_uit_dienstbetrekking
@@ -208,12 +211,6 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_onroerend_goed
-- dtype: Decimal
-  kind: input
-  name: partner_ouder1_inkomen
-- dtype: Decimal
-  kind: input
-  name: partner_ouder2_inkomen
 - dtype: Decimal
   kind: input
   name: partner_reguliere_voordelen
@@ -237,10 +234,10 @@ rules:
   name: partner_winst_uit_onderneming
 - dtype: Text
   kind: input
-  name: partner_woonsituatie
+  name: partnerschap_type
 - dtype: Text
   kind: input
-  name: partnerschap_type
+  name: partnerschap_type_for_partner_bsn
 - dtype: Decimal
   kind: input
   name: pensioengegevens_pensioenleeftijd
@@ -260,19 +257,34 @@ rules:
   name: reguliere_voordelen
 - dtype: Decimal
   kind: input
+  name: reguliere_voordelen_for_partner_bsn
+- dtype: Decimal
+  kind: input
   name: resultaat_overige_werkzaamheden
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden_for_partner_bsn
 - dtype: Decimal
   kind: input
   name: schulden
 - dtype: Decimal
   kind: input
+  name: schulden_for_partner_bsn
+- dtype: Decimal
+  kind: input
   name: spaargeld
+- dtype: Decimal
+  kind: input
+  name: spaargeld_for_partner_bsn
 - dtype: Text
   kind: input
   name: status
 - dtype: Decimal
   kind: input
   name: uitkeringen_en_pensioenen
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen_for_partner_bsn
 - dtype: Text
   kind: input
   name: verblijfsadres
@@ -294,6 +306,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: vervreemdingsvoordelen
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen_for_partner_bsn
 - dtype: Decimal
   kind: input
   name: verwachting_65
@@ -327,6 +342,9 @@ rules:
 - dtype: Decimal
   kind: input
   name: winst_uit_onderneming
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming_for_partner_bsn
 - dtype: Text
   kind: input
   name: woonsituatie
@@ -342,7 +360,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 4665600
 - dtype: Decimal
   kind: derived
@@ -350,7 +368,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 25342000
 - dtype: Decimal
   kind: derived
@@ -358,7 +376,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1267100
 - dtype: Text
   kind: derived
@@ -366,7 +384,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: date("1960-01-01")
 - dtype: Decimal
   kind: derived
@@ -374,7 +392,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 12
 - dtype: Decimal
   kind: derived
@@ -382,7 +400,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 36
 - dtype: Decimal
   kind: derived
@@ -390,7 +408,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 12
 - dtype: Decimal
   kind: derived
@@ -398,7 +416,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0
 - dtype: Text
   kind: derived
@@ -406,7 +424,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '"LENING_RENTE"'
 - dtype: Text
   kind: derived
@@ -414,7 +432,7 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '"OM_NIET"'
 - dtype: Judgment
   kind: derived
@@ -422,11 +440,11 @@ rules:
   source: besluit_bijstandverlening_zelfstandigen, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: ((not absent(bbz_aanvraag)) and (is_actieve_ondernemer == true) and (((bbz_aanvraag_type_zelfstandige
       == "GEVESTIGD") and (bbz_aanvraag_bedrijf_levensvatbaar == true)) or ((bbz_aanvraag_type_zelfstandige
-      == "BEGINNEND") and ((heeft_recht_op_ww == true) or (partner_heeft_ww_uitkering
-      == "yes")) and (bbz_aanvraag_bedrijf_levensvatbaar == true)) or ((bbz_aanvraag_type_zelfstandige
+      == "BEGINNEND") and ((heeft_recht_op_ww == true) or (heeft_recht_op_ww_for_partner_bsn
+      == true)) and (bbz_aanvraag_bedrijf_levensvatbaar == true)) or ((bbz_aanvraag_type_zelfstandige
       == "OUDER") and (geboortedatum < geboren_voor_datum) and (bbz_aanvraag_bedrijf_levensvatbaar
       == false) and (bbz_aanvraag_jaren_ondernemerschap >= 10)) or ((bbz_aanvraag_type_zelfstandige
       == "BEEINDIGEND") and (not absent(bbz_aanvraag_beeindigingsdatum)))))
@@ -436,7 +454,7 @@ rules:
   source: Besluit bijstandverlening zelfstandigen 2004, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk1_Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Text
   kind: derived
@@ -444,7 +462,7 @@ rules:
   source: Besluit bijstandverlening zelfstandigen 2004, article 2
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk1_Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: bbz_aanvraag_type_zelfstandige
 - dtype: Decimal
   kind: derived
@@ -452,7 +470,7 @@ rules:
   source: Besluit bijstandverlening zelfstandigen 2004, article 10
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel10
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: participatiewet_bijstand_basisbedrag_in_eurocent
 - dtype: Decimal
   kind: derived
@@ -460,7 +478,7 @@ rules:
   source: Besluit bijstandverlening zelfstandigen 2004, article 18
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel18
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (bbz_aanvraag_type_zelfstandige == "GEVESTIGD"): max_duur_gevestigd
       elif (bbz_aanvraag_type_zelfstandige == "BEGINNEND"): max_duur_beginnend elif
       (bbz_aanvraag_type_zelfstandige == "OUDER"): max_duur_ouder else: max_duur_beeindigend)'
@@ -470,7 +488,7 @@ rules:
   source: Besluit bijstandverlening zelfstandigen 2004, article 20
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk3_Paragraaf1_Artikel20
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (bbz_aanvraag_type_zelfstandige == "GEVESTIGD"): bedrijfskapitaal_gevestigd
       elif (bbz_aanvraag_type_zelfstandige == "BEGINNEND"): bedrijfskapitaal_beginnend
       elif (bbz_aanvraag_type_zelfstandige == "OUDER"): bedrijfskapitaal_ouder else:
@@ -481,7 +499,7 @@ rules:
   source: Besluit bijstandverlening zelfstandigen 2004, article 14
   source_document: https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel14
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (bbz_aanvraag_type_zelfstandige == "OUDER"): type_om_niet elif (bbz_aanvraag_type_zelfstandige
       == "BEEINDIGEND"): "GEEN" else: type_lening_rente)'
 - dtype: Date
@@ -489,5 +507,176 @@ rules:
   name: referentiedatum
   source: besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: period_start
+- dtype: Text
+  kind: input
+  name: land_verblijf_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_type_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_status_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_ingangsdatum_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: vergunning_gegevens_einddatum_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: eu_inschrijving_type_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: status_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: inrichting_type_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_huidige_uren_per_week_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: zw_uitkering_heeft_ziektewet_uitkering_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: wia_uitkering_status_status_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: nationaliteit_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gewerkte_weken_36_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: werkgegevens_gemiddeld_uren_per_week_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: pensioengegevens_pensioenleeftijd_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: algemene_ouderdomswet_gegevens_pensioenleeftijd_for_partner_bsn
+  source: algemene_ouderdomswet_gegevens, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (year_of(period_start) < 2013): pensioenleeftijd_voor_2013 elif
+      (year_of(period_start) == 2013): pensioenleeftijd_2013 elif (year_of(period_start)
+      == 2014): pensioenleeftijd_2014 elif (year_of(period_start) == 2015): pensioenleeftijd_2015
+      elif (year_of(period_start) == 2016): pensioenleeftijd_2016 elif (year_of(period_start)
+      == 2017): pensioenleeftijd_2017 elif (year_of(period_start) == 2018): pensioenleeftijd_2018
+      elif (year_of(period_start) == 2019): pensioenleeftijd_2019 elif (year_of(period_start)
+      == 2020): pensioenleeftijd_2020 elif (year_of(period_start) == 2021): pensioenleeftijd_2021
+      elif (year_of(period_start) == 2022): pensioenleeftijd_2022 elif (year_of(period_start)
+      == 2023): pensioenleeftijd_2023 elif (year_of(period_start) == 2024): pensioenleeftijd_2024
+      else: pensioengegevens_pensioenleeftijd_for_partner_bsn)'
+- dtype: Decimal
+  kind: derived
+  name: gemiddeld_uren_per_week_for_partner_bsn
+  source: uwv_werkgegevens, article 54
+  source_document: https://wetten.overheid.nl/BWBR0013060/2020-01-01#Artikel54
+  versions:
+  - effective_from: 1900-01-01
+    formula: werkgegevens_gemiddeld_uren_per_week_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: gewerkte_weken_36_for_partner_bsn
+  source: uwv_werkgegevens, article 54
+  source_document: https://wetten.overheid.nl/BWBR0013060/2020-01-01#Artikel54
+  versions:
+  - effective_from: 1900-01-01
+    formula: werkgegevens_gewerkte_weken_36_for_partner_bsn
+- dtype: Judgment
+  kind: derived
+  name: heeft_nederlandse_nationaliteit_for_partner_bsn
+  source: Wet basisregistratie personen, article 2.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
+  versions:
+  - effective_from: 1900-01-01
+    formula: (nationaliteit_for_partner_bsn == "NEDERLANDS")
+- dtype: Judgment
+  kind: derived
+  name: heeft_wia_uitkering_for_partner_bsn
+  source: wet_werk_en_inkomen_naar_arbeidsvermogen, article 54
+  source_document: https://wetten.overheid.nl/BWBR0019057/2025-01-01#Artikel54
+  versions:
+  - effective_from: 1900-01-01
+    formula: (wia_uitkering_status_status_for_partner_bsn == "ACTIEF")
+- dtype: Judgment
+  kind: derived
+  name: heeft_ziektewet_uitkering_for_partner_bsn
+  source: ziektewet, article 29
+  source_document: https://wetten.overheid.nl/BWBR0001888/2025-01-01#Artikel29
+  versions:
+  - effective_from: 1900-01-01
+    formula: zw_uitkering_heeft_ziektewet_uitkering_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: huidige_uren_per_week_for_partner_bsn
+  source: uwv_werkgegevens, article 54
+  source_document: https://wetten.overheid.nl/BWBR0013060/2020-01-01#Artikel54
+  versions:
+  - effective_from: 1900-01-01
+    formula: werkgegevens_huidige_uren_per_week_for_partner_bsn
+- dtype: Judgment
+  kind: derived
+  name: is_gedetineerd_for_partner_bsn
+  source: Penitentiaire beginselenwet, article 2
+  source_document: https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((inrichting_type_for_partner_bsn == "PENITENTIAIRE_INRICHTING" or inrichting_type_for_partner_bsn
+      == "HUIS_VAN_BEWARING") and (status_for_partner_bsn == "INGESLOTEN" or status_for_partner_bsn
+      == "TIJDELIJK_AFWEZIG"))
+- dtype: Text
+  kind: derived
+  name: verblijfsvergunning_type_for_partner_bsn
+  source: Vreemdelingenwet 2000, article 8
+  source_document: https://wetten.overheid.nl/BWBR0011823/2024-01-01#Hoofdstuk3_Afdeling1_Artikel8
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if ((vergunning_gegevens_type_for_partner_bsn == "ONBEPAALDE_TIJD_REGULIER"
+      or vergunning_gegevens_type_for_partner_bsn == "ONBEPAALDE_TIJD_ASIEL" or vergunning_gegevens_type_for_partner_bsn
+      == "ONBEPAALDE_TIJD_EU" or vergunning_gegevens_type_for_partner_bsn == "DUURZAAM_VERBLIJF_EU")
+      and (vergunning_gegevens_status_for_partner_bsn == "VERLEEND" or vergunning_gegevens_status_for_partner_bsn
+      == "VERLENGD" or vergunning_gegevens_status_for_partner_bsn == "VAN_RECHTSWEGE")):
+      "PERMANENT" elif (eu_inschrijving_type_for_partner_bsn == "EU_BURGER" or eu_inschrijving_type_for_partner_bsn
+      == "FAMILIE_EU_BURGER"): "EU" elif ((vergunning_gegevens_status_for_partner_bsn
+      == "VERLEEND" or vergunning_gegevens_status_for_partner_bsn == "VERLENGD" or
+      vergunning_gegevens_status_for_partner_bsn == "VAN_RECHTSWEGE") and (not absent(vergunning_gegevens_ingangsdatum_for_partner_bsn))
+      and (not absent(vergunning_gegevens_einddatum_for_partner_bsn))): (if ((vergunning_gegevens_ingangsdatum_for_partner_bsn
+      <= period_start) and (vergunning_gegevens_einddatum_for_partner_bsn >= period_start)):
+      "TIJDELIJK"))'
+- dtype: Judgment
+  kind: derived
+  name: woont_in_nederland_for_partner_bsn
+  source: Wet basisregistratie personen, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10
+  versions:
+  - effective_from: 1900-01-01
+    formula: (land_verblijf_for_partner_bsn == "NEDERLAND")
+- dtype: Judgment
+  kind: derived
+  name: werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn
+  source: werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((wet_brp_leeftijd >= werkloosheidswet_minimum_leeftijd) and (wet_brp_leeftijd
+      < algemene_ouderdomswet_gegevens_pensioenleeftijd_for_partner_bsn) and ((gemiddeld_uren_per_week_for_partner_bsn
+      - huidige_uren_per_week_for_partner_bsn) >= minimum_urenvermindering) and (gewerkte_weken_36_for_partner_bsn
+      >= minimum_gewerkte_weken) and ((heeft_nederlandse_nationaliteit_for_partner_bsn
+      == true) or (verblijfsvergunning_type_for_partner_bsn == "PERMANENT" or verblijfsvergunning_type_for_partner_bsn
+      == "EU" or verblijfsvergunning_type_for_partner_bsn == "FAMILY_REUNIFICATION"
+      or verblijfsvergunning_type_for_partner_bsn == "WORK_PERMIT")) and (woont_in_nederland_for_partner_bsn
+      == true) and (heeft_ziektewet_uitkering_for_partner_bsn == false) and (heeft_wia_uitkering_for_partner_bsn
+      == false) and (is_gedetineerd_for_partner_bsn == false))
+- dtype: Judgment
+  kind: derived
+  name: heeft_recht_op_ww_for_partner_bsn
+  source: Werkloosheidswet, article 16
+  source_document: https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Artikel16
+  versions:
+  - effective_from: 1900-01-01
+    formula: werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn

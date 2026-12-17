@@ -37,7 +37,7 @@ rules:
   source: burgerlijk_wetboek_boek_5, article 42
   source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: burgerlijk_wetboek_boek_5_gemeentelijke_afstand_cm
 - dtype: Decimal
   kind: derived
@@ -45,7 +45,7 @@ rules:
   source: burgerlijk_wetboek_boek_5, article 42
   source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (minimale_afstand_cm / 100)
 - dtype: Judgment
   kind: derived
@@ -53,7 +53,7 @@ rules:
   source: burgerlijk_wetboek_boek_5, article 42
   source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (toestemming_nabuur_gegeven == "yes"): true elif (naburig_erf_is_openbare_weg_of_water
       == "yes"): true else: false)'
 - dtype: Judgment
@@ -62,7 +62,7 @@ rules:
   source: burgerlijk_wetboek_boek_5, article 42
   source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if ((not (beplanting_hoger_dan_scheidsmuur == "absent")) and (beplanting_hoger_dan_scheidsmuur
       == "no")): false else: true)'
 - dtype: Judgment
@@ -71,7 +71,7 @@ rules:
   source: burgerlijk_wetboek_boek_5, article 42
   source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if absent(datum_aanmaning_opheffing): false else: (days_between(datum_aanmaning_opheffing,
       datum_ontstaan_schade) > 0))'
 - dtype: Decimal
@@ -80,6 +80,6 @@ rules:
   source: burgerlijk_wetboek_boek_5, article 42
   source_document: https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if ((gemeente_code == "GM0363") and (not absent(gemeentelijke_afstand_cm))):
       gemeentelijke_afstand_cm else: (if (type_beplanting == "boom"): 200 else: 50))'

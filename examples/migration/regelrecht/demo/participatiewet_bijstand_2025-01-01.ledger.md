@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 88 |
+| encoded | 105 |
 | approximated | 2 |
 | residue | 0 |
-| **total** | 90 |
+| **total** | 107 |
 
 Fidelity: **3 of 3** source test expectation(s) reproduced (100%).
 
@@ -59,17 +59,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#ontvangt_studiefinanciering | input | approximated | input -> a fact the scenario states | the rule ontvangt studiefinanciering holds | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:participatiewet/bijstand#partner_aantal_studerend_gezin | input | encoded | input -> a fact the scenario states | the partner aantal studerend gezin is *a number* |  |
 | rr:participatiewet/bijstand#partner_beleggingen | input | encoded | input -> a fact the scenario states | the partner beleggingen is *a number* |  |
-| rr:participatiewet/bijstand#partner_bezittingen | input | encoded | input -> a fact the scenario states | the partner bezittingen is *a number* |  |
 | rr:participatiewet/bijstand#partner_bsn | input | encoded | input -> a fact the scenario states | the partner bsn is *a text* |  |
 | rr:participatiewet/bijstand#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the partner buitenlands inkomen is *a number* |  |
 | rr:participatiewet/bijstand#partner_eigen_woning | input | encoded | input -> a fact the scenario states | the partner eigen woning is *a number* |  |
 | rr:participatiewet/bijstand#partner_geboortedatum | input | encoded | input -> a fact the scenario states | the partner geboortedatum is *a date* |  |
-| rr:participatiewet/bijstand#partner_inkomen | input | encoded | input -> a fact the scenario states | the partner inkomen is *a number* |  |
 | rr:participatiewet/bijstand#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
 | rr:participatiewet/bijstand#partner_onderwijstype | input | encoded | input -> a fact the scenario states | the partner onderwijstype is *a text* |  |
 | rr:participatiewet/bijstand#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
-| rr:participatiewet/bijstand#partner_ouder1_inkomen | input | encoded | input -> a fact the scenario states | the partner ouder1 inkomen is *a number* |  |
-| rr:participatiewet/bijstand#partner_ouder2_inkomen | input | encoded | input -> a fact the scenario states | the partner ouder2 inkomen is *a number* |  |
 | rr:participatiewet/bijstand#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
 | rr:participatiewet/bijstand#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the partner resultaat overige werkzaamheden is *a number* |  |
 | rr:participatiewet/bijstand#partner_schulden | input | encoded | input -> a fact the scenario states | the partner schulden is *a number* |  |
@@ -77,7 +73,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the partner uitkeringen en pensioenen is *a number* |  |
 | rr:participatiewet/bijstand#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the partner vervreemdingsvoordelen is *a number* |  |
 | rr:participatiewet/bijstand#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the partner winst uit onderneming is *a number* |  |
-| rr:participatiewet/bijstand#partner_woonsituatie | input | encoded | input -> a fact the scenario states | the partner woonsituatie is *a text* |  |
 | rr:participatiewet/bijstand#partnerschap_type | input | encoded | input -> a fact the scenario states | the partnerschap type is *a text* |  |
 | rr:participatiewet/bijstand#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | the persoonsgebonden aftrek is *a number* |  |
 | rr:participatiewet/bijstand#reguliere_voordelen | input | encoded | input -> a fact the scenario states | the reguliere voordelen is *a number* |  |
@@ -114,6 +109,28 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:participatiewet/bijstand#kostendelersnorm | derived | encoded | derived value -> a rule, the formula's names as conditions | the kostendelersnorm is *a number* |  |
 | rr:participatiewet/bijstand#aanvullend_gelijkgestelde_verblijfsvergunning | derived | encoded | derived value -> a rule, the formula's names as conditions | the aanvullend gelijkgestelde verblijfsvergunning is *a number* |  |
 | rr:participatiewet/bijstand#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
+| rr:participatiewet/bijstand#partnerschap_type_for_partner_bsn | input | encoded | input -> a fact the scenario states | the partnerschap type for partner bsn is *a text* |  |
+| rr:participatiewet/bijstand#spaargeld_for_partner_bsn | input | encoded | input -> a fact the scenario states | the spaargeld for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#schulden_for_partner_bsn | input | encoded | input -> a fact the scenario states | the schulden for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#onroerend_goed_for_partner_bsn | input | encoded | input -> a fact the scenario states | the onroerend goed for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#beleggingen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the beleggingen for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#vervreemdingsvoordelen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#reguliere_voordelen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the reguliere voordelen for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#winst_uit_onderneming_for_partner_bsn | input | encoded | input -> a fact the scenario states | the winst uit onderneming for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#uitkeringen_en_pensioenen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#resultaat_overige_werkzaamheden_for_partner_bsn | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#loon_uit_dienstbetrekking_for_partner_bsn | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#eigen_woning_for_partner_bsn | input | encoded | input -> a fact the scenario states | the eigen woning for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#box3_bezittingen_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 bezittingen for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#wet_brp_heeft_partner_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet brp heeft partner for partner bsn holds |  |
+| rr:participatiewet/bijstand#wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#box3_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 inkomen in eurocent for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#maandelijks_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the maandelijks inkomen in eurocent for partner bsn is *a number* |  |
+| rr:participatiewet/bijstand#bezittingen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the bezittingen in eurocent for partner bsn is *a number* |  |
+| input box3_heffingsvrije_voet_partners | input | encoded | a name no rule defines -> a fact the scenario states | the box3 heffingsvrije voet partners is *a value* |  |
+| input box3_heffingsvrije_voet_alleenstaand | input | encoded | a name no rule defines -> a fact the scenario states | the box3 heffingsvrije voet alleenstaand is *a value* |  |
+| input box3_forfaitair_rendement | input | encoded | a name no rule defines -> a fact the scenario states | the box3 forfaitair rendement is *a value* |  |
 
 ## Source tests
 

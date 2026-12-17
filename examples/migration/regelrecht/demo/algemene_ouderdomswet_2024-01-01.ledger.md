@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 61 |
+| encoded | 82 |
 | approximated | 4 |
 | residue | 0 |
-| **total** | 65 |
+| **total** | 86 |
 
 Fidelity: **0 of 0** source test expectation(s) reproduced (0%).
 
@@ -51,10 +51,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the partner buitenlands inkomen is *a number* |  |
 | rr:algemene_ouderdomswet#partner_eigen_woning | input | encoded | input -> a fact the scenario states | the partner eigen woning is *a number* |  |
 | rr:algemene_ouderdomswet#partner_geboortedatum | input | encoded | input -> a fact the scenario states | the partner geboortedatum is *a date* |  |
-| rr:algemene_ouderdomswet#partner_leeftijd | input | encoded | input -> a fact the scenario states | the partner leeftijd is *a number* |  |
 | rr:algemene_ouderdomswet#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
 | rr:algemene_ouderdomswet#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
-| rr:algemene_ouderdomswet#partner_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the partner pensioenleeftijd is *a number* |  |
 | rr:algemene_ouderdomswet#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
 | rr:algemene_ouderdomswet#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the partner resultaat overige werkzaamheden is *a number* |  |
 | rr:algemene_ouderdomswet#partner_schulden | input | encoded | input -> a fact the scenario states | the partner schulden is *a number* |  |
@@ -89,6 +87,29 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_ouderdomswet#opbouwpercentage | derived | approximated | derived value -> a rule, the formula's names as conditions | the opbouwpercentage is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#pensioenbedrag_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the pensioenbedrag in eurocent is *a number* | it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write |
 | rr:algemene_ouderdomswet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
+| rr:algemene_ouderdomswet#verwachting_65_for_partner_geboortedatum | input | encoded | input -> a fact the scenario states | the verwachting 65 for partner geboortedatum is *a number* |  |
+| rr:algemene_ouderdomswet#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is *a number* |  |
+| rr:algemene_ouderdomswet#levensverwachting_65_for_partner_geboortedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the levensverwachting 65 for partner geboortedatum is *a number* |  |
+| input basis_pensioenleeftijd | input | encoded | a name no rule defines -> a fact the scenario states | the basis pensioenleeftijd is *a value* |  |
+| input verhoging_2013 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2013 is *a value* |  |
+| input verhoging_2014 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2014 is *a value* |  |
+| input verhoging_2015 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2015 is *a value* |  |
+| input verhoging_2016 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2016 is *a value* |  |
+| input verhoging_2017 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2017 is *a value* |  |
+| input verhoging_2018 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2018 is *a value* |  |
+| input verhoging_2019 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2019 is *a value* |  |
+| input verhoging_2020 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2020 is *a value* |  |
+| input verhoging_2021 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2021 is *a value* |  |
+| input verhoging_2022 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2022 is *a value* |  |
+| input verhoging_2023 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2023 is *a value* |  |
+| input verhoging_2024 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2024 is *a value* |  |
+| input verhoging_2025 | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging 2025 is *a value* |  |
+| input pensioenleeftijd_voorafgaand_jaar | input | encoded | a name no rule defines -> a fact the scenario states | the pensioenleeftijd voorafgaand jaar is *a value* |  |
+| input verhouding_levensverwachting | input | encoded | a name no rule defines -> a fact the scenario states | the verhouding levensverwachting is *a value* |  |
+| input levensverwachting_constante | input | encoded | a name no rule defines -> a fact the scenario states | the levensverwachting constante is *a value* |  |
+| input pensioenleeftijd_constante | input | encoded | a name no rule defines -> a fact the scenario states | the pensioenleeftijd constante is *a value* |  |
+| input verhogingsdrempel | input | encoded | a name no rule defines -> a fact the scenario states | the verhogingsdrempel is *a value* |  |
+| input verhoging_bij_overschrijding | input | encoded | a name no rule defines -> a fact the scenario states | the verhoging bij overschrijding is *a value* |  |
 
 ## Source tests
 

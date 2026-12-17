@@ -79,12 +79,6 @@ rules:
 - dtype: Date
   kind: input
   name: partner_geboortedatum
-- dtype: Decimal
-  kind: input
-  name: partner_toetsingsinkomen
-- dtype: Decimal
-  kind: input
-  name: partner_vermogen
 - dtype: Text
   kind: input
   name: partnerschap_type
@@ -103,7 +97,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.071
 - dtype: Decimal
   kind: derived
@@ -111,7 +105,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 338900
 - dtype: Decimal
   kind: derived
@@ -119,7 +113,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 251100
 - dtype: Decimal
   kind: derived
@@ -127,7 +121,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 2840600
 - dtype: Decimal
   kind: derived
@@ -135,7 +129,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 4041600
 - dtype: Decimal
   kind: derived
@@ -143,7 +137,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 70300
 - dtype: Decimal
   kind: derived
@@ -151,7 +145,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 93600
 - dtype: Decimal
   kind: derived
@@ -159,7 +153,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 913900
 - dtype: Decimal
   kind: derived
@@ -167,7 +161,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 14189600
 - dtype: Decimal
   kind: derived
@@ -175,7 +169,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 17942900
 - dtype: Judgment
   kind: derived
@@ -183,10 +177,10 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '((ontvangt_kinderbijslag == true) and (aantal_kinderen > 0) and (if
-      (wet_brp_heeft_partner == true): ((belastingdienst_vermogen_vermogen + (if absent(partner_vermogen):
-      0 else: partner_vermogen)) < wet_op_het_kindgebonden_budget_vermogensgrens_partner)
+      (wet_brp_heeft_partner == true): ((belastingdienst_vermogen_vermogen + (if absent(belastingdienst_vermogen_vermogen_for_partner_bsn):
+      0 else: belastingdienst_vermogen_vermogen_for_partner_bsn)) < wet_op_het_kindgebonden_budget_vermogensgrens_partner)
       else: (belastingdienst_vermogen_vermogen < wet_op_het_kindgebonden_budget_vermogensgrens_alleenstaand)))'
 - dtype: Decimal
   kind: derived
@@ -194,7 +188,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -202,7 +196,7 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -210,7 +204,7 @@ rules:
   source: Wet op het kindgebonden budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (wet_brp_heeft_partner == false): alo_kop else: 0)'
 - dtype: Decimal
   kind: derived
@@ -218,7 +212,7 @@ rules:
   source: Wet op het kindgebonden budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: wet_brp_heeft_partner
 - approximated: it reads residue (leeftijdstoeslagen, woonlandfactor), which the translation
     does not write
@@ -228,16 +222,16 @@ rules:
   source: Wet op het kindgebonden budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: 'round((if (wet_brp_heeft_partner == true): max(((((aantal_kinderen *
       basisbedrag_per_kind) + leeftijdstoeslagen) * (woonlandfactor / 100)) - (if
-      ((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(partner_toetsingsinkomen):
-      0 else: partner_toetsingsinkomen)) > (drempelinkomen_partner + extra_drempel_partner)):
-      (((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(partner_toetsingsinkomen):
-      0 else: partner_toetsingsinkomen)) - (drempelinkomen_partner + extra_drempel_partner))
-      * afbouwpercentage) else: 0)), 0) else: max(((((aantal_kinderen * basisbedrag_per_kind)
-      + leeftijdstoeslagen + alo_kop_bedrag_in_eurocent) * (woonlandfactor / 100))
-      - (if (uwv_toetsingsinkomen_toetsingsinkomen > drempelinkomen_alleenstaand):
+      ((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(uwv_toetsingsinkomen_toetsingsinkomen_for_partner_bsn):
+      0 else: uwv_toetsingsinkomen_toetsingsinkomen_for_partner_bsn)) > (drempelinkomen_partner
+      + extra_drempel_partner)): (((uwv_toetsingsinkomen_toetsingsinkomen + (if absent(uwv_toetsingsinkomen_toetsingsinkomen_for_partner_bsn):
+      0 else: uwv_toetsingsinkomen_toetsingsinkomen_for_partner_bsn)) - (drempelinkomen_partner
+      + extra_drempel_partner)) * afbouwpercentage) else: 0)), 0) else: max(((((aantal_kinderen
+      * basisbedrag_per_kind) + leeftijdstoeslagen + alo_kop_bedrag_in_eurocent) *
+      (woonlandfactor / 100)) - (if (uwv_toetsingsinkomen_toetsingsinkomen > drempelinkomen_alleenstaand):
       ((uwv_toetsingsinkomen_toetsingsinkomen - drempelinkomen_alleenstaand) * afbouwpercentage)
       else: 0)), 0)))'
 - dtype: Decimal
@@ -246,15 +240,37 @@ rules:
   source: wet_op_het_kindgebonden_budget, article 2
   source_document: https://wetten.overheid.nl/BWBR0022751/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 100
 - dtype: Date
   kind: derived
   name: referentiedatum
   source: wet_op_het_kindgebonden_budget, what it passes to a law it reads
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: period_start
+- dtype: Decimal
+  kind: input
+  name: inkomensgegevens_toetsingsinkomen_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: uwv_toetsingsinkomen_toetsingsinkomen_for_partner_bsn
+  source: uwv_toetsingsinkomen, article 54
+  source_document: https://wetten.overheid.nl/BWBR0013060/2020-01-01#Artikel54
+  versions:
+  - effective_from: 1900-01-01
+    formula: inkomensgegevens_toetsingsinkomen_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: vermogensgegevens_vermogen_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: belastingdienst_vermogen_vermogen_for_partner_bsn
+  source: belastingdienst_vermogen, article 47
+  source_document: https://wetten.overheid.nl/BWBR0002320/2020-01-01#Artikel47
+  versions:
+  - effective_from: 1900-01-01
+    formula: vermogensgegevens_vermogen_for_partner_bsn
 - dtype: Judgment
   entity: kinderen_woonlanden_item
   kind: input

@@ -64,7 +64,7 @@ rules:
   source: algemene_wet_inkomensafhankelijke_regelingen, article 2
   source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel2
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: year_of(period_start)
 - dtype: Judgment
   kind: derived
@@ -72,7 +72,7 @@ rules:
   source: algemene_wet_inkomensafhankelijke_regelingen, article 3
   source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel3
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: (partnerschap_type == "HUWELIJK" or partnerschap_type == "GEREGISTREERD_PARTNERSCHAP"
       or partnerschap_type == "IB_PARTNERKEUZE" or partnerschap_type == "SAMENLEVINGSCONTRACT"
       or partnerschap_type == "GEMEENSCHAPPELIJK_KIND" or partnerschap_type == "ERKEND_KIND"
@@ -85,7 +85,7 @@ rules:
   source: algemene_wet_inkomensafhankelijke_regelingen, article 3
   source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel3
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (heeft_toeslagpartner == true): partner_bsn)'
 - dtype: Decimal
   kind: derived
@@ -93,7 +93,7 @@ rules:
   source: algemene_wet_inkomensafhankelijke_regelingen, article 8
   source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel8
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: (inkomensgegeven_in_eurocent + niet_in_nederland_belastbaar_inkomen)
 - dtype: Text
   kind: derived
@@ -101,7 +101,7 @@ rules:
   source: algemene_wet_inkomensafhankelijke_regelingen, article 51
   source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel51
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '"Algemene wet inkomensafhankelijke regelingen"'
 - dtype: Decimal
   kind: derived
@@ -109,5 +109,5 @@ rules:
   source: algemene_wet_inkomensafhankelijke_regelingen, what it passes to a law it
     reads
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: algemene_wet_inkomensafhankelijke_regelingen_berekeningsjaar

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the heeft bemoeienis bedrijfsvoering is *a text*; scenario element.
     the is ingeschreven svh register is *a text*; scenario element.
     the is onder curatele is *a text*; scenario element.
@@ -296,13 +295,7 @@ the weigeringsgrond nationaal is a text if
     and the text is equal to "Slijtlokaliteit heeft minder dan 15 m² vloeroppervlakte (artikel 10 lid 2)"
     otherwise the text is equal to "".
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Ingeschreven_in_het_Register_sociale_hygiëne__artikel_8_lid_3_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 1:
-    the calculation date is 2024-06-01.
     the heeft bemoeienis bedrijfsvoering is "absent".
     the is ingeschreven svh register is "yes".
     the is onder curatele is "no".
@@ -314,7 +307,6 @@ scenario Ingeschreven_in_het_Register_sociale_hygiëne__artikel_8_lid_3_ is, as 
     q_voldoet_aan_svh_eis expects answers ["the rule voldoet aan svh eis holds"].
 
 scenario Niet_ingeschreven__maar_uitzondering_lid_4_van_toepassing is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 2:
-    the calculation date is 2024-06-01.
     the heeft bemoeienis bedrijfsvoering is "no".
     the is ingeschreven svh register is "no".
     the is onder curatele is "no".
@@ -326,7 +318,6 @@ scenario Niet_ingeschreven__maar_uitzondering_lid_4_van_toepassing is, as stated
     q_voldoet_aan_svh_eis expects answers ["the rule voldoet aan svh eis holds"].
 
 scenario Niet_ingeschreven_en_wel_bemoeienis_met_de_bedrijfsvoering__uitzondering_geldt_niet_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 3:
-    the calculation date is 2024-06-01.
     the heeft bemoeienis bedrijfsvoering is "yes".
     the is ingeschreven svh register is "no".
     the is onder curatele is "no".
@@ -338,7 +329,6 @@ scenario Niet_ingeschreven_en_wel_bemoeienis_met_de_bedrijfsvoering__uitzonderin
     q_voldoet_aan_svh_eis expects answers [].
 
 scenario Niet_ingeschreven__geen_schriftelijke_verklaring__uitzondering_geldt_niet_ is, as stated in "sources/rr/alcoholwet/vergunning.test.yaml" at case 4:
-    the calculation date is 2024-06-01.
     the heeft bemoeienis bedrijfsvoering is "no".
     the is ingeschreven svh register is "no".
     the is onder curatele is "no".

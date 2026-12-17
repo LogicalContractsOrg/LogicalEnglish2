@@ -14,6 +14,7 @@
 the target language is: prolog.
 
 the knowledge base rr_wet_op_de_huurtoeslag includes these resources:
+    text,
     "wet_brp_2020-01-01",
     "wet_inkomstenbelasting_2001-01-01",
     "wet_inkomstenbelasting_toetsingsinkomen_2020-01-01".
@@ -43,7 +44,6 @@ the templates are:
     the loon uit dienstbetrekking is *a number*; scenario element.
     the nationaliteit is *a text*; scenario element.
     the onroerend goed is *a number*; scenario element.
-    the partner adres is *a text*; scenario element.
     the partner beleggingen is *a number*; scenario element.
     the partner box1 inkomen in eurocent is *a number*; scenario element.
     the partner box2 inkomen in eurocent is *a number*; scenario element.
@@ -98,6 +98,12 @@ the templates are:
     the basishuur in eurocent is *a number*.
     the subsidiebedrag in eurocent is *a number*.
     the referentiedatum is *a date*.
+    the adres woonplaats for partner bsn is *a text*; scenario element.
+    the adres straat for partner bsn is *a text*; scenario element.
+    the adres postcode for partner bsn is *a text*; scenario element.
+    the adres huisnummer for partner bsn is *a text*; scenario element.
+    the adres for partner bsn is *a text*; scenario element.
+    the verblijfsadres for partner bsn is *a text*.
 
 the knowledge base rr_wet_op_de_huurtoeslag includes:
 
@@ -112,6 +118,8 @@ the text of "Wet op de huurtoeslag, article 19" is at "https://wetten.overheid.n
 the text of "Wet op de huurtoeslag, article 21" is at "https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel21".
 
 the text of "wet_op_de_huurtoeslag, what it passes to a law it reads" is at "sources/rr/wet_op_de_huurtoeslag.yaml".
+
+the text of "wet_brp, article 1.1" is at "https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1".
 
 rule aftoppingsgrens_1_2 with provenance "wet_op_de_huurtoeslag, article 1":
 the aftoppingsgrens 1 2 is a number N if
@@ -202,7 +210,7 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and K + P < Q
     and the rule wet brp heeft partner holds
     and the verblijfsadres is a text T
-    and the partner adres is a text R
+    and the verblijfsadres for partner bsn is a text R
     and T = R
     and the rule wet brp heeft partner holds
     and the gezamenlijk vermogen in eurocent is a number S
@@ -233,7 +241,7 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and K + P < Q
     and the rule wet brp heeft partner holds
     and the verblijfsadres is a text T
-    and the partner adres is a text R
+    and the verblijfsadres for partner bsn is a text R
     and T = R
     and the rule wet brp heeft partner holds
     and the gezamenlijk vermogen in eurocent is a number S
@@ -263,7 +271,7 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and K + P < Q
     and the rule wet brp heeft partner holds
     and the verblijfsadres is a text T
-    and the partner adres is a text R
+    and the verblijfsadres for partner bsn is a text R
     and T = R
     and it is not the case that the rule wet brp heeft partner holds
     and the wet inkomstenbelasting vermogen in eurocent is a number S
@@ -294,7 +302,7 @@ the rule wet op de huurtoeslag voldoet aan voorwaarden holds if
     and K + P < Q
     and the rule wet brp heeft partner holds
     and the verblijfsadres is a text T
-    and the partner adres is a text R
+    and the verblijfsadres for partner bsn is a text R
     and T = R
     and it is not the case that the rule wet brp heeft partner holds
     and the wet inkomstenbelasting vermogen in eurocent is a number S
@@ -487,10 +495,14 @@ rule referentiedatum with provenance "wet_op_de_huurtoeslag, what it passes to a
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2025-01-01.
+rule verblijfsadres_for_partner_bsn with provenance "wet_brp, article 1.1":
+the verblijfsadres for partner bsn is a text if
+    the adres for partner bsn is a second text
+    and the adres straat for partner bsn is a third text
+    and the adres huisnummer for partner bsn is a fourth text
+    and the adres postcode for partner bsn is a fifth text
+    and the adres woonplaats for partner bsn is a sixth text
+    and the joining of [the third text, " ", the fourth text, ", ", the fifth text, " ", the sixth text] is the text.
 
 scenario Persoon_onder_18_heeft_geen_recht_op_huurtoeslag is, as stated in "sources/rr/wet_op_de_huurtoeslag.test.yaml" at case 1:
     the calculation date is 2025-02-01.

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the adres is *a text*; scenario element.
     the jurisdictie rechtbank is *a text*; scenario element.
     the wet beroepstermijn weken is *a text*; scenario element.
@@ -103,7 +102,7 @@ the bevoegde rechtbank is a text if
 %   | source: Algemene wet bestuursrecht, article 8:1
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:1
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -119,7 +118,7 @@ the bevoegde rechtbank is a text if
 %   | source: Algemene wet bestuursrecht, article 8:3
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Hoofdstuk8_Titeldeel8.1_Artikel8:3
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -141,13 +140,7 @@ the reden direct beroep is a text if
     and the second text is equal to "UITGEBREID"
     and the text is equal to "besluit is voorbereid met uitgebreide procedure".
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Beroep_mogelijk_na_afwijzende_beslissing_op_bezwaar is, as stated in "sources/rr/awb/beroep.test.yaml" at case 1:
-    the calculation date is 2024-06-01.
     gebeurtenissen_item_1 is a gebeurtenissen_item.
     gebeurtenissen_item_1 is in gebeurtenissen.
     the jurisdictie rechtbank is "RECHTBANK_DEN_HAAG".

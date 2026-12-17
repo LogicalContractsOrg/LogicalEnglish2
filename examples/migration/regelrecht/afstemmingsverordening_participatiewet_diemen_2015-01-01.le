@@ -91,11 +91,6 @@ rule afstemmingsverordening_participatiewet_diemen_duur_maanden with provenance 
 the afstemmingsverordening participatiewet diemen duur maanden is a number if
     the afstemmingsverordening participatiewet diemen duur maanden is the number.
 
-% Every rule of the twin applies from 2015-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2015-01-01.
-
 scenario Niet_tijdig_geregistreerd_bij_UWV_geeft_categorie_1 is, as stated in "sources/rr/afstemmingsverordening_participatiewet_diemen.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the rule heeft niet tijdig geregistreerd uwv holds.

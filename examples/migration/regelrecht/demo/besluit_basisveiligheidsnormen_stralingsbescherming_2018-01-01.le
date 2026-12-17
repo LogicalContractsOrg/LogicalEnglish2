@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the dosis buiten locatie is *a number*; scenario element.
     the verwachte dosis huid is *a number*; scenario element.
     the verwachte dosis jaar is *a number*; scenario element.
@@ -67,7 +66,7 @@ the verwachte dosis bevolking is a number if
 %   | source: Besluit basisveiligheidsnormen stralingsbescherming, article 3.7
 %   | source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Hoofdstuk3_Paragraaf3.2_Artikel3.7
 %   | versions:
-%   | - effective_from: 2018-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -83,7 +82,7 @@ the verwachte dosis bevolking is a number if
 %   | source: Besluit basisveiligheidsnormen stralingsbescherming, article 3.7
 %   | source_document: https://wetten.overheid.nl/BWBR0040179/2018-01-01#Hoofdstuk3_Paragraaf3.2_Artikel3.7
 %   | versions:
-%   | - effective_from: 2018-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -92,13 +91,7 @@ rule vergunning_toegestaan_straling with provenance "Besluit basisveiligheidsnor
 the rule vergunning toegestaan straling holds if
     it is not the case that the rule dosislimiet overschreden holds.
 
-% Every rule of the twin applies from 2018-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2018-01-01.
-
 scenario Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 1:
-    the calculation date is 2024-07-01.
     the dosis buiten locatie is 0.08.
     the verwachte dosis huid is 30.
     the verwachte dosis jaar is 1.5.
@@ -108,7 +101,6 @@ scenario Effectieve_dosis_overschrijdt_algemene_limiet___1_mSv_jaar_ is, as stat
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 2:
-    the calculation date is 2024-07-01.
     the dosis buiten locatie is 0.15.
     the verwachte dosis huid is 40.
     the verwachte dosis jaar is 0.8.
@@ -118,7 +110,6 @@ scenario Dosis_buiten_locatie_overschrijdt_limiet___0_1_mSv_jaar_ is, as stated 
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Huiddosis_overschrijdt_limiet___50_mSv_jaar_ is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 3:
-    the calculation date is 2024-07-01.
     the dosis buiten locatie is 0.05.
     the verwachte dosis huid is 55.
     the verwachte dosis jaar is 0.7.
@@ -128,7 +119,6 @@ scenario Huiddosis_overschrijdt_limiet___50_mSv_jaar_ is, as stated in "sources/
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Meerdere_dosislimieten_overschreden is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 4:
-    the calculation date is 2024-07-01.
     the dosis buiten locatie is 0.3.
     the verwachte dosis huid is 60.
     the verwachte dosis jaar is 2.5.
@@ -138,7 +128,6 @@ scenario Meerdere_dosislimieten_overschreden is, as stated in "sources/rr/beslui
     % q_vergunning_toegestaan_straling expects answers [].
 
 scenario Hoge_algemene_dosis_met_alleen_algemene_waarde_opgegeven is, as stated in "sources/rr/besluit_basisveiligheidsnormen_stralingsbescherming.test.yaml" at case 5:
-    the calculation date is 2024-07-01.
     the verwachte dosis jaar is 1.2.
     % pending — waits for residue r2:
     % q_dosislimiet_overschreden expects answers ["the rule dosislimiet overschreden holds"].

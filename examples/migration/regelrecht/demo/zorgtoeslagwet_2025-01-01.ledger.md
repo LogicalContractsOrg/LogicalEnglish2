@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 71 |
+| encoded | 80 |
 | approximated | 1 |
 | residue | 1 |
-| **total** | 73 |
+| **total** | 82 |
 
 Fidelity: **2 of 2** source test expectation(s) reproduced (100%).
 
@@ -55,7 +55,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#partner_buitenlands_inkomen | input | encoded | input -> a fact the scenario states | the partner buitenlands inkomen is *a number* |  |
 | rr:zorgtoeslagwet#partner_eigen_woning | input | encoded | input -> a fact the scenario states | the partner eigen woning is *a number* |  |
 | rr:zorgtoeslagwet#partner_geboortedatum | input | encoded | input -> a fact the scenario states | the partner geboortedatum is *a date* |  |
-| rr:zorgtoeslagwet#partner_is_verzekerde | input | encoded | input -> a fact the scenario states | the partner is verzekerde is *a text* |  |
 | rr:zorgtoeslagwet#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
 | rr:zorgtoeslagwet#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
 | rr:zorgtoeslagwet#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
@@ -97,6 +96,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:zorgtoeslagwet#is_verzekerde_zorgtoeslag | derived | encoded | derived judgment -> a rule concluding a sentence, 1 version(s) guarded by the calculation date | the case is verzekerde zorgtoeslag |  |
 | rr:zorgtoeslagwet#hoogte_toeslag_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the hoogte toeslag in eurocent is *a number* | it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the translation does not write |
 | rr:zorgtoeslagwet#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the referentiedatum is *a date* |  |
+| rr:zorgtoeslagwet#land_verblijf_for_partner_bsn | input | encoded | input -> a fact the scenario states | the land verblijf for partner bsn is *a text* |  |
+| rr:zorgtoeslagwet#status_for_partner_bsn | input | encoded | input -> a fact the scenario states | the status for partner bsn is *a text* |  |
+| rr:zorgtoeslagwet#inrichting_type_for_partner_bsn | input | encoded | input -> a fact the scenario states | the inrichting type for partner bsn is *a text* |  |
+| rr:zorgtoeslagwet#polis_status_for_partner_bsn | input | encoded | input -> a fact the scenario states | the polis status for partner bsn is *a text* |  |
+| rr:zorgtoeslagwet#registratie_for_partner_bsn | input | encoded | input -> a fact the scenario states | the registratie for partner bsn is *a text* |  |
+| rr:zorgtoeslagwet#heeft_verdragsverzekering_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft verdragsverzekering for partner bsn holds |  |
+| rr:zorgtoeslagwet#heeft_verzekering_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule heeft verzekering for partner bsn holds |  |
+| rr:zorgtoeslagwet#is_gedetineerd_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the case is gedetineerd for partner bsn |  |
+| rr:zorgtoeslagwet#land_van_verblijf_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the land van verblijf for partner bsn is *a text* |  |
+| rr:zorgtoeslagwet#is_verzekerde_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the case is verzekerde for partner bsn |  |
 
 ## Residue
 

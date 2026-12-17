@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 86 |
+| encoded | 91 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 86 |
+| **total** | 91 |
 
 Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
@@ -47,7 +47,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking is *a number* |  |
 | rr:wet_op_de_huurtoeslag#nationaliteit | input | encoded | input -> a fact the scenario states | the nationaliteit is *a text* |  |
 | rr:wet_op_de_huurtoeslag#onroerend_goed | input | encoded | input -> a fact the scenario states | the onroerend goed is *a number* |  |
-| rr:wet_op_de_huurtoeslag#partner_adres | input | encoded | input -> a fact the scenario states | the partner adres is *a text* |  |
 | rr:wet_op_de_huurtoeslag#partner_beleggingen | input | encoded | input -> a fact the scenario states | the partner beleggingen is *a number* |  |
 | rr:wet_op_de_huurtoeslag#partner_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the partner box1 inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#partner_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the partner box2 inkomen in eurocent is *a number* |  |
@@ -108,6 +107,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#basishuur_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the basishuur in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#subsidiebedrag_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the subsidiebedrag in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
+| rr:wet_op_de_huurtoeslag#adres_woonplaats_for_partner_bsn | input | encoded | input -> a fact the scenario states | the adres woonplaats for partner bsn is *a text* |  |
+| rr:wet_op_de_huurtoeslag#adres_straat_for_partner_bsn | input | encoded | input -> a fact the scenario states | the adres straat for partner bsn is *a text* |  |
+| rr:wet_op_de_huurtoeslag#adres_postcode_for_partner_bsn | input | encoded | input -> a fact the scenario states | the adres postcode for partner bsn is *a text* |  |
+| rr:wet_op_de_huurtoeslag#adres_huisnummer_for_partner_bsn | input | encoded | input -> a fact the scenario states | the adres huisnummer for partner bsn is *a text* |  |
+| rr:wet_op_de_huurtoeslag#adres_for_partner_bsn | input | encoded | input -> a fact the scenario states | the adres for partner bsn is *a text* |  |
+| rr:wet_op_de_huurtoeslag#verblijfsadres_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the verblijfsadres for partner bsn is *a text* |  |
 
 ## Source tests
 

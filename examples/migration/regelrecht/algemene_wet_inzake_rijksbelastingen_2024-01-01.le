@@ -43,7 +43,7 @@ the text of "algemene_wet_inzake_rijksbelastingen, article 21" is at "https://we
 rule inkomensgegeven_in_eurocent with provenance "algemene_wet_inzake_rijksbelastingen, article 21":
 the inkomensgegeven in eurocent is a number if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule aanslag of navorderingsaanslag vastgesteld holds
         and the verzamelinkomen in eurocent is the number

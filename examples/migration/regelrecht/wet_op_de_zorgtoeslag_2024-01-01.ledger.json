@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":0,"encoded":41,"residue":0},
+  "counts": {"approximated":0,"encoded":64,"residue":0},
   "entries": [
     {
       "element":"rr:wet_op_de_zorgtoeslag#aanslag_of_navorderingsaanslag_vastgesteld",
@@ -162,14 +162,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:wet_op_de_zorgtoeslag#toetsingsinkomen_toeslagpartner",
-      "in_program":"the toetsingsinkomen toeslagpartner is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:wet_op_de_zorgtoeslag#uitkeringen_en_pensioenen",
       "in_program":"the uitkeringen en pensioenen is *a number*",
       "kind":"input",
@@ -180,14 +172,6 @@
     {
       "element":"rr:wet_op_de_zorgtoeslag#verdragsinschrijving",
       "in_program":"the rule verdragsinschrijving holds",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:wet_op_de_zorgtoeslag#vermogen_toeslagpartner",
-      "in_program":"the vermogen toeslagpartner is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -328,23 +312,223 @@
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
       "note":"",
       "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#vervreemdingsvoordelen_for_bsn_toeslagpartner",
+      "in_program":"the vervreemdingsvoordelen for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#reguliere_voordelen_for_bsn_toeslagpartner",
+      "in_program":"the reguliere voordelen for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#winst_uit_onderneming_for_bsn_toeslagpartner",
+      "in_program":"the winst uit onderneming for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#uitkeringen_en_pensioenen_for_bsn_toeslagpartner",
+      "in_program":"the uitkeringen en pensioenen for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#resultaat_overige_werkzaamheden_for_bsn_toeslagpartner",
+      "in_program":"the resultaat overige werkzaamheden for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#loon_uit_dienstbetrekking_for_bsn_toeslagpartner",
+      "in_program":"the loon uit dienstbetrekking for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#eigen_woning_for_bsn_toeslagpartner",
+      "in_program":"the eigen woning for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#belastbaar_loon_for_bsn_toeslagpartner",
+      "in_program":"the belastbaar loon for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#aanslag_of_navorderingsaanslag_vastgesteld_for_bsn_toeslagpartner",
+      "in_program":"the rule aanslag of navorderingsaanslag vastgesteld for bsn toeslagpartner holds",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#niet_in_nederland_belastbaar_inkomen_for_bsn_toeslagpartner",
+      "in_program":"the niet in nederland belastbaar inkomen for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#inkomensgegeven_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the inkomensgegeven in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#inkomensgegeven_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the inkomensgegeven in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#verzamelinkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the verzamelinkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#verzamelinkomen_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the verzamelinkomen in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#spaargeld_for_bsn_toeslagpartner",
+      "in_program":"the spaargeld for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#schulden_for_bsn_toeslagpartner",
+      "in_program":"the schulden for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#onroerend_goed_for_bsn_toeslagpartner",
+      "in_program":"the onroerend goed for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#beleggingen_for_bsn_toeslagpartner",
+      "in_program":"the beleggingen for bsn toeslagpartner is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the rendementsgrondslag in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:wet_op_de_zorgtoeslag#rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner",
+      "in_program":"the rendementsgrondslag in eurocent for bsn toeslagpartner is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
     }
   ],
   "fidelity": {
     "errors":0,
-    "failed":5,
-    "passed":1,
+    "failed":0,
+    "passed":6,
     "tests": [
       {
-	"detail":"expected [the rule heeft recht op zorgtoeslag holds], got []",
+	"detail":"",
 	"query":"q_heeft_recht_op_zorgtoeslag",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Meerderjarige_heeft_recht_op_zorgtoeslag__2024_"
       },
       {
-	"detail":"expected [the hoogte zorgtoeslag in eurocent is 197205.31187], got []",
+	"detail":"",
 	"query":"q_hoogte_zorgtoeslag_in_eurocent",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Meerderjarige_heeft_recht_op_zorgtoeslag__2024_"
       },
       {
@@ -354,21 +538,21 @@
 	"scenario":"Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_"
       },
       {
-	"detail":"expected [the in aanmerking genomen toetsingsinkomen in eurocent is 4000000], got []",
+	"detail":"",
 	"query":"q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_"
       },
       {
-	"detail":"expected [the rule heeft recht op zorgtoeslag holds], got []",
+	"detail":"",
 	"query":"q_heeft_recht_op_zorgtoeslag",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Minderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag__2024_"
       },
       {
-	"detail":"expected [the hoogte zorgtoeslag in eurocent is 198700], got []",
+	"detail":"",
 	"query":"q_hoogte_zorgtoeslag_in_eurocent",
-	"result":"fail",
+	"result":"pass",
 	"scenario":"Minderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag__2024_"
       }
     ]

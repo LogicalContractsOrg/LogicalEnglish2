@@ -58,7 +58,7 @@
 :- use_module('../rulespec/rulespec_twin').
 
 :- dynamic lib_/2, upload_law_/3, missing_law_/1, built_with_pending_/1.     % (upload_law_: File ▸ Open's own files, rr_import.pl)                     % lib_(File, Info): a cited law, lowered on its own
-:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2.
+:- thread_local unit_suffix_/2, out_expr_/3, neg_done_/1, optional_/1, residue_in_/2, extra_rule_/1, list_ent_/3, item_field_/4, dep_/2, residue_out_/1, bridge_/3, strip_/1, include_/1, presence_/1, field_input_/3, cited_file_/1, overr_/2, module_name_/1, gname_/3, alias_/3, kind_/2, dtype_/2, tri_/1, list_def_/3, input_of_/2, inst_ctx_/3, inst_input_/1, inst_done_/1.
 
 %   The state of one lowering, over the law and the laws it cites:
 %     gname_(Law, Name, Global)  a name of Law (a parameter, a data input, a
@@ -208,6 +208,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     nb_setval(rr_cur_law, LawId),
     law_valid_from(LawFile, Meta, VF),
     law_until(LawId, VF, Until), nb_setval(rr_until, Until),
+    ( earliest_version(LawFile, LawId, VF) -> nb_setval(rr_open_start, true) ; nb_setval(rr_open_start, false) ),
     law_citations(LawFile, LawId, Arts),
     ( get_dict(name, Meta, Nm0), \+ sub_atom(Nm0, 0, 1, _, '#') -> format(string(Title), "~w", [Nm0]) ; format(string(Title), "~w", [LawId]) ),
     retractall(gname_(_, _, _)), retractall(alias_(_, _, _)), retractall(kind_(_, _)), retractall(dtype_(_, _)),
@@ -215,6 +216,7 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     retractall(bridge_(_, _, _)), retractall(strip_(_)), retractall(include_(_)),
     retractall(dep_(_, _)), retractall(residue_out_(_)), retractall(residue_in_(_, _)),
     retractall(extra_rule_(_)), retractall(list_ent_(_, _, _)), retractall(item_field_(_, _, _, _)),
+    retractall(inst_ctx_(_, _, _)), retractall(inst_input_(_)), retractall(inst_done_(_)),
     nb_setval(rr_item, none),
     findall(A-MR, ( member(article(A, _, MR), Arts), MR \== none ), AMRs0),
     (   AMRs0 == [] -> throw(rr_twin_refused("no article has machine_readable")) ; true ),
@@ -589,11 +591,195 @@ law_aliases(law(L, _, _, AMRs)) :-
     findall(I, ( member(_-MR, AMRs), member(I, MR.inputs), get_dict(source, I, S), is_dict(S) ), Is),
     other_calls(Is, Others),
     forall(( member(I, Is), get_dict(source, I, S) ),
-           (   memberchk_eq(I, Others) -> input_name(L, I)
+           (   memberchk_eq(I, Others)
+           ->  (   catch(call_instance(L, I, S), rr_no_instance(_), fail) -> true
+               ;   input_name(L, I)
+               )
            ;   input_alias(L, I, S)
            )).
 
 memberchk_eq(X, L) :- member(Y, L), Y == X, !.
+
+		 /*******************************
+		 *        CALL INSTANCES        *
+		 *******************************/
+
+%   call_instance(+Law, +Input, +Source): Input reads an output O of a law
+%   R with another value for one of R's parameters (P) than the law's other
+%   reads pass: `wet_brp.leeftijd` with `bsn: $partner_bsn`, the toetsingsinkomen
+%   of the AWIR with `bsn: $bsn_toeslagpartner`. RegelRecht runs R again for
+%   that value, as a function is called again with another argument. The
+%   twin does the same with the rules: the rules of R (and of the laws R
+%   reads) that O depends on are instantiated for the call, in the citing
+%   twin, and every value that depends on the person is renamed for it
+%   (`<name>_for_<X>`: *the toetsingsinkomen in eurocent for bsn
+%   toeslagpartner*). P itself is the citing law's X; what the law passes
+%   alike in both reads (the reference date) is shared; every other input
+%   of the instance is a fact of the case about the other person, which a
+%   scenario takes from the data tables' row whose key is that person's
+%   (inst_facts/3). Values that do not depend on the person (the rates,
+%   the thresholds) are not copied. Throws rr_no_instance(Why) when the
+%   instance cannot be written (then the read is an input, as before).
+call_instance(L, I, S) :-
+    get_dict(name, I, N0), atom_string(N, N0),
+    get_dict(regulation, S, R0), atom_string(R, R0), get_dict(output, S, O0), atom_string(O, O0),
+    ( gname_(R, O, G) -> true ; throw(rr_no_instance("the output is not a name of the law")) ),
+    ( get_dict(parameters, S, PD), is_dict(PD) -> true ; throw(rr_no_instance("no parameters")) ),
+    findall(P-X, ( get_dict(P0, PD, X0), atom_string(P, P0), dollar_name(X0, X), X \== P, X \== referencedate ), PXs),
+    ( PXs = [P-X] -> true ; throw(rr_no_instance("not one parameter of its own value")) ),
+    ( resolve(L, X, XG) -> true ; throw(rr_no_instance("the value passed is no name of the law")) ),
+    ( gname_(R, P, PG) -> true ; throw(rr_no_instance("the parameter is no name of the law it reads")) ),
+    closure_rules(R, Rules),
+    cone([G], Rules, [], Cone),
+    (   member(Nm, Cone), member(Nm-D, Rules), get_dict(entity, D, _) -> throw(rr_no_instance("members of a list")) ; true ),
+    %  what the instance renames: the inputs (but P, and what is passed alike),
+    %  and what reads them
+    findall(Nm, ( member(Nm, Cone), Nm \== PG, \+ derived_in(Nm, Rules), \+ bridge_(_, Nm, _) ), Ins),
+    renamed_closure(Cone, Rules, [PG|Ins], Renamed0),
+    subtract(Renamed0, [PG], Renamed),
+    (   memberchk(G, Renamed)
+    ->  inst_name(G, XG, NewG),
+        findall(Old-New, ( member(Old, Renamed), inst_name(Old, XG, New) ), Map0),
+        Map = [PG-XG|Map0],
+        forall(( member(Old-New, Map0), \+ inst_done_(New) ),
+               ( assertz(inst_done_(New)), inst_rules(Old, New, Map, Rules) )),
+        findall(Old-New, ( member(Old-New, Map0), memberchk(Old, Ins) ), InMap),
+        ( inst_ctx_(XG, X, InMap) -> true ; assertz(inst_ctx_(XG, X, InMap)) ),
+        forall(member(_-New, InMap), ( inst_input_(New) -> true ; assertz(inst_input_(New)) )),
+        set_alias(L, N, NewG)
+    ;   set_alias(L, N, G)                       % (nothing of the person in it: the same value)
+    ).
+
+dollar_name(X0, X) :- ( string(X0) ; atom(X0) ), atom_string(XA, X0), sub_atom(XA, 0, 1, _, '$'), sub_atom(XA, 1, _, 0, X).
+
+inst_name(Old, XG, New) :- format(atom(New), "~w_for_~w", [Old, XG]).
+
+%   closure_rules(+Law, -Rules): Name-Rule for every rule of the lowered
+%   modules of Law (every version) and of the laws it reads, at any depth.
+closure_rules(R, Rules) :-
+    findall(RF, ( lib_(RF, lib(R, _, _, _, _, _, _, _, _, _)) ), RFs0),
+    closure_files(RFs0, [], Files),
+    findall(Nm-D, ( member(F, Files), lib_(F, lib(_, _, _, _, _, _, _, _, M, _)), member(D, M.rules),
+                    get_dict(name, D, Nm0), atom_string(Nm, Nm0) ), Rules).
+
+closure_files([], Seen, Seen).
+closure_files([F|Fs], Seen, All) :-
+    (   memberchk(F, Seen) -> closure_files(Fs, Seen, All)
+    ;   ( catch(direct_cited(F, More), _, More = []) -> true ; More = [] ),
+        include([X]>>lib_(X, lib(_, _, _, _, _, _, _, _, _, _)), More, More1),
+        append(Fs, More1, Fs1), closure_files(Fs1, [F|Seen], All)
+    ).
+
+derived_in(Nm, Rules) :- member(Nm-D, Rules), get_dict(kind, D, K), K \== input, K \== "input", !.
+
+%   cone(+Names, +Rules, +Seen, -Cone): the names the rules of Names read,
+%   at any depth, Names included.
+cone([], _, Seen, Seen).
+cone([Nm|Ns], Rules, Seen, Cone) :-
+    (   memberchk(Nm, Seen) -> cone(Ns, Rules, Seen, Cone)
+    ;   findall(Id, ( member(Nm-D, Rules), rule_formula(D, F), formula_ids(F, Ids), member(Id, Ids), memberchk(Id-_, Rules) ), Ids0),
+        sort(Ids0, Ids1), append(Ns, Ids1, Ns1), cone(Ns1, Rules, [Nm|Seen], Cone)
+    ).
+
+rule_formula(D, F) :- get_dict(versions, D, Vs), member(V, Vs), get_dict(formula, V, F0), format(string(F), "~w", [F0]).
+
+renamed_closure(Cone, Rules, R0, R) :-
+    findall(Nm, ( member(Nm, Cone), \+ memberchk(Nm, R0), derived_in(Nm, Rules),
+                  member(Nm-D, Rules), rule_formula(D, F), formula_ids(F, Ids), member(Id, Ids), memberchk(Id, R0) ), New0),
+    sort(New0, New),
+    (   New == [] -> R = R0 ; append(R0, New, R1), renamed_closure(Cone, Rules, R1, R) ).
+
+%   inst_rules(+Old, +New, +Map, +Rules): the rules of the instance's
+%   name New (every version of Old's rule, its formula renamed), and the
+%   facts about its type and its three values.
+inst_rules(Old, New, Map, Rules) :-
+    NewS = New,
+    (   derived_in(Old, Rules)
+    ->  forall(( member(Old-D, Rules), get_dict(kind, D, K), K \== input, K \== "input", get_dict(versions, D, Vs) ),
+               ( maplist(rename_version(Map), Vs, Vs1), D1 = D.put(_{name: NewS, versions: Vs1}),
+                 del_dict_if(overridable, D1, D2), assertz(extra_rule_(D2)) ))
+    ;   once(member(Old-D, Rules)), D1 = D.put(name, NewS), assertz(extra_rule_(D1)),
+        ( get_dict(dtype, D, T0), \+ dtype_(New, _) -> assertz(dtype_(New, T0)) ; true )
+    ),
+    ( dtype_(Old, T) -> ( dtype_(New, _) -> true ; assertz(dtype_(New, T)) ) ; true ),
+    ( derived_in(Old, Rules) -> ( kind_(New, _) -> true ; assertz(kind_(New, output)) ) ; ( kind_(New, _) -> true ; assertz(kind_(New, input)) ) ),
+    forall(member(X-Y, [tri-tri, opt-opt, pres-pres]), inst_flag(X-Y, Old, New)),
+    ( residue_out_(Old) -> assertz(residue_out_(New)) ; true ),
+    ( dep_(Old, Ds) -> maplist([A, B]>>( memberchk(A-B0, Map) -> B = B0 ; B = A ), Ds, Ds1), assertz(dep_(New, Ds1)) ; true ).
+
+del_dict_if(K, D0, D) :- ( del_dict(K, D0, _, D1) -> D = D1 ; D = D0 ).
+
+inst_flag(tri-_, Old, New) :- ( tri_(Old), \+ tri_(New) -> assertz(tri_(New)) ; true ).
+inst_flag(opt-_, Old, New) :- ( optional_(Old), \+ optional_(New) -> assertz(optional_(New)) ; true ).
+inst_flag(pres-_, Old, New) :- ( presence_(Old), \+ presence_(New) -> assertz(presence_(New)) ; true ).
+
+rename_version(Map, V0, V) :-
+    get_dict(formula, V0, F0), format(string(F1), "~w", [F0]),
+    rename_formula(F1, Map, F), V = V0.put(formula, F).
+
+%   formula_ids(+Formula, -Ids): the names a RuleSpec formula reads (words
+%   outside quotes), as atoms.
+formula_ids(F, Ids) :-
+    string_codes(F, Cs), ids(Cs, Ids0), sort(Ids0, Ids).
+
+ids([], []).
+ids([0'"|Cs], Ids) :- !, skip_string(Cs, Rest), ids(Rest, Ids).
+ids([C|Cs], [Id|Ids]) :- id_start(C), !, id_chars(Cs, Ws, Rest), atom_codes(Id, [C|Ws]), ids(Rest, Ids).
+ids([C|Cs], Ids) :- id_char(C), !, id_chars(Cs, _, Rest), ids(Rest, Ids).      % (a number)
+ids([_|Cs], Ids) :- ids(Cs, Ids).
+
+skip_string([], []).
+skip_string([0'\\, _|Cs], R) :- !, skip_string(Cs, R).
+skip_string([0'"|Cs], Cs) :- !.
+skip_string([_|Cs], R) :- skip_string(Cs, R).
+
+id_start(C) :- code_type(C, csymf).
+id_char(C) :- code_type(C, csym).
+id_chars([C|Cs], [C|Ws], R) :- id_char(C), !, id_chars(Cs, Ws, R).
+id_chars(Cs, [], Cs).
+
+rename_formula(F, Map, T) :-
+    string_codes(F, Cs), ren(Cs, Map, Out), string_codes(T, Out).
+
+ren([], _, []).
+ren([0'"|Cs], Map, [0'"|Out]) :- !, copy_string(Cs, Str, Rest), append(Str, Out1, Out), ren(Rest, Map, Out1).
+ren([C|Cs], Map, Out) :- id_start(C), !, id_chars(Cs, Ws, Rest), atom_codes(Id, [C|Ws]),
+    ( memberchk(Id-New, Map) -> atom_codes(New, NC) ; NC = [C|Ws] ),
+    append(NC, Out1, Out), ren(Rest, Map, Out1).
+ren([C|Cs], Map, Out) :- id_char(C), !, id_chars(Cs, Ws, Rest), append([C|Ws], Out1, Out), ren(Rest, Map, Out1).
+ren([C|Cs], Map, [C|Out]) :- ren(Cs, Map, Out).
+
+copy_string([], [], []).
+copy_string([0'\\, C|Cs], [0'\\, C|S], R) :- !, copy_string(Cs, S, R).
+copy_string([0'"|Cs], [0'"], Cs) :- !.
+copy_string([C|Cs], [C|S], R) :- copy_string(Cs, S, R).
+
+%   inst_facts(+Steps, +Pairs, -Facts): for each instance (a call for the
+%   value of X), the facts of the other person: the rows of the data tables
+%   whose key is that person's. The person is the one other key of the
+%   scenario's tables that a column of the case's own rows names (the
+%   partner_bsn of the applicant's row); none: no facts (unknown, as
+%   RegelRecht's engine finds no row).
+inst_facts(Steps, Ps, Facts) :-
+    findall(F, ( inst_ctx_(_, _, InMap), InMap \== [], other_key(Steps, Ps, V),
+                 member(data(_, Key, Recs), Steps), atom_string(KA, Key),
+                 member(Rec, Recs), member(K0-KV0, Rec), atom_string(KA, K0), param_input(KV0, KV), key_eq(KV, V),
+                 member(C0-CV0, Rec), atom_string(C, C0), C \== KA,
+                 member(Old-New, InMap), gname_(_, C, Old),
+                 param_input(CV0, CV), F = New-CV ), Fs0),
+    sort(1, @<, Fs0, Facts).
+
+other_key(Steps, Ps, V) :-
+    findall(K-DV, ( member(data(_, Key, _), Steps), atom_string(K, Key), memberchk(K-DV, Ps) ), KDs),
+    KDs = [_|_],
+    findall(V1, ( member(data(_, Key, Recs), Steps), atom_string(K, Key), memberchk(K-DV, KDs),
+                  member(Rec, Recs), member(K0-X0, Rec), atom_string(K, K0), param_input(X0, DV1), key_eq(DV1, DV),   % a row of the case's own
+                  member(C0-CV0, Rec), atom_string(C, C0), C \== K, param_input(CV0, V1), \+ key_eq(V1, DV), V1 \== null,
+                  member(data(_, Key2, Recs2), Steps), atom_string(K2, Key2), member(Rec2, Recs2),
+                  member(K20-KV0, Rec2), atom_string(K2, K20), param_input(KV0, KV), key_eq(KV, V1) ), Vs0),
+    sort(Vs0, [V]).
+
+key_eq(A, B) :- format(string(SA), "~w", [A]), format(string(SB), "~w", [B]), SA == SB.
 
 %   other_calls(+Inputs, -Others): the inputs that read a law with another
 %   value for one of its parameters than another input passes (guru review,
@@ -739,11 +925,21 @@ residue_formula(Why0, F) :-
 %   version(+VF, +Formula, -Version): a rule's one version, in force from
 %   the law's valid_from up to the day before the next version of the same
 %   law (law_until/3), so that a twin answers only for its own dates.
-version(VF, F, V) :-
+%   The earliest version of a law has no first day: RegelRecht's engine
+%   answers a case dated before it with it (the 2024 cases of the
+%   zorgtoeslag read the AWIR, whose one version is valid from 2025-01-01,
+%   and its BDD runner passes them), so the twin does too.
+version(VF0, F, V) :-
+    ( nb_current(rr_open_start, true) -> VF = "1900-01-01" ; VF = VF0 ),
     (   nb_current(rr_until, U), U \== none
     ->  V = _{effective_from: VF, effective_to: U, formula: F}
     ;   V = _{effective_from: VF, formula: F}
     ).
+
+earliest_version(F, LawId, VF) :-
+    law_corpus(F, C), C \== none,
+    \+ ( catch(rr_oracle:law_index_ready, _, fail), rr_oracle:law_index(LawId, V0, F0), F0 \== F, law_corpus(F0, C),
+         format(string(V), "~w", [V0]), V @< VF ).
 
 %   law_until(+LawId, +VF, -Until): the last day before the next version
 %   of the law (in the upload, or in the pinned corpus), or none.
@@ -1120,9 +1316,11 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     append(Ps, Ds, All0),
     findall(FG-FV, ( member(P-V0, All0), json_cell(V0), catch(atom_json_dict(V0, JD, []), _, fail), is_dict(JD),
                      field_input_(FG, G0-F, _), declared_input(P, G0), get_dict(F, JD, FV) ), Fields),
-    append(All0, Fields, All),
+    append(All0, Fields, All00),
+    inst_facts(Steps, All00, IFs),                % (the other person of a call instance)
+    append(All00, IFs, All),
     findall(K-V, ( member(P-V10, All),
-                   ( field_input_(P, _, _) -> G = P ; declared_input(P, G) ), module_name_(G),
+                   ( field_input_(P, _, _) -> G = P ; inst_input_(P) -> G = P ; declared_input(P, G) ), module_name_(G),
                    ( V10 == null -> tri_(G) ; true ),          % (a null stated: "absent", for a yes-or-no of three values)
                    ( json_cell(V10) -> presence_(G), V1 = "present" ; V1 = V10 ),
                    ( tri_(G) -> ( V1 == true -> V = "yes" ; V1 == false -> V = "no" ; V1 == null -> V = "absent" ; V = V1 ) ; V = V1 ),
@@ -1178,7 +1376,7 @@ json_cell(V) :- ( string(V) ; atom(V) ), ( sub_atom(V, 0, 1, _, '{') ; sub_atom(
 data_row(Recs, Key, Ps, Rec) :-
     atom_string(KA, Key),
     (   memberchk(KA-KV, Ps), member(Rec, Recs), member(K0-V0, Rec), atom_string(KA, K0),
-        param_input(V0, KV) -> true
+        param_input(V0, KV0), key_eq(KV0, KV) -> true
     ;   Recs = [Rec]
     ).
 
@@ -1232,7 +1430,16 @@ twins :-
     retractall(lib_(_, _)),
     law_files(Fs0),
     include([F]>>( file_directory_name(F, D), atom_concat(D, '/scenarios', SD), exists_directory(SD) ), Fs0, Fs),
-    forall(member(F, Fs), catch(twin_file(F), E, ( print_message(error, E) ))).
+    forall(member(F, Fs), catch(twin_file(F), E, ( print_message(error, E) ))),
+    %  every lock written again from the twins as they are at the end (a
+    %  twin of a cycle, or one built twice, may change after a twin that
+    %  includes it was locked)
+    out_dir(D0), atom_concat(D0, '/demo', D1),
+    forall(( member(D, [D0, D1]), exists_directory(D), directory_files(D, Es), member(E, Es),
+             atom_concat(Base, '.includes.lock', E), atomic_list_concat([D, '/', E], LF) ),
+           ( read_file_to_string(LF, T, []), split_string(T, "\n", "", Ls),
+             findall(I, ( member(Ln, Ls), split_string(Ln, " ", " ", P0), exclude(==(""), P0, [_, IF0]), atom_string(IF, IF0), atom_concat(I, '.le', IF) ), Incs),
+             lock_includes(D, Base, Incs) )).
 
 twin_file(F) :-
     (   lib_(F, _) -> second_pass(F)              % built already, as a law another reads (again: see second_pass/1)
@@ -1270,6 +1477,8 @@ build(F, Id, Module0, Cases, Left) :-
     %  (no constraint that refuses an earlier case), so that a twin that
     %  includes all the versions answers with the one in force on the date
     (   other_versions(F, F2), F2 \== F -> nb_setval(rs_no_common_start, true) ; nb_setval(rs_no_common_start, false) ),
+    %  a twin that includes others states the case's date (their rules may read it)
+    (   include_(_) -> nb_setval(rs_always_calculation_date, true) ; nb_setval(rs_always_calculation_date, false) ),
     build_once(F, Id, Module, Cases, LE0, Report0),
     %  an expectation of no answer (absent, unknown) that the twin answers:
     %  a difference from the engine, written pending with the reason, not

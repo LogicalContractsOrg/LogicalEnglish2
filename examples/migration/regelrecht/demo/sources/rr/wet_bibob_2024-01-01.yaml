@@ -25,7 +25,7 @@ rules:
   source: wet_bibob, article 9
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"ernstig_gevaar"'
 - dtype: Text
   kind: derived
@@ -33,7 +33,7 @@ rules:
   source: wet_bibob, article 9
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"geen_gevaar"'
 - dtype: Text
   kind: derived
@@ -41,7 +41,7 @@ rules:
   source: wet_bibob, article 9
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"mindere_mate"'
 - dtype: Text
   kind: derived
@@ -50,7 +50,7 @@ rules:
     9
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf3_Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (advies_uitgebracht == "yes")
 - dtype: Text
   kind: derived
@@ -59,7 +59,7 @@ rules:
     3
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (advies_uitgebracht == "yes"): advies_mate_van_gevaar)'
 - dtype: Judgment
   kind: derived
@@ -68,7 +68,7 @@ rules:
     3
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((advies_uitgebracht == "yes") and (advies_mate_van_gevaar == mate_ernstig_gevaar))
 - dtype: Judgment
   kind: derived
@@ -77,7 +77,7 @@ rules:
     3
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((advies_uitgebracht == "yes") and ((advies_mate_van_gevaar == mate_mindere_mate)
       or ((advies_mate_van_gevaar == mate_ernstig_gevaar) and (voorschriften_geadviseerd
       == "yes"))))
@@ -88,7 +88,7 @@ rules:
     3
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((advies_uitgebracht == "no") or (advies_mate_van_gevaar == mate_geen_gevaar))
 - dtype: Text
   kind: derived
@@ -97,7 +97,7 @@ rules:
     3
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (financieringsrisico == "yes")
 - dtype: Judgment
   kind: derived
@@ -106,5 +106,5 @@ rules:
     3
   source_document: https://wetten.overheid.nl/BWBR0013798/2024-01-01#Paragraaf2_Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (relatie_tot_strafbare_feiten == "yes")

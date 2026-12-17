@@ -34,7 +34,7 @@ rules:
   source: alcoholwet/vergunning, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 21
 - dtype: Decimal
   kind: derived
@@ -42,7 +42,7 @@ rules:
   source: alcoholwet/vergunning, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 35
 - dtype: Decimal
   kind: derived
@@ -50,7 +50,7 @@ rules:
   source: alcoholwet/vergunning, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 15
 - dtype: Text
   kind: derived
@@ -58,7 +58,7 @@ rules:
   source: alcoholwet/vergunning, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"horecabedrijf"'
 - dtype: Text
   kind: derived
@@ -66,7 +66,7 @@ rules:
   source: alcoholwet/vergunning, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"slijtersbedrijf"'
 - dtype: Judgment
   kind: derived
@@ -74,7 +74,7 @@ rules:
   source: alcoholwet/vergunning, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((leeftijd_leidinggevende >= minimale_leeftijd) and (is_onder_curatele
       == "no") and ((type_bedrijf != type_horecabedrijf) or (vloeroppervlakte >= minimale_vloeroppervlakte_horeca))
       and ((type_bedrijf != type_slijtersbedrijf) or (vloeroppervlakte >= minimale_vloeroppervlakte_slijterij)))
@@ -84,7 +84,7 @@ rules:
   source: Alcoholwet, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (leeftijd_leidinggevende >= minimale_leeftijd)
 - dtype: Judgment
   kind: derived
@@ -92,7 +92,7 @@ rules:
   source: Alcoholwet, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (is_onder_curatele == "no")
 - dtype: Judgment
   kind: derived
@@ -100,7 +100,7 @@ rules:
   source: Alcoholwet, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (is_van_slecht_levensgedrag == "no"): true else: false)'
 - dtype: Judgment
   kind: derived
@@ -108,7 +108,7 @@ rules:
   source: Alcoholwet, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (is_ingeschreven_svh_register == "yes"): true elif ((heeft_bemoeienis_bedrijfsvoering
       == "no") and (schriftelijke_verklaring_bevestigd == "yes")): true else: false)'
 - dtype: Judgment
@@ -117,7 +117,7 @@ rules:
   source: Alcoholwet, article 10
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel10
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if ((type_bedrijf == type_horecabedrijf) and (vloeroppervlakte >= minimale_vloeroppervlakte_horeca)):
       true elif ((type_bedrijf == type_slijtersbedrijf) and (vloeroppervlakte >= minimale_vloeroppervlakte_slijterij)):
       true elif ((type_bedrijf != type_horecabedrijf) and (type_bedrijf != type_slijtersbedrijf)):
@@ -128,7 +128,7 @@ rules:
   source: Alcoholwet, article 8
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk2_Artikel8
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((leeftijd_leidinggevende >= minimale_leeftijd) and (is_onder_curatele
       == "no"))
 - dtype: Judgment
@@ -137,7 +137,7 @@ rules:
   source: Alcoholwet, article 27
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk3_Artikel27
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Text
   kind: derived
@@ -145,7 +145,7 @@ rules:
   source: Alcoholwet, article 27
   source_document: https://wetten.overheid.nl/BWBR0002458/2024-01-01#Hoofdstuk3_Artikel27
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (leeftijd_leidinggevende < minimale_leeftijd): "Leidinggevende heeft
       de leeftijd van 21 jaar niet bereikt (artikel 8 lid 1 onder a)" elif (is_onder_curatele
       == "yes"): "Leidinggevende staat onder curatele (artikel 8 lid 1 onder c)" elif

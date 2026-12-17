@@ -19,7 +19,7 @@ rules:
   source: burgerlijk_wetboek_minderjarigheid, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 18
 - dtype: Decimal
   kind: derived
@@ -27,7 +27,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 233
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: whole_years(persoonsgegevens_geboortedatum, period_start)
 - dtype: Judgment
   kind: derived
@@ -35,7 +35,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 233
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (burgerlijk_wetboek_minderjarigheid_leeftijd < burgerlijk_wetboek_minderjarigheid_meerderjarigheid_leeftijd)
 - dtype: Judgment
   kind: derived
@@ -43,7 +43,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 235
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Afdeling2_Artikel235
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (not absent(persoonsgegevens_heeft_handlichting)): persoonsgegevens_heeft_handlichting
       else: false)'
 - dtype: Decimal
@@ -52,7 +52,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 235
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Afdeling2_Artikel235
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -60,7 +60,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -68,7 +68,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -76,7 +76,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -84,7 +84,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -92,7 +92,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -100,7 +100,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -108,7 +108,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -116,7 +116,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -124,5 +124,5 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 234
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel234
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule bereidt of serveert voedsel holds; scenario element.
     the heeft haccp systeem is *a text*; scenario element.
     the is geregistreerd nvwa is *a text*; scenario element.
@@ -157,13 +156,7 @@ rule warenwet_haccp_toezichthouder with provenance "Warenwet, article 2":
 the warenwet haccp toezichthouder is a text if
     the warenwet haccp toezichthouder is the text.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 1:
-    the calculation date is 2024-06-01.
     the rule bereidt of serveert voedsel holds.
     the heeft haccp systeem is "no".
     the is geregistreerd nvwa is "yes".
@@ -174,7 +167,6 @@ scenario Restaurant__SBI_56101__zonder_HACCP_systeem___voldoet_niet is, as state
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers ["the rule warenwet haccp voldoet aan voorwaarden holds"].
 
 scenario Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_geldt is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 2:
-    the calculation date is 2024-06-01.
     the rule bereidt of serveert voedsel holds.
     the heeft haccp systeem is "no".
     the is geregistreerd nvwa is "no".
@@ -186,14 +178,12 @@ scenario Bedrijf_met_niet_voedings_SBI_maar_serveert_wel_voedsel___verplichting_
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers ["the rule warenwet haccp voldoet aan voorwaarden holds"].
 
 scenario Kledingwinkel___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 3:
-    the calculation date is 2024-06-01.
     the heeft haccp systeem is "absent".
     the is geregistreerd nvwa is "absent".
     the sbi code is "4771".
     q_warenwet_haccp_voldoet_aan_voorwaarden expects answers [].
 
 scenario IT_bedrijf___geen_levensmiddelenbedrijf is, as stated in "sources/rr/warenwet/haccp.test.yaml" at case 4:
-    the calculation date is 2024-06-01.
     the heeft haccp systeem is "absent".
     the is geregistreerd nvwa is "absent".
     the sbi code is "6201".

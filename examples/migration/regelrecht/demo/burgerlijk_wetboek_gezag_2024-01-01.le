@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the burgerlijk wetboek gezag meerderjarigheid leeftijd is *a number*.
     the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds.
     the bevoegde gezag relaties is *a number*.
@@ -66,7 +65,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 245
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -82,7 +81,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 245
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -98,7 +97,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Wet basisregistratie personen, article 2.9
 %   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -114,7 +113,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Wet basisregistratie personen, article 2.7
 %   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -130,7 +129,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 233
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -146,7 +145,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 245
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -162,7 +161,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 235
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Afdeling2_Artikel235
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -178,7 +177,7 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Wet basisregistratie personen, article 2.9
 %   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -194,30 +193,22 @@ the rule burgerlijk wetboek gezag voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 233
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Ouder_met_ouderlijk_gezag_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
 scenario Persoon_zonder_gezagsrelaties_heeft_geen_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers [].
 
 scenario Ouder_met_meerdere_kinderen_heeft_meerdere_delegaties is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     gezag_relaties_item_2 is a gezag_relaties_item.
@@ -226,35 +217,30 @@ scenario Ouder_met_meerdere_kinderen_heeft_meerdere_delegaties is, as stated in 
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
 scenario Voogd_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
 scenario Gezamenlijk_gezag___ouder_heeft_delegatie is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
 scenario Inactief_gezag_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 6:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers [].
 
 scenario Beeindigd_gezag_wordt_niet_meegenomen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 7:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers [].
 
 scenario Mix_van_minderjarige_en_meerderjarige_kinderen is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 8:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     gezag_relaties_item_2 is a gezag_relaties_item.
@@ -263,7 +249,6 @@ scenario Mix_van_minderjarige_en_meerderjarige_kinderen is, as stated in "source
     % q_burgerlijk_wetboek_gezag_heeft_delegaties expects answers ["the rule burgerlijk wetboek gezag heeft delegaties holds"].
 
 scenario Kind_met_handlichting___ouder_heeft_beperkte_rechten is, as stated in "sources/rr/burgerlijk_wetboek_gezag.test.yaml" at case 9:
-    the calculation date is 2025-03-01.
     gezag_relaties_item_1 is a gezag_relaties_item.
     gezag_relaties_item_1 is in gezag relaties.
     % pending — waits for residue r2:

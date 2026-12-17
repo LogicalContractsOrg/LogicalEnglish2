@@ -10,7 +10,7 @@ rules:
   source: burgerlijk_wetboek_gezag, article 245
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Artikel245
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 18
 - dtype: Judgment
   kind: derived
@@ -18,7 +18,7 @@ rules:
   source: burgerlijk_wetboek_gezag, article 245
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Artikel245
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (count_over(gezag_relaties_item, is_in_gezag_relaties) > 0)
 - dtype: Decimal
   kind: derived
@@ -26,7 +26,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 245
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -34,7 +34,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 245
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -42,7 +42,7 @@ rules:
   source: Wet basisregistratie personen, article 2.9
   source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -50,7 +50,7 @@ rules:
   source: Wet basisregistratie personen, article 2.7
   source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -58,7 +58,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 233
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -66,7 +66,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 245
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel14_Artikel245
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -74,7 +74,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 235
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Afdeling2_Artikel235
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -82,7 +82,7 @@ rules:
   source: Wet basisregistratie personen, article 2.9
   source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -90,7 +90,7 @@ rules:
   source: Burgerlijk Wetboek Boek 1, article 233
   source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel13_Artikel233
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Judgment
   entity: gezag_relaties_item

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds.
     the wgbo vertegenwoordigingen is *a number*.
     the rule wgbo vertegenwoordiger heeft delegaties holds.
@@ -53,7 +52,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -69,7 +68,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -85,7 +84,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -101,7 +100,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -117,7 +116,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -133,7 +132,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -149,7 +148,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -165,7 +164,7 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -181,18 +180,12 @@ the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 7, article 465
 %   | source_document: https://wetten.overheid.nl/BWBR0005290/2024-01-01#Boek7_Titeldeel7_Afdeling5_Artikel465
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Echtgenoot_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -200,7 +193,6 @@ scenario Echtgenoot_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner is, as 
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_partner is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -208,7 +200,6 @@ scenario Geregistreerd_partner_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_part
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Ouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_meerderjarig_kind is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -216,7 +207,6 @@ scenario Ouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_meerderjarig_kind is
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Kind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_ouder is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -224,7 +214,6 @@ scenario Kind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_ouder is, as stated i
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Broer_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_zus is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -232,7 +221,6 @@ scenario Broer_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_zus is, as stated in
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Zus_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_broer is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 6:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -240,7 +228,6 @@ scenario Zus_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_broer is, as stated in
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Levensgezel_is_WGBO_vertegenwoordiger__gelijk_aan_partner_in_hierarchie_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 7:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -248,13 +235,11 @@ scenario Levensgezel_is_WGBO_vertegenwoordiger__gelijk_aan_partner_in_hierarchie
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Persoon_zonder_familierelatie_met_wilsonbekwame_heeft_geen_WGBO_vertegenwoordiging is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 8:
-    the calculation date is 2025-03-01.
     % pending — waits for residue r2:
     % q_wgbo_vertegenwoordiger_heeft_delegaties expects answers [].
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers [].
 
 scenario Persoon_is_vertegenwoordiger_voor_meerdere_wilsonbekwame_familieleden is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 9:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     familie_relaties_item_2 is a familie_relaties_item.
@@ -264,13 +249,11 @@ scenario Persoon_is_vertegenwoordiger_voor_meerdere_wilsonbekwame_familieleden i
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario WGBO_vertegenwoordiger_krijgt_volledige_medische_beslissingsrechten is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 10:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Persoon_met_zowel_wilsbekwame_als_wilsonbekwame_familieleden is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 11:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     familie_relaties_item_2 is a familie_relaties_item.
@@ -280,7 +263,6 @@ scenario Persoon_met_zowel_wilsbekwame_als_wilsonbekwame_familieleden is, as sta
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 12:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -288,7 +270,6 @@ scenario Schriftelijk_gemachtigde_is_WGBO_vertegenwoordiger__art__7_465_lid_3_BW
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Grootouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_kleinkind__art__7_465_lid_3_BW_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 13:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:
@@ -296,7 +277,6 @@ scenario Grootouder_is_WGBO_vertegenwoordiger_voor_wilsonbekwaam_kleinkind__art_
     q_wgbo_vertegenwoordiger_voldoet_aan_voorwaarden expects answers ["the rule wgbo vertegenwoordiger voldoet aan voorwaarden holds"].
 
 scenario Kleinkind_is_WGBO_vertegenwoordiger_voor_wilsonbekwame_grootouder__art__7_465_lid_3_BW_ is, as stated in "sources/rr/wgbo_vertegenwoordiger.test.yaml" at case 14:
-    the calculation date is 2025-03-01.
     familie_relaties_item_1 is a familie_relaties_item.
     familie_relaties_item_1 is in familie relaties.
     % pending — waits for residue r2:

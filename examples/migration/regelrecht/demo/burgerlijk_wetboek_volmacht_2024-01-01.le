@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds.
     the actieve volmachten is *a number*.
     the rule burgerlijk wetboek volmacht heeft delegaties holds.
@@ -59,7 +58,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 72
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -75,7 +74,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 60
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -91,7 +90,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 60
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -107,7 +106,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 60
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -123,7 +122,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 60
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -139,7 +138,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 62
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -155,7 +154,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 62
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -171,7 +170,7 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 61
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel61
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -187,18 +186,12 @@ the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 3, article 72
 %   | source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Gevolmachtigde_heeft_actieve_algemene_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
@@ -206,7 +199,6 @@ scenario Gevolmachtigde_heeft_actieve_algemene_volmacht is, as stated in "source
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Algemene_volmacht_geeft_volledige_rechten__LEZEN__CLAIMS_INDIENEN__BESLUITEN_ONTVANGEN_ is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
@@ -214,7 +206,6 @@ scenario Algemene_volmacht_geeft_volledige_rechten__LEZEN__CLAIMS_INDIENEN__BESL
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Gevolmachtigde_heeft_actieve_bijzondere_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
@@ -222,13 +213,11 @@ scenario Gevolmachtigde_heeft_actieve_bijzondere_volmacht is, as stated in "sour
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Bijzondere_volmacht_geeft_beperkte_rechten__alleen_LEZEN_ is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Inactieve_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
@@ -236,7 +225,6 @@ scenario Inactieve_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Verlopen_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 6:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
@@ -244,7 +232,6 @@ scenario Verlopen_volmacht_geeft_geen_bevoegdheid is, as stated in "sources/rr/b
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Volmacht_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 7:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     % pending — waits for residue r2:
@@ -252,7 +239,6 @@ scenario Volmacht_met_toekomstige_einddatum_is_nog_actief is, as stated in "sour
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 8:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     volmacht_registraties_item_2 is a volmacht_registraties_item.
@@ -262,7 +248,6 @@ scenario Gevolmachtigde_met_meerdere_volmachten_van_verschillende_volmachtgevers
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 9:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     volmacht_registraties_item_2 is a volmacht_registraties_item.
@@ -272,7 +257,6 @@ scenario Gevolmachtigde_met_een_actieve_en_een_herroepen_volmacht is, as stated 
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].
 
 scenario Volmacht_geldig_vanaf_ingangsdatum_wordt_correct_geregistreerd is, as stated in "sources/rr/burgerlijk_wetboek_volmacht.test.yaml" at case 10:
-    the calculation date is 2025-03-01.
     volmacht_registraties_item_1 is a volmacht_registraties_item.
     volmacht_registraties_item_1 is in volmacht registraties.
     q_burgerlijk_wetboek_volmacht_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek volmacht voldoet aan voorwaarden holds"].

@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":4,"encoded":61,"residue":0},
+  "counts": {"approximated":4,"encoded":82,"residue":0},
   "entries": [
     {
       "element":"rr:algemene_ouderdomswet#adres",
@@ -218,14 +218,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:algemene_ouderdomswet#partner_leeftijd",
-      "in_program":"the partner leeftijd is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:algemene_ouderdomswet#partner_loon_uit_dienstbetrekking",
       "in_program":"the partner loon uit dienstbetrekking is *a number*",
       "kind":"input",
@@ -236,14 +228,6 @@
     {
       "element":"rr:algemene_ouderdomswet#partner_onroerend_goed",
       "in_program":"the partner onroerend goed is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:algemene_ouderdomswet#partner_pensioenleeftijd",
-      "in_program":"the partner pensioenleeftijd is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -518,6 +502,190 @@
       "in_program":"the referentiedatum is *a date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_ouderdomswet#verwachting_65_for_partner_geboortedatum",
+      "in_program":"the verwachting 65 for partner geboortedatum is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_ouderdomswet#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum",
+      "in_program":"the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:algemene_ouderdomswet#levensverwachting_65_for_partner_geboortedatum",
+      "in_program":"the levensverwachting 65 for partner geboortedatum is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input basis_pensioenleeftijd",
+      "in_program":"the basis pensioenleeftijd is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2013",
+      "in_program":"the verhoging 2013 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2014",
+      "in_program":"the verhoging 2014 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2015",
+      "in_program":"the verhoging 2015 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2016",
+      "in_program":"the verhoging 2016 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2017",
+      "in_program":"the verhoging 2017 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2018",
+      "in_program":"the verhoging 2018 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2019",
+      "in_program":"the verhoging 2019 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2020",
+      "in_program":"the verhoging 2020 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2021",
+      "in_program":"the verhoging 2021 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2022",
+      "in_program":"the verhoging 2022 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2023",
+      "in_program":"the verhoging 2023 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2024",
+      "in_program":"the verhoging 2024 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_2025",
+      "in_program":"the verhoging 2025 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_voorafgaand_jaar",
+      "in_program":"the pensioenleeftijd voorafgaand jaar is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhouding_levensverwachting",
+      "in_program":"the verhouding levensverwachting is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input levensverwachting_constante",
+      "in_program":"the levensverwachting constante is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_constante",
+      "in_program":"the pensioenleeftijd constante is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhogingsdrempel",
+      "in_program":"the verhogingsdrempel is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input verhoging_bij_overschrijding",
+      "in_program":"the verhoging bij overschrijding is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     }

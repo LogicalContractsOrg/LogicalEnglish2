@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the case is actieve ondernemer.
     the kvk nummers actieve inschrijvingen is *a number*.
     *an inschrijvingen_item* is in inschrijvingen; scenario element.
@@ -61,7 +60,7 @@ the case is actieve ondernemer if
 %   | source: Handelsregisterwet 2007, article 9
 %   | source_document: https://wetten.overheid.nl/BWBR0021777/2024-01-01#Hoofdstuk2_Artikel9
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -97,9 +96,4 @@ a posities_item is in posities 4 if
     and the text is in ["EIGENAAR", "VENNOOT", "MAAT", "BEHEREND_VENNOOT"]
     and the posities status of the posities_item is a second text
     and the second text is equal to "TIJDELIJK_GESTAAKT".
-
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
 

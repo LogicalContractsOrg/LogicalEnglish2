@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":1,"encoded":71,"residue":1},
+  "counts": {"approximated":1,"encoded":80,"residue":1},
   "entries": [
     {
       "element":"rr:zorgtoeslagwet#adres",
@@ -244,14 +244,6 @@
     {
       "element":"rr:zorgtoeslagwet#partner_geboortedatum",
       "in_program":"the partner geboortedatum is *a date*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:zorgtoeslagwet#partner_is_verzekerde",
-      "in_program":"the partner is verzekerde is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -582,6 +574,86 @@
       "in_program":"the referentiedatum is *a date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#land_verblijf_for_partner_bsn",
+      "in_program":"the land verblijf for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#status_for_partner_bsn",
+      "in_program":"the status for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#inrichting_type_for_partner_bsn",
+      "in_program":"the inrichting type for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#polis_status_for_partner_bsn",
+      "in_program":"the polis status for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#registratie_for_partner_bsn",
+      "in_program":"the registratie for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#heeft_verdragsverzekering_for_partner_bsn",
+      "in_program":"the rule heeft verdragsverzekering for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#heeft_verzekering_for_partner_bsn",
+      "in_program":"the rule heeft verzekering for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#is_gedetineerd_for_partner_bsn",
+      "in_program":"the case is gedetineerd for partner bsn",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#land_van_verblijf_for_partner_bsn",
+      "in_program":"the land van verblijf for partner bsn is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:zorgtoeslagwet#is_verzekerde_for_partner_bsn",
+      "in_program":"the case is verzekerde for partner bsn",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
       "note":"",
       "verdict":"encoded"
     }

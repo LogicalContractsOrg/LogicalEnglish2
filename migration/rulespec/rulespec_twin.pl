@@ -1028,7 +1028,8 @@ start_constraint(Items) :-
     ).
 
 uses_calculation_date :-
-    (   common_start(_) -> true
+    (   nb_current(rs_always_calculation_date, true) -> true     % (rr_twin: a twin that includes dated twins)
+    ;   common_start(_) -> true
     ;   sym(_, parameter(scale), _) -> true
     ;   uses(period_start, _, _) -> true
     ;   sym(_, K, info(_, R, _, _)), K \= input(_), R \== none, guarded(R)

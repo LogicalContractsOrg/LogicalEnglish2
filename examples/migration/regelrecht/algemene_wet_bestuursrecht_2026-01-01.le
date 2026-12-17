@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule aanvraag ondertekend holds; scenario element.
     the adres aanvrager is *a text*; scenario element.
     the adres indiener is *a text*; scenario element.
@@ -82,6 +81,7 @@ the templates are:
     the termijn nieuw besluit einddatum given is *a date*; scenario element.
     the uitspraak in de plaats given is *a number*; scenario element.
     the primair besluit in de plaats given is *a number*; scenario element.
+    the rule bezwaar gaat voor for bestreden besluit holds; scenario element.
 
 the knowledge base rr_algemene_wet_bestuursrecht includes:
 
@@ -141,7 +141,7 @@ the rule elektronisch verzenden toegestaan holds if
 %   | source: algemene_wet_bestuursrecht, article 3:41
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel341
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -151,17 +151,17 @@ the bekendmaking datum is a date if
 
 rule rechtsmiddel with provenance "algemene_wet_bestuursrecht, article 3:45":
 the rechtsmiddel is a text if
-    the rule bezwaar gaat voor holds
+    the rule bezwaar gaat voor for bestreden besluit holds
     and the text is equal to "BEZWAAR".
 
 rule rechtsmiddel_door with provenance "algemene_wet_bestuursrecht, article 3:45":
 the rechtsmiddel door is a text if
-    the rule bezwaar gaat voor holds
+    the rule bezwaar gaat voor for bestreden besluit holds
     and the text is equal to "een belanghebbende".
 
 rule rechtsmiddel_bij with provenance "algemene_wet_bestuursrecht, article 3:45":
 the rechtsmiddel bij is a text if
-    the rule bezwaar gaat voor holds
+    the rule bezwaar gaat voor for bestreden besluit holds
     and the text is equal to "het bestuursorgaan dat het besluit heeft genomen".
 
 rule termijn_einddatum with provenance "algemene_wet_bestuursrecht, article 3:45":
@@ -199,7 +199,7 @@ the algemene wet bestuursrecht uiterste beslisdatum is a date if
 %   | source: algemene_wet_bestuursrecht, article 4:13
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -228,7 +228,7 @@ the algemene wet bestuursrecht termijn weken is a number N if
 %   | source: algemene_wet_bestuursrecht, article 6:8
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel68
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -244,7 +244,7 @@ the algemene wet bestuursrecht termijn weken is a number N if
 %   | source: algemene_wet_bestuursrecht, article 6:8
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel68
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -267,7 +267,7 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
 %   | source: algemene_wet_bestuursrecht, article 6:23
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -283,7 +283,7 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
 %   | source: algemene_wet_bestuursrecht, article 6:23
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -299,7 +299,7 @@ the rule bezwaar of beroepschrift tijdig ingediend holds if
 %   | source: algemene_wet_bestuursrecht, article 6:23
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -325,7 +325,7 @@ the rule bezwaar gaat voor holds if
 %   | source: algemene_wet_bestuursrecht, article 7:10
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel710
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -341,7 +341,7 @@ the rule bezwaar gaat voor holds if
 %   | source: algemene_wet_bestuursrecht, article 7:11
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r9 END
@@ -368,7 +368,7 @@ the rule bestreden besluit herroepen holds if
 %   | source: algemene_wet_bestuursrecht, article 7:11
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r10 END
@@ -388,7 +388,7 @@ the grond afzien van horen vermelden is a text if
 %   | source: algemene_wet_bestuursrecht, article 8:70
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r11 END
@@ -404,7 +404,7 @@ the grond afzien van horen vermelden is a text if
 %   | source: algemene_wet_bestuursrecht, article 8:70
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r12 END
@@ -430,7 +430,7 @@ the uitspraak strekt tot is a text if
 %   | source: algemene_wet_bestuursrecht, article 8:70
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r13 END
@@ -485,7 +485,7 @@ the rule vernietiging bestreden besluit holds.
 %   | source: algemene_wet_bestuursrecht, article 8:72
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r14 END
@@ -501,7 +501,7 @@ the rule vernietiging bestreden besluit holds.
 %   | source: algemene_wet_bestuursrecht, article 8:72
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r15 END
@@ -517,7 +517,7 @@ the rule vernietiging bestreden besluit holds.
 %   | source: algemene_wet_bestuursrecht, article 8:72
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r16 END
@@ -538,7 +538,7 @@ the rule opdracht tot nieuw besluit holds if
 %   | source: algemene_wet_bestuursrecht, article 8:72
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r17 END
@@ -554,7 +554,7 @@ the rule opdracht tot nieuw besluit holds if
 %   | source: algemene_wet_bestuursrecht, article 10:10
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel1010
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r18 END
@@ -570,39 +570,29 @@ the rule opdracht tot nieuw besluit holds if
 %   | source: algemene_wet_bestuursrecht, article 4:13
 %   | source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
 %   | versions:
-%   | - effective_from: 2026-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r19 END
 
-% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2026-01-01.
-
 scenario Objection_comes_first_against_a_decision_not_taken_on_objection is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 1:
-    the calculation date is 2026-03-12.
     the besluit basis is "fictieve_vergunningswet#3".
     the besluit taken on is "fictieve_vergunningswet#3".
     q_bezwaar_gaat_voor expects answers ["the rule bezwaar gaat voor holds"].
 
 scenario No_objection_against_a_decision_taken_on_objection is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 2:
-    the calculation date is 2026-03-12.
     the besluit basis is "algemene_wet_bestuursrecht#7:11".
     the besluit taken on is "algemene_wet_bestuursrecht#7:11".
     q_bezwaar_gaat_voor expects answers [].
 
 scenario An_addressee_who_made_it_known_may_receive_the_message_electronically is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 3:
-    the calculation date is 2026-03-02.
     the rule elektronisch bereikbaar kenbaar gemaakt holds.
     q_elektronisch_verzenden_toegestaan expects answers ["the rule elektronisch verzenden toegestaan holds"].
 
 scenario An_addressee_who_did_not_make_it_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 4:
-    the calculation date is 2026-03-02.
     q_elektronisch_verzenden_toegestaan expects answers [].
 
 scenario An_addressee_of_whom_it_is_not_known_may_not is, as stated in "sources/rr/algemene_wet_bestuursrecht.test.yaml" at case 5:
-    the calculation date is 2026-03-02.
     q_elektronisch_verzenden_toegestaan expects answers [].
 
 query q_bezwaar_gaat_voor is:

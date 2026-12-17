@@ -202,7 +202,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 0.0387
 - dtype: Decimal
@@ -211,7 +211,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 0.1367
 - dtype: Decimal
@@ -220,7 +220,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 3749600
 - dtype: Decimal
@@ -229,7 +229,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 4821800
 - dtype: Decimal
@@ -238,7 +238,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 18
 - dtype: Decimal
@@ -247,7 +247,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 0.01879
 - dtype: Decimal
@@ -256,7 +256,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 0.04256
 - dtype: Decimal
@@ -265,7 +265,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 14193900
 - dtype: Decimal
@@ -274,7 +274,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: !!str 17942900
 - dtype: Judgment
@@ -283,7 +283,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: regelrecht_date_untranslated(0)
 - dtype: Judgment
@@ -292,7 +292,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: ((heeft_verzekering == true) or (heeft_verdragsverzekering == true))
 - approximated: it reads residue (zorgtoeslagwet_voldoet_aan_voorwaarden), which the
@@ -303,7 +303,7 @@ rules:
   source: zorgtoeslagwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: '(if (zorgtoeslagwet_voldoet_aan_voorwaarden == true): round((if (wet_brp_heeft_partner
       == true): (if ((wet_inkomstenbelasting_inkomen_in_eurocent + wet_inkomstenbelasting_partner_inkomen_in_eurocent)
@@ -325,6 +325,6 @@ rules:
   name: referentiedatum
   source: zorgtoeslagwet, what it passes to a law it reads
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     effective_to: 2024-12-31
     formula: period_start

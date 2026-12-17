@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 28 |
+| encoded | 29 |
 | approximated | 14 |
 | residue | 22 |
-| **total** | 64 |
+| **total** | 65 |
 
 Fidelity: **5 of 5** source test expectation(s) reproduced (100%).
 
@@ -86,6 +86,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:algemene_wet_bestuursrecht#gestelde_termijn_nieuw_besluit | derived | residue | residue block r17 with the rule's YAML | the gestelde termijn nieuw besluit is *a date* |  |
 | rr:algemene_wet_bestuursrecht#namens_bestuursorgaan | derived | residue | residue block r18 with the rule's YAML | the namens bestuursorgaan is *a text* |  |
 | rr:algemene_wet_bestuursrecht#wettelijke_beslistermijn | derived | residue | residue block r19 with the rule's YAML | the wettelijke beslistermijn is *a number* |  |
+| input bezwaar_gaat_voor_for_bestreden_besluit | input | encoded | a name no rule defines -> a fact the scenario states | the rule bezwaar gaat voor for bestreden besluit holds |  |
 
 ## Residue
 

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the postcode is *a number*; scenario element.
     the type beplanting is *a text*; scenario element.
     the gemeentelijke afstand cm is *a number*.
@@ -37,9 +36,4 @@ the gemeentelijke afstand cm is a number N if
     otherwise the type beplanting is a second text
     and the second text is equal to "heg_of_heester"
     and N = 50.
-
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
 

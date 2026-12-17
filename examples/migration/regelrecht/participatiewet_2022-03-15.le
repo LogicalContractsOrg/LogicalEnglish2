@@ -65,28 +65,28 @@ the text of "participatiewet, article 43" is at "https://wetten.overheid.nl/BWBR
 rule percentage_lid_5 with provenance "participatiewet, article 18":
 the percentage lid 5 is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and N = 100.
 
 rule norm_alleenstaande with provenance "participatiewet, article 21":
 the norm alleenstaande is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and N = 109171.
 
 rule participatiewet_norm_gehuwden with provenance "participatiewet, article 21":
 the participatiewet norm gehuwden is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and N = 155958.
 
 rule participatiewet_verlaging_percentage with provenance "participatiewet, article 8":
 the participatiewet verlaging percentage is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the gemeente code is a text
         and the text is equal to "GM0384"
@@ -97,7 +97,7 @@ the participatiewet verlaging percentage is a number N if
 rule participatiewet_duur_maanden with provenance "participatiewet, article 8":
 the participatiewet duur maanden is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the gemeente code is a text
         and the text is equal to "GM0384"
@@ -108,14 +108,14 @@ the participatiewet duur maanden is a number N if
 rule verlaging_percentage_lid_5 with provenance "participatiewet, article 18":
 the verlaging percentage lid 5 is a number if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the percentage lid 5 is the number.
 
 rule voldoet_aan_voorwaarden_artikel_21 with provenance "participatiewet, article 21":
 the rule voldoet aan voorwaarden artikel 21 holds if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the leeftijd is a number N
     and N >= 21
@@ -125,7 +125,7 @@ the rule voldoet aan voorwaarden artikel 21 holds if
 rule normbedrag_artikel_21_in_eurocent with provenance "participatiewet, article 21":
 the normbedrag artikel 21 in eurocent is a number if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the case is alleenstaande
         and the norm alleenstaande is the number
@@ -134,7 +134,7 @@ the normbedrag artikel 21 in eurocent is a number if
 rule aantal_kostendelende_medebewoners with provenance "participatiewet, article 22a":
 the aantal kostendelende medebewoners is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and N is the count of each M such that
         a medebewoners_item M is in medebewoners.
@@ -142,7 +142,7 @@ the aantal kostendelende medebewoners is a number N if
 rule is_kostendelersnorm_van_toepassing with provenance "participatiewet, article 22a":
 the case is kostendelersnorm van toepassing if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the leeftijd is a number N
     and N >= 21
@@ -152,7 +152,7 @@ the case is kostendelersnorm van toepassing if
 rule rekengetal_a with provenance "participatiewet, article 22a":
 the rekengetal_a is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the aantal kostendelende medebewoners is a number M
     and the case is gehuwd
@@ -165,14 +165,14 @@ the rekengetal_a is a number N if
 rule heeft_recht_op_bijstand with provenance "participatiewet, article 43":
 the rule heeft recht op bijstand holds if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the rule voldoet aan voorwaarden artikel 21 holds.
 
 rule verlaging_bedrag with provenance "participatiewet, article 43":
 the verlaging bedrag is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the normbedrag artikel 21 in eurocent is a number M
     and the participatiewet verlaging percentage is a number K
@@ -181,7 +181,7 @@ the verlaging bedrag is a number N if
 rule uitkering_bedrag_in_eurocent with provenance "participatiewet, article 43":
 the uitkering bedrag in eurocent is a number N if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the rule not voldoet aan voorwaarden artikel 21 holds
         and N = 0
@@ -192,7 +192,7 @@ the uitkering bedrag in eurocent is a number N if
 rule not_voldoet_aan_voorwaarden_artikel_21_1 with provenance "participatiewet, article 21":
 the rule not voldoet aan voorwaarden artikel 21 holds if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the leeftijd is a number N
     and N < 21.
@@ -200,7 +200,7 @@ the rule not voldoet aan voorwaarden artikel 21 holds if
 rule not_voldoet_aan_voorwaarden_artikel_21_2 with provenance "participatiewet, article 21":
 the rule not voldoet aan voorwaarden artikel 21 holds if
     the calculation date is a date D
-    and 2022-03-15 <= D
+    and 1900-01-01 <= D
     and D <= 2022-03-31
     and the heeft pensioengerechtigde leeftijd bereikt is a text
     and the text is not equal to "no".

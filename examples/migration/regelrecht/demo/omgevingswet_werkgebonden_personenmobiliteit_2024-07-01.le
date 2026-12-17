@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the aantal werknemers is *a number*; scenario element.
     the rule verstrekt mobiliteitsvergoeding holds; scenario element.
     the werknemers drempel is *a number*.
@@ -46,26 +45,18 @@ rule rapportageverplichting with provenance "Besluit activiteiten leefomgeving, 
 the rule rapportageverplichting holds if
     the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds.
 
-% Every rule of the twin applies from 2024-07-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-07-01.
-
 scenario Organisatie_met_100_werknemers_is_verplicht_te_rapporteren is, as stated in "sources/rr/omgevingswet/werkgebonden_personenmobiliteit.test.yaml" at case 1:
-    the calculation date is 2024-07-01.
     the aantal werknemers is 100.
     the rule verstrekt mobiliteitsvergoeding holds.
     q_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden expects answers ["the rule omgevingswet werkgebonden personenmobiliteit voldoet aan voorwaarden holds"].
     q_rapportageverplichting expects answers ["the rule rapportageverplichting holds"].
 
 scenario Organisatie_met_99_werknemers_is_niet_verplicht_te_rapporteren is, as stated in "sources/rr/omgevingswet/werkgebonden_personenmobiliteit.test.yaml" at case 2:
-    the calculation date is 2024-07-01.
     the aantal werknemers is 99.
     the rule verstrekt mobiliteitsvergoeding holds.
     q_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden expects answers [].
 
 scenario Organisatie_zonder_mobiliteitsvergoeding_hoeft_niet_te_rapporteren is, as stated in "sources/rr/omgevingswet/werkgebonden_personenmobiliteit.test.yaml" at case 3:
-    the calculation date is 2024-07-01.
     the aantal werknemers is 150.
     q_omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden expects answers [].
 

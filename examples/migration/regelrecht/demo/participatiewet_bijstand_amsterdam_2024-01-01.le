@@ -30,10 +30,12 @@ the templates are:
     the arbeidsvermogen arbeidsvermogen is *a text*; scenario element.
     the arbeidsvermogen re integratie traject is *a text*; scenario element.
     the beleggingen is *a number*; scenario element.
+    the beleggingen for partner bsn is *a number*; scenario element.
     the bezittingen in eurocent is *a number*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
+    the eigen woning for partner bsn is *a number*; scenario element.
     the eu inschrijving type is *a text*; scenario element.
     the geboortedatum is *a date*; scenario element.
     the rule heeft kinderen onder 12 holds; scenario element.
@@ -52,24 +54,22 @@ the templates are:
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
     the loon uit dienstbetrekking is *a number*; scenario element.
+    the loon uit dienstbetrekking for partner bsn is *a number*; scenario element.
     the maandelijks inkomen in eurocent is *a number*; scenario element.
     the nationaliteit is *a text*; scenario element.
     the onderwijstype is *a text*; scenario element.
     the onroerend goed is *a number*; scenario element.
+    the onroerend goed for partner bsn is *a number*; scenario element.
     the rule ontvangt studiefinanciering holds; scenario element.
     the partner aantal studerend gezin is *a number*; scenario element.
     the partner beleggingen is *a number*; scenario element.
-    the partner bezittingen is *a number*; scenario element.
     the partner bsn is *a text*; scenario element.
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
-    the partner inkomen is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onderwijstype is *a text*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
-    the partner ouder1 inkomen is *a number*; scenario element.
-    the partner ouder2 inkomen is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -77,17 +77,22 @@ the templates are:
     the partner uitkeringen en pensioenen is *a number*; scenario element.
     the partner vervreemdingsvoordelen is *a number*; scenario element.
     the partner winst uit onderneming is *a number*; scenario element.
-    the partner woonsituatie is *a text*; scenario element.
     the partnerschap type is *a text*; scenario element.
+    the partnerschap type for partner bsn is *a text*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
     the posities functie of *a posities_item* is *a text*; scenario element.
     the posities status of *a posities_item* is *a text*; scenario element.
     the reguliere voordelen is *a number*; scenario element.
+    the reguliere voordelen for partner bsn is *a number*; scenario element.
     the resultaat overige werkzaamheden is *a number*; scenario element.
+    the resultaat overige werkzaamheden for partner bsn is *a number*; scenario element.
     the schulden is *a number*; scenario element.
+    the schulden for partner bsn is *a number*; scenario element.
     the spaargeld is *a number*; scenario element.
+    the spaargeld for partner bsn is *a number*; scenario element.
     the status is *a text*; scenario element.
     the uitkeringen en pensioenen is *a number*; scenario element.
+    the uitkeringen en pensioenen for partner bsn is *a number*; scenario element.
     the verblijfsadres is *a text*; scenario element.
     the verblijfsvergunning type is *a text*; scenario element.
     the vergunning gegevens einddatum is *a text*; scenario element.
@@ -95,10 +100,12 @@ the templates are:
     the vergunning gegevens status is *a text*; scenario element.
     the vergunning gegevens type is *a text*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
+    the vervreemdingsvoordelen for partner bsn is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
     the rule wet brp heeft partner holds; scenario element.
     the wet inkomstenbelasting inkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
+    the winst uit onderneming for partner bsn is *a number*; scenario element.
     the woonsituatie is *a text*; scenario element.
     the jeugd max leeftijd is *a number*.
     the jeugd toeslag is *a number*.
@@ -225,11 +232,6 @@ the startkapitaal in eurocent is a number N if
 rule referentiedatum with provenance "participatiewet/bijstand/amsterdam, what it passes to a law it reads":
 the referentiedatum is a date if
     the calculation date is the date.
-
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
 
 scenario Standaard_bijstandsuitkering_voor_alleenstaande is, as stated in "sources/rr/participatiewet/bijstand/amsterdam.test.yaml" at case 1:
     the calculation date is 2025-03-01.

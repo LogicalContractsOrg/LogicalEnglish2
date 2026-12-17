@@ -120,11 +120,6 @@ the rule not uitzondering caribisch nederland van toepassing holds if
     the werkzaam in nederlandse openbare dienst is a text
     and the text is equal to "yes".
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Persoon_met_Nederlandse_nationaliteit_van_18__mag_stemmen is, as stated in "sources/rr/kieswet.test.yaml" at case 1:
     the calculation date is 2025-03-15.
     the bsn is 999993653.

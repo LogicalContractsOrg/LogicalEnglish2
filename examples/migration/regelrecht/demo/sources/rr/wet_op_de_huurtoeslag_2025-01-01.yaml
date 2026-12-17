@@ -82,9 +82,6 @@ rules:
 - dtype: Decimal
   kind: input
   name: onroerend_goed
-- dtype: Text
-  kind: input
-  name: partner_adres
 - dtype: Decimal
   kind: input
   name: partner_beleggingen
@@ -199,7 +196,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 68296
 - dtype: Decimal
   kind: derived
@@ -207,7 +204,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 73193
 - dtype: Decimal
   kind: derived
@@ -215,7 +212,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 4400000
 - dtype: Decimal
   kind: derived
@@ -223,7 +220,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 5400000
 - dtype: Decimal
   kind: derived
@@ -231,7 +228,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 47720
 - dtype: Decimal
   kind: derived
@@ -239,7 +236,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 90007
 - dtype: Decimal
   kind: derived
@@ -247,7 +244,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 4800
 - dtype: Decimal
   kind: derived
@@ -255,7 +252,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1800000
 - dtype: Decimal
   kind: derived
@@ -263,7 +260,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 2400000
 - dtype: Decimal
   kind: derived
@@ -271,7 +268,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 18
 - dtype: Decimal
   kind: derived
@@ -279,7 +276,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 23801
 - dtype: Decimal
   kind: derived
@@ -287,7 +284,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 48378
 - dtype: Decimal
   kind: derived
@@ -295,7 +292,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 3262500
 - dtype: Decimal
   kind: derived
@@ -303,7 +300,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 4247500
 - dtype: Decimal
   kind: derived
@@ -311,7 +308,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.4
 - dtype: Decimal
   kind: derived
@@ -319,7 +316,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1.0
 - dtype: Decimal
   kind: derived
@@ -327,7 +324,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.65
 - dtype: Decimal
   kind: derived
@@ -335,7 +332,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 3695200
 - dtype: Decimal
   kind: derived
@@ -343,7 +340,7 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 7390400
 - dtype: Judgment
   kind: derived
@@ -351,12 +348,12 @@ rules:
   source: wet_op_de_huurtoeslag, article 1
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Artikel1
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '((wet_brp_leeftijd >= wet_op_de_huurtoeslag_minimum_leeftijd) and ((wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
       + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent) < (if
       (wet_brp_heeft_partner == true): inkomensgrens_partners else: inkomensgrens_alleenstaande))
-      and (if (wet_brp_heeft_partner == true): (verblijfsadres == partner_adres) else:
-      true) and (if (wet_brp_heeft_partner == true): (gezamenlijk_vermogen_in_eurocent
+      and (if (wet_brp_heeft_partner == true): (verblijfsadres == verblijfsadres_for_partner_bsn)
+      else: true) and (if (wet_brp_heeft_partner == true): (gezamenlijk_vermogen_in_eurocent
       < vermogensgrens_partners) else: (wet_inkomstenbelasting_vermogen_in_eurocent
       < wet_op_de_huurtoeslag_vermogensgrens_alleenstaande)) and (if (wet_brp_heeft_partner
       == true): ((wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent)
@@ -369,7 +366,7 @@ rules:
   source: Wet op de huurtoeslag, article 7
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf2_Artikel7
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -377,7 +374,7 @@ rules:
   source: Wet op de huurtoeslag, article 19
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel19
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if ((if (wet_brp_heeft_partner == true): (wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent
       + wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent) else:
       wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent) <= (if (wet_brp_heeft_partner
@@ -398,7 +395,7 @@ rules:
   source: Wet op de huurtoeslag, article 21
   source_document: https://wetten.overheid.nl/BWBR0008659/2025-01-01#Paragraaf3_Artikel21
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '((min(max(0, ((huurprijs + subsidiabele_servicekosten) - basishuur_in_eurocent)),
       (kwaliteitskortingsgrens - basishuur_in_eurocent)) * subsidiepercentage_onder_kwaliteitskortingsgrens)
       + (max(0, min(((huurprijs + subsidiabele_servicekosten) - kwaliteitskortingsgrens),
@@ -411,5 +408,30 @@ rules:
   name: referentiedatum
   source: wet_op_de_huurtoeslag, what it passes to a law it reads
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: period_start
+- dtype: Text
+  kind: input
+  name: adres_woonplaats_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: adres_straat_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: adres_postcode_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: adres_huisnummer_for_partner_bsn
+- dtype: Text
+  kind: input
+  name: adres_for_partner_bsn
+- dtype: Text
+  kind: derived
+  name: verblijfsadres_for_partner_bsn
+  source: wet_brp, article 1.1
+  source_document: https://wetten.overheid.nl/BWBR0033715/2020-01-01#Artikel1.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(if (not absent(adres_for_partner_bsn)): concat(adres_straat_for_partner_bsn,
+      " ", adres_huisnummer_for_partner_bsn, ", ", adres_postcode_for_partner_bsn,
+      " ", adres_woonplaats_for_partner_bsn))'

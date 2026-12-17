@@ -73,7 +73,7 @@ rules:
   source: wet_brp/laa, article 28a
   source_document: https://wetten.overheid.nl/BWBR0034306/2023-05-15#Artikel28a
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: !!str 5
 - dtype: Decimal
   kind: derived
@@ -81,7 +81,7 @@ rules:
   source: wet_brp/laa, article 28a
   source_document: https://wetten.overheid.nl/BWBR0034306/2023-05-15#Artikel28a
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: !!str 6
 - dtype: Decimal
   kind: derived
@@ -89,7 +89,7 @@ rules:
   source: wet_brp/laa, article 28a
   source_document: https://wetten.overheid.nl/BWBR0034306/2023-05-15#Artikel28a
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: !!str 4
 - dtype: Judgment
   kind: derived
@@ -97,7 +97,7 @@ rules:
   source: Besluit basisregistratie personen, article 28f
   source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28f
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: ((wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres ==
       true) or (wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres == true)
       or (wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres == true) or ((aantal_bewoners
@@ -108,7 +108,7 @@ rules:
   source: Besluit basisregistratie personen, article 28a
   source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28a
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: '(if ((wet_brp_terugmelding_belastingdienst_heeft_gerede_twijfel_adres
       == true) or (wet_brp_terugmelding_toeslagen_heeft_gerede_twijfel_adres == true)
       or (wet_brp_terugmelding_cjib_heeft_gerede_twijfel_adres == true)): "MELDING"
@@ -119,7 +119,7 @@ rules:
   source: Besluit basisregistratie personen, article 28g
   source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28g
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: reactietermijn_weken
 - dtype: Decimal
   kind: derived
@@ -127,5 +127,5 @@ rules:
   source: Besluit basisregistratie personen, article 28g
   source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.6_Artikel28g
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: onderzoekstermijn_maanden

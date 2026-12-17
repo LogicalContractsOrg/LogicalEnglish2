@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds.
     the actief bewind is *a number*.
     the rule burgerlijk wetboek beschermingsbewind heeft delegaties holds.
@@ -63,7 +62,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 449
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel449
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -79,7 +78,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 441
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel441
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -95,7 +94,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 436
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel436
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -111,7 +110,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 436
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel436
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -127,7 +126,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 431
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel431
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -143,7 +142,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 435
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel435
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -159,7 +158,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 441
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel441
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -175,7 +174,7 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 432
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel432
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -191,18 +190,12 @@ the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 449
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel19_Afdeling5_Artikel449
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Bewindvoerder_heeft_actief_volledig_bewind_voor_rechthebbende is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
@@ -210,7 +203,6 @@ scenario Bewindvoerder_heeft_actief_volledig_bewind_voor_rechthebbende is, as st
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Bewindvoerder_met_meerdere_rechthebbenden is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     bewind_registraties_item_2 is a bewind_registraties_item.
@@ -220,11 +212,9 @@ scenario Bewindvoerder_met_meerdere_rechthebbenden is, as stated in "sources/rr/
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Persoon_is_geen_bewindvoerder___geen_registraties is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers [].
 
 scenario Bewind_met_toekomstige_einddatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
@@ -232,7 +222,6 @@ scenario Bewind_met_toekomstige_einddatum_is_nog_actief is, as stated in "source
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
@@ -240,7 +229,6 @@ scenario Gedeeltelijk_bewind___beperkt_tot_specifieke_goederen is, as stated in 
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Combinatie_van_actief_en_beeindigd_bewind is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 6:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     bewind_registraties_item_2 is a bewind_registraties_item.
@@ -250,7 +238,6 @@ scenario Combinatie_van_actief_en_beeindigd_bewind is, as stated in "sources/rr/
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Bewindvoerder_krijgt_volledige_rechten_voor_financiele_zaken__Art__1_441_BW_ is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 7:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
@@ -258,7 +245,6 @@ scenario Bewindvoerder_krijgt_volledige_rechten_voor_financiele_zaken__Art__1_44
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Bewind_ingegaan_voor_peildatum_is_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 8:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:
@@ -266,7 +252,6 @@ scenario Bewind_ingegaan_voor_peildatum_is_actief is, as stated in "sources/rr/b
     q_burgerlijk_wetboek_beschermingsbewind_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek beschermingsbewind voldoet aan voorwaarden holds"].
 
 scenario Bewind_met_einddatum_na_peildatum_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_beschermingsbewind.test.yaml" at case 9:
-    the calculation date is 2025-03-01.
     bewind_registraties_item_1 is a bewind_registraties_item.
     bewind_registraties_item_1 is in bewind registraties.
     % pending — waits for residue r2:

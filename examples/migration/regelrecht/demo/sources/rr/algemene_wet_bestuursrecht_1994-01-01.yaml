@@ -67,7 +67,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: !!str 66.67
 - dtype: Judgment
   kind: derived
@@ -75,7 +75,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: ((is_wetgevende_macht == "yes") or (is_volksvertegenwoordigend_orgaan
       == "yes") or (is_rechterlijk_orgaan == "yes") or (is_raad_van_state == "yes")
       or (is_algemene_rekenkamer == "yes") or (is_ombudsman == "yes") or (is_functionaris_uitgezonderd_orgaan
@@ -86,7 +86,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: (((is_orgaan_van_rechtspersoon == "yes") and (publiekrechtelijke_rechtspersoon_type
       == "RIJK" or publiekrechtelijke_rechtspersoon_type == "PROVINCIE" or publiekrechtelijke_rechtspersoon_type
       == "WATERSCHAP" or publiekrechtelijke_rechtspersoon_type == "GEMEENTE" or publiekrechtelijke_rechtspersoon_type
@@ -100,7 +100,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: (((qualifies_as_bestuursorgaan == true) and not_is_excluded) or ((is_excluded
       == true) and (is_ambtenarenrechtelijk_besluit_eigen_personeel == "yes") and
       (is_voor_het_leven_benoemde_ambtenaar_rvs_of_rekenkamer != "yes")))
@@ -110,7 +110,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: ((is_orgaan_van_rechtspersoon == "yes") and (publiekrechtelijke_rechtspersoon_type
       == "RIJK" or publiekrechtelijke_rechtspersoon_type == "PROVINCIE" or publiekrechtelijke_rechtspersoon_type
       == "WATERSCHAP" or publiekrechtelijke_rechtspersoon_type == "GEMEENTE" or publiekrechtelijke_rechtspersoon_type
@@ -121,7 +121,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: (((heeft_publiekrechtelijke_bevoegdheid == "yes") and (bevoegdheid_bij_of_krachtens_wet
       == "yes") and (is_uitsluitend_financiele_uitkering == "no")) or ((is_uitsluitend_financiele_uitkering
       == "yes") and (overheidsfinanciering_percentage >= twee_derde_drempel) and (criteria_door_overheid_bepaald
@@ -132,7 +132,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: '(if ((is_bestuursorgaan == true) and (is_a_orgaan == true)): "A_ORGAAN"
       elif ((is_bestuursorgaan == true) and (is_b_orgaan == true)): "B_ORGAAN" else:
       "GEEN_BESTUURSORGAAN")'
@@ -142,7 +142,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: '(if (is_wetgevende_macht == "yes"): "WETGEVENDE_MACHT" elif (is_volksvertegenwoordigend_orgaan
       == "yes"): "VOLKSVERTEGENWOORDIGEND_ORGAAN" elif (is_rechterlijk_orgaan == "yes"):
       "RECHTERLIJK_ORGAAN" elif (is_raad_van_state == "yes"): "RAAD_VAN_STATE" elif
@@ -156,7 +156,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 3:46
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel3:46
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -164,7 +164,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:7
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:7
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: !!str 6
 - dtype: Date
   kind: derived
@@ -172,7 +172,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:8
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Date
   kind: derived
@@ -180,7 +180,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:8
   source_document: https://wetten.overheid.nl/BWBR0005537/2024-01-01#Artikel6:8
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -188,7 +188,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 1
   source_document: https://wetten.overheid.nl/BWBR0005537/1994-01-01#Artikel1
   versions:
-  - effective_from: 1994-01-01
+  - effective_from: 1900-01-01
     formula: ((is_wetgevende_macht != "yes") and (is_volksvertegenwoordigend_orgaan
       != "yes") and (is_rechterlijk_orgaan != "yes") and (is_raad_van_state != "yes")
       and (is_algemene_rekenkamer != "yes") and (is_ombudsman != "yes") and (is_functionaris_uitgezonderd_orgaan

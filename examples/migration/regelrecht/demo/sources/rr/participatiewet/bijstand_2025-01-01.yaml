@@ -114,9 +114,6 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_beleggingen
-- dtype: Decimal
-  kind: input
-  name: partner_bezittingen
 - dtype: Text
   kind: input
   name: partner_bsn
@@ -131,9 +128,6 @@ rules:
   name: partner_geboortedatum
 - dtype: Decimal
   kind: input
-  name: partner_inkomen
-- dtype: Decimal
-  kind: input
   name: partner_loon_uit_dienstbetrekking
 - dtype: Text
   kind: input
@@ -141,12 +135,6 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_onroerend_goed
-- dtype: Decimal
-  kind: input
-  name: partner_ouder1_inkomen
-- dtype: Decimal
-  kind: input
-  name: partner_ouder2_inkomen
 - dtype: Decimal
   kind: input
   name: partner_reguliere_voordelen
@@ -168,9 +156,6 @@ rules:
 - dtype: Decimal
   kind: input
   name: partner_winst_uit_onderneming
-- dtype: Text
-  kind: input
-  name: partner_woonsituatie
 - dtype: Text
   kind: input
   name: partnerschap_type
@@ -240,7 +225,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 108900
 - dtype: Decimal
   kind: derived
@@ -248,7 +233,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 155600
 - dtype: Decimal
   kind: derived
@@ -256,7 +241,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1.0
 - dtype: Decimal
   kind: derived
@@ -264,7 +249,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.5
 - dtype: Decimal
   kind: derived
@@ -272,7 +257,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.43
 - dtype: Decimal
   kind: derived
@@ -280,7 +265,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.4
 - dtype: Decimal
   kind: derived
@@ -288,7 +273,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 18
 - dtype: Decimal
   kind: derived
@@ -296,7 +281,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 750000
 - dtype: Decimal
   kind: derived
@@ -304,7 +289,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1500000
 - approximated: it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which
     the translation does not write
@@ -314,7 +299,7 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '((wet_brp_leeftijd >= participatiewet_bijstand_minimum_leeftijd) and
       (wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((heeft_nederlandse_nationaliteit == true) or (verblijfsvergunning_type
@@ -322,11 +307,12 @@ rules:
       == "FAMILY_REUNIFICATION") or (verblijfsvergunning_type == aanvullend_gelijkgestelde_verblijfsvergunning))
       and (not absent(verblijfsadres)) and ((is_student == false) or (ontvangt_studiefinanciering
       == false)) and (is_gedetineerd == false) and (if (wet_brp_heeft_partner == true):
-      ((bezittingen_in_eurocent + (if absent(partner_bezittingen): 0 else: partner_bezittingen))
-      < participatiewet_bijstand_vermogensgrens_partner) else: (bezittingen_in_eurocent
-      < participatiewet_bijstand_vermogensgrens_alleenstaand)) and (if (wet_brp_heeft_partner
-      == true): ((maandelijks_inkomen_in_eurocent + bedrijfsinkomen_in_eurocent +
-      (if absent(partner_inkomen): 0 else: partner_inkomen)) < basisbedrag_partners_21_plus)
+      ((bezittingen_in_eurocent + (if absent(bezittingen_in_eurocent_for_partner_bsn):
+      0 else: bezittingen_in_eurocent_for_partner_bsn)) < participatiewet_bijstand_vermogensgrens_partner)
+      else: (bezittingen_in_eurocent < participatiewet_bijstand_vermogensgrens_alleenstaand))
+      and (if (wet_brp_heeft_partner == true): ((maandelijks_inkomen_in_eurocent +
+      bedrijfsinkomen_in_eurocent + (if absent(maandelijks_inkomen_in_eurocent_for_partner_bsn):
+      0 else: maandelijks_inkomen_in_eurocent_for_partner_bsn)) < basisbedrag_partners_21_plus)
       else: ((maandelijks_inkomen_in_eurocent + bedrijfsinkomen_in_eurocent) < basisbedrag_alleenstaand_21_plus)))'
 - dtype: Judgment
   kind: derived
@@ -334,7 +320,7 @@ rules:
   source: Participatiewet, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -342,7 +328,7 @@ rules:
   source: Participatiewet, article 20
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel20
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (wet_brp_heeft_partner == true): basisbedrag_partners_21_plus else:
       basisbedrag_alleenstaand_21_plus)'
 - dtype: Decimal
@@ -351,7 +337,7 @@ rules:
   source: Participatiewet, article 22a
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel22a
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '(if (huishoudgrootte == 1): kostendelersnorm_factor_1 elif (huishoudgrootte
       == 2): kostendelersnorm_factor_2 elif (huishoudgrootte == 3): kostendelersnorm_factor_3
       elif (huishoudgrootte == 4): kostendelersnorm_factor_4)'
@@ -361,12 +347,111 @@ rules:
   source: participatiewet/bijstand, article 11
   source_document: https://wetten.overheid.nl/BWBR0015703/2025-01-01#Artikel11
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: '""'
 - dtype: Date
   kind: derived
   name: referentiedatum
   source: participatiewet/bijstand, what it passes to a law it reads
   versions:
-  - effective_from: 2025-01-01
+  - effective_from: 1900-01-01
     formula: period_start
+- dtype: Text
+  kind: input
+  name: partnerschap_type_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: spaargeld_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: schulden_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: beleggingen_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking_for_partner_bsn
+- dtype: Decimal
+  kind: input
+  name: eigen_woning_for_partner_bsn
+- dtype: Decimal
+  kind: derived
+  name: box3_bezittingen_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: 'max(((spaargeld_for_partner_bsn + beleggingen_for_partner_bsn + onroerend_goed_for_partner_bsn)
+      - schulden_for_partner_bsn - (if (wet_brp_heeft_partner_for_partner_bsn == true):
+      box3_heffingsvrije_voet_partners else: box3_heffingsvrije_voet_alleenstaand)),
+      0)'
+- dtype: Judgment
+  kind: derived
+  name: wet_brp_heeft_partner_for_partner_bsn
+  source: Wet basisregistratie personen, article 1.7
+  source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.7
+  versions:
+  - effective_from: 1900-01-01
+    formula: (partnerschap_type_for_partner_bsn == "HUWELIJK" or partnerschap_type_for_partner_bsn
+      == "GEREGISTREERD_PARTNERSCHAP")
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (loon_uit_dienstbetrekking_for_partner_bsn + winst_uit_onderneming_for_partner_bsn
+      + uitkeringen_en_pensioenen_for_partner_bsn + resultaat_overige_werkzaamheden_for_partner_bsn
+      + eigen_woning_for_partner_bsn)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (reguliere_voordelen_for_partner_bsn + vervreemdingsvoordelen_for_partner_bsn)
+- dtype: Decimal
+  kind: derived
+  name: box3_inkomen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (box3_bezittingen_for_partner_bsn * box3_forfaitair_rendement)
+- dtype: Decimal
+  kind: derived
+  name: maandelijks_inkomen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: ((wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn + wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn
+      + box3_inkomen_in_eurocent_for_partner_bsn) / 12)
+- dtype: Decimal
+  kind: derived
+  name: bezittingen_in_eurocent_for_partner_bsn
+  source: wet_inkomstenbelasting, article 2.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1
+  versions:
+  - effective_from: 1900-01-01
+    formula: (spaargeld_for_partner_bsn + beleggingen_for_partner_bsn + onroerend_goed_for_partner_bsn)

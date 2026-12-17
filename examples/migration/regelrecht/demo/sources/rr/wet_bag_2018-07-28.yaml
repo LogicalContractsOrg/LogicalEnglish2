@@ -19,7 +19,7 @@ rules:
   source: Wet basisregistratie adressen en gebouwen, article 1
   source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1
   versions:
-  - effective_from: 2018-07-28
+  - effective_from: 1900-01-01
     formula: verblijfsobject_gebruiksdoel
 - dtype: Decimal
   kind: derived
@@ -27,7 +27,7 @@ rules:
   source: Wet basisregistratie adressen en gebouwen, article 1
   source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1
   versions:
-  - effective_from: 2018-07-28
+  - effective_from: 1900-01-01
     formula: verblijfsobject_oppervlakte
 - dtype: Text
   kind: derived
@@ -35,7 +35,7 @@ rules:
   source: Wet basisregistratie adressen en gebouwen, article 1
   source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel1
   versions:
-  - effective_from: 2018-07-28
+  - effective_from: 1900-01-01
     formula: verblijfsobject_status
 - dtype: Judgment
   kind: derived
@@ -43,5 +43,5 @@ rules:
   source: Wet basisregistratie adressen en gebouwen, article 2
   source_document: https://wetten.overheid.nl/BWBR0023466/2018-07-28#Paragraaf1_Artikel2
   versions:
-  - effective_from: 2018-07-28
+  - effective_from: 1900-01-01
     formula: (verblijfsobject_gebruiksdoel == "woonfunctie")

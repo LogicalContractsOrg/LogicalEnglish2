@@ -91,16 +91,10 @@ rules:
   name: partner_geboortedatum
 - dtype: Decimal
   kind: input
-  name: partner_leeftijd
-- dtype: Decimal
-  kind: input
   name: partner_loon_uit_dienstbetrekking
 - dtype: Decimal
   kind: input
   name: partner_onroerend_goed
-- dtype: Decimal
-  kind: input
-  name: partner_pensioenleeftijd
 - dtype: Decimal
   kind: input
   name: partner_reguliere_voordelen
@@ -173,7 +167,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 138000
 - dtype: Decimal
   kind: derived
@@ -181,7 +175,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 95200
 - dtype: Decimal
   kind: derived
@@ -189,7 +183,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 280000
 - dtype: Decimal
   kind: derived
@@ -197,7 +191,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 50
 - dtype: Decimal
   kind: derived
@@ -205,7 +199,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 50
 - dtype: Decimal
   kind: derived
@@ -213,7 +207,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 25800
 - approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
     which the translation does not write
@@ -223,7 +217,7 @@ rules:
   source: algemene_ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and ((woonperiodes + verzekerde_jaren) > 0))
 - approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
@@ -234,7 +228,7 @@ rules:
   source: Algemene Ouderdomswet, article 7
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel7
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: algemene_ouderdomswet_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
@@ -242,7 +236,7 @@ rules:
   source: Algemene Ouderdomswet, article 9
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (wet_brp_heeft_partner == true): basisbedrag_gedeeld else: basisbedrag_alleenstaand)'
 - approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
     which the translation does not write
@@ -252,7 +246,7 @@ rules:
   source: Algemene Ouderdomswet, article 13
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel13
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (min((woonperiodes + verzekerde_jaren), jaren_voor_volledig_pensioen)
       / jaren_voor_volledig_pensioen)
 - approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
@@ -263,9 +257,9 @@ rules:
   source: Algemene Ouderdomswet, article 9
   source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: 'round((algemene_ouderdomswet_basisbedrag_in_eurocent * opbouwpercentage
-      * (if (wet_brp_heeft_partner == true): (1 + (if ((partner_leeftijd < partner_pensioenleeftijd)
+      * (if (wet_brp_heeft_partner == true): (1 + (if ((wet_brp_leeftijd < algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum)
       and (wet_inkomstenbelasting_partner_inkomen_in_eurocent < inkomensgrens_partner)):
       min((partner_toeslag_maximum / basisbedrag_gedeeld), ((inkomensgrens_partner
       - wet_inkomstenbelasting_partner_inkomen_in_eurocent) / kortingsdeler)) else:
@@ -275,5 +269,39 @@ rules:
   name: referentiedatum
   source: algemene_ouderdomswet, what it passes to a law it reads
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: period_start
+- dtype: Decimal
+  kind: input
+  name: verwachting_65_for_partner_geboortedatum
+- dtype: Decimal
+  kind: derived
+  name: algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum
+  source: algemene_ouderdomswet/leeftijdsbepaling, article 7a
+  source_document: https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7a
+  versions:
+  - effective_from: 1900-01-01
+    formula: '(basis_pensioenleeftijd + (if (partner_geboortedatum < date("1948-01-01")):
+      0 elif (partner_geboortedatum < date("1949-01-01")): (verhoging_2013 / 12) elif
+      (partner_geboortedatum < date("1950-01-01")): (verhoging_2014 / 12) elif (partner_geboortedatum
+      < date("1951-01-01")): (verhoging_2015 / 12) elif (partner_geboortedatum < date("1952-01-01")):
+      (verhoging_2016 / 12) elif (partner_geboortedatum < date("1953-01-01")): (verhoging_2017
+      / 12) elif (partner_geboortedatum < date("1954-01-01")): (verhoging_2018 / 12)
+      elif (partner_geboortedatum < date("1955-01-01")): (verhoging_2019 / 12) elif
+      (partner_geboortedatum < date("1956-01-01")): (verhoging_2020 / 12) elif (partner_geboortedatum
+      < date("1957-01-01")): (verhoging_2021 / 12) elif (partner_geboortedatum < date("1958-01-01")):
+      (verhoging_2022 / 12) elif (partner_geboortedatum < date("1959-01-01")): (verhoging_2023
+      / 12) elif (partner_geboortedatum < date("1960-01-01")): (verhoging_2024 / 12)
+      elif (partner_geboortedatum < date("1961-01-01")): (verhoging_2025 / 12) else:
+      ((pensioenleeftijd_voorafgaand_jaar - basis_pensioenleeftijd) + (if (((verhouding_levensverwachting
+      * (levensverwachting_65_for_partner_geboortedatum - levensverwachting_constante))
+      - (pensioenleeftijd_voorafgaand_jaar - pensioenleeftijd_constante)) >= verhogingsdrempel):
+      (verhoging_bij_overschrijding / 12) else: 0))))'
+- dtype: Decimal
+  kind: derived
+  name: levensverwachting_65_for_partner_geboortedatum
+  source: wet_op_het_centraal_bureau_voor_de_statistiek, article 3
+  source_document: https://wetten.overheid.nl/BWBR0015926/2024-01-01#Artikel3
+  versions:
+  - effective_from: 1900-01-01
+    formula: verwachting_65_for_partner_geboortedatum

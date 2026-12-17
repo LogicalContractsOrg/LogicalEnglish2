@@ -49,17 +49,13 @@ the templates are:
     the onroerend goed is *a number*; scenario element.
     the partner aantal studerend gezin is *a number*; scenario element.
     the partner beleggingen is *a number*; scenario element.
-    the partner bezittingen is *a number*; scenario element.
     the partner bsn is *a text*; scenario element.
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
-    the partner inkomen is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onderwijstype is *a text*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
-    the partner ouder1 inkomen is *a number*; scenario element.
-    the partner ouder2 inkomen is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -67,7 +63,6 @@ the templates are:
     the partner uitkeringen en pensioenen is *a number*; scenario element.
     the partner vervreemdingsvoordelen is *a number*; scenario element.
     the partner winst uit onderneming is *a number*; scenario element.
-    the partner woonsituatie is *a text*; scenario element.
     the partnerschap type is *a text*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
     the reguliere voordelen is *a number*; scenario element.
@@ -100,6 +95,28 @@ the templates are:
     the kostendelersnorm is *a number*.
     the aanvullend gelijkgestelde verblijfsvergunning is *a number*.
     the referentiedatum is *a date*.
+    the partnerschap type for partner bsn is *a text*; scenario element.
+    the spaargeld for partner bsn is *a number*; scenario element.
+    the schulden for partner bsn is *a number*; scenario element.
+    the onroerend goed for partner bsn is *a number*; scenario element.
+    the beleggingen for partner bsn is *a number*; scenario element.
+    the vervreemdingsvoordelen for partner bsn is *a number*; scenario element.
+    the reguliere voordelen for partner bsn is *a number*; scenario element.
+    the winst uit onderneming for partner bsn is *a number*; scenario element.
+    the uitkeringen en pensioenen for partner bsn is *a number*; scenario element.
+    the resultaat overige werkzaamheden for partner bsn is *a number*; scenario element.
+    the loon uit dienstbetrekking for partner bsn is *a number*; scenario element.
+    the eigen woning for partner bsn is *a number*; scenario element.
+    the box3 bezittingen for partner bsn is *a number*.
+    the rule wet brp heeft partner for partner bsn holds.
+    the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number*.
+    the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number*.
+    the box3 inkomen in eurocent for partner bsn is *a number*.
+    the maandelijks inkomen in eurocent for partner bsn is *a number*.
+    the bezittingen in eurocent for partner bsn is *a number*.
+    the box3 heffingsvrije voet partners is *a value*; scenario element.
+    the box3 heffingsvrije voet alleenstaand is *a value*; scenario element.
+    the box3 forfaitair rendement is *a value*; scenario element.
     condition 1 of the rule participatiewet bijstand voldoet aan voorwaarden holds.
 
 the knowledge base rr_participatiewet_bijstand includes:
@@ -115,6 +132,10 @@ the text of "Participatiewet, article 20" is at "https://wetten.overheid.nl/BWBR
 the text of "Participatiewet, article 22a" is at "https://wetten.overheid.nl/BWBR0015703/2025-01-01#Hoofdstuk3_Paragraaf3.1_Artikel22a".
 
 the text of "participatiewet/bijstand, what it passes to a law it reads" is at "sources/rr/participatiewet/bijstand.yaml".
+
+the text of "wet_inkomstenbelasting, article 2.1" is at "https://wetten.overheid.nl/BWBR0011353/2001-01-01#Artikel2.1".
+
+the text of "Wet basisregistratie personen, article 1.7" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk1_Paragraaf1.2_Artikel1.7".
 
 rule basisbedrag_alleenstaand_21_plus with provenance "participatiewet/bijstand, article 11":
 the basisbedrag alleenstaand 21 plus is a number N if
@@ -173,8 +194,8 @@ the rule participatiewet bijstand voldoet aan voorwaarden holds if
     and the rule wet brp heeft partner holds
         and the bezittingen in eurocent is a number R
         and a number U = 0
-            and it is not the case that the partner bezittingen is a number S
-            otherwise the partner bezittingen is a number U
+            and it is not the case that the bezittingen in eurocent for partner bsn is a number S
+            otherwise the bezittingen in eurocent for partner bsn is a number U
         and the participatiewet bijstand vermogensgrens partner is a number V
         and R + U < V
         or the bezittingen in eurocent is a number W
@@ -185,8 +206,8 @@ the rule participatiewet bijstand voldoet aan voorwaarden holds if
         and the maandelijks inkomen in eurocent is a number Y
         and the bedrijfsinkomen in eurocent is a number Z
         and a number C = 0
-            and it is not the case that the partner inkomen is a number B
-            otherwise the partner inkomen is a number C
+            and it is not the case that the maandelijks inkomen in eurocent for partner bsn is a number B
+            otherwise the maandelijks inkomen in eurocent for partner bsn is a number C
         and the basisbedrag partners 21 plus is a number D
         and Y + Z + C < D
         or the maandelijks inkomen in eurocent is a number E
@@ -231,10 +252,62 @@ rule referentiedatum with provenance "participatiewet/bijstand, what it passes t
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2025-01-01.
+rule box3_bezittingen_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 bezittingen for partner bsn is a number N if
+    the spaargeld for partner bsn is a number M
+    and the beleggingen for partner bsn is a number K
+    and the onroerend goed for partner bsn is a number P
+    and the schulden for partner bsn is a number Q
+    and the rule wet brp heeft partner for partner bsn holds
+        and the box3 heffingsvrije voet partners is a value V
+        otherwise the box3 heffingsvrije voet alleenstaand is V
+    and a number R = M + K + P - Q - V
+    and the maximum of R and 0 is N.
+
+rule wet_brp_heeft_partner_for_partner_bsn_1 with provenance "Wet basisregistratie personen, article 1.7":
+the rule wet brp heeft partner for partner bsn holds if
+    the partnerschap type for partner bsn is a text
+    and the text is equal to "HUWELIJK".
+
+rule wet_brp_heeft_partner_for_partner_bsn_2 with provenance "Wet basisregistratie personen, article 1.7":
+the rule wet brp heeft partner for partner bsn holds if
+    the partnerschap type for partner bsn is a text
+    and the text is equal to "GEREGISTREERD_PARTNERSCHAP".
+
+rule wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is a number N if
+    the loon uit dienstbetrekking for partner bsn is a number M
+    and the winst uit onderneming for partner bsn is a number K
+    and the uitkeringen en pensioenen for partner bsn is a number P
+    and the resultaat overige werkzaamheden for partner bsn is a number Q
+    and the eigen woning for partner bsn is a number R
+    and N = M + K + P + Q + R.
+
+rule wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number N if
+    the reguliere voordelen for partner bsn is a number M
+    and the vervreemdingsvoordelen for partner bsn is a number K
+    and N = M + K.
+
+rule box3_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the box3 inkomen in eurocent for partner bsn is a number N if
+    the box3 bezittingen for partner bsn is a number M
+    and the box3 forfaitair rendement is a value V
+    and N = M * V.
+
+rule maandelijks_inkomen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the maandelijks inkomen in eurocent for partner bsn is a number N if
+    the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is a number M
+    and the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is a number K
+    and the box3 inkomen in eurocent for partner bsn is a number P
+    and N = (M + K + P) / 12.
+
+rule bezittingen_in_eurocent_for_partner_bsn with provenance "wet_inkomstenbelasting, article 2.1":
+the bezittingen in eurocent for partner bsn is a number N if
+    the spaargeld for partner bsn is a number M
+    and the beleggingen for partner bsn is a number K
+    and the onroerend goed for partner bsn is a number P
+    and N = M + K + P.
 
 scenario Alleenstaande_met_recht_op_bijstand_heeft_kostendelersnorm_1_0 is, as stated in "sources/rr/participatiewet/bijstand.test.yaml" at case 1:
     the calculation date is 2025-03-01.

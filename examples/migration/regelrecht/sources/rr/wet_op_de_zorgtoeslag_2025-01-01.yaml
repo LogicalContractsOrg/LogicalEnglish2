@@ -69,16 +69,10 @@ rules:
   name: spaargeld
 - dtype: Decimal
   kind: input
-  name: toetsingsinkomen_toeslagpartner
-- dtype: Decimal
-  kind: input
   name: uitkeringen_en_pensioenen
 - dtype: Judgment
   kind: input
   name: verdragsinschrijving
-- dtype: Decimal
-  kind: input
-  name: vermogen_toeslagpartner
 - dtype: Decimal
   kind: input
   name: vervreemdingsvoordelen
@@ -151,9 +145,10 @@ rules:
   source_document: https://wetten.overheid.nl/BWBR0018451/2025-01-01#Artikel2
   versions:
   - effective_from: 2025-01-01
-    formula: '(if ((heeft_toeslagpartner == true) and (not absent(toetsingsinkomen_toeslagpartner))):
+    formula: '(if ((heeft_toeslagpartner == true) and (not absent(algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent_for_bsn_toeslagpartner))):
       (algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent +
-      toetsingsinkomen_toeslagpartner) else: algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent)'
+      algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent_for_bsn_toeslagpartner)
+      else: algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent)'
 - dtype: Decimal
   kind: derived
   name: hoogte_zorgtoeslag_in_eurocent
@@ -189,8 +184,9 @@ rules:
   - effective_from: 2025-01-01
     formula: '((rendementsgrondslag_in_eurocent <= vermogensgrens_verzekerde) and
       (if ((heeft_toeslagpartner == true) and (heeft_gehele_berekeningsjaar_dezelfde_partner
-      == true) and (not absent(vermogen_toeslagpartner))): ((rendementsgrondslag_in_eurocent
-      + vermogen_toeslagpartner) <= vermogensgrens_gezamenlijk) else: true))'
+      == true) and (not absent(rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner))):
+      ((rendementsgrondslag_in_eurocent + rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner)
+      <= vermogensgrens_gezamenlijk) else: true))'
 - dtype: Decimal
   kind: derived
   name: wet_op_de_zorgtoeslag_standaardpremie_in_eurocent
@@ -215,3 +211,148 @@ rules:
   versions:
   - effective_from: 2025-01-01
     formula: '"Wet op de zorgtoeslag"'
+- dtype: Decimal
+  kind: input
+  name: vervreemdingsvoordelen_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: reguliere_voordelen_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: winst_uit_onderneming_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: uitkeringen_en_pensioenen_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: resultaat_overige_werkzaamheden_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: loon_uit_dienstbetrekking_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: eigen_woning_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: belastbaar_loon_for_bsn_toeslagpartner
+- dtype: Judgment
+  kind: input
+  name: aanslag_of_navorderingsaanslag_vastgesteld_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: niet_in_nederland_belastbaar_inkomen_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: derived
+  name: algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent_for_bsn_toeslagpartner
+  source: algemene_wet_inkomensafhankelijke_regelingen, article 8
+  source_document: https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel8
+  versions:
+  - effective_from: 1900-01-01
+    formula: (inkomensgegeven_in_eurocent_for_bsn_toeslagpartner + niet_in_nederland_belastbaar_inkomen_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: inkomensgegeven_in_eurocent_for_bsn_toeslagpartner
+  source: algemene_wet_inzake_rijksbelastingen, article 21
+  source_document: https://wetten.overheid.nl/BWBR0002320/2025-01-01#Artikel21
+  versions:
+  - effective_from: 2025-01-01
+    formula: '(if aanslag_of_navorderingsaanslag_vastgesteld_for_bsn_toeslagpartner:
+      verzamelinkomen_in_eurocent_for_bsn_toeslagpartner else: belastbaar_loon_for_bsn_toeslagpartner)'
+- dtype: Decimal
+  kind: derived
+  name: inkomensgegeven_in_eurocent_for_bsn_toeslagpartner
+  source: algemene_wet_inzake_rijksbelastingen, article 21
+  source_document: https://wetten.overheid.nl/BWBR0002320/2024-01-01#Artikel21
+  versions:
+  - effective_from: 1900-01-01
+    effective_to: 2024-12-31
+    formula: '(if aanslag_of_navorderingsaanslag_vastgesteld_for_bsn_toeslagpartner:
+      verzamelinkomen_in_eurocent_for_bsn_toeslagpartner else: belastbaar_loon_for_bsn_toeslagpartner)'
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel3.1
+  versions:
+  - effective_from: 2025-01-01
+    formula: (loon_uit_dienstbetrekking_for_bsn_toeslagpartner + uitkeringen_en_pensioenen_for_bsn_toeslagpartner
+      + winst_uit_onderneming_for_bsn_toeslagpartner + resultaat_overige_werkzaamheden_for_bsn_toeslagpartner
+      + eigen_woning_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 3.1
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel3.1
+  versions:
+  - effective_from: 1900-01-01
+    effective_to: 2024-12-31
+    formula: (loon_uit_dienstbetrekking_for_bsn_toeslagpartner + uitkeringen_en_pensioenen_for_bsn_toeslagpartner
+      + winst_uit_onderneming_for_bsn_toeslagpartner + resultaat_overige_werkzaamheden_for_bsn_toeslagpartner
+      + eigen_woning_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 4.12
+  source_document: https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel4.12
+  versions:
+  - effective_from: 2025-01-01
+    formula: (reguliere_voordelen_for_bsn_toeslagpartner + vervreemdingsvoordelen_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 4.12
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel4.12
+  versions:
+  - effective_from: 1900-01-01
+    effective_to: 2024-12-31
+    formula: (reguliere_voordelen_for_bsn_toeslagpartner + vervreemdingsvoordelen_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: verzamelinkomen_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 2.18
+  source_document: https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel2.18
+  versions:
+  - effective_from: 2025-01-01
+    formula: (wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner
+      + wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: verzamelinkomen_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 2.18
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel2.18
+  versions:
+  - effective_from: 1900-01-01
+    effective_to: 2024-12-31
+    formula: (wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner
+      + wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: input
+  name: spaargeld_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: schulden_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: onroerend_goed_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: input
+  name: beleggingen_for_bsn_toeslagpartner
+- dtype: Decimal
+  kind: derived
+  name: rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel5.2
+  versions:
+  - effective_from: 2025-01-01
+    formula: ((spaargeld_for_bsn_toeslagpartner + beleggingen_for_bsn_toeslagpartner
+      + onroerend_goed_for_bsn_toeslagpartner) - schulden_for_bsn_toeslagpartner)
+- dtype: Decimal
+  kind: derived
+  name: rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner
+  source: wet_inkomstenbelasting_2001, article 5.2
+  source_document: https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel5.2
+  versions:
+  - effective_from: 1900-01-01
+    effective_to: 2024-12-31
+    formula: ((spaargeld_for_bsn_toeslagpartner + beleggingen_for_bsn_toeslagpartner
+      + onroerend_goed_for_bsn_toeslagpartner) - schulden_for_bsn_toeslagpartner)

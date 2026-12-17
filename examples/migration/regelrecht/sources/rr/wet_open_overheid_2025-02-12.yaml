@@ -97,7 +97,7 @@ rules:
   source: wet_open_overheid, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel2.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: '"Wet open overheid"'
 - dtype: Decimal
   kind: derived
@@ -105,7 +105,7 @@ rules:
   source: wet_open_overheid, article 2.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel2.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: '"Minister van Binnenlandse Zaken en Koninkrijksrelaties"'
 - dtype: Decimal
   kind: derived
@@ -113,7 +113,7 @@ rules:
   source: wet_open_overheid, article 4.4
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: '(if (is_verdaagd == true): 6 else: 4)'
 - dtype: Date
   kind: derived
@@ -121,7 +121,7 @@ rules:
   source: wet_open_overheid, article 4.4
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Date
   kind: derived
@@ -129,7 +129,7 @@ rules:
   source: wet_open_overheid, article 4.4
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -137,7 +137,7 @@ rules:
   source: wet_open_overheid, article 5.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: '(if ((is_milieu_informatie == "yes") and betreft_emissies): false else:
       (raakt_eenheid_kroon or raakt_veiligheid_staat or (if (is_milieu_informatie
       == "yes"): (bevat_vertrouwelijke_bedrijfsgegevens and bedrijfsgegevens_ernstig_geschaad
@@ -151,7 +151,7 @@ rules:
   source: wet_open_overheid, article 5.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: '(if ((is_milieu_informatie == "yes") and betreft_emissies): false else:
       ((belang_openbaarheid_weegt_zwaarder != "yes") and (raakt_internationale_betrekkingen
       or raakt_economische_belangen or raakt_opsporing_vervolging or raakt_inspectie_toezicht
@@ -163,7 +163,7 @@ rules:
   source: wet_open_overheid, article 5.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: ((is_milieu_informatie != "yes") and onevenredige_benadeling_ander_belang)
 - dtype: Judgment
   kind: derived
@@ -171,7 +171,7 @@ rules:
   source: wet_open_overheid, article 5.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: ((not heeft_absolute_weigeringsgrond) and (not heeft_relatieve_weigeringsgrond)
       and not_heeft_lid5_weigeringsgrond)
 - dtype: Decimal
@@ -180,7 +180,7 @@ rules:
   source: wet_open_overheid, article 5.3
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.3
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: whole_years(informatie_datum, peildatum)
 - dtype: Judgment
   kind: derived
@@ -188,7 +188,7 @@ rules:
   source: wet_open_overheid, article 5.3
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.3
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: (informatie_leeftijd_jaren > 5)
 - dtype: Judgment
   kind: derived
@@ -196,7 +196,7 @@ rules:
   source: wet_open_overheid, article 8.2
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel8.2
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: !!str false
 - dtype: Judgment
   kind: derived
@@ -204,5 +204,5 @@ rules:
   source: wet_open_overheid, article 5.1
   source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel5.1
   versions:
-  - effective_from: 2025-02-12
+  - effective_from: 1900-01-01
     formula: ((is_milieu_informatie == "yes") or (not onevenredige_benadeling_ander_belang))

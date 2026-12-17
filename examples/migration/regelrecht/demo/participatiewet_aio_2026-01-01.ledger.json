@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":4,"encoded":64,"residue":0},
+  "counts": {"approximated":4,"encoded":63,"residue":0},
   "entries": [
     {
       "element":"rr:participatiewet/aio#adres",
@@ -218,14 +218,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:participatiewet/aio#partner_leeftijd",
-      "in_program":"the partner leeftijd is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:participatiewet/aio#partner_loon_uit_dienstbetrekking",
       "in_program":"the partner loon uit dienstbetrekking is *a number*",
       "kind":"input",
@@ -236,14 +228,6 @@
     {
       "element":"rr:participatiewet/aio#partner_onroerend_goed",
       "in_program":"the partner onroerend goed is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:participatiewet/aio#partner_pensioenleeftijd",
-      "in_program":"the partner pensioenleeftijd is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -380,6 +364,14 @@
     {
       "element":"rr:participatiewet/aio#verwachting_65",
       "in_program":"the verwachting 65 is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:participatiewet/aio#verwachting_65_for_partner_geboortedatum",
+      "in_program":"the verwachting 65 for partner geboortedatum is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",

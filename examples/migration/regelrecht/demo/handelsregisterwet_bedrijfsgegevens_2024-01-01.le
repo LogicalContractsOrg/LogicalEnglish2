@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the organisatie gegevens aantal werknemers is *a number*; scenario element.
     the organisatie gegevens datum aanvang is *a date*; scenario element.
     the organisatie gegevens rechtsvorm is *a text*; scenario element.
@@ -51,9 +50,4 @@ the datum aanvang is a date if
 rule vestigingsadres with provenance "handelsregisterwet/bedrijfsgegevens, article 14":
 the vestigingsadres is a text if
     the organisatie gegevens vestigingsadres is the text.
-
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
 

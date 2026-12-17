@@ -52,7 +52,7 @@ rules:
   source: kernenergiewet, article 15
   source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Artikel15
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: (activiteit_type == "transport" or activiteit_type == "bezit" or activiteit_type
       == "invoer" or activiteit_type == "uitvoer" or activiteit_type == "inrichting_oprichten"
       or activiteit_type == "inrichting_exploiteren" or activiteit_type == "kernvoortstuwing")
@@ -62,7 +62,7 @@ rules:
   source: Kernenergiewet, article 15
   source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -70,7 +70,7 @@ rules:
   source: Kernenergiewet, article 15b
   source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -78,7 +78,7 @@ rules:
   source: Kernenergiewet, article 15b
   source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: regelrecht_list_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -86,6 +86,6 @@ rules:
   source: Kernenergiewet, article 15b
   source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: ((activiteit_type == "inrichting_oprichten") and (is_nieuwe_installatie
       == true) and (not absent(technologie_beschrijving)))

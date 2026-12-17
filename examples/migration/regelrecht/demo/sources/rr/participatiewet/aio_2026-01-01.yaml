@@ -91,16 +91,10 @@ rules:
   name: partner_geboortedatum
 - dtype: Decimal
   kind: input
-  name: partner_leeftijd
-- dtype: Decimal
-  kind: input
   name: partner_loon_uit_dienstbetrekking
 - dtype: Decimal
   kind: input
   name: partner_onroerend_goed
-- dtype: Decimal
-  kind: input
-  name: partner_pensioenleeftijd
 - dtype: Decimal
   kind: input
   name: partner_reguliere_voordelen
@@ -156,6 +150,9 @@ rules:
   name: verwachting_65
 - dtype: Decimal
   kind: input
+  name: verwachting_65_for_partner_geboortedatum
+- dtype: Decimal
+  kind: input
   name: verzekerde_jaren
 - dtype: Judgment
   kind: input
@@ -184,7 +181,7 @@ rules:
   source: participatiewet/aio, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 12
 - dtype: Decimal
   kind: derived
@@ -192,7 +189,7 @@ rules:
   source: participatiewet/aio, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 121306
 - dtype: Decimal
   kind: derived
@@ -200,7 +197,7 @@ rules:
   source: participatiewet/aio, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 164254
 - dtype: Decimal
   kind: derived
@@ -208,7 +205,7 @@ rules:
   source: participatiewet/aio, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 800000
 - dtype: Decimal
   kind: derived
@@ -216,7 +213,7 @@ rules:
   source: participatiewet/aio, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1600000
 - dtype: Judgment
   kind: derived
@@ -224,7 +221,7 @@ rules:
   source: participatiewet/aio, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2026-01-01#Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: ((wet_brp_leeftijd >= algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd)
       and (((wet_brp_heeft_partner == false) and (wet_inkomstenbelasting_vermogen_in_eurocent
       < participatiewet_aio_vermogensgrens_alleenstaand)) or ((wet_brp_heeft_partner
@@ -235,7 +232,7 @@ rules:
   source: Participatiewet, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk5_Paragraaf5.4_Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -243,7 +240,7 @@ rules:
   source: Participatiewet, article 22
   source_document: https://wetten.overheid.nl/BWBR0015703/2022-03-15#Hoofdstuk3_Paragraaf3.2_Artikel22
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if (wet_brp_heeft_partner == true): participatiewet_aio_norm_gehuwden
       else: norm_alleenstaand)'
 - approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
@@ -254,7 +251,7 @@ rules:
   source: Participatiewet, article 32
   source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk3_Paragraaf3.4_Artikel32
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: (pensioenbedrag_in_eurocent + (wet_inkomstenbelasting_inkomen_in_eurocent
       / participatiewet_aio_maanden_per_jaar))
 - approximated: it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01),
@@ -265,12 +262,12 @@ rules:
   source: Participatiewet, article 47a
   source_document: https://wetten.overheid.nl/BWBR0015703/2024-01-01#Hoofdstuk5_Paragraaf5.4_Artikel47a
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: max((sociaal_minimum_in_eurocent - totaal_inkomen_in_eurocent), 0)
 - dtype: Date
   kind: derived
   name: referentiedatum
   source: participatiewet/aio, what it passes to a law it reads
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: period_start

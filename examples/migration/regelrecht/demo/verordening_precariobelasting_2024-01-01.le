@@ -84,11 +84,6 @@ the belasting per jaar in eurocent is a number N if
     and the precario tarief per m2 is a number K
     and N = M * K.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Belastingplichtig___terras_80_m___boven_vrijstellingsdrempel_ is, as stated in "sources/rr/verordening_precariobelasting.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the rule heeft actieve vergunning holds.

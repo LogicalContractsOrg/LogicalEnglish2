@@ -17,7 +17,6 @@ the knowledge base rr_wet_brp includes these resources:
     text.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the adres is *a text*; scenario element.
     the adres huisnummer is *a text*; scenario element.
     the adres postcode is *a text*; scenario element.
@@ -99,7 +98,7 @@ the wet brp leeftijd is a number N if
 %   | source: Wet basisregistratie personen, article 2.9
 %   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.9
 %   | versions:
-%   | - effective_from: 2020-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -154,7 +153,7 @@ the verblijfsadres is a text if
 %   | source: Wet basisregistratie personen, article 2.4
 %   | source_document: https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2.4
 %   | versions:
-%   | - effective_from: 2020-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -213,9 +212,4 @@ a kinderen_gegevens_item is in kinderen gegevens 0 if
     and the second date is a number N months after the date
     and the kind max leeftijd combinatiekorting is a number M
     and N // 12 < M.
-
-% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2020-01-01.
 

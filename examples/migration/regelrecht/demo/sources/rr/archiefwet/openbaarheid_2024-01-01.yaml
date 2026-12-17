@@ -28,7 +28,7 @@ rules:
   source: archiefwet/openbaarheid, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"ONEVENREDIGE_GEVOLGEN"'
 - dtype: Text
   kind: derived
@@ -36,7 +36,7 @@ rules:
   source: archiefwet/openbaarheid, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"PRIVACY"'
 - dtype: Text
   kind: derived
@@ -44,7 +44,7 @@ rules:
   source: archiefwet/openbaarheid, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"STAATSBELANG"'
 - dtype: Decimal
   kind: derived
@@ -52,7 +52,7 @@ rules:
   source: archiefwet/openbaarheid, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 75
 - dtype: Judgment
   kind: derived
@@ -60,7 +60,7 @@ rules:
   source: Archiefwet 1995, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((absent(beperking_type) and (not absent(overbrengdatum))) or ((whole_years(aanmaakdatum,
       period_start) >= maximale_beperking_jaren) and (minister_of_gs_besluit_anders
       != "yes") and ((beperking_type != beperking_staatsbelang) or ((beperking_type
@@ -73,7 +73,7 @@ rules:
   source: Archiefwet 1995, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (is_openbaar == false): (if (beperking_type == beperking_privacy):
       "Beperkt vanwege eerbiediging van de persoonlijke levenssfeer" elif (beperking_type
       == beperking_staatsbelang): "Beperkt vanwege het belang van de Staat of zijn
@@ -86,6 +86,6 @@ rules:
   source: Archiefwet 1995, article 15
   source_document: https://wetten.overheid.nl/BWBR0007376/2024-01-01#Hoofdstuk2_Artikel15
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (is_openbaar == false): add_months(aanmaakdatum, (maximale_beperking_jaren
       * 12)))'

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the dagen per jaar is *a number*.
     the uren per dag is *a number*.
     the verzekerde jaren is *a number*.
@@ -46,7 +45,7 @@ the uren per dag is a number N if
 %   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
 %   | source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -62,13 +61,8 @@ the uren per dag is a number N if
 %   | source: wet_structuur_uitvoeringsorganisatie_werk_en_inkomen, article 33
 %   | source_document: https://wetten.overheid.nl/BWBR0013060/2024-01-01#Artikel33
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
-
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
 

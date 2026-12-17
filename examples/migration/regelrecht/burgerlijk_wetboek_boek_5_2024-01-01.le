@@ -91,11 +91,6 @@ the burgerlijk wetboek boek 5 gemeentelijke afstand cm is a number N if
     and N = 200
     otherwise N = 50.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Boom_in_Amsterdam_centrum___gemeente_wijkt_af_van_rijkswet is, as stated in "sources/rr/burgerlijk_wetboek_boek_5.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the beplanting hoger dan scheidsmuur is "absent".

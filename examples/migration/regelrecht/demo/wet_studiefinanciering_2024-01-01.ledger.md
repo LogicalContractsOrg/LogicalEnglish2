@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 71 |
-| approximated | 2 |
+| encoded | 88 |
+| approximated | 3 |
 | residue | 0 |
-| **total** | 73 |
+| **total** | 91 |
 
 Fidelity: 0 source test(s) translated to scenarios; not run.
 
@@ -54,8 +54,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_studiefinanciering#partner_loon_uit_dienstbetrekking | input | encoded | input -> a fact the scenario states | the partner loon uit dienstbetrekking is *a number* |  |
 | rr:wet_studiefinanciering#partner_onderwijstype | input | encoded | input -> a fact the scenario states | the partner onderwijstype is *a text* |  |
 | rr:wet_studiefinanciering#partner_onroerend_goed | input | encoded | input -> a fact the scenario states | the partner onroerend goed is *a number* |  |
-| rr:wet_studiefinanciering#partner_ouder1_inkomen | input | encoded | input -> a fact the scenario states | the partner ouder1 inkomen is *a number* |  |
-| rr:wet_studiefinanciering#partner_ouder2_inkomen | input | encoded | input -> a fact the scenario states | the partner ouder2 inkomen is *a number* |  |
 | rr:wet_studiefinanciering#partner_reguliere_voordelen | input | encoded | input -> a fact the scenario states | the partner reguliere voordelen is *a number* |  |
 | rr:wet_studiefinanciering#partner_resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the partner resultaat overige werkzaamheden is *a number* |  |
 | rr:wet_studiefinanciering#partner_schulden | input | encoded | input -> a fact the scenario states | the partner schulden is *a number* |  |
@@ -63,7 +61,6 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_studiefinanciering#partner_uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the partner uitkeringen en pensioenen is *a number* |  |
 | rr:wet_studiefinanciering#partner_vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the partner vervreemdingsvoordelen is *a number* |  |
 | rr:wet_studiefinanciering#partner_winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the partner winst uit onderneming is *a number* |  |
-| rr:wet_studiefinanciering#partner_woonsituatie | input | encoded | input -> a fact the scenario states | the partner woonsituatie is *a text* |  |
 | rr:wet_studiefinanciering#partnerschap_type | input | encoded | input -> a fact the scenario states | the partnerschap type is *a text* |  |
 | rr:wet_studiefinanciering#persoonsgebonden_aftrek | input | encoded | input -> a fact the scenario states | the persoonsgebonden aftrek is *a number* |  |
 | rr:wet_studiefinanciering#reguliere_voordelen | input | encoded | input -> a fact the scenario states | the reguliere voordelen is *a number* |  |
@@ -91,10 +88,31 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_studiefinanciering#max_aanvullende_beurs_wo | derived | encoded | derived value -> a rule, the formula's names as conditions | the max aanvullende beurs wo is *a number* |  |
 | rr:wet_studiefinanciering#verhoging_drempel_per_kind | derived | encoded | derived value -> a rule, the formula's names as conditions | the verhoging drempel per kind is *a number* |  |
 | rr:wet_studiefinanciering#studiefinanciering_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the studiefinanciering in eurocent is *a number* | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
-| rr:wet_studiefinanciering#partner_studiefinanciering_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the partner studiefinanciering in eurocent is *a number* |  |
+| rr:wet_studiefinanciering#partner_studiefinanciering_in_eurocent | derived | approximated | derived value -> a rule, the formula's names as conditions | the partner studiefinanciering in eurocent is *a number* | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:wet_studiefinanciering#is_student | derived | encoded | derived judgment -> a rule concluding a sentence | the case is student |  |
 | rr:wet_studiefinanciering#ontvangt_studiefinanciering | derived | approximated | derived judgment -> a rule concluding a sentence | the rule ontvangt studiefinanciering holds | it reads residue (woonsituatie of the twin wet_brp_2020-01-01), which the translation does not write |
 | rr:wet_studiefinanciering#referentiedatum | derived | encoded | derived value -> a rule, the formula's names as conditions | the referentiedatum is *a date* |  |
+| rr:wet_studiefinanciering#partnerschap_type_for_partner_bsn | input | encoded | input -> a fact the scenario states | the partnerschap type for partner bsn is *a text* |  |
+| rr:wet_studiefinanciering#spaargeld_for_partner_bsn | input | encoded | input -> a fact the scenario states | the spaargeld for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#schulden_for_partner_bsn | input | encoded | input -> a fact the scenario states | the schulden for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#onroerend_goed_for_partner_bsn | input | encoded | input -> a fact the scenario states | the onroerend goed for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#beleggingen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the beleggingen for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#vervreemdingsvoordelen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#reguliere_voordelen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the reguliere voordelen for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#winst_uit_onderneming_for_partner_bsn | input | encoded | input -> a fact the scenario states | the winst uit onderneming for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#uitkeringen_en_pensioenen_for_partner_bsn | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#resultaat_overige_werkzaamheden_for_partner_bsn | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#loon_uit_dienstbetrekking_for_partner_bsn | input | encoded | input -> a fact the scenario states | the loon uit dienstbetrekking for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#eigen_woning_for_partner_bsn | input | encoded | input -> a fact the scenario states | the eigen woning for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#box3_bezittingen_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 bezittingen for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#wet_brp_heeft_partner_for_partner_bsn | derived | encoded | derived judgment -> a rule concluding a sentence | the rule wet brp heeft partner for partner bsn holds |  |
+| rr:wet_studiefinanciering#wet_inkomstenbelasting_box1_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box1 inkomen in eurocent for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#wet_inkomstenbelasting_box2_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting box2 inkomen in eurocent for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#box3_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the box3 inkomen in eurocent for partner bsn is *a number* |  |
+| rr:wet_studiefinanciering#wet_inkomstenbelasting_inkomen_in_eurocent_for_partner_bsn | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting inkomen in eurocent for partner bsn is *a number* |  |
+| input box3_heffingsvrije_voet_partners | input | encoded | a name no rule defines -> a fact the scenario states | the box3 heffingsvrije voet partners is *a value* |  |
+| input box3_heffingsvrije_voet_alleenstaand | input | encoded | a name no rule defines -> a fact the scenario states | the box3 heffingsvrije voet alleenstaand is *a value* |  |
+| input box3_forfaitair_rendement | input | encoded | a name no rule defines -> a fact the scenario states | the box3 forfaitair rendement is *a value* |  |
 
 
 ## Coverage of the law's feature files

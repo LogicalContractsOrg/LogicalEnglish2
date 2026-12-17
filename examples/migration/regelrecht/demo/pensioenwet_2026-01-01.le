@@ -153,11 +153,6 @@ rule referentiedatum with provenance "pensioenwet, what it passes to a law it re
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2026-01-01.
-
 scenario Gepensioneerde_met_beschikbare_premieregeling is, as stated in "sources/rr/pensioenwet.test.yaml" at case 1:
     the calculation date is 2026-07-01.
     the bsn is 999100001.

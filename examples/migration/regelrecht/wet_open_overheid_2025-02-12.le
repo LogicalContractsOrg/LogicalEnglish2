@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule bedrijfsgegevens ernstig geschaad holds; scenario element.
     the belang openbaarheid weegt zwaarder is *a text*; scenario element.
     the rule betreft emissies holds; scenario element.
@@ -97,7 +96,7 @@ the beslistermijn weken is a number N if
 %   | source: wet_open_overheid, article 4.4
 %   | source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
 %   | versions:
-%   | - effective_from: 2025-02-12
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -113,7 +112,7 @@ the beslistermijn weken is a number N if
 %   | source: wet_open_overheid, article 4.4
 %   | source_document: https://wetten.overheid.nl/BWBR0045754/2025-02-12#Artikel4.4
 %   | versions:
-%   | - effective_from: 2025-02-12
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -269,13 +268,7 @@ rule not_heeft_lid5_weigeringsgrond_2 with provenance "wet_open_overheid, articl
 the rule not heeft lid5 weigeringsgrond holds if
     it is not the case that the rule onevenredige benadeling ander belang holds.
 
-% Every rule of the twin applies from 2025-02-12: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2025-02-12.
-
 scenario Lid_5_blocks_disclosure_for_non_environmental_info_with_disproportionate_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     the belang openbaarheid weegt zwaarder is "no".
     the betrokkene heeft toestemming is "no".
     the is milieu informatie is "no".
@@ -287,7 +280,6 @@ scenario Lid_5_blocks_disclosure_for_non_environmental_info_with_disproportionat
     q_openbaarmaking_toegestaan expects answers [].
 
 scenario Lid_5_does_not_apply_to_environmental_information is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     the belang openbaarheid weegt zwaarder is "no".
     the betrokkene heeft toestemming is "no".
     the is milieu informatie is "yes".
@@ -299,7 +291,6 @@ scenario Lid_5_does_not_apply_to_environmental_information is, as stated in "sou
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Lid_6_blocks_milieu_informatie_with_confidential_business_data_seriously_harmed is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     the rule bedrijfsgegevens ernstig geschaad holds.
     the belang openbaarheid weegt zwaarder is "no".
     the betrokkene heeft toestemming is "no".
@@ -312,7 +303,6 @@ scenario Lid_6_blocks_milieu_informatie_with_confidential_business_data_seriousl
     q_openbaarmaking_toegestaan expects answers [].
 
 scenario Lid_6_allows_milieu_informatie_when_public_interest_outweighs_business_harm is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     the rule bedrijfsgegevens ernstig geschaad holds.
     the belang openbaarheid weegt zwaarder is "no".
     the betrokkene heeft toestemming is "no".
@@ -325,7 +315,6 @@ scenario Lid_6_allows_milieu_informatie_when_public_interest_outweighs_business_
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Milieu_informatie_with_business_data_not_seriously_harmed_is_disclosed is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     the belang openbaarheid weegt zwaarder is "no".
     the betrokkene heeft toestemming is "no".
     the rule bevat vertrouwelijke bedrijfsgegevens holds.
@@ -337,7 +326,6 @@ scenario Milieu_informatie_with_business_data_not_seriously_harmed_is_disclosed 
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Lid_7___emissies_override_all_refusal_grounds is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 6:
-    the calculation date is 2025-03-01.
     the rule bedrijfsgegevens ernstig geschaad holds.
     the belang openbaarheid weegt zwaarder is "no".
     the rule betreft emissies holds.
@@ -364,14 +352,12 @@ scenario Lid_7___emissies_override_all_refusal_grounds is, as stated in "sources
     q_openbaarmaking_toegestaan expects answers ["the rule openbaarmaking toegestaan holds"].
 
 scenario Art_5_3___exactly_5_years_old_does_NOT_trigger_enhanced_motivation is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 7:
-    the calculation date is 2025-03-01.
     the informatie datum is 2020-03-01.
     the peildatum is 2025-03-01.
     q_informatie_leeftijd_jaren expects answers ["the informatie leeftijd jaren is 5"].
     q_verzwaarde_motiveringsplicht expects answers [].
 
 scenario Art_5_3___over_5_years_old_triggers_enhanced_motivation is, as stated in "sources/rr/wet_open_overheid.test.yaml" at case 8:
-    the calculation date is 2025-03-01.
     the informatie datum is 2019-01-01.
     the peildatum is 2025-03-01.
     q_verzwaarde_motiveringsplicht expects answers ["the rule verzwaarde motiveringsplicht holds"].

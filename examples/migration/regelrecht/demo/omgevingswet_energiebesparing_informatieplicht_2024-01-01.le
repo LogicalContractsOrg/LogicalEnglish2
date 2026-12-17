@@ -140,11 +140,6 @@ rule adres with provenance "omgevingswet/energiebesparing/informatieplicht, what
 the adres is a text if
     the vestigingsadres is the text.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Grootverbruiker_zonder_woonfunctie_boven_de_elektriciteitsdrempel_heeft_energiebesparings__en_informatieplicht is, as stated in "sources/rr/omgevingswet/energiebesparing/informatieplicht.test.yaml" at case 1:
     the calculation date is 2024-01-01.
     the elektriciteit kwh is 62000.

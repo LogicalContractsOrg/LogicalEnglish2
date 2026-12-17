@@ -16,7 +16,7 @@ rules:
   source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
   source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Artikel18.11
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: !!str 100
 - dtype: Judgment
   kind: derived
@@ -24,7 +24,7 @@ rules:
   source: omgevingswet/werkgebonden_personenmobiliteit, article 18.11
   source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Artikel18.11
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: ((verstrekt_mobiliteitsvergoeding == true) and (aantal_werknemers >=
       werknemers_drempel))
 - dtype: Judgment
@@ -33,7 +33,7 @@ rules:
   source: Besluit activiteiten leefomgeving, article 18.11
   source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Hoofdstuk18_Afdeling18.1_Paragraaf18.1.2_Artikel18.11
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: omgevingswet_werkgebonden_personenmobiliteit_voldoet_aan_voorwaarden
 - dtype: Decimal
   kind: derived
@@ -41,5 +41,5 @@ rules:
   source: Besluit activiteiten leefomgeving, article 18.15
   source_document: https://wetten.overheid.nl/BWBR0041330/2024-07-01#Hoofdstuk18_Afdeling18.1_Paragraaf18.1.2_Artikel18.15
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: aantal_werknemers

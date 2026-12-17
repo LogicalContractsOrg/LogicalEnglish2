@@ -46,7 +46,7 @@ the text of "wet_inkomstenbelasting_2001, article 2.18" is at "https://wetten.ov
 rule wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 3.1":
 the wet inkomstenbelasting 2001 box1 inkomen in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the loon uit dienstbetrekking is a number M
     and the uitkeringen en pensioenen is a number K
@@ -58,7 +58,7 @@ the wet inkomstenbelasting 2001 box1 inkomen in eurocent is a number N if
 rule wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 4.12":
 the wet inkomstenbelasting 2001 box2 inkomen in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the reguliere voordelen is a number M
     and the vervreemdingsvoordelen is a number K
@@ -67,7 +67,7 @@ the wet inkomstenbelasting 2001 box2 inkomen in eurocent is a number N if
 rule rendementsgrondslag_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 5.2":
 the rendementsgrondslag in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the spaargeld is a number M
     and the beleggingen is a number K
@@ -78,7 +78,7 @@ the rendementsgrondslag in eurocent is a number N if
 rule verzamelinkomen_in_eurocent with provenance "wet_inkomstenbelasting_2001, article 2.18":
 the verzamelinkomen in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the wet inkomstenbelasting 2001 box1 inkomen in eurocent is a number M
     and the wet inkomstenbelasting 2001 box2 inkomen in eurocent is a number K

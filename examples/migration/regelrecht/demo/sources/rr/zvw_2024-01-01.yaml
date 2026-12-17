@@ -79,7 +79,7 @@ rules:
   source: Zorgverzekeringswet, article 2
   source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((polis_status == "ACTIEF" or polis_status == "GESCHORST_MET_TERUGWERKENDE_KRACHT"))
 - dtype: Judgment
   kind: derived
@@ -87,7 +87,7 @@ rules:
   source: Zorgverzekeringswet, article 9
   source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel9
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((land_van_verblijf == "BELGIE" or land_van_verblijf == "DUITSLAND" or
       land_van_verblijf == "FRANKRIJK" or land_van_verblijf == "VERENIGD_KONINKRIJK"
       or land_van_verblijf == "ZWITSERLAND") and (registratie == "ACTIEF"))
@@ -97,7 +97,7 @@ rules:
   source: Zorgverzekeringswet, article 1
   source_document: https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk1_Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (((heeft_verzekering == true) or (heeft_verdragsverzekering == true))
       and (not (is_gedetineerd == true)))
 - dtype: Date
@@ -105,5 +105,5 @@ rules:
   name: referentiedatum
   source: zvw, what it passes to a law it reads
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: period_start

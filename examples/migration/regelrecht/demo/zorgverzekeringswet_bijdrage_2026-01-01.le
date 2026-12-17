@@ -140,11 +140,6 @@ rule referentiedatum with provenance "zorgverzekeringswet/bijdrage, what it pass
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2026-01-01.
-
 scenario Persoon_zonder_inkomen_is_toch_bijdrageplichtig__art__41_onvoorwaardelijk_ is, as stated in "sources/rr/zorgverzekeringswet/bijdrage.test.yaml" at case 1:
     the calculation date is 2026-07-01.
     the beleggingen is 0.

@@ -14,6 +14,7 @@
 the target language is: prolog.
 
 the knowledge base rr_besluit_bijstandverlening_zelfstandigen includes these resources:
+    temporal,
     "handelsregisterwet_2024-01-01",
     "participatiewet_bijstand_2025-01-01",
     "werkloosheidswet_2025-01-01".
@@ -37,10 +38,12 @@ the templates are:
     the bbz aanvraag type zelfstandige is *a text*; scenario element.
     the bedrijfsinkomen in eurocent is *a number*; scenario element.
     the beleggingen is *a number*; scenario element.
+    the beleggingen for partner bsn is *a number*; scenario element.
     the bezittingen in eurocent is *a number*; scenario element.
     the bsn is *a text*; scenario element.
     the buitenlands inkomen is *a number*; scenario element.
     the eigen woning is *a number*; scenario element.
+    the eigen woning for partner bsn is *a number*; scenario element.
     the eu inschrijving type is *a text*; scenario element.
     the geboortedatum is *a date*; scenario element.
     the gemiddeld uren per week is *a number*; scenario element.
@@ -65,25 +68,22 @@ the templates are:
     the land verblijf is *a text*; scenario element.
     the levensverwachting 65 is *a number*; scenario element.
     the loon uit dienstbetrekking is *a number*; scenario element.
+    the loon uit dienstbetrekking for partner bsn is *a number*; scenario element.
     the maandelijks inkomen in eurocent is *a number*; scenario element.
     the nationaliteit is *a text*; scenario element.
     the onderwijstype is *a text*; scenario element.
     the onroerend goed is *a number*; scenario element.
+    the onroerend goed for partner bsn is *a number*; scenario element.
     the rule ontvangt studiefinanciering holds; scenario element.
     the partner aantal studerend gezin is *a number*; scenario element.
     the partner beleggingen is *a number*; scenario element.
-    the partner bezittingen is *a number*; scenario element.
     the partner bsn is *a text*; scenario element.
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
-    the partner heeft ww uitkering is *a text*; scenario element.
-    the partner inkomen is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onderwijstype is *a text*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
-    the partner ouder1 inkomen is *a number*; scenario element.
-    the partner ouder2 inkomen is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -91,18 +91,23 @@ the templates are:
     the partner uitkeringen en pensioenen is *a number*; scenario element.
     the partner vervreemdingsvoordelen is *a number*; scenario element.
     the partner winst uit onderneming is *a number*; scenario element.
-    the partner woonsituatie is *a text*; scenario element.
     the partnerschap type is *a text*; scenario element.
+    the partnerschap type for partner bsn is *a text*; scenario element.
     the pensioengegevens pensioenleeftijd is *a number*; scenario element.
     the persoonsgebonden aftrek is *a number*; scenario element.
     the posities functie of *a posities_item* is *a text*; scenario element.
     the posities status of *a posities_item* is *a text*; scenario element.
     the reguliere voordelen is *a number*; scenario element.
+    the reguliere voordelen for partner bsn is *a number*; scenario element.
     the resultaat overige werkzaamheden is *a number*; scenario element.
+    the resultaat overige werkzaamheden for partner bsn is *a number*; scenario element.
     the schulden is *a number*; scenario element.
+    the schulden for partner bsn is *a number*; scenario element.
     the spaargeld is *a number*; scenario element.
+    the spaargeld for partner bsn is *a number*; scenario element.
     the status is *a text*; scenario element.
     the uitkeringen en pensioenen is *a number*; scenario element.
+    the uitkeringen en pensioenen for partner bsn is *a number*; scenario element.
     the verblijfsadres is *a text*; scenario element.
     the verblijfsvergunning type is *a text*; scenario element.
     the vergunning gegevens einddatum is *a text*; scenario element.
@@ -110,6 +115,7 @@ the templates are:
     the vergunning gegevens status is *a text*; scenario element.
     the vergunning gegevens type is *a text*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
+    the vervreemdingsvoordelen for partner bsn is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
     the werkgegevens arbeidsverleden jaren is *a number*; scenario element.
     the werkgegevens gemiddeld uren per week is *a number*; scenario element.
@@ -121,6 +127,7 @@ the templates are:
     the wet inkomstenbelasting inkomen in eurocent is *a number*; scenario element.
     the wia uitkering status status is *a text*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
+    the winst uit onderneming for partner bsn is *a number*; scenario element.
     the woonsituatie is *a text*; scenario element.
     the rule woont in nederland holds; scenario element.
     the zw uitkering heeft ziektewet uitkering is *a text*; scenario element.
@@ -142,6 +149,49 @@ the templates are:
     the bedrijfskapitaal max in eurocent is *a number*.
     the bedrijfskapitaal type is *a text*.
     the referentiedatum is *a date*.
+    the land verblijf for partner bsn is *a text*; scenario element.
+    the vergunning gegevens type for partner bsn is *a text*; scenario element.
+    the vergunning gegevens status for partner bsn is *a text*; scenario element.
+    the vergunning gegevens ingangsdatum for partner bsn is *a text*; scenario element.
+    the vergunning gegevens einddatum for partner bsn is *a text*; scenario element.
+    the eu inschrijving type for partner bsn is *a text*; scenario element.
+    the status for partner bsn is *a text*; scenario element.
+    the inrichting type for partner bsn is *a text*; scenario element.
+    the werkgegevens huidige uren per week for partner bsn is *a number*; scenario element.
+    the zw uitkering heeft ziektewet uitkering for partner bsn is *a text*; scenario element.
+    the wia uitkering status status for partner bsn is *a text*; scenario element.
+    the nationaliteit for partner bsn is *a text*; scenario element.
+    the werkgegevens gewerkte weken 36 for partner bsn is *a number*; scenario element.
+    the werkgegevens gemiddeld uren per week for partner bsn is *a number*; scenario element.
+    the pensioengegevens pensioenleeftijd for partner bsn is *a number*; scenario element.
+    the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is *a number*.
+    the gemiddeld uren per week for partner bsn is *a number*.
+    the gewerkte weken 36 for partner bsn is *a number*.
+    the rule heeft nederlandse nationaliteit for partner bsn holds.
+    the rule heeft wia uitkering for partner bsn holds.
+    the rule heeft ziektewet uitkering for partner bsn holds.
+    the huidige uren per week for partner bsn is *a number*.
+    the case is gedetineerd for partner bsn.
+    the verblijfsvergunning type for partner bsn is *a text*.
+    the rule woont in nederland for partner bsn holds.
+    the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds.
+    the rule heeft recht op ww for partner bsn holds.
+    the pensioenleeftijd voor 2013 is *a value*; scenario element.
+    the pensioenleeftijd 2013 is *a value*; scenario element.
+    the pensioenleeftijd 2014 is *a value*; scenario element.
+    the pensioenleeftijd 2015 is *a value*; scenario element.
+    the pensioenleeftijd 2016 is *a value*; scenario element.
+    the pensioenleeftijd 2017 is *a value*; scenario element.
+    the pensioenleeftijd 2018 is *a value*; scenario element.
+    the pensioenleeftijd 2019 is *a value*; scenario element.
+    the pensioenleeftijd 2020 is *a value*; scenario element.
+    the pensioenleeftijd 2021 is *a value*; scenario element.
+    the pensioenleeftijd 2022 is *a value*; scenario element.
+    the pensioenleeftijd 2023 is *a value*; scenario element.
+    the pensioenleeftijd 2024 is *a value*; scenario element.
+    the werkloosheidswet minimum leeftijd is *a value*; scenario element.
+    the minimum urenvermindering is *a value*; scenario element.
+    the minimum gewerkte weken is *a value*; scenario element.
 
 the knowledge base rr_besluit_bijstandverlening_zelfstandigen includes:
 
@@ -160,6 +210,26 @@ the text of "Besluit bijstandverlening zelfstandigen 2004, article 20" is at "ht
 the text of "Besluit bijstandverlening zelfstandigen 2004, article 14" is at "https://wetten.overheid.nl/BWBR0015711/2025-01-01#Hoofdstuk2_Artikel14".
 
 the text of "besluit_bijstandverlening_zelfstandigen, what it passes to a law it reads" is at "sources/rr/besluit_bijstandverlening_zelfstandigen.yaml".
+
+the text of "algemene_ouderdomswet_gegevens, article 7a" is at "https://wetten.overheid.nl/BWBR0002221/2020-01-01#Artikel7a".
+
+the text of "uwv_werkgegevens, article 54" is at "https://wetten.overheid.nl/BWBR0013060/2020-01-01#Artikel54".
+
+the text of "Wet basisregistratie personen, article 2.7" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7".
+
+the text of "wet_werk_en_inkomen_naar_arbeidsvermogen, article 54" is at "https://wetten.overheid.nl/BWBR0019057/2025-01-01#Artikel54".
+
+the text of "ziektewet, article 29" is at "https://wetten.overheid.nl/BWBR0001888/2025-01-01#Artikel29".
+
+the text of "Penitentiaire beginselenwet, article 2" is at "https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2".
+
+the text of "Vreemdelingenwet 2000, article 8" is at "https://wetten.overheid.nl/BWBR0011823/2024-01-01#Hoofdstuk3_Afdeling1_Artikel8".
+
+the text of "Wet basisregistratie personen, article 2.1" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.10".
+
+the text of "werkloosheidswet, article 16" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Artikel16".
+
+the text of "Werkloosheidswet, article 16" is at "https://wetten.overheid.nl/BWBR0004045/2025-01-01#Hoofdstuk2_Artikel16".
 
 rule bedrijfskapitaal_beginnend with provenance "besluit_bijstandverlening_zelfstandigen, article 2":
 the bedrijfskapitaal beginnend is a number N if
@@ -226,8 +296,7 @@ the rule besluit bijstandverlening zelfstandigen voldoet aan voorwaarden holds i
     and the case is actieve ondernemer
     and the bbz aanvraag type zelfstandige is a second text
     and the second text is equal to "BEGINNEND"
-    and the partner heeft ww uitkering is a third text
-    and the third text is equal to "yes"
+    and the rule heeft recht op ww for partner bsn holds
     and the bbz aanvraag bedrijf levensvatbaar is a text T
     and it is not the case that T = 0.
 
@@ -305,10 +374,180 @@ rule referentiedatum with provenance "besluit_bijstandverlening_zelfstandigen, w
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2025-01-01.
+rule algemene_ouderdomswet_gegevens_pensioenleeftijd_for_partner_bsn with provenance "algemene_ouderdomswet_gegevens, article 7a":
+the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is a number if
+    the calculation date is a date
+    and the year of the date < 2013
+    and the pensioenleeftijd voor 2013 is the number
+    otherwise the calculation date is a second date
+    and the year of the second date = 2013
+    and the pensioenleeftijd 2013 is the number
+    otherwise the calculation date is a third date
+    and the year of the third date = 2014
+    and the pensioenleeftijd 2014 is the number
+    otherwise the calculation date is a fourth date
+    and the year of the fourth date = 2015
+    and the pensioenleeftijd 2015 is the number
+    otherwise the calculation date is a fifth date
+    and the year of the fifth date = 2016
+    and the pensioenleeftijd 2016 is the number
+    otherwise the calculation date is a sixth date
+    and the year of the sixth date = 2017
+    and the pensioenleeftijd 2017 is the number
+    otherwise the calculation date is a date D
+    and the year of D = 2018
+    and the pensioenleeftijd 2018 is the number
+    otherwise the calculation date is a date N
+    and the year of N = 2019
+    and the pensioenleeftijd 2019 is the number
+    otherwise the calculation date is a date M
+    and the year of M = 2020
+    and the pensioenleeftijd 2020 is the number
+    otherwise the calculation date is a date K
+    and the year of K = 2021
+    and the pensioenleeftijd 2021 is the number
+    otherwise the calculation date is a date P
+    and the year of P = 2022
+    and the pensioenleeftijd 2022 is the number
+    otherwise the calculation date is a date Q
+    and the year of Q = 2023
+    and the pensioenleeftijd 2023 is the number
+    otherwise the calculation date is a date R
+    and the year of R = 2024
+    and the pensioenleeftijd 2024 is the number
+    otherwise the pensioengegevens pensioenleeftijd for partner bsn is the number.
+
+rule gemiddeld_uren_per_week_for_partner_bsn with provenance "uwv_werkgegevens, article 54":
+the gemiddeld uren per week for partner bsn is a number if
+    the werkgegevens gemiddeld uren per week for partner bsn is the number.
+
+rule gewerkte_weken_36_for_partner_bsn with provenance "uwv_werkgegevens, article 54":
+the gewerkte weken 36 for partner bsn is a number if
+    the werkgegevens gewerkte weken 36 for partner bsn is the number.
+
+rule heeft_nederlandse_nationaliteit_for_partner_bsn with provenance "Wet basisregistratie personen, article 2.7":
+the rule heeft nederlandse nationaliteit for partner bsn holds if
+    the nationaliteit for partner bsn is a text
+    and the text is equal to "NEDERLANDS".
+
+rule heeft_wia_uitkering_for_partner_bsn with provenance "wet_werk_en_inkomen_naar_arbeidsvermogen, article 54":
+the rule heeft wia uitkering for partner bsn holds if
+    the wia uitkering status status for partner bsn is a text
+    and the text is equal to "ACTIEF".
+
+rule heeft_ziektewet_uitkering_for_partner_bsn with provenance "ziektewet, article 29":
+the rule heeft ziektewet uitkering for partner bsn holds if
+    the zw uitkering heeft ziektewet uitkering for partner bsn is a text T
+    and it is not the case that T = 0.
+
+rule huidige_uren_per_week_for_partner_bsn with provenance "uwv_werkgegevens, article 54":
+the huidige uren per week for partner bsn is a number if
+    the werkgegevens huidige uren per week for partner bsn is the number.
+
+rule is_gedetineerd_for_partner_bsn_1 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "PENITENTIAIRE_INRICHTING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "INGESLOTEN".
+
+rule is_gedetineerd_for_partner_bsn_2 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "PENITENTIAIRE_INRICHTING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "TIJDELIJK_AFWEZIG".
+
+rule is_gedetineerd_for_partner_bsn_3 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "HUIS_VAN_BEWARING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "INGESLOTEN".
+
+rule is_gedetineerd_for_partner_bsn_4 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "HUIS_VAN_BEWARING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "TIJDELIJK_AFWEZIG".
+
+rule verblijfsvergunning_type_for_partner_bsn with provenance "Vreemdelingenwet 2000, article 8":
+the verblijfsvergunning type for partner bsn is a text if
+    the vergunning gegevens type for partner bsn is a second text
+    and the second text is in ["ONBEPAALDE_TIJD_REGULIER", "ONBEPAALDE_TIJD_ASIEL", "ONBEPAALDE_TIJD_EU", "DUURZAAM_VERBLIJF_EU"]
+    and the vergunning gegevens status for partner bsn is a third text
+    and the third text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
+    and the text is equal to "PERMANENT"
+    otherwise the eu inschrijving type for partner bsn is a fourth text
+    and the fourth text is equal to "EU_BURGER"
+    and the text is equal to "EU"
+    otherwise the eu inschrijving type for partner bsn is a fifth text
+    and the fifth text is equal to "FAMILIE_EU_BURGER"
+    and the text is equal to "EU"
+    otherwise the vergunning gegevens status for partner bsn is a sixth text
+    and the sixth text is in ["VERLEEND", "VERLENGD", "VAN_RECHTSWEGE"]
+    and the vergunning gegevens ingangsdatum for partner bsn is a text T
+    and the vergunning gegevens einddatum for partner bsn is a text N
+    and the vergunning gegevens ingangsdatum for partner bsn is a text M
+    and the calculation date is a date D
+    and M <= D
+    and the vergunning gegevens einddatum for partner bsn is a text K
+    and the calculation date is a date P
+    and K >= P
+    and the text is equal to "TIJDELIJK".
+
+rule woont_in_nederland_for_partner_bsn with provenance "Wet basisregistratie personen, article 2.1":
+the rule woont in nederland for partner bsn holds if
+    the land verblijf for partner bsn is a text
+    and the text is equal to "NEDERLAND".
+
+rule werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn_1 with provenance "werkloosheidswet, article 16":
+the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds if
+    the wet brp leeftijd is a number N
+    and the werkloosheidswet minimum leeftijd is a value V
+    and N >= V
+    and the wet brp leeftijd is a number M
+    and the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is a number K
+    and M < K
+    and the gemiddeld uren per week for partner bsn is a number P
+    and the huidige uren per week for partner bsn is a number Q
+    and the minimum urenvermindering is a value R
+    and P - Q >= R
+    and the gewerkte weken 36 for partner bsn is a number S
+    and the minimum gewerkte weken is a value T
+    and S >= T
+    and the rule heeft nederlandse nationaliteit for partner bsn holds
+    and the rule woont in nederland for partner bsn holds
+    and it is not the case that the rule heeft ziektewet uitkering for partner bsn holds
+    and it is not the case that the rule heeft wia uitkering for partner bsn holds
+    and it is not the case that the case is gedetineerd for partner bsn.
+
+rule werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn_2 with provenance "werkloosheidswet, article 16":
+the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds if
+    the wet brp leeftijd is a number N
+    and the werkloosheidswet minimum leeftijd is a value V
+    and N >= V
+    and the wet brp leeftijd is a number M
+    and the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is a number K
+    and M < K
+    and the gemiddeld uren per week for partner bsn is a number P
+    and the huidige uren per week for partner bsn is a number Q
+    and the minimum urenvermindering is a value R
+    and P - Q >= R
+    and the gewerkte weken 36 for partner bsn is a number S
+    and the minimum gewerkte weken is a value T
+    and S >= T
+    and the verblijfsvergunning type for partner bsn is a text
+    and the text is in ["PERMANENT", "EU", "FAMILY_REUNIFICATION", "WORK_PERMIT"]
+    and the rule woont in nederland for partner bsn holds
+    and it is not the case that the rule heeft ziektewet uitkering for partner bsn holds
+    and it is not the case that the rule heeft wia uitkering for partner bsn holds
+    and it is not the case that the case is gedetineerd for partner bsn.
+
+rule heeft_recht_op_ww_for_partner_bsn with provenance "Werkloosheidswet, article 16":
+the rule heeft recht op ww for partner bsn holds if
+    the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds.
 
 scenario Gevestigde_zelfstandige_krijgt_bijstand_ongeacht_vermogen__vermogen_is_geen_lid_1_toets_ is, as stated in "sources/rr/besluit_bijstandverlening_zelfstandigen.test.yaml" at case 1:
     the calculation date is 2025-03-01.

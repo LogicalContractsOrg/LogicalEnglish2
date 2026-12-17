@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the deel van gemeente is *a text*; scenario element.
     the eerste jaar schooljaar is *a number*; scenario element.
     the gemeente is *a text*; scenario element.
@@ -53,7 +52,7 @@ the text of "regeling_vaststelling_schoolvakanties_20252030, article 6" is at "h
 %   | source: Regeling vaststelling schoolvakanties 2025–2030, article 2
 %   | source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel2
 %   | versions:
-%   | - effective_from: 2025-08-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -469,31 +468,22 @@ the zomervakantie laatste dag is a date D if
     and NX = 2030
     and D = 2030-08-18.
 
-% Every rule of the twin applies from 2025-08-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2025-08-01.
-
 scenario West_Betuwe_noemt_artikel_3_niet__dus_ligt_het_in_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 1:
-    the calculation date is 2026-10-20.
     the gemeente is "West Betuwe".
     the provincie is "Gelderland".
     q_regio expects answers [].
 
 scenario Zonder_plaats_van_vestiging_behoort_de_school_tot_geen_regio is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 2:
-    the calculation date is 2026-10-20.
     % pending — waits for residue r1:
     % q_regio_van_school expects answers [].
 
 scenario Caribisch_Nederland_heeft_geen_kerst__en_meivakantie_uit_artikel_5 is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 3:
-    the calculation date is 2026-10-20.
     the eerste jaar schooljaar is 2026.
     the regio given is "Caribisch Nederland".
     q_kerstvakantie_eerste_dag expects answers [].
     q_meivakantie_laatste_dag expects answers [].
 
 scenario Voor_een_jaar_buiten_de_regeling_stelt_zij_geen_zomervakantie_vast is, as stated in "sources/rr/regeling_vaststelling_schoolvakanties_20252030.test.yaml" at case 4:
-    the calculation date is 2026-10-20.
     the jaar is 2031.
     the regio given is "Noord".
     q_zomervakantie_eerste_dag expects answers [].

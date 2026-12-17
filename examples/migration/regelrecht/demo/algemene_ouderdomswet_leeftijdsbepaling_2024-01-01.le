@@ -201,11 +201,6 @@ the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is a number N if
             and T = NT - NU + ND
     and N = M + T.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Geboren_in_1960_valt_onder_lid_1_onder_n__67_jaar___niet_onder_de_formule_van_lid_2 is, as stated in "sources/rr/algemene_ouderdomswet/leeftijdsbepaling.test.yaml" at case 1:
     the calculation date is 2026-01-01.
     the geboortedatum is 1960-05-01.

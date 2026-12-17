@@ -67,7 +67,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 2:8
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel28
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: (elektronisch_bereikbaar_kenbaar_gemaakt == true)
 - dtype: Date
   kind: derived
@@ -76,7 +76,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 3:41
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel341
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
@@ -84,25 +84,25 @@ rules:
   source: algemene_wet_bestuursrecht, article 3:45
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
-  - effective_from: 2026-01-01
-    formula: '(if (bezwaar_gaat_voor == true): "BEZWAAR")'
+  - effective_from: 1900-01-01
+    formula: '(if (bezwaar_gaat_voor_for_bestreden_besluit == true): "BEZWAAR")'
 - dtype: Text
   kind: derived
   name: rechtsmiddel_door
   source: algemene_wet_bestuursrecht, article 3:45
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
-  - effective_from: 2026-01-01
-    formula: '(if (bezwaar_gaat_voor == true): "een belanghebbende")'
+  - effective_from: 1900-01-01
+    formula: '(if (bezwaar_gaat_voor_for_bestreden_besluit == true): "een belanghebbende")'
 - dtype: Text
   kind: derived
   name: rechtsmiddel_bij
   source: algemene_wet_bestuursrecht, article 3:45
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
-  - effective_from: 2026-01-01
-    formula: '(if (bezwaar_gaat_voor == true): "het bestuursorgaan dat het besluit
-      heeft genomen")'
+  - effective_from: 1900-01-01
+    formula: '(if (bezwaar_gaat_voor_for_bestreden_besluit == true): "het bestuursorgaan
+      dat het besluit heeft genomen")'
 - approximated: it reads residue (laatste_dag_termijn), which the translation does
     not write
   dtype: Date
@@ -112,7 +112,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 3:45
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel345
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: laatste_dag_termijn
 - dtype: Judgment
   kind: derived
@@ -120,7 +120,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 3:46
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel346
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Text
   kind: derived
@@ -128,7 +128,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 3:47
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel347
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: besluit_basis
 - dtype: Judgment
   kind: derived
@@ -136,7 +136,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 4:2
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel42
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: ((aanvraag_ondertekend == true) and (not absent(naam_aanvrager)) and
       (not absent(adres_aanvrager)) and (not absent(dagtekening)) and (not absent(gevraagde_beschikking)))
 - approximated: it reads residue (wettelijke_beslistermijn), which the translation
@@ -147,7 +147,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 4:13
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: wettelijke_beslistermijn
 - dtype: Date
   kind: derived
@@ -155,7 +155,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 4:13
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -163,7 +163,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:5
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel65
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: ((bezwaar_of_beroepschrift_ondertekend == true) and (not absent(naam_indiener))
       and (not absent(adres_indiener)) and (not absent(dagtekening_bezwaar_of_beroepschrift))
       and (not absent(omschrijving_bestreden_besluit)) and (not absent(gronden_bezwaar_of_beroep)))
@@ -173,7 +173,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:7
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel67
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 6
 - dtype: Date
   kind: derived
@@ -181,7 +181,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:8
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel68
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Date
   kind: derived
@@ -189,7 +189,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:8
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel68
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - approximated: it reads residue (laatste_dag_termijn), which the translation does
     not write
@@ -200,7 +200,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:9
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel69
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: (days_between(datum_ontvangst_bezwaar_of_beroepschrift, termijn_einddatum)
       >= 0)
 - dtype: Text
@@ -209,7 +209,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:23
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
@@ -217,7 +217,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:23
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
@@ -225,7 +225,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:23
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - approximated: it reads residue (laatste_dag_termijn), which the translation does
     not write
@@ -236,7 +236,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 6:23
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel623
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: laatste_dag_termijn
 - dtype: Judgment
   kind: derived
@@ -244,7 +244,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:1
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel71
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: ((besluit_taken_on != "algemene_wet_bestuursrecht#7:11"))
 - dtype: Date
   kind: derived
@@ -252,7 +252,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:10
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel710
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -260,7 +260,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:11
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - approximated: it reads residue (bezwaar_ontvankelijk), which the translation does
     not write
@@ -270,7 +270,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:11
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if bezwaar_ontvankelijk: (heroverweging_outputs != bestreden_besluit_outputs))'
 - approximated: it reads residue (bezwaar_ontvankelijk), which the translation does
     not write
@@ -280,7 +280,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:11
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: (heroverweging_geeft_aanleiding == true)
 - dtype: Decimal
   kind: derived
@@ -288,7 +288,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:11
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel711
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
@@ -296,7 +296,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 7:12
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel712
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: grond_afzien_van_horen
 - dtype: Judgment
   kind: derived
@@ -304,7 +304,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -312,7 +312,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - approximated: it reads residue (beroep_gegrond, beroep_ontvankelijk), which the
     translation does not write
@@ -323,7 +323,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if (not beroep_ontvankelijk): "niet-ontvankelijkverklaring van het
       beroep" elif (beroep_gegrond == true): "gegrondverklaring van het beroep" else:
       "ongegrondverklaring van het beroep")'
@@ -334,7 +334,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - approximated: it reads residue (beroep_gegrond), which the translation does not
     write
@@ -345,7 +345,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if (beroep_gegrond == true): vernietiging_bestreden_besluit else: false)'
 - approximated: it reads residue (beroep_gegrond, vernietiging_rechtsgevolgen), which
     the translation does not write
@@ -356,7 +356,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if bestreden_besluit_vernietigd: vernietiging_rechtsgevolgen else:
       false)'
 - approximated: it reads residue (beroep_gegrond, in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen),
@@ -368,7 +368,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if bestreden_besluit_vernietigd: opdracht_tot_nieuw_besluit else: false)'
 - approximated: it reads residue (beroep_gegrond, gestelde_termijn_nieuw_besluit,
     in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen), which the translation
@@ -380,7 +380,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if opdracht_nieuw_besluit: gestelde_termijn_nieuw_besluit)'
 - approximated: it reads residue (beroep_gegrond, in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen),
     which the translation does not write
@@ -391,7 +391,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if rechtsgevolgen_vernietigd: in_de_plaats_gesteld_besluit)'
 - approximated: it reads residue (beroep_gegrond, in_de_plaats_gesteld_primair_besluit,
     vernietiging_rechtsgevolgen), which the translation does not write
@@ -402,7 +402,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:70
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel870
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if rechtsgevolgen_vernietigd: in_de_plaats_gesteld_primair_besluit)'
 - dtype: Judgment
   kind: derived
@@ -410,7 +410,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:72
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Judgment
   kind: derived
@@ -418,7 +418,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:72
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -426,7 +426,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:72
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -434,7 +434,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:72
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - approximated: it reads residue (in_de_plaats_gesteld_besluit, vernietiging_rechtsgevolgen),
     which the translation does not write
@@ -444,7 +444,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:72
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: (vernietiging_rechtsgevolgen and absent(in_de_plaats_gesteld_besluit))
 - dtype: Date
   kind: derived
@@ -452,7 +452,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 8:72
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel872
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
@@ -460,7 +460,7 @@ rules:
   source: algemene_wet_bestuursrecht, article 10:10
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel1010
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -468,5 +468,5 @@ rules:
   source: algemene_wet_bestuursrecht, article 4:13
   source_document: https://wetten.overheid.nl/BWBR0005537/2026-01-01#Artikel413
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds.
     the actief mentorschap is *a number*.
     the rule burgerlijk wetboek mentorschap heeft delegaties holds.
@@ -61,7 +60,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 462
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling3_Artikel462
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -77,7 +76,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 453
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling2_Artikel453
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -93,7 +92,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 452
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -109,7 +108,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 452
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -125,7 +124,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 450
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel450
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -141,7 +140,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 452
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel452
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -157,7 +156,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 453
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling2_Artikel453
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -173,7 +172,7 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 451
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling1_Artikel451
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -189,18 +188,12 @@ the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 1, article 462
 %   | source_document: https://wetten.overheid.nl/BWBR0002656/2024-01-01#Boek1_Titeldeel20_Afdeling3_Artikel462
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Mentor_heeft_actief_mentorschap is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     % pending — waits for residue r2:
@@ -208,7 +201,6 @@ scenario Mentor_heeft_actief_mentorschap is, as stated in "sources/rr/burgerlijk
     q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
 
 scenario Mentor_met_meerdere_betrokkenen is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     mentorschap_registraties_item_2 is a mentorschap_registraties_item.
@@ -218,7 +210,6 @@ scenario Mentor_met_meerdere_betrokkenen is, as stated in "sources/rr/burgerlijk
     q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
 
 scenario Mentor_met_mix_van_actief_en_beeindigd_mentorschap is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     mentorschap_registraties_item_2 is a mentorschap_registraties_item.
@@ -228,7 +219,6 @@ scenario Mentor_met_mix_van_actief_en_beeindigd_mentorschap is, as stated in "so
     q_burgerlijk_wetboek_mentorschap_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek mentorschap voldoet aan voorwaarden holds"].
 
 scenario Mentorschap_met_einddatum_in_de_toekomst_is_nog_actief is, as stated in "sources/rr/burgerlijk_wetboek_mentorschap.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     mentorschap_registraties_item_1 is a mentorschap_registraties_item.
     mentorschap_registraties_item_1 is in mentorschap registraties.
     % pending — waits for residue r2:

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the bekend dat aanvrager nog steeds voldoet is *a text*; scenario element.
     the rule continu afhankelijk van hulp bestuurder holds; scenario element.
     the rule ernstige beperkingen andere dan loopbeperkingen holds; scenario element.
@@ -73,7 +72,7 @@ the rule komt in aanmerking als passagier holds if
 %   | source: regeling_gehandicaptenparkeerkaart, article 2
 %   | source_document: https://wetten.overheid.nl/BWBR0012625/2013-01-01#Artikel2
 %   | versions:
-%   | - effective_from: 2013-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_expression_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -82,32 +81,23 @@ rule geneeskundig_onderzoek_heeft_plaatsgehad with provenance "regeling_gehandic
 the rule geneeskundig onderzoek heeft plaatsgehad holds if
     the rule geneeskundig onderzoek heeft plaatsgehad holds.
 
-% Every rule of the twin applies from 2013-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2013-01-01.
-
 scenario Een_langdurige_loopbeperking_geeft_een_kaart_als_bestuurder__niet_als_passagier is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 1:
-    the calculation date is 2026-10-20.
     the rule langdurige loopbeperking holds.
     q_komt_in_aanmerking_als_bestuurder expects answers ["the rule komt in aanmerking als bestuurder holds"].
     q_komt_in_aanmerking_als_passagier expects answers [].
 
 scenario Met_continue_hulp_van_de_bestuurder_komt_de_passagier_ook_in_aanmerking is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 2:
-    the calculation date is 2026-10-20.
     the rule continu afhankelijk van hulp bestuurder holds.
     the rule langdurige loopbeperking holds.
     q_komt_in_aanmerking_als_bestuurder expects answers ["the rule komt in aanmerking als bestuurder holds"].
     q_komt_in_aanmerking_als_passagier expects answers ["the rule komt in aanmerking als passagier holds"].
 
 scenario Ernstige_beperkingen__andere_dan_loopbeperkingen__geven_beide is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 3:
-    the calculation date is 2026-10-20.
     the rule ernstige beperkingen andere dan loopbeperkingen holds.
     q_komt_in_aanmerking_als_bestuurder expects answers ["the rule komt in aanmerking als bestuurder holds"].
     q_komt_in_aanmerking_als_passagier expects answers ["the rule komt in aanmerking als passagier holds"].
 
 scenario Zonder_een_van_de_beperkingen_komt_niemand_in_aanmerking is, as stated in "sources/rr/regeling_gehandicaptenparkeerkaart.test.yaml" at case 4:
-    the calculation date is 2026-10-20.
     the rule continu afhankelijk van hulp bestuurder holds.
     q_komt_in_aanmerking_als_bestuurder expects answers [].
     q_komt_in_aanmerking_als_passagier expects answers [].

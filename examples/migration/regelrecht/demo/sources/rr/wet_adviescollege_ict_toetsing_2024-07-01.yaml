@@ -19,7 +19,7 @@ rules:
   source: wet_adviescollege_ict_toetsing, article 1
   source_document: https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel1
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: !!str 500000000
 - dtype: Judgment
   kind: derived
@@ -27,7 +27,7 @@ rules:
   source: Wet Adviescollege ICT-toetsing, article 7
   source_document: https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel7
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: ((totale_kosten >= kosten_drempel) and (organisatie_type == "MINISTERIE"
       or organisatie_type == "ZBO" or organisatie_type == "POLITIE" or organisatie_type
       == "RECHTERLIJKE_MACHT") and (project_type != "WAPENSYSTEEM"))
@@ -37,5 +37,5 @@ rules:
   source: Wet Adviescollege ICT-toetsing, article 1
   source_document: https://wetten.overheid.nl/BWBR0049412/2024-07-01#Artikel1
   versions:
-  - effective_from: 2024-07-01
+  - effective_from: 1900-01-01
     formula: totale_kosten

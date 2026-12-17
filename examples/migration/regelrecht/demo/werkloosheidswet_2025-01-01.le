@@ -202,11 +202,6 @@ rule referentiedatum with provenance "werkloosheidswet, what it passes to a law 
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2025-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2025-01-01.
-
 scenario Werknemer_met_voldoende_arbeidsverleden_krijgt_WW is, as stated in "sources/rr/werkloosheidswet.test.yaml" at case 1:
     the calculation date is 2025-02-01.
     the bsn is 999100001.

@@ -1,5 +1,5 @@
 {
-  "counts": {"approximated":2,"encoded":124,"residue":0},
+  "counts": {"approximated":2,"encoded":173,"residue":0},
   "entries": [
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#aantal_studerend_gezin",
@@ -138,6 +138,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#beleggingen_for_partner_bsn",
+      "in_program":"the beleggingen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#bezittingen_in_eurocent",
       "in_program":"the bezittingen in eurocent is *a number*",
       "kind":"input",
@@ -164,6 +172,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#eigen_woning",
       "in_program":"the eigen woning is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#eigen_woning_for_partner_bsn",
+      "in_program":"the eigen woning for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -378,6 +394,14 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#loon_uit_dienstbetrekking_for_partner_bsn",
+      "in_program":"the loon uit dienstbetrekking for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#maandelijks_inkomen_in_eurocent",
       "in_program":"the maandelijks inkomen in eurocent is *a number*",
       "kind":"input",
@@ -404,6 +428,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#onroerend_goed",
       "in_program":"the onroerend goed is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#onroerend_goed_for_partner_bsn",
+      "in_program":"the onroerend goed for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -442,14 +474,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_bezittingen",
-      "in_program":"the partner bezittingen is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_bsn",
       "in_program":"the partner bsn is *a text*",
       "kind":"input",
@@ -482,22 +506,6 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_heeft_ww_uitkering",
-      "in_program":"the partner heeft ww uitkering is *a text*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_inkomen",
-      "in_program":"the partner inkomen is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_loon_uit_dienstbetrekking",
       "in_program":"the partner loon uit dienstbetrekking is *a number*",
       "kind":"input",
@@ -516,22 +524,6 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_onroerend_goed",
       "in_program":"the partner onroerend goed is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_ouder1_inkomen",
-      "in_program":"the partner ouder1 inkomen is *a number*",
-      "kind":"input",
-      "mapping":"input -> a fact the scenario states",
-      "note":"",
-      "verdict":"encoded"
-    },
-    {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_ouder2_inkomen",
-      "in_program":"the partner ouder2 inkomen is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -594,16 +586,16 @@
       "verdict":"encoded"
     },
     {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partner_woonsituatie",
-      "in_program":"the partner woonsituatie is *a text*",
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partnerschap_type",
+      "in_program":"the partnerschap type is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },
     {
-      "element":"rr:besluit_bijstandverlening_zelfstandigen#partnerschap_type",
-      "in_program":"the partnerschap type is *a text*",
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#partnerschap_type_for_partner_bsn",
+      "in_program":"the partnerschap type for partner bsn is *a text*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -650,8 +642,24 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#reguliere_voordelen_for_partner_bsn",
+      "in_program":"the reguliere voordelen for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#resultaat_overige_werkzaamheden",
       "in_program":"the resultaat overige werkzaamheden is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#resultaat_overige_werkzaamheden_for_partner_bsn",
+      "in_program":"the resultaat overige werkzaamheden for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -666,8 +674,24 @@
       "verdict":"encoded"
     },
     {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#schulden_for_partner_bsn",
+      "in_program":"the schulden for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#spaargeld",
       "in_program":"the spaargeld is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#spaargeld_for_partner_bsn",
+      "in_program":"the spaargeld for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -684,6 +708,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#uitkeringen_en_pensioenen",
       "in_program":"the uitkeringen en pensioenen is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#uitkeringen_en_pensioenen_for_partner_bsn",
+      "in_program":"the uitkeringen en pensioenen for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -740,6 +772,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#vervreemdingsvoordelen",
       "in_program":"the vervreemdingsvoordelen is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#vervreemdingsvoordelen_for_partner_bsn",
+      "in_program":"the vervreemdingsvoordelen for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -828,6 +868,14 @@
     {
       "element":"rr:besluit_bijstandverlening_zelfstandigen#winst_uit_onderneming",
       "in_program":"the winst uit onderneming is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#winst_uit_onderneming_for_partner_bsn",
+      "in_program":"the winst uit onderneming for partner bsn is *a number*",
       "kind":"input",
       "mapping":"input -> a fact the scenario states",
       "note":"",
@@ -998,6 +1046,350 @@
       "in_program":"the referentiedatum is *a date*",
       "kind":"derived",
       "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#land_verblijf_for_partner_bsn",
+      "in_program":"the land verblijf for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_type_for_partner_bsn",
+      "in_program":"the vergunning gegevens type for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_status_for_partner_bsn",
+      "in_program":"the vergunning gegevens status for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_ingangsdatum_for_partner_bsn",
+      "in_program":"the vergunning gegevens ingangsdatum for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#vergunning_gegevens_einddatum_for_partner_bsn",
+      "in_program":"the vergunning gegevens einddatum for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#eu_inschrijving_type_for_partner_bsn",
+      "in_program":"the eu inschrijving type for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#status_for_partner_bsn",
+      "in_program":"the status for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#inrichting_type_for_partner_bsn",
+      "in_program":"the inrichting type for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#werkgegevens_huidige_uren_per_week_for_partner_bsn",
+      "in_program":"the werkgegevens huidige uren per week for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#zw_uitkering_heeft_ziektewet_uitkering_for_partner_bsn",
+      "in_program":"the zw uitkering heeft ziektewet uitkering for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#wia_uitkering_status_status_for_partner_bsn",
+      "in_program":"the wia uitkering status status for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#nationaliteit_for_partner_bsn",
+      "in_program":"the nationaliteit for partner bsn is *a text*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#werkgegevens_gewerkte_weken_36_for_partner_bsn",
+      "in_program":"the werkgegevens gewerkte weken 36 for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#werkgegevens_gemiddeld_uren_per_week_for_partner_bsn",
+      "in_program":"the werkgegevens gemiddeld uren per week for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#pensioengegevens_pensioenleeftijd_for_partner_bsn",
+      "in_program":"the pensioengegevens pensioenleeftijd for partner bsn is *a number*",
+      "kind":"input",
+      "mapping":"input -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#algemene_ouderdomswet_gegevens_pensioenleeftijd_for_partner_bsn",
+      "in_program":"the algemene ouderdomswet gegevens pensioenleeftijd for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#gemiddeld_uren_per_week_for_partner_bsn",
+      "in_program":"the gemiddeld uren per week for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#gewerkte_weken_36_for_partner_bsn",
+      "in_program":"the gewerkte weken 36 for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#heeft_nederlandse_nationaliteit_for_partner_bsn",
+      "in_program":"the rule heeft nederlandse nationaliteit for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#heeft_wia_uitkering_for_partner_bsn",
+      "in_program":"the rule heeft wia uitkering for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#heeft_ziektewet_uitkering_for_partner_bsn",
+      "in_program":"the rule heeft ziektewet uitkering for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#huidige_uren_per_week_for_partner_bsn",
+      "in_program":"the huidige uren per week for partner bsn is *a number*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#is_gedetineerd_for_partner_bsn",
+      "in_program":"the case is gedetineerd for partner bsn",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#verblijfsvergunning_type_for_partner_bsn",
+      "in_program":"the verblijfsvergunning type for partner bsn is *a text*",
+      "kind":"derived",
+      "mapping":"derived value -> a rule, the formula's names as conditions",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#woont_in_nederland_for_partner_bsn",
+      "in_program":"the rule woont in nederland for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#werkloosheidswet_voldoet_aan_voorwaarden_for_partner_bsn",
+      "in_program":"the rule werkloosheidswet voldoet aan voorwaarden for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"rr:besluit_bijstandverlening_zelfstandigen#heeft_recht_op_ww_for_partner_bsn",
+      "in_program":"the rule heeft recht op ww for partner bsn holds",
+      "kind":"derived",
+      "mapping":"derived judgment -> a rule concluding a sentence",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_voor_2013",
+      "in_program":"the pensioenleeftijd voor 2013 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2013",
+      "in_program":"the pensioenleeftijd 2013 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2014",
+      "in_program":"the pensioenleeftijd 2014 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2015",
+      "in_program":"the pensioenleeftijd 2015 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2016",
+      "in_program":"the pensioenleeftijd 2016 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2017",
+      "in_program":"the pensioenleeftijd 2017 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2018",
+      "in_program":"the pensioenleeftijd 2018 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2019",
+      "in_program":"the pensioenleeftijd 2019 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2020",
+      "in_program":"the pensioenleeftijd 2020 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2021",
+      "in_program":"the pensioenleeftijd 2021 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2022",
+      "in_program":"the pensioenleeftijd 2022 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2023",
+      "in_program":"the pensioenleeftijd 2023 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input pensioenleeftijd_2024",
+      "in_program":"the pensioenleeftijd 2024 is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input werkloosheidswet_minimum_leeftijd",
+      "in_program":"the werkloosheidswet minimum leeftijd is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input minimum_urenvermindering",
+      "in_program":"the minimum urenvermindering is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
+      "note":"",
+      "verdict":"encoded"
+    },
+    {
+      "element":"input minimum_gewerkte_weken",
+      "in_program":"the minimum gewerkte weken is *a value*",
+      "kind":"input",
+      "mapping":"a name no rule defines -> a fact the scenario states",
       "note":"",
       "verdict":"encoded"
     },

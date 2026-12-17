@@ -16,7 +16,7 @@ rules:
   source: wet_brp/terugmelding/cjib, article 2.34
   source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Artikel2.34
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: !!str 2
 - dtype: Text
   kind: derived
@@ -24,7 +24,7 @@ rules:
   source: wet_brp/terugmelding/cjib, article 2.34
   source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Artikel2.34
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: '"Post eenmalig onbestelbaar retour (OBR)"'
 - dtype: Text
   kind: derived
@@ -32,7 +32,7 @@ rules:
   source: wet_brp/terugmelding/cjib, article 2.34
   source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Artikel2.34
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: '"Post meerdere keren onbestelbaar retour (OBR)"'
 - dtype: Judgment
   kind: derived
@@ -40,7 +40,7 @@ rules:
   source: Wet basisregistratie personen, article 2.34
   source_document: https://wetten.overheid.nl/BWBR0033715/2023-05-15#Hoofdstuk2_Paragraaf2.5_Artikel2.34
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: (onbestelbaar_retour == "yes")
 - dtype: Text
   kind: derived
@@ -48,6 +48,6 @@ rules:
   source: Besluit basisregistratie personen, article 28
   source_document: https://wetten.overheid.nl/BWBR0034306/2024-04-01#Hoofdstuk2_Afdeling2.5_Artikel28
   versions:
-  - effective_from: 2023-05-15
+  - effective_from: 1900-01-01
     formula: '(if (aantal_onbestelbaar >= obr_drempel_herhaald): twijfel_obr_herhaald
       elif (onbestelbaar_retour == "yes"): twijfel_obr_enkel)'

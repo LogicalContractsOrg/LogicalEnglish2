@@ -22,7 +22,7 @@ rules:
   source: handelsregisterwet/jaarrekening, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 12
 - dtype: Text
   kind: derived
@@ -30,7 +30,7 @@ rules:
   source: handelsregisterwet/jaarrekening, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"SBR/XBRL via KVK (kvk.nl/deponeren)"'
 - dtype: Judgment
   kind: derived
@@ -38,7 +38,7 @@ rules:
   source: handelsregisterwet/jaarrekening, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((rechtsvorm == "BV" or rechtsvorm == "NV" or rechtsvorm == "COOPERATIE"
       or rechtsvorm == "ONDERLINGE_WAARBORGMAATSCHAPPIJ" or rechtsvorm == "STICHTING"
       or rechtsvorm == "VERENIGING"))
@@ -48,7 +48,7 @@ rules:
   source: Burgerlijk Wetboek Boek 2, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: handelsregisterwet_jaarrekening_voldoet_aan_voorwaarden
 - dtype: Text
   kind: derived
@@ -56,7 +56,7 @@ rules:
   source: Burgerlijk Wetboek Boek 2, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: handelsregisterwet_jaarrekening_rapportage_methode
 - dtype: Date
   kind: derived
@@ -64,7 +64,7 @@ rules:
   source: Burgerlijk Wetboek Boek 2, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: add_months(laatste_boekjaar_einde, deponerings_termijn_maanden)
 - dtype: Text
   kind: derived
@@ -72,7 +72,7 @@ rules:
   source: Burgerlijk Wetboek Boek 2, article 394
   source_document: https://wetten.overheid.nl/BWBR0003045/2024-01-01#Boek2_Titeldeel9_Afdeling10_Artikel394
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (ontheffing_verleend == true): "Lid 5: ministeriële ontheffing verleend
       (art. 58/101/210 BW2)" elif (afm_toezending_gedaan == true): "Lid 8: toezending
       aan AFM op grond van art. 5:25o Wft" else: "")'

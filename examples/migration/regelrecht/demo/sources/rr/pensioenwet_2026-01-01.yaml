@@ -82,7 +82,7 @@ rules:
   source: pensioenwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0020809/2026-01-01#Artikel1
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 12
 - dtype: Decimal
   kind: derived
@@ -90,7 +90,7 @@ rules:
   source: pensioenwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0020809/2026-01-01#Artikel1
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.05
 - dtype: Decimal
   kind: derived
@@ -98,7 +98,7 @@ rules:
   source: pensioenwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0020809/2026-01-01#Artikel1
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.0167
 - dtype: Decimal
   kind: derived
@@ -106,7 +106,7 @@ rules:
   source: pensioenwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0020809/2026-01-01#Artikel1
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str 0.0175
 - dtype: Judgment
   kind: derived
@@ -114,7 +114,7 @@ rules:
   source: pensioenwet, article 1
   source_document: https://wetten.overheid.nl/BWBR0020809/2026-01-01#Artikel1
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if (absent(type_regeling) or absent(pensioen_leeftijd_fonds)): false
       else: ((wet_brp_leeftijd >= pensioen_leeftijd_fonds) and ((if absent(pensioenkapitaal):
       0 else: pensioenkapitaal) > 0)))'
@@ -124,7 +124,7 @@ rules:
   source: Pensioenwet, article 10
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk2_Artikel10
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Decimal
   kind: derived
@@ -132,7 +132,7 @@ rules:
   source: Pensioenwet, article 51
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk5_Artikel51
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: pensioenkapitaal
 - dtype: Decimal
   kind: derived
@@ -140,7 +140,7 @@ rules:
   source: Pensioenwet, article 18
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk3_Artikel18
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: pensioen_leeftijd_fonds
 - dtype: Decimal
   kind: derived
@@ -148,7 +148,7 @@ rules:
   source: Pensioenwet, article 10
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk2_Artikel10
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: '(if absent(type_regeling): 0 elif (type_regeling == "beschikbare_premie"):
       ((if absent(pensioenkapitaal): 0 else: pensioenkapitaal) * omrekenfactor_kapitaal)
       elif (type_regeling == "middelloon"): (opbouw_middelloon * (if absent(pensioenjaren):
@@ -164,12 +164,12 @@ rules:
   source: Pensioenwet, article 10
   source_document: https://wetten.overheid.nl/BWBR0020809/2024-01-01#Hoofdstuk2_Artikel10
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: round((pensioen_uitkering_bruto_in_eurocent / pensioenwet_maanden_per_jaar))
 - dtype: Date
   kind: derived
   name: referentiedatum
   source: pensioenwet, what it passes to a law it reads
   versions:
-  - effective_from: 2026-01-01
+  - effective_from: 1900-01-01
     formula: period_start

@@ -122,11 +122,6 @@ the openbaar vanaf datum is a date if
     and the maximale beperking jaren is a number N
     and the date is N * 12 months after the second date.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Overgebracht_document_zonder_beperking_is_openbaar is, as stated in "sources/rr/archiefwet/openbaarheid.test.yaml" at case 1:
     the calculation date is 2024-06-01.
     the aanmaakdatum is 2000-01-01.

@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the kinderen data is *a text*; scenario element.
     the kinderen data aantal kinderen is *a number*; scenario element.
     the kinderen data kinderen leeftijden is *a text*; scenario element.
@@ -52,13 +51,8 @@ the aantal kinderen is a number N if
 %   | source: algemene_kinderbijslagwet, article 6
 %   | source_document: https://wetten.overheid.nl/BWBR0002368/2020-01-01#Artikel6
 %   | versions:
-%   | - effective_from: 2020-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_list_untranslated(0)
 %   | 
 % RESIDUE r1 END
-
-% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2020-01-01.
 

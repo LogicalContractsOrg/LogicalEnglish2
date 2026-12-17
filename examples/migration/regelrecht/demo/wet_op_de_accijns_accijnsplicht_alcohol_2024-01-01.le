@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the activiteit is *a text*; scenario element.
     the alcoholpercentage is *a number*; scenario element.
     the rule heeft agp vergunning register holds; scenario element.
@@ -467,13 +466,7 @@ rule heeft_agp_vergunning with provenance "Wet op de accijns, article 39":
 the rule heeft agp vergunning holds if
     the rule heeft agp vergunning register holds.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 1:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -482,7 +475,6 @@ scenario Bier_tegen_het_gewone_tarief_van_artikel_7_lid_1 is, as stated in "sour
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 40600"].
 
 scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 2:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -492,7 +484,6 @@ scenario Kleine_brouwerij_betaalt_het_verlaagde_tarief_van_artikel_7_lid_2 is, a
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 37550"].
 
 scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 3:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 1.
@@ -500,7 +491,6 @@ scenario Zwak_bier_valt_terug_op_het_minimumbedrag is, as stated in "sources/rr/
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 2613"].
 
 scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 4:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 10.
@@ -509,7 +499,6 @@ scenario Het_minimumbedrag_geldt_per_hectoliter__ook_bij_een_grote_partij is, as
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 26130"].
 
 scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectoliter is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 5:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 0.6.
     the hoeveelheid hectoliter is 10.
@@ -519,7 +508,6 @@ scenario Ook_het_verlaagde_tarief_van_lid_2_kent_hetzelfde_minimum_per_hectolite
     q_verschuldigde_accijns_in_eurocent expects answers ["the verschuldigde accijns in eurocent is 26130"].
 
 scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 6:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 0.3.
     the hoeveelheid hectoliter is 10.
@@ -529,7 +517,6 @@ scenario Alcoholvrij_bier_is_geen_accijnsgoed is, as stated in "sources/rr/wet_o
     q_wet_op_de_accijns_accijnsplicht_alcohol_voldoet_aan_voorwaarden expects answers [].
 
 scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 7:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 8.
     the hoeveelheid hectoliter is 5.
@@ -537,7 +524,6 @@ scenario Wijn_tot_en_met_8_5_vol_valt_onder_het_lage_tarief_van_artikel_10 is, a
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 4795"].
 
 scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 8:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 12.
     the hoeveelheid hectoliter is 5.
@@ -545,7 +531,6 @@ scenario Mousserende_wijn_betaalt_hetzelfde_als_niet_mousserende is, as stated i
     q_tarief_per_hectoliter_in_eurocent expects answers ["the tarief per hectoliter in eurocent is 9569"].
 
 scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 9:
-    the calculation date is 2024-06-01.
     the activiteit is "productie".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.
@@ -555,7 +540,6 @@ scenario Produceren_zonder_AGP_vergunning_voldoet_niet_aan_de_vergunningsplicht 
     q_voldoet_aan_vergunningsplicht expects answers [].
 
 scenario Handelen_vraagt_geen_AGP_vergunning is, as stated in "sources/rr/wet_op_de_accijns/accijnsplicht_alcohol.test.yaml" at case 10:
-    the calculation date is 2024-06-01.
     the activiteit is "handel".
     the alcoholpercentage is 5.
     the hoeveelheid hectoliter is 10.

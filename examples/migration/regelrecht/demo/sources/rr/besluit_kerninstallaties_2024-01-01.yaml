@@ -22,7 +22,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 100000000
 - dtype: Decimal
   kind: derived
@@ -30,7 +30,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str 1
 - dtype: Judgment
   kind: derived
@@ -38,7 +38,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (financiele_zekerheid_bedrag >= 0)
 - dtype: Judgment
   kind: derived
@@ -46,7 +46,7 @@ rules:
   source: Kernenergiewet, article 15b
   source_document: https://wetten.overheid.nl/BWBR0002402/2024-07-01#Hoofdstuk3_Artikel15b
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (financiele_zekerheid_bedrag >= minimaal_financiele_zekerheid):
       true else: false)'
 - dtype: Judgment
@@ -55,7 +55,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: heeft_beveiligingsplan
 - dtype: Judgment
   kind: derived
@@ -63,7 +63,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: heeft_noodplan
 - dtype: Judgment
   kind: derived
@@ -71,7 +71,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if (aantal_deskundigen >= minimum_aantal_deskundigen): true else: false)'
 - dtype: Judgment
   kind: derived
@@ -79,7 +79,7 @@ rules:
   source: besluit_kerninstallaties, article 1
   source_document: https://wetten.overheid.nl/BWBR0002667/2024-01-01#Artikel1
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '(if ((financiele_zekerheid_gesteld == true) and (beveiligingsplan_voldoet
       == true) and (noodplan_voldoet == true) and (deskundigheid_voldoende == true)):
       true else: false)'

@@ -10,7 +10,7 @@ rules:
   source: burgerlijk_wetboek_volmacht, article 60
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Artikel60
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (count_over(volmacht_registraties_item, is_in_volmacht_registraties)
       > 0)
 - dtype: Decimal
@@ -19,7 +19,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 72
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 - dtype: Judgment
   kind: derived
@@ -27,7 +27,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 60
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -35,7 +35,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 60
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -43,7 +43,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 60
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -51,7 +51,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 60
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel60
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -59,7 +59,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 62
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -67,7 +67,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 62
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel62
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -75,7 +75,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 61
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel61
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Decimal
   kind: derived
@@ -83,7 +83,7 @@ rules:
   source: Burgerlijk Wetboek Boek 3, article 72
   source_document: https://wetten.overheid.nl/BWBR0005291/2024-01-01#Boek3_Titeldeel3_Artikel72
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 - dtype: Judgment
   entity: volmacht_registraties_item

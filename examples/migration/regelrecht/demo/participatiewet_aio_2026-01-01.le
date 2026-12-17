@@ -44,10 +44,8 @@ the templates are:
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
-    the partner leeftijd is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
-    the partner pensioenleeftijd is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -64,6 +62,7 @@ the templates are:
     the uitkeringen en pensioenen is *a number*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verwachting 65 is *a number*; scenario element.
+    the verwachting 65 for partner geboortedatum is *a number*; scenario element.
     the verzekerde jaren is *a number*; scenario element.
     the wet inkomstenbelasting partner inkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
@@ -160,11 +159,6 @@ the aio aanvulling in eurocent is a number N if
 rule referentiedatum with provenance "participatiewet/aio, what it passes to a law it reads":
 the referentiedatum is a date if
     the calculation date is the date.
-
-% Every rule of the twin applies from 2026-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2026-01-01.
 
 scenario Alleenstaande_met_volledige_AOW_en_geen_ander_inkomen_heeft_geen_aanvulling_nodig is, as stated in "sources/rr/participatiewet/aio.test.yaml" at case 1:
     the calculation date is 2026-03-01.

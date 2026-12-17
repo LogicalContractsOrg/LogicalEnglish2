@@ -105,11 +105,6 @@ rule onderzoekstermijn_maanden with provenance "Besluit basisregistratie persone
 the onderzoekstermijn maanden is a number if
     the onderzoekstermijn maanden is the number.
 
-% Every rule of the twin applies from 2023-05-15: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2023-05-15.
-
 scenario Normaal_adres_zonder_meldingen_of_profielen___geen_signaal is, as stated in "sources/rr/wet_brp/laa.test.yaml" at case 1:
     the calculation date is 2025-03-01.
     the aantal bewoners is 3.

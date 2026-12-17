@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the juridische titel is *a text*; scenario element.
     the zorgtype is *a text*; scenario element.
     the case is forensisch.
@@ -31,9 +30,4 @@ the case is forensisch if
     and the text is in ["GGZ", "VERSLAVINGSZORG", "VG_ZORG"]
     and the juridische titel is a second text
     and the second text is in ["VOORWAARDELIJKE_VEROORDELING", "TBS", "PIJ_MAATREGEL", "ISD_MAATREGEL", "VOORWAARDELIJKE_INVRIJHEIDSTELLING", "OVERPLAATSING", "ZORGMACHTIGING", "VOORLOPIGE_HECHTENIS"].
-
-% Every rule of the twin applies from 2022-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2022-01-01.
 

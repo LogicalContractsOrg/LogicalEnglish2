@@ -47,10 +47,8 @@ the templates are:
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
-    the partner leeftijd is *a number*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
-    the partner pensioenleeftijd is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
     the partner resultaat overige werkzaamheden is *a number*; scenario element.
     the partner schulden is *a number*; scenario element.
@@ -81,6 +79,29 @@ the templates are:
     the opbouwpercentage is *a number*.
     the pensioenbedrag in eurocent is *a number*.
     the referentiedatum is *a date*.
+    the verwachting 65 for partner geboortedatum is *a number*; scenario element.
+    the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is *a number*.
+    the levensverwachting 65 for partner geboortedatum is *a number*.
+    the basis pensioenleeftijd is *a value*; scenario element.
+    the verhoging 2013 is *a value*; scenario element.
+    the verhoging 2014 is *a value*; scenario element.
+    the verhoging 2015 is *a value*; scenario element.
+    the verhoging 2016 is *a value*; scenario element.
+    the verhoging 2017 is *a value*; scenario element.
+    the verhoging 2018 is *a value*; scenario element.
+    the verhoging 2019 is *a value*; scenario element.
+    the verhoging 2020 is *a value*; scenario element.
+    the verhoging 2021 is *a value*; scenario element.
+    the verhoging 2022 is *a value*; scenario element.
+    the verhoging 2023 is *a value*; scenario element.
+    the verhoging 2024 is *a value*; scenario element.
+    the verhoging 2025 is *a value*; scenario element.
+    the pensioenleeftijd voorafgaand jaar is *a value*; scenario element.
+    the verhouding levensverwachting is *a value*; scenario element.
+    the levensverwachting constante is *a value*; scenario element.
+    the pensioenleeftijd constante is *a value*; scenario element.
+    the verhogingsdrempel is *a value*; scenario element.
+    the verhoging bij overschrijding is *a value*; scenario element.
 
 the knowledge base rr_algemene_ouderdomswet includes:
 
@@ -95,6 +116,10 @@ the text of "Algemene Ouderdomswet, article 9" is at "https://wetten.overheid.nl
 the text of "Algemene Ouderdomswet, article 13" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#HoofdstukIII_Artikel13".
 
 the text of "algemene_ouderdomswet, what it passes to a law it reads" is at "sources/rr/algemene_ouderdomswet.yaml".
+
+the text of "algemene_ouderdomswet/leeftijdsbepaling, article 7a" is at "https://wetten.overheid.nl/BWBR0002221/2024-01-01#Artikel7a".
+
+the text of "wet_op_het_centraal_bureau_voor_de_statistiek, article 3" is at "https://wetten.overheid.nl/BWBR0015926/2024-01-01#Artikel3".
 
 rule basisbedrag_alleenstaand with provenance "algemene_ouderdomswet, article 7":
 the basisbedrag alleenstaand is a number N if
@@ -153,8 +178,8 @@ the pensioenbedrag in eurocent is a number N if
     the algemene ouderdomswet basisbedrag in eurocent is a number M
     and the opbouwpercentage is a number K
     and the rule wet brp heeft partner holds
-        and the partner leeftijd is a number P
-            and the partner pensioenleeftijd is a number Q
+        and the wet brp leeftijd is a number P
+            and the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is a number Q
             and P < Q
             and the wet inkomstenbelasting partner inkomen in eurocent is a number R
             and the inkomensgrens partner is a number S
@@ -176,10 +201,82 @@ rule referentiedatum with provenance "algemene_ouderdomswet, what it passes to a
 the referentiedatum is a date if
     the calculation date is the date.
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
+rule algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd_for_partner_geboortedatum with provenance "algemene_ouderdomswet/leeftijdsbepaling, article 7a":
+the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd for partner geboortedatum is a number N if
+    the basis pensioenleeftijd is a value V
+    and the partner geboortedatum is a date D
+        and D < 1948-01-01
+        and a thing T = 0
+        otherwise the partner geboortedatum is a date M
+            and M < 1949-01-01
+            and the verhoging 2013 is a value K
+            and T = K / 12
+        otherwise the partner geboortedatum is a date P
+            and P < 1950-01-01
+            and the verhoging 2014 is a value Q
+            and T = Q / 12
+        otherwise the partner geboortedatum is a date R
+            and R < 1951-01-01
+            and the verhoging 2015 is a value S
+            and T = S / 12
+        otherwise the partner geboortedatum is a date U
+            and U < 1952-01-01
+            and the verhoging 2016 is a value W
+            and T = W / 12
+        otherwise the partner geboortedatum is a date X
+            and X < 1953-01-01
+            and the verhoging 2017 is a value Y
+            and T = Y / 12
+        otherwise the partner geboortedatum is a date Z
+            and Z < 1954-01-01
+            and the verhoging 2018 is a value B
+            and T = B / 12
+        otherwise the partner geboortedatum is a date C
+            and C < 1955-01-01
+            and the verhoging 2019 is a value E
+            and T = E / 12
+        otherwise the partner geboortedatum is a date F
+            and F < 1956-01-01
+            and the verhoging 2020 is a value G
+            and T = G / 12
+        otherwise the partner geboortedatum is a date H
+            and H < 1957-01-01
+            and the verhoging 2021 is a value J
+            and T = J / 12
+        otherwise the partner geboortedatum is a date L
+            and L < 1958-01-01
+            and the verhoging 2022 is a value NN
+            and T = NN / 12
+        otherwise the partner geboortedatum is a date NM
+            and NM < 1959-01-01
+            and the verhoging 2023 is a value NK
+            and T = NK / 12
+        otherwise the partner geboortedatum is a date NP
+            and NP < 1960-01-01
+            and the verhoging 2024 is a value NQ
+            and T = NQ / 12
+        otherwise the partner geboortedatum is a date NR
+            and NR < 1961-01-01
+            and the verhoging 2025 is a value NS
+            and T = NS / 12
+        otherwise the pensioenleeftijd voorafgaand jaar is a value NT
+            and the basis pensioenleeftijd is a value NU
+            and the verhouding levensverwachting is a value NV
+                and the levensverwachting 65 for partner geboortedatum is a number NW
+                and the levensverwachting constante is a value NX
+                and the pensioenleeftijd voorafgaand jaar is a value NY
+                and the pensioenleeftijd constante is a value NZ
+                and the verhogingsdrempel is a value NB
+                and NV * (NW - NX) - (NY - NZ) >= NB
+                and the verhoging bij overschrijding is a value NC
+                and a thing ND = NC / 12
+                otherwise ND = 0
+            and T = NT - NU + ND
+    and N = V + T.
+
+rule levensverwachting_65_for_partner_geboortedatum with provenance "wet_op_het_centraal_bureau_voor_de_statistiek, article 3":
+the levensverwachting 65 for partner geboortedatum is a number if
+    the verwachting 65 for partner geboortedatum is the number.
 
 scenario Persoon_met_gemengde_verzekeringsjaren_ontvangt_gedeeltelijk_pensioen is, as stated in "sources/rr/algemene_ouderdomswet.test.yaml" at case 1:
     the calculation date is 2025-03-01.
@@ -297,6 +394,7 @@ scenario Persoon_met_partner_ontvangt_lager_basisbedrag is, as stated in "source
     the uitkeringen en pensioenen is 0.
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
+    the verwachting 65 for partner geboortedatum is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:
@@ -374,6 +472,7 @@ scenario Partner_onder_AOW_leeftijd_geeft_recht_op_toeslag is, as stated in "sou
     the uitkeringen en pensioenen is 0.
     the vervreemdingsvoordelen is 0.
     the verwachting 65 is 20.5.
+    the verwachting 65 for partner geboortedatum is 20.5.
     the winst uit onderneming is 0.
     the woonperiodes is 50.
     % pending — it reads residue (verzekerde_jaren of the twin wet_structuur_uitvoeringsorganisatie_werk_en_inkomen_2024-01-01), which the translation does not write:

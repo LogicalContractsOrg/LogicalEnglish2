@@ -25,7 +25,7 @@ rules:
   source: warenwet/haccp, article 2
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: '"NVWA"'
 - dtype: Judgment
   kind: derived
@@ -33,7 +33,7 @@ rules:
   source: warenwet/haccp, article 2
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((sbi_code == 1011 or sbi_code == 1012 or sbi_code == 1013 or sbi_code
       == 1020 or sbi_code == 1031 or sbi_code == 1032 or sbi_code == 1039 or sbi_code
       == 1041 or sbi_code == 1042 or sbi_code == 1051 or sbi_code == 1052 or sbi_code
@@ -52,7 +52,7 @@ rules:
   source: Warenwetbesluit hygiëne van levensmiddelen, article 2
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Judgment
   kind: derived
@@ -60,7 +60,7 @@ rules:
   source: Warenwetbesluit hygiëne van levensmiddelen, article 2
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: !!str true
 - dtype: Judgment
   kind: derived
@@ -68,7 +68,7 @@ rules:
   source: Warenwetbesluit hygiëne van levensmiddelen, article 2
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (is_geregistreerd_nvwa == "yes")
 - dtype: Text
   kind: derived
@@ -76,7 +76,7 @@ rules:
   source: Warenwetbesluit hygiëne van levensmiddelen, article 3
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: (heeft_haccp_systeem == "yes")
 - dtype: Judgment
   kind: derived
@@ -84,7 +84,7 @@ rules:
   source: Warenwetbesluit hygiëne van levensmiddelen, article 3
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: ((is_geregistreerd_nvwa == "yes") and (heeft_haccp_systeem == "yes"))
 - dtype: Text
   kind: derived
@@ -92,7 +92,7 @@ rules:
   source: Warenwetbesluit hygiëne van levensmiddelen, article 3
   source_document: https://wetten.overheid.nl/BWBR0018823/2024-01-01#Artikel3
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: type_haccp_systeem
 - dtype: Text
   kind: derived
@@ -100,5 +100,5 @@ rules:
   source: Warenwet, article 2
   source_document: https://wetten.overheid.nl/BWBR0001969/2024-01-01#HoofdstukII_Artikel2
   versions:
-  - effective_from: 2024-01-01
+  - effective_from: 1900-01-01
     formula: warenwet_haccp_toezichthouder

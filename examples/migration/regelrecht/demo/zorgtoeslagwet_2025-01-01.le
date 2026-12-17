@@ -51,7 +51,6 @@ the templates are:
     the partner buitenlands inkomen is *a number*; scenario element.
     the partner eigen woning is *a number*; scenario element.
     the partner geboortedatum is *a date*; scenario element.
-    the partner is verzekerde is *a text*; scenario element.
     the partner loon uit dienstbetrekking is *a number*; scenario element.
     the partner onroerend goed is *a number*; scenario element.
     the partner reguliere voordelen is *a number*; scenario element.
@@ -88,6 +87,16 @@ the templates are:
     the case is verzekerde zorgtoeslag.
     the hoogte toeslag in eurocent is *a number*.
     the referentiedatum is *a date*.
+    the land verblijf for partner bsn is *a text*; scenario element.
+    the status for partner bsn is *a text*; scenario element.
+    the inrichting type for partner bsn is *a text*; scenario element.
+    the polis status for partner bsn is *a text*; scenario element.
+    the registratie for partner bsn is *a text*; scenario element.
+    the rule heeft verdragsverzekering for partner bsn holds.
+    the rule heeft verzekering for partner bsn holds.
+    the case is gedetineerd for partner bsn.
+    the land van verblijf for partner bsn is *a text*.
+    the case is verzekerde for partner bsn.
 
 the knowledge base rr_zorgtoeslagwet includes:
 
@@ -98,6 +107,16 @@ the text of "zorgtoeslagwet, article 2" is at "https://wetten.overheid.nl/BWBR00
 the text of "Zorgtoeslagwet, article 2" is at "https://wetten.overheid.nl/BWBR0018451/2025-01-01/0/Artikel2".
 
 the text of "zorgtoeslagwet, what it passes to a law it reads" is at "sources/rr/zorgtoeslagwet.yaml".
+
+the text of "Zorgverzekeringswet, article 9" is at "https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.2_Artikel9".
+
+the text of "Zorgverzekeringswet, article 2" is at "https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk2_Paragraaf2.1_Artikel2".
+
+the text of "Penitentiaire beginselenwet, article 2" is at "https://wetten.overheid.nl/BWBR0009709/2024-01-01#HoofdstukI_Artikel2".
+
+the text of "Wet basisregistratie personen, article 2.7" is at "https://wetten.overheid.nl/BWBR0033715/2024-01-01#Hoofdstuk2_Paragraaf2.2_Artikel2.7".
+
+the text of "Zorgverzekeringswet, article 1" is at "https://wetten.overheid.nl/BWBR0018450/2025-01-01#Hoofdstuk1_Artikel1".
 
 rule afbouwpercentage_boven_drempel with provenance "zorgtoeslagwet, article 2":
 the afbouwpercentage boven drempel is a number N if
@@ -187,8 +206,7 @@ the hoogte toeslag in eurocent is a number N if
         and M + K > P
         and a thing T = 0
         otherwise the rule wet brp heeft partner holds
-            and the partner is verzekerde is a text
-            and the text is equal to "no"
+            and it is not the case that the case is verzekerde for partner bsn
             and the zorgtoeslagwet regelingen regeling vaststelling standaardpremie en bestuursrechtelijke premies standaardpremie in eurocent is a number Q
             and the percentage drempelinkomen met partner is a number R
             and the wet inkomstenbelasting inkomen in eurocent is a number S
@@ -223,6 +241,65 @@ the referentiedatum is a date if
     the calculation date is a date D
     and 2025-01-01 <= D
     and the calculation date is the date.
+
+rule heeft_verdragsverzekering_for_partner_bsn with provenance "Zorgverzekeringswet, article 9":
+the rule heeft verdragsverzekering for partner bsn holds if
+    the land van verblijf for partner bsn is a text
+    and the text is in ["BELGIE", "DUITSLAND", "FRANKRIJK", "VERENIGD_KONINKRIJK", "ZWITSERLAND"]
+    and the registratie for partner bsn is a second text
+    and the second text is equal to "ACTIEF".
+
+rule heeft_verzekering_for_partner_bsn_1 with provenance "Zorgverzekeringswet, article 2":
+the rule heeft verzekering for partner bsn holds if
+    the polis status for partner bsn is a text
+    and the text is equal to "ACTIEF".
+
+rule heeft_verzekering_for_partner_bsn_2 with provenance "Zorgverzekeringswet, article 2":
+the rule heeft verzekering for partner bsn holds if
+    the polis status for partner bsn is a text
+    and the text is equal to "GESCHORST_MET_TERUGWERKENDE_KRACHT".
+
+rule is_gedetineerd_for_partner_bsn_1 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "PENITENTIAIRE_INRICHTING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "INGESLOTEN".
+
+rule is_gedetineerd_for_partner_bsn_2 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "PENITENTIAIRE_INRICHTING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "TIJDELIJK_AFWEZIG".
+
+rule is_gedetineerd_for_partner_bsn_3 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "HUIS_VAN_BEWARING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "INGESLOTEN".
+
+rule is_gedetineerd_for_partner_bsn_4 with provenance "Penitentiaire beginselenwet, article 2":
+the case is gedetineerd for partner bsn if
+    the inrichting type for partner bsn is a text
+    and the text is equal to "HUIS_VAN_BEWARING"
+    and the status for partner bsn is a second text
+    and the second text is equal to "TIJDELIJK_AFWEZIG".
+
+rule land_van_verblijf_for_partner_bsn with provenance "Wet basisregistratie personen, article 2.7":
+the land van verblijf for partner bsn is a text if
+    the land verblijf for partner bsn is the text.
+
+rule is_verzekerde_for_partner_bsn_1 with provenance "Zorgverzekeringswet, article 1":
+the case is verzekerde for partner bsn if
+    the rule heeft verzekering for partner bsn holds
+    and it is not the case that the case is gedetineerd for partner bsn.
+
+rule is_verzekerde_for_partner_bsn_2 with provenance "Zorgverzekeringswet, article 1":
+the case is verzekerde for partner bsn if
+    the rule heeft verdragsverzekering for partner bsn holds
+    and it is not the case that the case is gedetineerd for partner bsn.
 
 scenario Persoon_onder_18_heeft_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/zorgtoeslagwet.test.yaml" at case 1:
     the calculation date is 2025-02-01.
@@ -351,6 +428,7 @@ scenario Partner_die_geen_verzekerde_is_geeft_de_helft_van_de_zorgtoeslag is, as
     the eigen woning is 0.
     the geboortedatum is 1998-01-01.
     the land verblijf is "NEDERLAND".
+    the land verblijf for partner bsn is "NEDERLAND".
     the loon uit dienstbetrekking is 20000.
     the nationaliteit is "".
     the onroerend goed is 0.

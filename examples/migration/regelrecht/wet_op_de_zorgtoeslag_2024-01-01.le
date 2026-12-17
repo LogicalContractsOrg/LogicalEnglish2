@@ -36,10 +36,8 @@ the templates are:
     the resultaat overige werkzaamheden is *a number*; scenario element.
     the schulden is *a number*; scenario element.
     the spaargeld is *a number*; scenario element.
-    the toetsingsinkomen toeslagpartner is *a number*; scenario element.
     the uitkeringen en pensioenen is *a number*; scenario element.
     the rule verdragsinschrijving holds; scenario element.
-    the vermogen toeslagpartner is *a number*; scenario element.
     the vervreemdingsvoordelen is *a number*; scenario element.
     the verzamelinkomen in eurocent is *a number*; scenario element.
     the winst uit onderneming is *a number*; scenario element.
@@ -57,6 +55,26 @@ the templates are:
     the wet op de zorgtoeslag standaardpremie in eurocent is *a number*.
     the wet op de zorgtoeslag bevoegd gezag is *a number*.
     the wet op de zorgtoeslag wet naam is *a number*.
+    the vervreemdingsvoordelen for bsn toeslagpartner is *a number*; scenario element.
+    the reguliere voordelen for bsn toeslagpartner is *a number*; scenario element.
+    the winst uit onderneming for bsn toeslagpartner is *a number*; scenario element.
+    the uitkeringen en pensioenen for bsn toeslagpartner is *a number*; scenario element.
+    the resultaat overige werkzaamheden for bsn toeslagpartner is *a number*; scenario element.
+    the loon uit dienstbetrekking for bsn toeslagpartner is *a number*; scenario element.
+    the eigen woning for bsn toeslagpartner is *a number*; scenario element.
+    the belastbaar loon for bsn toeslagpartner is *a number*; scenario element.
+    the rule aanslag of navorderingsaanslag vastgesteld for bsn toeslagpartner holds; scenario element.
+    the niet in nederland belastbaar inkomen for bsn toeslagpartner is *a number*; scenario element.
+    the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent for bsn toeslagpartner is *a number*.
+    the inkomensgegeven in eurocent for bsn toeslagpartner is *a number*.
+    the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is *a number*.
+    the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is *a number*.
+    the verzamelinkomen in eurocent for bsn toeslagpartner is *a number*.
+    the spaargeld for bsn toeslagpartner is *a number*; scenario element.
+    the schulden for bsn toeslagpartner is *a number*; scenario element.
+    the onroerend goed for bsn toeslagpartner is *a number*; scenario element.
+    the beleggingen for bsn toeslagpartner is *a number*; scenario element.
+    the rendementsgrondslag in eurocent for bsn toeslagpartner is *a number*.
 
 the knowledge base rr_wet_op_de_zorgtoeslag includes:
 
@@ -72,71 +90,83 @@ the text of "wet_op_de_zorgtoeslag, article 5" is at "https://wetten.overheid.nl
 
 the text of "wet_op_de_zorgtoeslag, article 8" is at "https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel8".
 
+the text of "algemene_wet_inkomensafhankelijke_regelingen, article 8" is at "https://wetten.overheid.nl/BWBR0018472/2025-01-01#Artikel8".
+
+the text of "algemene_wet_inzake_rijksbelastingen, article 21" is at "https://wetten.overheid.nl/BWBR0002320/2025-01-01#Artikel21".
+
+the text of "wet_inkomstenbelasting_2001, article 3.1" is at "https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel3.1".
+
+the text of "wet_inkomstenbelasting_2001, article 4.12" is at "https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel4.12".
+
+the text of "wet_inkomstenbelasting_2001, article 2.18" is at "https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel2.18".
+
+the text of "wet_inkomstenbelasting_2001, article 5.2" is at "https://wetten.overheid.nl/BWBR0011353/2025-01-01#Artikel5.2".
+
 rule drempelinkomen_aanvrager_met_toeslagpartner with provenance "wet_op_de_zorgtoeslag, article 2":
 the drempelinkomen aanvrager met toeslagpartner is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 4821800.
 
 rule wet_op_de_zorgtoeslag_drempelinkomen_alleenstaande with provenance "wet_op_de_zorgtoeslag, article 2":
 the wet op de zorgtoeslag drempelinkomen alleenstaande is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 3749600.
 
 rule percentage_drempelinkomen_alleenstaande with provenance "wet_op_de_zorgtoeslag, article 2":
 the percentage drempelinkomen alleenstaande is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.01879.
 
 rule percentage_drempelinkomen_partner with provenance "wet_op_de_zorgtoeslag, article 2":
 the percentage drempelinkomen partner is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.04256.
 
 rule percentage_toetsingsinkomen with provenance "wet_op_de_zorgtoeslag, article 2":
 the percentage toetsingsinkomen is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.1367.
 
 rule vermogensgrens_aanvrager_met_toeslagpartner with provenance "wet_op_de_zorgtoeslag, article 3":
 the vermogensgrens aanvrager met toeslagpartner is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 16132900.
 
 rule wet_op_de_zorgtoeslag_vermogensgrens_alleenstaand with provenance "wet_op_de_zorgtoeslag, article 3":
 the wet op de zorgtoeslag vermogensgrens alleenstaand is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 12758200.
 
 rule in_aanmerking_genomen_toetsingsinkomen_in_eurocent with provenance "wet_op_de_zorgtoeslag, article 2":
 the in aanmerking genomen toetsingsinkomen in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule heeft toeslagpartner holds
-        and the toetsingsinkomen toeslagpartner is a second number
+        and the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent for bsn toeslagpartner is a second number
         and the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is a number M
-        and the toetsingsinkomen toeslagpartner is a number K
+        and the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent for bsn toeslagpartner is a number K
         and N = M + K
         otherwise the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent is N.
 
 rule hoogte_zorgtoeslag_in_eurocent with provenance "wet_op_de_zorgtoeslag, article 2":
 the hoogte zorgtoeslag in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule heeft toeslagpartner holds
         and the regeling standaardpremie standaardpremie in eurocent is a number M
@@ -168,7 +198,7 @@ the hoogte zorgtoeslag in eurocent is a number N if
 rule heeft_recht_op_zorgtoeslag with provenance "wet_op_de_zorgtoeslag, article 2":
 the rule heeft recht op zorgtoeslag holds if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the case is verzekerd
     and the rule vermogen onder grens holds
@@ -178,19 +208,19 @@ the rule heeft recht op zorgtoeslag holds if
 rule vermogen_onder_grens_1 with provenance "wet_op_de_zorgtoeslag, article 3":
 the rule vermogen onder grens holds if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule heeft toeslagpartner holds
-    and the vermogen toeslagpartner is a number
+    and the rendementsgrondslag in eurocent for bsn toeslagpartner is a number
     and the rendementsgrondslag in eurocent is a number N
-    and the vermogen toeslagpartner is a number M
+    and the rendementsgrondslag in eurocent for bsn toeslagpartner is a number M
     and the vermogensgrens aanvrager met toeslagpartner is a number K
     and N + M <= K.
 
 rule vermogen_onder_grens_2 with provenance "wet_op_de_zorgtoeslag, article 3":
 the rule vermogen onder grens holds if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and it is not the case that the rule heeft toeslagpartner holds
     and the rendementsgrondslag in eurocent is a number N
@@ -200,9 +230,9 @@ the rule vermogen onder grens holds if
 rule vermogen_onder_grens_3 with provenance "wet_op_de_zorgtoeslag, article 3":
 the rule vermogen onder grens holds if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
-    and it is not the case that the vermogen toeslagpartner is a number
+    and it is not the case that the rendementsgrondslag in eurocent for bsn toeslagpartner is a number
     and the rendementsgrondslag in eurocent is a number N
     and the wet op de zorgtoeslag vermogensgrens alleenstaand is a number M
     and N <= M.
@@ -210,23 +240,124 @@ the rule vermogen onder grens holds if
 rule wet_op_de_zorgtoeslag_standaardpremie_in_eurocent with provenance "wet_op_de_zorgtoeslag, article 4":
 the wet op de zorgtoeslag standaardpremie in eurocent is a number if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the regeling standaardpremie standaardpremie in eurocent is the number.
 
 rule wet_op_de_zorgtoeslag_bevoegd_gezag with provenance "wet_op_de_zorgtoeslag, article 5":
 the wet op de zorgtoeslag bevoegd gezag is a number if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the number is equal to "Dienst Toeslagen".
 
 rule wet_op_de_zorgtoeslag_wet_naam with provenance "wet_op_de_zorgtoeslag, article 8":
 the wet op de zorgtoeslag wet naam is a number if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the number is equal to "Wet op de zorgtoeslag".
+
+rule algemene_wet_inkomensafhankelijke_regelingen_toetsingsinkomen_in_eurocent_for_bsn_toeslagpartner with provenance "algemene_wet_inkomensafhankelijke_regelingen, article 8":
+the algemene wet inkomensafhankelijke regelingen toetsingsinkomen in eurocent for bsn toeslagpartner is a number N if
+    the inkomensgegeven in eurocent for bsn toeslagpartner is a number M
+    and the niet in nederland belastbaar inkomen for bsn toeslagpartner is a number K
+    and N = M + K.
+
+rule inkomensgegeven_in_eurocent_for_bsn_toeslagpartner with provenance "algemene_wet_inzake_rijksbelastingen, article 21":
+the inkomensgegeven in eurocent for bsn toeslagpartner is a number if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the rule aanslag of navorderingsaanslag vastgesteld for bsn toeslagpartner holds
+        and the verzamelinkomen in eurocent for bsn toeslagpartner is the number
+        otherwise the belastbaar loon for bsn toeslagpartner is the number.
+
+rule inkomensgegeven_in_eurocent_for_bsn_toeslagpartner with provenance "algemene_wet_inzake_rijksbelastingen, article 21":
+the inkomensgegeven in eurocent for bsn toeslagpartner is a number if
+    the calculation date is a date D
+    and 1900-01-01 <= D
+    and D <= 2024-12-31
+    and the rule aanslag of navorderingsaanslag vastgesteld for bsn toeslagpartner holds
+        and the verzamelinkomen in eurocent for bsn toeslagpartner is the number
+        otherwise the belastbaar loon for bsn toeslagpartner is the number.
+
+rule wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 3.1":
+the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the loon uit dienstbetrekking for bsn toeslagpartner is a number M
+    and the uitkeringen en pensioenen for bsn toeslagpartner is a number K
+    and the winst uit onderneming for bsn toeslagpartner is a number P
+    and the resultaat overige werkzaamheden for bsn toeslagpartner is a number Q
+    and the eigen woning for bsn toeslagpartner is a number R
+    and N = M + K + P + Q + R.
+
+rule wet_inkomstenbelasting_2001_box1_inkomen_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 3.1":
+the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 1900-01-01 <= D
+    and D <= 2024-12-31
+    and the loon uit dienstbetrekking for bsn toeslagpartner is a number M
+    and the uitkeringen en pensioenen for bsn toeslagpartner is a number K
+    and the winst uit onderneming for bsn toeslagpartner is a number P
+    and the resultaat overige werkzaamheden for bsn toeslagpartner is a number Q
+    and the eigen woning for bsn toeslagpartner is a number R
+    and N = M + K + P + Q + R.
+
+rule wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 4.12":
+the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the reguliere voordelen for bsn toeslagpartner is a number M
+    and the vervreemdingsvoordelen for bsn toeslagpartner is a number K
+    and N = M + K.
+
+rule wet_inkomstenbelasting_2001_box2_inkomen_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 4.12":
+the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 1900-01-01 <= D
+    and D <= 2024-12-31
+    and the reguliere voordelen for bsn toeslagpartner is a number M
+    and the vervreemdingsvoordelen for bsn toeslagpartner is a number K
+    and N = M + K.
+
+rule verzamelinkomen_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 2.18":
+the verzamelinkomen in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is a number M
+    and the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is a number K
+    and N = M + K.
+
+rule verzamelinkomen_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 2.18":
+the verzamelinkomen in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 1900-01-01 <= D
+    and D <= 2024-12-31
+    and the wet inkomstenbelasting 2001 box1 inkomen in eurocent for bsn toeslagpartner is a number M
+    and the wet inkomstenbelasting 2001 box2 inkomen in eurocent for bsn toeslagpartner is a number K
+    and N = M + K.
+
+rule rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 5.2":
+the rendementsgrondslag in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 2025-01-01 <= D
+    and the spaargeld for bsn toeslagpartner is a number M
+    and the beleggingen for bsn toeslagpartner is a number K
+    and the onroerend goed for bsn toeslagpartner is a number P
+    and the schulden for bsn toeslagpartner is a number Q
+    and N = M + K + P - Q.
+
+rule rendementsgrondslag_in_eurocent_for_bsn_toeslagpartner with provenance "wet_inkomstenbelasting_2001, article 5.2":
+the rendementsgrondslag in eurocent for bsn toeslagpartner is a number N if
+    the calculation date is a date D
+    and 1900-01-01 <= D
+    and D <= 2024-12-31
+    and the spaargeld for bsn toeslagpartner is a number M
+    and the beleggingen for bsn toeslagpartner is a number K
+    and the onroerend goed for bsn toeslagpartner is a number P
+    and the schulden for bsn toeslagpartner is a number Q
+    and N = M + K + P - Q.
 
 scenario Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 1:
     the calculation date is 2024-01-01.
@@ -252,22 +383,36 @@ scenario Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sourc
 scenario Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 2:
     the calculation date is 2024-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
+    the rule aanslag of navorderingsaanslag vastgesteld for bsn toeslagpartner holds.
     the belastbaar loon is 2500000.
+    the belastbaar loon for bsn toeslagpartner is 1500000.
     the beleggingen is 0.
+    the beleggingen for bsn toeslagpartner is 0.
     the eigen woning is 0.
+    the eigen woning for bsn toeslagpartner is 0.
     the loon uit dienstbetrekking is 2500000.
+    the loon uit dienstbetrekking for bsn toeslagpartner is 1500000.
     the niet in nederland belastbaar inkomen is 0.
+    the niet in nederland belastbaar inkomen for bsn toeslagpartner is 0.
     the onroerend goed is 0.
+    the onroerend goed for bsn toeslagpartner is 0.
     the partner bsn is 999993654.
     the partnerschap type is "HUWELIJK".
     the polis status is "ACTIEF".
     the reguliere voordelen is 0.
+    the reguliere voordelen for bsn toeslagpartner is 0.
     the resultaat overige werkzaamheden is 0.
+    the resultaat overige werkzaamheden for bsn toeslagpartner is 0.
     the schulden is 0.
+    the schulden for bsn toeslagpartner is 0.
     the spaargeld is 10000000.
+    the spaargeld for bsn toeslagpartner is 7000000.
     the uitkeringen en pensioenen is 0.
+    the uitkeringen en pensioenen for bsn toeslagpartner is 0.
     the vervreemdingsvoordelen is 0.
+    the vervreemdingsvoordelen for bsn toeslagpartner is 0.
     the winst uit onderneming is 0.
+    the winst uit onderneming for bsn toeslagpartner is 0.
     q_heeft_recht_op_zorgtoeslag expects answers [].
     q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent expects answers ["the in aanmerking genomen toetsingsinkomen in eurocent is 4000000"].
 

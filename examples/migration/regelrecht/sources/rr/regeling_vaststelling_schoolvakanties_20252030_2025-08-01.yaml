@@ -25,7 +25,7 @@ rules:
   source: Regeling vaststelling schoolvakanties 2025–2030, article 2
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel2
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: regelrecht_expression_untranslated(0)
 - dtype: Text
   kind: derived
@@ -34,7 +34,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 3
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel3
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if (gemeente == "Bonaire" or gemeente == "Sint-Eustatius" or gemeente
       == "Saba"): "Caribisch Nederland" elif ((provincie == "Groningen" or provincie
       == "Friesland" or provincie == "Drenthe" or provincie == "Overijssel" or provincie
@@ -74,7 +74,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 5
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
       date("2025-12-20") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
       Nederland")): date("2026-12-19") elif ((eerste_jaar_schooljaar == 2027) and
@@ -87,7 +87,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 5
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
       date("2026-01-04") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
       Nederland")): date("2027-01-03") elif ((eerste_jaar_schooljaar == 2027) and
@@ -100,7 +100,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 5
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
       date("2026-04-25") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
       Nederland")): date("2027-04-24") elif ((eerste_jaar_schooljaar == 2027) and
@@ -113,7 +113,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 5
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel5
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if ((eerste_jaar_schooljaar == 2025) and (regio != "Caribisch Nederland")):
       date("2026-05-03") elif ((eerste_jaar_schooljaar == 2026) and (regio != "Caribisch
       Nederland")): date("2027-05-02") elif ((eerste_jaar_schooljaar == 2027) and
@@ -126,7 +126,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 6
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel6
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if ((regio == "Noord") and (jaar == 2026)): date("2026-07-04") elif
       ((regio == "Noord") and (jaar == 2027)): date("2027-07-10") elif ((regio ==
       "Noord") and (jaar == 2028)): date("2028-07-15") elif ((regio == "Noord") and
@@ -151,7 +151,7 @@ rules:
   source: regeling_vaststelling_schoolvakanties_20252030, article 6
   source_document: https://wetten.overheid.nl/BWBR0049811/2025-08-01#Artikel6
   versions:
-  - effective_from: 2025-08-01
+  - effective_from: 1900-01-01
     formula: '(if ((regio == "Noord") and (jaar == 2026)): date("2026-08-16") elif
       ((regio == "Noord") and (jaar == 2027)): date("2027-08-22") elif ((regio ==
       "Noord") and (jaar == 2028)): date("2028-08-27") elif ((regio == "Noord") and

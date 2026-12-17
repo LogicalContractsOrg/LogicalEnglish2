@@ -102,63 +102,63 @@ the text of "zorgtoeslagwet, what it passes to a law it reads" is at "sources/rr
 rule afbouwpercentage_boven_drempel with provenance "zorgtoeslagwet, article 1":
 the afbouwpercentage boven drempel is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.0387.
 
 rule afbouwpercentage_minimum with provenance "zorgtoeslagwet, article 1":
 the afbouwpercentage minimum is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.1367.
 
 rule zorgtoeslagwet_drempelinkomen_alleenstaande with provenance "zorgtoeslagwet, article 1":
 the zorgtoeslagwet drempelinkomen alleenstaande is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 3749600.
 
 rule drempelinkomen_toeslagpartner with provenance "zorgtoeslagwet, article 1":
 the drempelinkomen toeslagpartner is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 4821800.
 
 rule zorgtoeslagwet_minimum_leeftijd with provenance "zorgtoeslagwet, article 1":
 the zorgtoeslagwet minimum leeftijd is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 18.
 
 rule percentage_drempelinkomen_alleenstaand with provenance "zorgtoeslagwet, article 1":
 the percentage drempelinkomen alleenstaand is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.01879.
 
 rule percentage_drempelinkomen_met_partner with provenance "zorgtoeslagwet, article 1":
 the percentage drempelinkomen met partner is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 0.04256.
 
 rule zorgtoeslagwet_vermogensgrens_alleenstaande with provenance "zorgtoeslagwet, article 1":
 the zorgtoeslagwet vermogensgrens alleenstaande is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 14193900.
 
 rule vermogensgrens_toeslagpartner with provenance "zorgtoeslagwet, article 1":
 the vermogensgrens toeslagpartner is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and N = 17942900.
 
@@ -173,7 +173,7 @@ the vermogensgrens toeslagpartner is a number N if
 %   | source: zorgtoeslagwet, article 1
 %   | source_document: https://wetten.overheid.nl/BWBR0018451/2024-01-01#Artikel1
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   effective_to: 2024-12-31
 %   |   formula: regelrecht_date_untranslated(0)
 %   | 
@@ -182,21 +182,21 @@ the vermogensgrens toeslagpartner is a number N if
 rule is_verzekerde_zorgtoeslag_1 with provenance "zorgtoeslagwet, article 1":
 the case is verzekerde zorgtoeslag if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule heeft verzekering holds.
 
 rule is_verzekerde_zorgtoeslag_2 with provenance "zorgtoeslagwet, article 1":
 the case is verzekerde zorgtoeslag if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule heeft verdragsverzekering holds.
 
 rule hoogte_toeslag_in_eurocent with provenance "zorgtoeslagwet, article 1":
 the hoogte toeslag in eurocent is a number N if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the rule zorgtoeslagwet voldoet aan voorwaarden holds
     and the rule wet brp heeft partner holds
@@ -229,7 +229,7 @@ the hoogte toeslag in eurocent is a number N if
 rule referentiedatum with provenance "zorgtoeslagwet, what it passes to a law it reads":
 the referentiedatum is a date if
     the calculation date is a date D
-    and 2024-01-01 <= D
+    and 1900-01-01 <= D
     and D <= 2024-12-31
     and the calculation date is the date.
 

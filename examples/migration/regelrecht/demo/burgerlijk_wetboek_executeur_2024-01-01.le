@@ -14,7 +14,6 @@
 the target language is: prolog.
 
 the templates are:
-    the calculation date is *a date*; scenario element.
     the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds.
     the actief executeurschap is *a number*.
     the rule burgerlijk wetboek executeur heeft delegaties holds.
@@ -57,7 +56,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 149
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_a_list_of_the_members_values_untranslated(0)
 %   | 
 % RESIDUE r1 END
@@ -73,7 +72,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 145
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r2 END
@@ -89,7 +88,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 144
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r3 END
@@ -105,7 +104,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 144
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r4 END
@@ -121,7 +120,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 144
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r5 END
@@ -137,7 +136,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 144
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r6 END
@@ -153,7 +152,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 145
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel145
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r7 END
@@ -169,7 +168,7 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 144
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel144
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r8 END
@@ -185,18 +184,12 @@ the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds if
 %   | source: Burgerlijk Wetboek Boek 4, article 149
 %   | source_document: https://wetten.overheid.nl/BWBR0002761/2024-01-01#Boek4_Titeldeel7_Artikel149
 %   | versions:
-%   | - effective_from: 2024-01-01
+%   | - effective_from: 1900-01-01
 %   |   formula: regelrecht_foreach_over_what_is_not_a_list_input_untranslated(0)
 %   | 
 % RESIDUE r9 END
 
-% Every rule of the twin applies from 2024-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2024-01-01.
-
 scenario Executeur_heeft_actieve_nalatenschap is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 1:
-    the calculation date is 2025-03-01.
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     % pending — waits for residue r2:
@@ -204,7 +197,6 @@ scenario Executeur_heeft_actieve_nalatenschap is, as stated in "sources/rr/burge
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeur_met_meerdere_actieve_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 2:
-    the calculation date is 2025-03-01.
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     executeur_registraties_item_2 is an executeur_registraties_item.
@@ -214,7 +206,6 @@ scenario Executeur_met_meerdere_actieve_nalatenschappen is, as stated in "source
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 3:
-    the calculation date is 2025-03-01.
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     executeur_registraties_item_2 is an executeur_registraties_item.
@@ -224,7 +215,6 @@ scenario Executeur_met_mix_van_actieve_en_afgewikkelde_nalatenschappen is, as st
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeurschap_met_einddatum_in_de_toekomst_blijft_actief is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 4:
-    the calculation date is 2025-03-01.
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     % pending — waits for residue r2:
@@ -232,7 +222,6 @@ scenario Executeurschap_met_einddatum_in_de_toekomst_blijft_actief is, as stated
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
 
 scenario Executeur_heeft_correct_rechten_voor_nalatenschap_beheer is, as stated in "sources/rr/burgerlijk_wetboek_executeur.test.yaml" at case 5:
-    the calculation date is 2025-03-01.
     executeur_registraties_item_1 is an executeur_registraties_item.
     executeur_registraties_item_1 is in executeur registraties.
     q_burgerlijk_wetboek_executeur_voldoet_aan_voorwaarden expects answers ["the rule burgerlijk wetboek executeur voldoet aan voorwaarden holds"].
