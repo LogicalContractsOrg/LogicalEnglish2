@@ -359,7 +359,11 @@ the rendementsgrondslag in eurocent for bsn toeslagpartner is a number N if
     and the schulden for bsn toeslagpartner is a number Q
     and N = M + K + P - Q.
 
-scenario Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 1:
+scenario Standaardpremie_2024_uit_regeling_standaardpremie is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 1:
+    the calculation date is 2024-01-01.
+    q_regeling_standaardpremie_standaardpremie_in_eurocent expects answers ["the regeling standaardpremie standaardpremie in eurocent is 198700"].
+
+scenario Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 2:
     the calculation date is 2024-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the belastbaar loon is 79547.
@@ -381,7 +385,7 @@ scenario Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sourc
     q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
     q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 197205.31187"].
 
-scenario Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 2:
+scenario Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 3:
     the calculation date is 2024-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the rule aanslag of navorderingsaanslag vastgesteld for bsn toeslagpartner holds.
@@ -417,7 +421,7 @@ scenario Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ is, a
     q_heeft_recht_op_zorgtoeslag expects answers [].
     q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent expects answers ["the in aanmerking genomen toetsingsinkomen in eurocent is 4000000"].
 
-scenario Minderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 3:
+scenario Minderjarige_met_actieve_polis_heeft_recht_op_zorgtoeslag__2024_ is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 4:
     the calculation date is 2024-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the belastbaar loon is 0.
@@ -447,4 +451,7 @@ query q_hoogte_zorgtoeslag_in_eurocent is:
 
 query q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent is:
     the in aanmerking genomen toetsingsinkomen in eurocent is which number.
+
+query q_regeling_standaardpremie_standaardpremie_in_eurocent is:
+    the regeling standaardpremie standaardpremie in eurocent is which number.
 

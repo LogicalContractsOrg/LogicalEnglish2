@@ -9,12 +9,12 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 55 |
+| encoded | 59 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 55 |
+| **total** | 59 |
 
-Fidelity: 0 source test(s) translated to scenarios; not run.
+Fidelity: **17 of 17** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -29,6 +29,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#adres_type | input | encoded | input -> a fact the scenario states | the adres type is *a text* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#adres_woonplaats | input | encoded | input -> a fact the scenario states | the adres woonplaats is *a text* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number* |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#belastbaar_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the belastbaar inkomen in eurocent is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#box3_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the box3 inkomen in eurocent is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
@@ -67,6 +68,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#resultaat_overige_werkzaamheden | input | encoded | input -> a fact the scenario states | the resultaat overige werkzaamheden is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#schulden | input | encoded | input -> a fact the scenario states | the schulden is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#spaargeld | input | encoded | input -> a fact the scenario states | the spaargeld is *a number* |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#totale_belastingschuld_in_eurocent | input | encoded | input -> a fact the scenario states | the totale belastingschuld in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#totale_heffingskortingen_in_eurocent | input | encoded | input -> a fact the scenario states | the totale heffingskortingen in eurocent is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#verwachting_65 | input | encoded | input -> a fact the scenario states | the verwachting 65 is *a number* |  |
@@ -74,15 +77,38 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | the wet brp leeftijd is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting box1 inkomen in eurocent is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting box2 inkomen in eurocent is *a number* |  |
+| rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting partner inkomen in eurocent is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#winst_uit_onderneming | input | encoded | input -> a fact the scenario states | the winst uit onderneming is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is *a number* |  |
 | rr:wet_inkomstenbelasting/toetsingsinkomen#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent | derived | encoded | derived value -> a rule, the formula's names as conditions | the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is *a number* |  |
 
+## Source tests
+
+| Source test | Query | Result | Detail |
+|---|---|---|---|
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_belastbaar_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_totale_belastingschuld_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_wet_inkomstenbelasting_box1_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen | q_wet_inkomstenbelasting_box2_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_totale_belastingschuld_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_wet_inkomstenbelasting_box1_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW | q_wet_inkomstenbelasting_box2_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_totale_belastingschuld_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_totale_heffingskortingen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_wet_inkomstenbelasting_box1_inkomen_in_eurocent | pass |  |
+| Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen | q_wet_inkomstenbelasting_box2_inkomen_in_eurocent | pass |  |
+| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_box3_inkomen_in_eurocent | pass |  |
+| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_partner_box3_inkomen_in_eurocent | pass |  |
+| Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet | q_wet_inkomstenbelasting_partner_inkomen_in_eurocent | pass |  |
+
 
 ## Coverage of the law's feature files
 
-The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 0 (0 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 17 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 17 (17 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| not taken: a When on another law | 17 |
+| taken: checked or pending | 17 |

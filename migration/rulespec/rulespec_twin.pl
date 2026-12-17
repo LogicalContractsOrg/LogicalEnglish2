@@ -2338,6 +2338,11 @@ query_goal(N, G) :-
     (   K = parameter(none) -> lit(N, [_], G0)
     ;   K = derived(scalar) -> append(Per, [_], Vs), head_args(E, S, Vs, As), lit(N, As, G0)
     ;   K = derived(judgment) -> head_args(E, S, Per, As), lit(N, As, G0)
+    %  a value another program computes, which this one includes (the
+    %  translator declares it as an input here: rr_twin's outputs of an
+    %  included law that the case's scenarios evaluate)
+    ;   K = input(scalar) -> head_args(E, S, [_], As), lit(N, As, G0)
+    ;   K = input(judgment) -> head_args(E, S, [], As), lit(N, As, G0)
     ),
     ( Per = [P] -> G = and(rs_calculation_period(P), G0) ; G = G0 ).
 

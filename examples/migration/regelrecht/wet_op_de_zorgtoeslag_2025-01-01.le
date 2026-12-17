@@ -676,7 +676,11 @@ scenario Verdragsinschrijving_geeft_verzekeringsdekking_bij_inactieve_polis is, 
     q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
     q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
 
-scenario Forensische_zorg_heeft_geen_invloed_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 12:
+scenario Standaardpremie_2025_uit_regeling_standaardpremie is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 12:
+    the calculation date is 2025-01-01.
+    q_regeling_standaardpremie_standaardpremie_in_eurocent expects answers ["the regeling standaardpremie standaardpremie in eurocent is 211200"].
+
+scenario Forensische_zorg_heeft_geen_invloed_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 13:
     the calculation date is 2025-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the belastbaar loon is 25000.
@@ -698,7 +702,7 @@ scenario Forensische_zorg_heeft_geen_invloed_op_zorgtoeslag is, as stated in "so
     q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
     q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
 
-scenario Inkomen_boven_het_drempelinkomen_bouwt_de_zorgtoeslag_af is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 13:
+scenario Inkomen_boven_het_drempelinkomen_bouwt_de_zorgtoeslag_af is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 14:
     the calculation date is 2025-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the belastbaar loon is 3000000.
@@ -720,7 +724,7 @@ scenario Inkomen_boven_het_drempelinkomen_bouwt_de_zorgtoeslag_af is, as stated 
     q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
     q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 133084"].
 
-scenario Boven_de_inkomensgrens_bestaat_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 14:
+scenario Boven_de_inkomensgrens_bestaat_geen_recht_op_zorgtoeslag is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 15:
     the calculation date is 2025-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the belastbaar loon is 79547.
@@ -742,7 +746,7 @@ scenario Boven_de_inkomensgrens_bestaat_geen_recht_op_zorgtoeslag is, as stated 
     q_heeft_recht_op_zorgtoeslag expects answers [].
     q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 0"].
 
-scenario Zonder_aanslag_inkomstenbelasting_telt_het_belastbare_loon_als_toetsingsinkomen is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 15:
+scenario Zonder_aanslag_inkomstenbelasting_telt_het_belastbare_loon_als_toetsingsinkomen is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 16:
     the calculation date is 2025-01-01.
     the belastbaar loon is 79547.
     the beleggingen is 0.
@@ -763,7 +767,7 @@ scenario Zonder_aanslag_inkomstenbelasting_telt_het_belastbare_loon_als_toetsing
     q_heeft_recht_op_zorgtoeslag expects answers ["the rule heeft recht op zorgtoeslag holds"].
     q_hoogte_zorgtoeslag_in_eurocent expects answers ["the hoogte zorgtoeslag in eurocent is 157731"].
 
-scenario Niet_in_Nederland_belastbaar_inkomen_telt_mee_in_het_toetsingsinkomen is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 16:
+scenario Niet_in_Nederland_belastbaar_inkomen_telt_mee_in_het_toetsingsinkomen is, as stated in "sources/rr/wet_op_de_zorgtoeslag.test.yaml" at case 17:
     the calculation date is 2025-01-01.
     the rule aanslag of navorderingsaanslag vastgesteld holds.
     the belastbaar loon is 79547.
@@ -793,4 +797,7 @@ query q_hoogte_zorgtoeslag_in_eurocent is:
 
 query q_in_aanmerking_genomen_toetsingsinkomen_in_eurocent is:
     the in aanmerking genomen toetsingsinkomen in eurocent is which number.
+
+query q_regeling_standaardpremie_standaardpremie_in_eurocent is:
+    the regeling standaardpremie standaardpremie in eurocent is which number.
 

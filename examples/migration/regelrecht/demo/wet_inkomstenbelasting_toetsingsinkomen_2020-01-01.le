@@ -92,8 +92,188 @@ the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is a num
         otherwise Q = 0
     and N = M + K + P + Q.
 
-% Every rule of the twin applies from 2020-01-01: a case dated earlier is refused, not answered.
-it must not be true that
-    the calculation date is a date D
-    and D < 2020-01-01.
+scenario Berekening_inkomstenbelasting_voor_alleenstaande_met_inkomen_uit_verschillende_boxen is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 1:
+    the calculation date is 2025-03-01.
+    the beleggingen is 5000000.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is -120000.
+    the geboortedatum is 1985-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 4800000.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 15000000.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 350000.
+    the reguliere voordelen is 300000.
+    the resultaat overige werkzaamheden is 500000.
+    the schulden is 4000000.
+    the spaargeld is 10000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 200000.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 1200000.
+    q_belastbaar_inkomen_in_eurocent expects answers ["the belastbaar inkomen in eurocent is 7743626"].
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 1213626"].
+    q_totale_belastingschuld_in_eurocent expects answers ["the totale belastingschuld in eurocent is 2309416"].
+    q_wet_inkomstenbelasting_box1_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box1 inkomen in eurocent is 6380000"].
+    q_wet_inkomstenbelasting_box2_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box2 inkomen in eurocent is 500000"].
+
+scenario Berekening_inkomstenbelasting_voor_gepensioneerde_met_AOW is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 2:
+    the calculation date is 2025-03-01.
+    the beleggingen is 2000000.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is -50000.
+    the geboortedatum is 1955-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 0.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 8000000.
+    the uitkeringen en pensioenen is 2300000.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 253626"].
+    q_totale_belastingschuld_in_eurocent expects answers ["the totale belastingschuld in eurocent is 126308"].
+    q_wet_inkomstenbelasting_box1_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box1 inkomen in eurocent is 2250000"].
+    q_wet_inkomstenbelasting_box2_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box2 inkomen in eurocent is 0"].
+
+scenario Berekening_inkomstenbelasting_voor_werkende_ouder_met_heffingskortingen is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 3:
+    the calculation date is 2025-03-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is -90000.
+    the geboortedatum is 1998-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 3000000.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is "absent".
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is "".
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 0.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "GEEN".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 2000000.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 0"].
+    q_totale_belastingschuld_in_eurocent expects answers ["the totale belastingschuld in eurocent is 347017"].
+    q_totale_heffingskortingen_in_eurocent expects answers ["the totale heffingskortingen in eurocent is 727646"].
+    q_wet_inkomstenbelasting_box1_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box1 inkomen in eurocent is 2910000"].
+    q_wet_inkomstenbelasting_box2_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting box2 inkomen in eurocent is 0"].
+
+scenario Berekening_box_3_partnerinkomen_zonder_dubbele_heffingsvrije_voet is, as stated in "sources/rr/wet_inkomstenbelasting/toetsingsinkomen.test.yaml" at case 4:
+    the calculation date is 2025-03-01.
+    the beleggingen is 0.
+    the bsn is 999993653.
+    the buitenlands inkomen is 0.
+    the eigen woning is 0.
+    the geboortedatum is 1985-05-15.
+    the land verblijf is "NEDERLAND".
+    the loon uit dienstbetrekking is 3000000.
+    the nationaliteit is "NEDERLANDS".
+    the onroerend goed is 0.
+    the partner beleggingen is 0.
+    the partner bsn is 999993654.
+    the partner buitenlands inkomen is 0.
+    the partner eigen woning is 0.
+    the partner geboortedatum is 1986-05-15.
+    the partner loon uit dienstbetrekking is 0.
+    the partner onroerend goed is 0.
+    the partner reguliere voordelen is 0.
+    the partner resultaat overige werkzaamheden is 0.
+    the partner schulden is 0.
+    the partner spaargeld is 20000000.
+    the partner uitkeringen en pensioenen is 0.
+    the partner vervreemdingsvoordelen is 0.
+    the partner winst uit onderneming is 0.
+    the partnerschap type is "HUWELIJK".
+    the persoonsgebonden aftrek is 0.
+    the reguliere voordelen is 0.
+    the resultaat overige werkzaamheden is 0.
+    the schulden is 0.
+    the spaargeld is 0.
+    the uitkeringen en pensioenen is 0.
+    the vervreemdingsvoordelen is 0.
+    the verwachting 65 is 20.5.
+    the winst uit onderneming is 0.
+    q_box3_inkomen_in_eurocent expects answers ["the box3 inkomen in eurocent is 0"].
+    q_partner_box3_inkomen_in_eurocent expects answers ["the partner box3 inkomen in eurocent is 1348000"].
+    q_wet_inkomstenbelasting_partner_inkomen_in_eurocent expects answers ["the wet inkomstenbelasting partner inkomen in eurocent is 1348000"].
+
+query q_belastbaar_inkomen_in_eurocent is:
+    the belastbaar inkomen in eurocent is which number.
+
+query q_box3_inkomen_in_eurocent is:
+    the box3 inkomen in eurocent is which number.
+
+query q_partner_box3_inkomen_in_eurocent is:
+    the partner box3 inkomen in eurocent is which number.
+
+query q_totale_belastingschuld_in_eurocent is:
+    the totale belastingschuld in eurocent is which number.
+
+query q_totale_heffingskortingen_in_eurocent is:
+    the totale heffingskortingen in eurocent is which number.
+
+query q_wet_inkomstenbelasting_box1_inkomen_in_eurocent is:
+    the wet inkomstenbelasting box1 inkomen in eurocent is which number.
+
+query q_wet_inkomstenbelasting_box2_inkomen_in_eurocent is:
+    the wet inkomstenbelasting box2 inkomen in eurocent is which number.
+
+query q_wet_inkomstenbelasting_partner_inkomen_in_eurocent is:
+    the wet inkomstenbelasting partner inkomen in eurocent is which number.
 

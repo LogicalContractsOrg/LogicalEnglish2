@@ -47,4 +47,4 @@ The law's feature files state 17 expectation(s) (`Then output ...`), counting ev
 |---|---|
 | not written: an output the twin does not compute, or a scenario with no expectation it can state | 1 |
 | taken: checked or pending | 4 |
-| not taken: a When on another law | 12 |
+| not taken: a When on a law the twin does not include | 12 |

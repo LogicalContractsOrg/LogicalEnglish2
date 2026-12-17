@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 64 |
 
-Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
+Fidelity: **7 of 7** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -91,6 +91,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 | Source test | Query | Result | Detail |
 |---|---|---|---|
+| Standaardpremie_2024_uit_regeling_standaardpremie | q_regeling_standaardpremie_standaardpremie_in_eurocent | pass |  |
 | Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ | q_heeft_recht_op_zorgtoeslag | pass |  |
 | Meerderjarige_heeft_recht_op_zorgtoeslag__2024_ | q_hoogte_zorgtoeslag_in_eurocent | pass |  |
 | Partner_met_gezamenlijk_inkomen_en_vermogen_boven_de_grens__2024_ | q_heeft_recht_op_zorgtoeslag | pass |  |
@@ -101,11 +102,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 40 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 6 (6 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 40 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 7 (7 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 6 |
-| another version of the law (its calculation date) | 31 |
+| taken: checked or pending | 7 |
+| another version of the law (its calculation date) | 32 |
 | not taken: @wip (RegelRecht's own runner leaves it out) | 1 |
-| not taken: a When on another law | 2 |

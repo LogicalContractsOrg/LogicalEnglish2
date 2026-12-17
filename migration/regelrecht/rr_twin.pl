@@ -230,7 +230,10 @@ lower_one(LawFile, RFs, Id, Module, tests(Cases, LeftOut)) :-
     law_tri(Law),
     needed([Law], LawId, Needed, Read0),
     findall(X, ( bridge_(_, _, X), X \== period_start ), BXs),             % what it passes is read too
-    append(Read0, BXs, Read),
+    %  the outputs of a law it includes that its own scenarios evaluate
+    %  (`When I evaluate "leeftijd" of "wet_brp"` in its folder): queried here
+    other_evaluated(LawFile, LawId, OEs),
+    append([Read0, BXs, OEs], Read),
     retractall(out_expr_(_, _, _)), retractall(neg_done_(_)),
     forall(( law_actions(AMRs, Acts), member(A-Out-E, Acts), atom_string(OA, Out), gname_(LawId, OA, G), \+ out_expr_(G, _, _) ),
            assertz(out_expr_(G, A, E))),
@@ -1348,7 +1351,7 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     \+ ( member(S, Steps), ( S = findings(_) ; S = step(_, _) ; S = fails ) ),
     %  (a law the scenario loads is at hand for the engine: the twin includes
     %  the laws it reads, and a law it does not read changes nothing)
-    \+ ( member(eval(_, L0), Steps), atom_string(L, L0), \+ memberchk(L, LawIds) ),
+    \+ ( member(eval(_, L0), Steps), atom_string(L, L0), \+ memberchk(L, LawIds), \+ included_law(L) ),
     member(eval(_, _), Steps), !,
     b_setval(rr_law, LawId),
     findall(P-V, ( member(params(KVs), Steps), member(P0-V0, KVs), atom_string(P, P0), param_input(V0, V) ), Ps),
@@ -1386,6 +1389,20 @@ scenario_case(Name, Steps, LawId, LawIds, Id, Case, Left) :-
     dict_pairs(In, _, Ins), dict_pairs(Out, _, Outs),
     (   findall(D, member(date(D), Steps), Dts), last(Dts, Date) -> true ; Date = "2025-01-01" ),  % the scenario's own over the Background's
     Case = _{name: Name, period: _{start: Date}, input: In, output: Out}.
+
+%   A law the twin includes (at any depth), whose outputs it can query.
+included_law(L) :- gname_(L, _, G), kind_(G, cited(_)), !.
+
+%   other_evaluated(+File, +Law, -Globals): the outputs of included laws
+%   that the scenarios of the law's folder expect, after a `When` on them.
+other_evaluated(F, Law, Gs) :-
+    file_directory_name(F, Dir), atomic_list_concat([Dir, '/scenarios'], SD),
+    (   exists_directory(SD) -> directory_files(SD, Es) ; Es = [] ),
+    findall(G, ( member(E, Es), file_name_extension(_, feature, E), atomic_list_concat([SD, '/', E], FF),
+                 catch(feature_file(FF, feature(_, B, Scs)), _, fail), member(scenario(_, _, St), Scs), append(B, St, All),
+                 append(_, [eval(_, L0)|After], All), atom_string(L, L0), L \== Law, included_law(L),
+                 member(expect(O0, _), After), atom_string(O, O0), gname_(L, O, G), kind_(G, cited(output)) ), Gs0),
+    sort(Gs0, Gs).
 
 %   taint_set(-Set): the values that are residue, or read one, in this twin
 %   or a twin it includes, at any depth (build/5 writes their expectations
@@ -1436,7 +1453,7 @@ expect_step(Id, expect(O0, V), L-(Os-N), L-Acc) :- !,
     ->  format(atom(K), "~w#~w", [Id, G]), Acc = [K-'$no_answer'|Os]-N       % no answer: stated (guru review, 3)
     ;   ( V == null ; V == unknown ) -> N1 is N + 1, Acc = Os-N1
     ;   V = step(_) -> Acc = Os-N
-    ;   atom_string(O, O0), gname_(L, O, G), kind_(G, output), module_name_(G)
+    ;   atom_string(O, O0), gname_(L, O, G), ( kind_(G, output) ; kind_(G, cited(output)) ), module_name_(G)
     ->  format(atom(K), "~w#~w", [Id, G]), Acc = [K-V|Os]-N
     ;   Acc = Os-N
     ).
@@ -1585,7 +1602,7 @@ expectation_class(Steps, V, LawId, VF, Until, Why) :-
     (   member(findings(_), Steps) -> Why = 'not taken: a findings step'
     ;   member(fails, Steps) -> Why = 'not taken: the execution fails'
     ;   member(step(_, _), Steps) -> Why = 'not taken: a step the reader does not take'
-    ;   member(eval(_, L0), Steps), atom_string(L, L0), L \== LawId -> Why = 'not taken: a When on another law'
+    ;   member(eval(_, L0), Steps), atom_string(L, L0), L \== LawId, \+ included_law(L) -> Why = 'not taken: a When on a law the twin does not include'
     ;   \+ member(eval(_, _), Steps) -> Why = 'not taken: no When'
     ;   ( findall(D, member(date(D), Steps), Ds), last(Ds, D0) -> format(string(Dt), "~w", [D0]) ; Dt = "2025-01-01" ),
         \+ ( Dt @>= VF, ( Until == none -> true ; Dt @=< Until ) )

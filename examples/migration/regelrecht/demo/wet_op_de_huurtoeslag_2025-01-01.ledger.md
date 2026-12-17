@@ -9,10 +9,10 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 
 | Verdict | Source elements |
 |---|---|
-| encoded | 91 |
+| encoded | 95 |
 | approximated | 0 |
 | residue | 0 |
-| **total** | 91 |
+| **total** | 95 |
 
 Fidelity: **6 of 6** source test expectation(s) reproduced (100%).
 
@@ -29,6 +29,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#adres_type | input | encoded | input -> a fact the scenario states | the adres type is *a text* |  |
 | rr:wet_op_de_huurtoeslag#adres_woonplaats | input | encoded | input -> a fact the scenario states | the adres woonplaats is *a text* |  |
 | rr:wet_op_de_huurtoeslag#algemene_ouderdomswet_leeftijdsbepaling_pensioenleeftijd | input | encoded | input -> a fact the scenario states | the algemene ouderdomswet leeftijdsbepaling pensioenleeftijd is *a number* |  |
+| rr:wet_op_de_huurtoeslag#belastbaar_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the belastbaar inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#beleggingen | input | encoded | input -> a fact the scenario states | the beleggingen is *a number* |  |
 | rr:wet_op_de_huurtoeslag#box3_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the box3 inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#bsn | input | encoded | input -> a fact the scenario states | the bsn is *a text* |  |
@@ -71,6 +72,8 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#schulden | input | encoded | input -> a fact the scenario states | the schulden is *a number* |  |
 | rr:wet_op_de_huurtoeslag#spaargeld | input | encoded | input -> a fact the scenario states | the spaargeld is *a number* |  |
 | rr:wet_op_de_huurtoeslag#subsidiabele_servicekosten | input | encoded | input -> a fact the scenario states | the subsidiabele servicekosten is *a number* |  |
+| rr:wet_op_de_huurtoeslag#totale_belastingschuld_in_eurocent | input | encoded | input -> a fact the scenario states | the totale belastingschuld in eurocent is *a number* |  |
+| rr:wet_op_de_huurtoeslag#totale_heffingskortingen_in_eurocent | input | encoded | input -> a fact the scenario states | the totale heffingskortingen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#uitkeringen_en_pensioenen | input | encoded | input -> a fact the scenario states | the uitkeringen en pensioenen is *a number* |  |
 | rr:wet_op_de_huurtoeslag#verblijfsadres | input | encoded | input -> a fact the scenario states | the verblijfsadres is *a text* |  |
 | rr:wet_op_de_huurtoeslag#vervreemdingsvoordelen | input | encoded | input -> a fact the scenario states | the vervreemdingsvoordelen is *a number* |  |
@@ -79,6 +82,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | rr:wet_op_de_huurtoeslag#wet_brp_leeftijd | input | encoded | input -> a fact the scenario states | the wet brp leeftijd is *a number* |  |
 | rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box1_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting box1 inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_box2_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting box2 inkomen in eurocent is *a number* |  |
+| rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting partner inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting toetsingsinkomen inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_toetsingsinkomen_partner_inkomen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting toetsingsinkomen partner inkomen in eurocent is *a number* |  |
 | rr:wet_op_de_huurtoeslag#wet_inkomstenbelasting_vermogen_in_eurocent | input | encoded | input -> a fact the scenario states | the wet inkomstenbelasting vermogen in eurocent is *a number* |  |

@@ -14,7 +14,7 @@ Source licence: EUPL-1.2 (RegelRecht: Staat der Nederlanden, Ministerie van Binn
 | residue | 0 |
 | **total** | 65 |
 
-Fidelity: **31 of 31** source test expectation(s) reproduced (100%).
+Fidelity: **32 of 32** source test expectation(s) reproduced (100%).
 
 A source element is **encoded** when a documented mapping rule translated it with its meaning unchanged, **approximated** when the mapping changes its meaning in a documented way (see the note), and **residue** when it was not translated: it is marked in the program (`% RESIDUE <id> BEGIN ... END`) for the LE Contract Assistant or a person.
 
@@ -113,6 +113,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Alleenstaande_met_box3_vermogen_heeft_recht_op_zorgtoeslag | q_hoogte_zorgtoeslag_in_eurocent | pass |  |
 | Verdragsinschrijving_geeft_verzekeringsdekking_bij_inactieve_polis | q_heeft_recht_op_zorgtoeslag | pass |  |
 | Verdragsinschrijving_geeft_verzekeringsdekking_bij_inactieve_polis | q_hoogte_zorgtoeslag_in_eurocent | pass |  |
+| Standaardpremie_2025_uit_regeling_standaardpremie | q_regeling_standaardpremie_standaardpremie_in_eurocent | pass |  |
 | Forensische_zorg_heeft_geen_invloed_op_zorgtoeslag | q_heeft_recht_op_zorgtoeslag | pass |  |
 | Forensische_zorg_heeft_geen_invloed_op_zorgtoeslag | q_hoogte_zorgtoeslag_in_eurocent | pass |  |
 | Inkomen_boven_het_drempelinkomen_bouwt_de_zorgtoeslag_af | q_heeft_recht_op_zorgtoeslag | pass |  |
@@ -127,11 +128,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Coverage of the law's feature files
 
-The law's feature files state 40 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 31 (31 pass, 0 fail) and keeps 0 as pending comments.
+The law's feature files state 40 expectation(s) (`Then output ...`), counting every scenario of the folder, including those of other versions of the law. The twin checks 32 (32 pass, 0 fail) and keeps 0 as pending comments.
 
 | what became of an expectation | count |
 |---|---|
-| taken: checked or pending | 31 |
-| another version of the law (its calculation date) | 6 |
+| taken: checked or pending | 32 |
+| another version of the law (its calculation date) | 7 |
 | not taken: @wip (RegelRecht's own runner leaves it out) | 1 |
-| not taken: a When on another law | 2 |

@@ -54,4 +54,4 @@ The law's feature files state 35 expectation(s) (`Then output ...`), counting ev
 | what became of an expectation | count |
 |---|---|
 | taken: checked or pending | 10 |
-| not taken: a When on another law | 25 |
+| not taken: a When on a law the twin does not include | 25 |
