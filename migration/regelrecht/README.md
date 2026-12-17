@@ -118,8 +118,11 @@ scenarios try one of the eleven absolute refusal grounds of article 5.1
 and none of the relative ones, nor the decision deadline of article 4.4.
 `propose/5` writes a scenario for each case no scenario covers, with the
 values of RegelRecht's own engine (`rr_oracle:evaluate/5`), and
-`check_proposals/3` runs them on the twin: results in lpsPlus
-`docs/strategy/RegelRecht_Experiment_Woo.md`.
+`check_proposals/3` runs them on the twin. On 17 December 2026 (engine
+built from `aab17467`): 27 cases no scenario tries, and the twin gives the
+same value as the engine for all 286 values of the proposed scenarios. The
+search also chose a negative `opschorting_dagen`, which the law file allows
+(no `min: 0`). Results in lpsPlus `docs/strategy/RegelRecht_experiment/`.
 
 ## The guru review of 9 December 2026: what is done, what is left
 

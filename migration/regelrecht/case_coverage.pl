@@ -44,7 +44,8 @@ case_coverage(F, Opts, report(F, Outs)) :-
     read_file_to_string(F, T, []),
     findall(Q-Body, query_body(T, Q, Body), QBs00),
     (   memberchk(goals(all), Opts)
-    ->  findall(Q-Body, ( output_template(T, Q, Body), \+ memberchk(Q-_, QBs00) ), More), append(QBs00, More, QBs0)
+    ->  findall(Q-Body, ( output_template(T, Q, Body), output_label(Q, OL),
+                          \+ ( member(Q0-_, QBs00), output_label(Q0, OL) ) ), More), append(QBs00, More, QBs0)
     ;   QBs0 = QBs00
     ),
     ( memberchk(only(Only), Opts) -> include({Only}/[Q-_]>>memberchk(Q, Only), QBs0, QBs) ; QBs = QBs0 ),
@@ -57,7 +58,7 @@ output_template(T, Q, Body) :-
     once(sub_string(T, B, _, _, "the templates are:")), sub_string(T, B, _, 0, T1),
     once(sub_string(T1, E, _, _, "\n\n")), sub_string(T1, 0, E, _, Sec),
     split_string(Sec, "\n", " ", Ls), member(L, Ls), sub_string(L, 0, _, 1, L1), \+ sub_string(L1, _, _, _, ";"),
-    \+ sub_string(L1, _, _, _, "calculation date"), sub_string(L1, 0, 4, _, "the "),
+    \+ sub_string(L1, _, _, _, "calculation date"), sub_string(L1, 0, 4, _, "the "), \+ sub_string(L1, 0, _, _, "the templates are"),
     split_string(L1, "*", "", Parts), atomic_list_concat(Parts, '', B0), atom_string(B0, Body),
     format(atom(Q), "q_~w", [B0]).
 
