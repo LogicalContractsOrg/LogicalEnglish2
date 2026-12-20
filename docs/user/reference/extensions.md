@@ -1,6 +1,6 @@
 # Logical English Extensions
 
-*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features where the extensions are loaded) · Status: current (2026-09-16)*
+*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features where the extensions are loaded) · Status: current (2026-12-20)*
 
 The constructs on this page work only where the proprietary `le_extensions.pl`
 module is installed, which is the case on the hosted Logical English (LE) service.
@@ -21,7 +21,6 @@ language reference.
 - [15.3 `unless` inside rule bodies](#153-unless-inside-rule-bodies-requires-le_extensionspl)
 - [15.4 Grouped alternatives](#154-grouped-alternatives-either--any-of--at-least-one-of--all-of-requires-le_extensionspl)
 - [15.5 Numbered rule bodies](#155-numbered-rule-bodies-requires-le_extensionspl)
-- [15.6 Embedded Prolog goals](#156-embedded-prolog-goals-core-le) — core LE, see language.md
 - [15.7 Prepositional chaining](#157-prepositional-chaining-requires-le_extensionspl)
 
 ### 15.2 `which` relative clauses **[requires le_extensions.pl]**
@@ -112,12 +111,6 @@ an A has a relevant asset a B if:
 number, for example goal 4.2.1 of rule `jd`. With that number, a reader can find the
 words of the statute or contract that the condition came from. See
 `examples/moreExamples/language/extensions/numbering_test.le`.
-
-### 15.6 Embedded Prolog goals **[core LE]**
-`prolog <goal>` conditions in a rule body are part of core Logical English and no
-longer need the extensions module. See [language.md](language.md) §15.6, and §14.1
-for Prolog resources. Inside a numbered rule body (§15.5), the system reads a
-`prolog` item in the same way.
 
 ### 15.7 Prepositional chaining **[requires le_extensions.pl]**
 §2.2 describes the `; prepositional` template marker and how to use it in a chain.
