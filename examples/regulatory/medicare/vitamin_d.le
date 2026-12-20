@@ -194,8 +194,9 @@ the text of Article A59170 is at "sources/ab/A59170.txt".
 rule vitd_assay with provenance Article A57484,
         confer "82306 (group 1): Vitamin d 25 hydroxy":
 an item is a vitamin D assay
-    if the HCPCS code of the item is a code
-    and the code is in ["82306", "82652"].
+    if the HCPCS code of the item is any of the following:
+        "82306"; or
+        "82652".
 
 % ---------------------------------------------------------------------------
 % The articles: which HCPCS code each ICD-10 group serves.
@@ -287,8 +288,13 @@ rule vitd_screening:
 a claim is for routine screening
     if the claim is for an item
     and the item is furnished to a beneficiary
-    and the diagnosis code of the beneficiary is a code
-    and the code is in ["Z00.00", "Z00.01", "Z00.8", "Z13.21", "Z13.228", "Z13.29"].
+    and the diagnosis code of the beneficiary is any of the following:
+        "Z00.00";
+        "Z00.01";
+        "Z00.8";
+        "Z13.21";
+        "Z13.228"; or
+        "Z13.29".
 
 rule vitd_screening_excluded:
 a claim is excluded as screening in a jurisdiction
@@ -440,14 +446,16 @@ a claim is reasonable and necessary
 % LCD, not screening, within that LCD's frequency limits.
 % ---------------------------------------------------------------------------
 
+section question applies where:
+    a claim is for an item
+    and the item is a vitamin D assay
+    and the HCPCS code of the item is a code
+    and the item is furnished to a beneficiary.
+
 rule vitd_first_coast with provenance LCD L33771,
         confer "The measurement of 25(OH) Vitamin D levels will be considered medically reasonable and necessary for patients with any of the following conditions":
 a claim is reasonable and necessary in first coast
-    if the claim is for an item
-    and the item is a vitamin D assay
-    and the HCPCS code of the item is a code
-    and the item is furnished to a beneficiary
-    and the beneficiary has a covered indication for HCPCS code the code in first coast
+    if the beneficiary has a covered indication for HCPCS code the code in first coast
     and it is not the case that
         the claim is excluded as screening in first coast
     and the claim is within the frequency limits of first coast.
@@ -455,11 +463,7 @@ a claim is reasonable and necessary in first coast
 rule vitd_cgs with provenance LCD L33996,
         confer "Indications: Measurement of vitamin D levels is indicated for patients with":
 a claim is reasonable and necessary in cgs
-    if the claim is for an item
-    and the item is a vitamin D assay
-    and the HCPCS code of the item is a code
-    and the item is furnished to a beneficiary
-    and the beneficiary has a covered indication for HCPCS code the code in cgs
+    if the beneficiary has a covered indication for HCPCS code the code in cgs
     and it is not the case that
         the claim is excluded as screening in cgs
     and the claim is within the frequency limits of cgs.
@@ -467,11 +471,7 @@ a claim is reasonable and necessary in cgs
 rule vitd_wps with provenance LCD L34658,
         confer "Indications: Measurement of vitamin D levels is indicated for patients with":
 a claim is reasonable and necessary in wps
-    if the claim is for an item
-    and the item is a vitamin D assay
-    and the HCPCS code of the item is a code
-    and the item is furnished to a beneficiary
-    and the beneficiary has a covered indication for HCPCS code the code in wps
+    if the beneficiary has a covered indication for HCPCS code the code in wps
     and it is not the case that
         the claim is excluded as screening in wps
     and the claim is within the frequency limits of wps.
@@ -479,11 +479,7 @@ a claim is reasonable and necessary in wps
 rule vitd_noridian with provenance LCD L36692,
         confer "Measurement of 25-OH Vitamin D level is indicated for patients with":
 a claim is reasonable and necessary in noridian
-    if the claim is for an item
-    and the item is a vitamin D assay
-    and the HCPCS code of the item is a code
-    and the item is furnished to a beneficiary
-    and the beneficiary has a covered indication for HCPCS code the code in noridian
+    if the beneficiary has a covered indication for HCPCS code the code in noridian
     and the beneficiary meets the osteoporosis conditions of noridian
     and it is not the case that
         the claim is excluded as screening in noridian
@@ -492,11 +488,7 @@ a claim is reasonable and necessary in noridian
 rule vitd_wellpoint with provenance LCD L37535,
         confer "Measurement of 25-OH Vitamin D level is indicated for patients with":
 a claim is reasonable and necessary in wellpoint
-    if the claim is for an item
-    and the item is a vitamin D assay
-    and the HCPCS code of the item is a code
-    and the item is furnished to a beneficiary
-    and the beneficiary has a covered indication for HCPCS code the code in wellpoint
+    if the beneficiary has a covered indication for HCPCS code the code in wellpoint
     and the beneficiary meets the osteoporosis conditions of wellpoint
     and it is not the case that
         the claim is excluded as screening in wellpoint
@@ -505,14 +497,12 @@ a claim is reasonable and necessary in wellpoint
 rule vitd_palmetto with provenance LCD L39391,
         confer "25-hydroxyvitamin D [25(OH)D] testing will be considered medically reasonable and necessary for individuals at risk for deficiency with the following conditions":
 a claim is reasonable and necessary in palmetto
-    if the claim is for an item
-    and the item is a vitamin D assay
-    and the HCPCS code of the item is a code
-    and the item is furnished to a beneficiary
-    and the beneficiary has a covered indication for HCPCS code the code in palmetto
+    if the beneficiary has a covered indication for HCPCS code the code in palmetto
     and it is not the case that
         the claim is excluded as screening in palmetto
     and the claim is within the frequency limits of palmetto.
+
+section question is:
 
 % ---------------------------------------------------------------------------
 % Frequency limits, LCD by LCD.

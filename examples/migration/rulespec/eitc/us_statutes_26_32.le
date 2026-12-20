@@ -271,7 +271,7 @@ rule earned_income_before_section_112_election with provenance "26 USC 32(c)(2)"
         confer "wages, salaries, tips, and other employee compensation":
 the earned income before section 112 election of a tax unit is an amount N if
     a number M = the employee compensation includible in gross income of the tax unit + the net earnings from self employment after self employment tax deduction of the tax unit - the pension or annuity amount of the tax unit - the nonresident alien income not connected with united states business of the tax unit - the penal institution service compensation of the tax unit - the subsidized state work activity service compensation of the tax unit
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule earned_income with provenance "26 USC 32(c)(2)" at "(A), 26 USC 32(c)(2)(B)(vi)",
         confer "a taxpayer may elect to treat amounts excluded from gross income by reason of section 112 as earned income":
@@ -453,7 +453,7 @@ rule amount_excluded_from_gross_income_under_section_931 with provenance "26 USC
 the amount excluded from gross income under section 931 of a tax unit is an amount N if
     the tax unit is bona fide resident of specified possession during entire taxable year
     and a number M = the income derived from sources within specified possessions of the tax unit + the income effectively connected with trade or business within specified possessions of the tax unit - the amounts paid for services as employee of united states or agency of the tax unit
-    and the maximum of 0 and M is N
+    and N = max(0, M)
     otherwise the tax unit is a tax_unit
     and N = 0.
 
@@ -462,26 +462,26 @@ rule section_931_disallowed_deductions_excluding_section_151 with provenance "26
 the section 931 disallowed deductions excluding section 151 of a tax unit is an amount N if
     the maximum of 0 and the deductions other than section 151 before section 931 denial of the tax unit is a number M
     and the maximum of 0 and the deductions properly allocable or chargeable to amounts excluded under section 931 of the tax unit is a number K
-    and the minimum of M and K is N.
+    and N = min(M, K).
 
 rule deductions_other_than_section_151_allowed_after_section_931 with provenance "26 USC 931" at "(b)(1)",
         confer "An individual shall not be allowed— (1) as a deduction from gross income any deductions (other than the deduction under section 151, relating to personal exemptions) ... properly allocable or chargeable against amounts excluded from gross income under this section.":
 the deductions other than section 151 allowed after section 931 of a tax unit is an amount N if
     a number M = the deductions other than section 151 before section 931 denial of the tax unit - the section 931 disallowed deductions excluding section 151 of the tax unit
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule section_931_disallowed_credits with provenance "26 USC 931" at "(b)(2)",
         confer "any credit properly allocable or chargeable against amounts excluded from gross income under this section shall not be allowed.":
 the section 931 disallowed credits of a tax unit is an amount N if
     the maximum of 0 and the credits before section 931 denial of the tax unit is a number M
     and the maximum of 0 and the credits properly allocable or chargeable to amounts excluded under section 931 of the tax unit is a number K
-    and the minimum of M and K is N.
+    and N = min(M, K).
 
 rule credits_allowed_after_section_931 with provenance "26 USC 931" at "(b)(2)",
         confer "any credit properly allocable or chargeable against amounts excluded from gross income under this section shall not be allowed.":
 the credits allowed after section 931 of a tax unit is an amount N if
     a number M = the credits before section 931 denial of the tax unit - the section 931 disallowed credits of the tax unit
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 
 % 26 U.S.C. 933 — us:statutes/26/933
@@ -495,7 +495,7 @@ rule entire_year_puerto_rico_source_income_excluded with provenance "26 USC 933"
 the entire year puerto rico source income excluded of a tax unit is an amount N if
     the individual of the tax unit is bona fide resident of puerto rico during entire taxable year
     and a number M = the income derived from sources within puerto rico of the tax unit - the amounts received for services performed as employee of united states or agency of the tax unit
-    and the maximum of 0 and M is N
+    and N = max(0, M)
     otherwise the tax unit is a tax_unit
     and N = 0.
 
@@ -506,7 +506,7 @@ the change year puerto rico source income excluded of a tax unit is an amount N 
     and the tax unit is individual changes residence from puerto rico during taxable year
     and the bona fide resident of puerto rico years before change of the tax unit >= the puerto rico residence before change minimum years
     and a number M = the puerto rico source income attributable to puerto rican residence period before change of the tax unit - the amounts received for services performed as employee of united states or agency attributable to period before change of the tax unit
-    and the maximum of 0 and M is N
+    and N = max(0, M)
     otherwise the tax unit is a tax_unit
     and N = 0.
 
@@ -617,7 +617,7 @@ rule senior_deduction_modified_adjusted_gross_income with provenance "26 USC 151
         confer "modified adjusted gross income means the adjusted gross income for the taxable year increased by any amount excluded from gross income under section 911, 931, or 933.":
 the senior deduction modified adjusted gross income of a tax unit is an amount N if
     a number M = the adjusted gross income of the tax unit + the section 911 amount excluded from gross income of the tax unit + the amount excluded from gross income under section 931 of the tax unit + the income excluded from gross income under section 933 of the tax unit
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule senior_deduction_phaseout_threshold with provenance "26 USC 151" at "(d)(5)(C)(iii)(I)",
         confer "exceeds $75,000 ($150,000 in the case of a joint return)":
@@ -634,7 +634,7 @@ the senior deduction amount per qualified individual of a tax unit is an amount 
     a number M = the senior deduction modified adjusted gross income of the tax unit - the senior deduction phaseout threshold of the tax unit
     and the maximum of 0 and M is a number K
     and a number P = the senior deduction base amount - the senior deduction phaseout rate * K
-    and the maximum of 0 and P is N.
+    and N = max(0, P).
 
 rule senior_deduction_eligible_1 with provenance "26 USC 151" at "(d)(5)(C)(i), 151(d)(5)(C)(v)",
         confer "In the case of a taxable year beginning before January 1, 2029":
@@ -816,7 +816,7 @@ rule eitc_capped_child_count with provenance "26 USC 32" at "(b)(1)",
         confer "credit percentage and phaseout percentage table":
 the eitc capped child count of a tax unit is a number N if
     the eitc child count of the tax unit is a number M
-    and the minimum of M and 3 is N.
+    and N = min(M, 3).
 
 rule eitc_phase_in_rate with provenance "26 USC 32" at "(b)(1)",
         confer "credit percentage and phaseout percentage table":
@@ -873,7 +873,7 @@ the eitc before eligibility of a tax unit is an amount N if
     the eitc phased in of the tax unit is an amount M
     and a number K = the eitc maximum of the tax unit - the eitc reduction of the tax unit
     and the minimum of M and K is a number P
-    and the maximum of 0 and P is N.
+    and N = max(0, P).
 
 rule eitc_childless_age_eligible with provenance "26 USC 32" at "(c)(1)(A)(ii)(II)":
 a person is eitc childless age eligible if

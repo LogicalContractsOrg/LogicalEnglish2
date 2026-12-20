@@ -227,34 +227,81 @@ the text of Policy Article A52465 is at "sources/article/A52465.txt".
 rule ko_custom_fabricated_device with provenance Policy Article A52465,
         confer "For a custom fabricated orthosis (L1834, L1840, L1844, L1846, L1860), there must be detailed documentation in the treating practitioner’s records":
 an item is a custom fabricated knee orthosis
-    if the HCPCS code of the item is a code
-    and the code is in ["L1834", "L1840", "L1844", "L1846", "L1860"].
+    if the HCPCS code of the item is any of the following:
+        "L1834";
+        "L1840";
+        "L1844";
+        "L1846"; or
+        "L1860".
 
 rule ko_addition_device with provenance Policy Article A52465,
         confer "L-coded additions to knee orthoses (L2275, L2320, L2330, L2385, L2390, L2395, L2397, L2405, L2415, L2425, L2430, L2492, L2750, L2755, L2780, L2785, L2795, L2800, L2810, L2820, L2830, K0672) will be denied as noncovered when the base orthosis is noncovered":
 an item is an addition to a knee orthosis
-    if the HCPCS code of the item is a code
-    and the code is in ["L2275", "L2320", "L2330", "L2385", "L2390", "L2395", "L2397", "L2405", "L2415", "L2425", "L2430", "L2492", "L2750", "L2755", "L2780", "L2785", "L2795", "L2800", "L2810", "L2820", "L2830"].
+    if the HCPCS code of the item is any of the following:
+        "L2275";
+        "L2320";
+        "L2330";
+        "L2385";
+        "L2390";
+        "L2395";
+        "L2397";
+        "L2405";
+        "L2415";
+        "L2425";
+        "L2430";
+        "L2492";
+        "L2750";
+        "L2755";
+        "L2780";
+        "L2785";
+        "L2795";
+        "L2800";
+        "L2810";
+        "L2820"; or
+        "L2830".
 
 rule ko_heavy_duty_joint with provenance LCD L33318,
         confer "Heavy duty knee joint codes (L2385, L2395) are covered only for beneficiaries who weigh more than 300 pounds":
 an item is a heavy duty knee joint
-    if the HCPCS code of the item is a code
-    and the code is in ["L2385", "L2395"].
+    if the HCPCS code of the item is any of the following:
+        "L2385"; or
+        "L2395".
 
 % The base codes whose diagnosis code the Article requires on the claim line.
 rule ko_claim_line_codes with provenance Policy Article A52465,
         confer "The supplier must include on the claim line the diagnosis code(s) for HCPCS codes L1830, L1831, L1832, L1833, L1834, L1836, L1840, L1843, L1844, L1845, L1846, L1850, L1851, L1852 and L1860":
 an item is a knee orthosis requiring the diagnosis code on the claim line
-    if the HCPCS code of the item is a code
-    and the code is in ["L1830", "L1831", "L1832", "L1833", "L1834", "L1836", "L1840", "L1843", "L1844", "L1845", "L1846", "L1850", "L1851", "L1852", "L1860"].
+    if the HCPCS code of the item is any of the following:
+        "L1830";
+        "L1831";
+        "L1832";
+        "L1833";
+        "L1834";
+        "L1836";
+        "L1840";
+        "L1843";
+        "L1844";
+        "L1845";
+        "L1846";
+        "L1850";
+        "L1851";
+        "L1852"; or
+        "L1860".
 
 % The base codes the Article's documentation requirements name.
 rule ko_examination_documentation_codes with provenance Policy Article A52465,
         confer "For a knee orthosis with adjustable knee joints or a prefabricated Swedish type knee orthosis (L1832, L1833, L1850), the medical records must include documentation of the beneficiary’s physical examination of the affected knee(s), including all of the following":
 an item is a knee orthosis with examination documentation
-    if the HCPCS code of the item is a code
-    and the code is in ["L1832", "L1833", "L1850", "L1843", "L1844", "L1845", "L1846", "L1851", "L1852"].
+    if the HCPCS code of the item is any of the following:
+        "L1832";
+        "L1833";
+        "L1850";
+        "L1843";
+        "L1844";
+        "L1845";
+        "L1846";
+        "L1851"; or
+        "L1852".
 
 % Two criteria that the documentation requirements (section remedy) read as
 % well as the coverage rules: before the first section, so that a claim
@@ -283,8 +330,9 @@ a beneficiary meets the osteoarthritis criteria for an item
     and ICD10 code the code is in group 6 of article "A52465" as a description under table knee_icd10
     and the beneficiary is ambulatory
     and the finding osteoarthritis limits function about the beneficiary is established
-    and the compartment adjustment of the item is an adjustment
-    and the adjustment is in [varus, valgus]
+    and the compartment adjustment of the item is any of the following:
+        varus; or
+        valgus
     and the beneficiary expresses a willingness to use the item.
 
 % The codes this policy decides — outside the section checklist: a claim
@@ -324,8 +372,11 @@ a claim is reasonable and necessary
 rule ko_elastic_with_joints with provenance LCD L33318,
         confer "A knee orthosis with joints (L1810, L1812) or knee orthosis with condylar pads and joints with or without patellar control (L1820, L1821) are covered for ambulatory beneficiaries who have weakness or deformity of the knee and require stabilization":
 an item meets the knee orthosis coverage criteria for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["L1810", "L1812", "L1820", "L1821"]
+    if the HCPCS code of the item is any of the following:
+        "L1810";
+        "L1812";
+        "L1820"; or
+        "L1821"
     and the beneficiary is ambulatory
     and the medical record of the beneficiary documents a condition
     and the condition is a qualifying condition for a knee orthosis with joints
@@ -339,8 +390,9 @@ deformity of the knee is a qualifying condition for a knee orthosis with joints,
 rule ko_contracture with provenance LCD L33318,
         confer "A knee orthosis with a locking knee joint (L1831) or a rigid knee orthosis (L1836) is covered for beneficiaries with flexion or extension contractures of the knee with movement on passive range of motion testing of at least 10 degrees (i.e., a nonfixed contracture)":
 an item meets the knee orthosis coverage criteria for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["L1831", "L1836"]
+    if the HCPCS code of the item is any of the following:
+        "L1831"; or
+        "L1836"
     and the beneficiary has a nonfixed knee contracture.
 
 rule ko_nonfixed_contracture with provenance LCD L33318,
@@ -360,8 +412,9 @@ an item meets the knee orthosis coverage criteria for a beneficiary
 rule ko_adjustable_joints with provenance LCD L33318,
         confer "A knee orthosis with adjustable knee joints (L1832, L1833) is covered if one of the following criteria is met":
 an item meets the knee orthosis coverage criteria for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["L1832", "L1833"]
+    if the HCPCS code of the item is any of the following:
+        "L1832"; or
+        "L1833"
     and the beneficiary meets the criteria for a knee orthosis with adjustable joints.
 
 rule ko_adjustable_after_injury with provenance LCD L33318,
@@ -400,8 +453,11 @@ a beneficiary has knee instability due to genu recurvatum
 rule ko_rotation_control with provenance LCD L33318,
         confer "A knee orthosis with single or double upright, adjustable flexion and extension joint, medial-lateral and rotation control, with or without varus/valgus adjustment (L1843, L1845, L1851, L1852) is covered if one of the following criteria (1-3) is met":
 an item meets the knee orthosis coverage criteria for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["L1843", "L1845", "L1851", "L1852"]
+    if the HCPCS code of the item is any of the following:
+        "L1843";
+        "L1845";
+        "L1851"; or
+        "L1852"
     and the beneficiary meets the criteria for a rotation control knee orthosis with the item.
 
 % Criterion 1.
@@ -446,8 +502,9 @@ an item meets the knee orthosis coverage criteria for a beneficiary
 rule ko_custom_adjustable with provenance LCD L33318,
         confer "A custom fabricated knee orthosis with an adjustable flexion and extension joint (L1844, L1846) is covered if criteria 1 and 2 are met":
 an item meets the knee orthosis coverage criteria for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["L1844", "L1846"]
+    if the HCPCS code of the item is any of the following:
+        "L1844"; or
+        "L1846"
     and the beneficiary meets the criteria for a rotation control knee orthosis with the item
     and the knee custom fabrication criteria are met for the item.
 
@@ -534,8 +591,10 @@ the policy specific documentation requirements are met for a claim
 rule ko_laxity_documentation with provenance Policy Article A52465,
         confer "The joint laxity test(s) performed; and, A description of the exam findings that support objective joint laxity":
 the knee examination documentation is met for an item
-    if the HCPCS code of the item is a code
-    and the code is in ["L1832", "L1833", "L1850"]
+    if the HCPCS code of the item is any of the following:
+        "L1832";
+        "L1833"; or
+        "L1850"
     and the item is furnished to a beneficiary
     and the finding knee instability about the beneficiary is established
     and the medical record of the beneficiary documents the joint laxity tests performed on the knee
@@ -546,8 +605,13 @@ the knee examination documentation is met for an item
 rule ko_instability_documentation with provenance Policy Article A52465,
         confer "for the management of an ambulatory beneficiary with knee instability, the medical records must include documentation of all of the following: The beneficiary’s ambulatory status":
 the knee examination documentation is met for an item
-    if the HCPCS code of the item is a code
-    and the code is in ["L1843", "L1844", "L1845", "L1846", "L1851", "L1852"]
+    if the HCPCS code of the item is any of the following:
+        "L1843";
+        "L1844";
+        "L1845";
+        "L1846";
+        "L1851"; or
+        "L1852"
     and the item is furnished to a beneficiary
     and the finding knee instability about the beneficiary is established
     and the medical record of the beneficiary documents the ambulatory status
@@ -559,8 +623,13 @@ the knee examination documentation is met for an item
 rule ko_osteoarthritis_documentation with provenance Policy Article A52465,
         confer "An imaging report (e.g., x-ray, CT scan, MRI) that describes arthritic changes (e.g., joint space narrowing, bone spurs, cysts) consistent with medial or lateral compartment tibiofemoral osteoarthritis":
 the knee examination documentation is met for an item
-    if the HCPCS code of the item is a code
-    and the code is in ["L1843", "L1844", "L1845", "L1846", "L1851", "L1852"]
+    if the HCPCS code of the item is any of the following:
+        "L1843";
+        "L1844";
+        "L1845";
+        "L1846";
+        "L1851"; or
+        "L1852"
     and the item is furnished to a beneficiary
     and the beneficiary meets the osteoarthritis criteria for the item
     and the medical record of the beneficiary documents the ambulatory status

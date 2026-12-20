@@ -81,8 +81,9 @@ the text of the ACFIC Arkansas underwriting guidelines is at "sources/acfic_rule
 % Items 2, 6, 36-39 do not apply to the Premier Renters and Premier
 % Condominium Owners policies.
 a proposal has a premier form
-    if the policy form of the proposal is a form
-    and the form is in [premier renters, premier condominium owners].
+    if the policy form of the proposal is any of the following:
+        premier renters; or
+        premier condominium owners.
 
 % Weather-related losses, as item 3 lists them ("wind, hail,
 % lightning, weight of ice and snow, weather related water losses and flood").
@@ -110,13 +111,27 @@ rule acfic_2 with provenance the ACFIC Arkansas underwriting guidelines,
 a proposal is ineligible under item 2
     if the proposal is for a dwelling
     and it is not the case that
-        the applicant of the proposal has an automobile policy with an Auto Club affiliate
-    and it is not the case that
-        the proposal has a premier form
-    and it is not the case that
-        the applicant of the proposal owns no automobile
-    and it is not the case that
-        the only automobile of the applicant of the proposal is a company car.
+        the applicant of the proposal has an automobile policy with an Auto Club affiliate.
+
+rule acfic_2_premier_renters with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Renters policies.":
+rule acfic_2 does not apply if
+    the policy form of the proposal is premier renters.
+
+rule acfic_2_premier_condominium with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Condominium Owners policies.":
+rule acfic_2 does not apply if
+    the policy form of the proposal is premier condominium owners.
+
+rule acfic_2_company_car with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply if the only automobile is a company car that is not owned or leased by a named insured.":
+rule acfic_2 does not apply if
+    the only automobile of the applicant of the proposal is a company car.
+
+rule acfic_2_no_automobile with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply if the homeowner does not own an automobile.":
+rule acfic_2 does not apply if
+    the applicant of the proposal owns no automobile.
 
 rule acfic_3_liability with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Applicants or risks with any liability claims in the past 3 years are unacceptable.":
@@ -193,8 +208,13 @@ rule acfic_4 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Rooming or boarding houses, on and off campus student housing, including but not limited to dormitory, fraternity and sorority housing.":
 a proposal is ineligible under item 4
     if the proposal is for a dwelling
-    and the use of the dwelling is a use
-    and the use is in [rooming house, boarding house, student housing, dormitory, fraternity house, sorority house].
+    and the use of the dwelling is any of the following:
+        rooming house;
+        boarding house;
+        student housing;
+        dormitory;
+        fraternity house; or
+        sorority house.
 
 rule acfic_5 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Applicants with more than 2 student roomers.":
@@ -207,23 +227,28 @@ rule acfic_13 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "A primary residence which is vacant or unoccupied.":
 a proposal is ineligible under item 13
     if the proposal is for a dwelling
-    and the occupancy of the dwelling is an occupancy
-    and the occupancy is in [vacant, unoccupied].
+    and the occupancy of the dwelling is any of the following:
+        vacant; or
+        unoccupied.
 
 rule acfic_14 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings rented by the day, weekend, week or month.":
 a proposal is ineligible under item 14
     if the proposal is for a dwelling
-    and the rental term of the dwelling is a period
-    and the period is in [day, weekend, week, month].
+    and the rental term of the dwelling is any of the following:
+        day;
+        weekend;
+        week; or
+        month.
 
 rule acfic_15 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Seasonal risks as follows:":
 a proposal is ineligible under item 15
     if the proposal is for a dwelling
     and the occupancy of the dwelling is seasonal
-    and the setting of the dwelling is a setting
-    and the setting is in [beach, congested resort].
+    and the setting of the dwelling is any of the following:
+        beach; or
+        congested resort.
 
 rule acfic_20 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Property where alcoholic beverages are sold.":
@@ -261,17 +286,27 @@ rule acfic_6 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Mobile homes/Manufactured homes.":
 a proposal is ineligible under item 6
     if the proposal is for a dwelling
-    and the construction of the dwelling is a construction
-    and the construction is in [mobile home, manufactured home]
-    and it is not the case that
-        the policy form of the proposal is premier renters.
+    and the construction of the dwelling is any of the following:
+        mobile home; or
+        manufactured home.
+
+rule acfic_6_premier_renters with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Renters policies.":
+rule acfic_6 does not apply if
+    the policy form of the proposal is premier renters.
 
 rule acfic_8 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings constructed with nonconventional building materials such as asbestos, foam, plastics, eifs (synthetic, fake stucco) or with unusual features, including underground structures, dome houses, log houses and historic homes.":
 a proposal is ineligible under item 8
     if the proposal is for a dwelling
-    and the construction of the dwelling is a construction
-    and the construction is in [asbestos, foam, plastics, synthetic stucco, underground, dome, log].
+    and the construction of the dwelling is any of the following:
+        asbestos;
+        foam;
+        plastics;
+        synthetic stucco;
+        underground;
+        dome; or
+        log.
 
 rule acfic_8_historic with provenance the ACFIC Arkansas underwriting guidelines,
         confer "historic homes":
@@ -300,8 +335,11 @@ rule acfic_10 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings with non-continuous foundations, unless enclosed to prevent the accumulation of debris":
 a proposal is ineligible under item 10
     if the proposal is for a dwelling
-    and the foundation of the dwelling is a foundation
-    and the foundation is in [piers, pilings, posts, open]
+    and the foundation of the dwelling is any of the following:
+        piers;
+        pilings;
+        posts; or
+        open
     and it is not the case that
         the foundation of the dwelling is enclosed.
 
@@ -316,8 +354,9 @@ rule acfic_11 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Property with outbuildings that are not in average or better condition.":
 a proposal is ineligible under item 11
     if the proposal is for a dwelling
-    and the condition of an outbuilding of the dwelling is a grade
-    and the grade is in [below average, poor].
+    and the condition of an outbuilding of the dwelling is any of the following:
+        below average; or
+        poor.
 
 rule acfic_12 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Basement dwellings.":
@@ -329,8 +368,9 @@ rule acfic_24 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings with unrepaired earthquake damage or mine subsidence damage.":
 a proposal is ineligible under item 24
     if the proposal is for a dwelling
-    and the dwelling has unrepaired damage from a cause
-    and the cause is in [earthquake, mine subsidence].
+    and the dwelling has unrepaired damage from any of the following:
+        earthquake; or
+        mine subsidence.
 
 rule acfic_31 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings which are undergoing extensive remodeling.":
@@ -354,8 +394,9 @@ rule acfic_22_detached with provenance the ACFIC Arkansas underwriting guideline
 a proposal is ineligible under item 22
     if the proposal is for a dwelling
     and the dwelling has woodstove as a secondary heat source
-    and the heater of the dwelling is located in a place
-    and the place is in [detached structure, garage].
+    and the heater of the dwelling is located in any of the following:
+        detached structure; or
+        garage.
 
 rule acfic_23 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Improperly installed supplemental heating units":
@@ -390,34 +431,47 @@ rule acfic_36 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings with a slate, or tile roof.":
 a proposal is ineligible under item 36
     if the proposal is for a dwelling
-    and the roof of the dwelling is made of a material
-    and the material is in [slate, tile]
-    and it is not the case that
-        the proposal has a premier form.
+    and the roof of the dwelling is made of any of the following:
+        slate; or
+        tile.
+
+rule acfic_36_premier with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Renters and Premier Condominium Owners policies.":
+rule acfic_36 does not apply if
+    the proposal has a premier form.
 
 rule acfic_37 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings with a flat roof over the main dwelling structure.":
 a proposal is ineligible under item 37
     if the proposal is for a dwelling
-    and the roof over the main structure of the dwelling is flat
-    and it is not the case that
-        the proposal has a premier form.
+    and the roof over the main structure of the dwelling is flat.
+
+rule acfic_37_premier with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Renters and Premier Condominium Owners policies.":
+rule acfic_37 does not apply if
+    the proposal has a premier form.
 
 rule acfic_38 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings when the second layer of roofing material is composition shingle over a wood roof.":
 a proposal is ineligible under item 38
     if the proposal is for a dwelling
-    and the top layer of the roof of the dwelling is composition shingle laid over wood
-    and it is not the case that
-        the proposal has a premier form.
+    and the top layer of the roof of the dwelling is composition shingle laid over wood.
+
+rule acfic_38_premier with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Renters and Premier Condominium Owners policies.":
+rule acfic_38 does not apply if
+    the proposal has a premier form.
 
 rule acfic_39 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Dwellings when the second layer of roofing material is wood over a wood roof.":
 a proposal is ineligible under item 39
     if the proposal is for a dwelling
-    and the top layer of the roof of the dwelling is wood laid over wood
-    and it is not the case that
-        the proposal has a premier form.
+    and the top layer of the roof of the dwelling is wood laid over wood.
+
+rule acfic_39_premier with provenance the ACFIC Arkansas underwriting guidelines,
+        confer "This does not apply to Premier Renters and Premier Condominium Owners policies.":
+rule acfic_39 does not apply if
+    the proposal has a premier form.
 
 % ---------------------------------------------------------------------------
 % The premises, animals, the neighbourhood
@@ -427,15 +481,21 @@ rule acfic_18 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Premises with unusual or hazardous attractions for children including, but not limited to, unguarded excavations, open wells, unprotected swimming pools, trampolines.":
 a proposal is ineligible under item 18
     if the proposal is for a dwelling
-    and the premises of the dwelling include a hazard
-    and the hazard is in [unguarded excavation, open well, unprotected swimming pool, trampoline].
+    and the premises of the dwelling include any of the following:
+        unguarded excavation;
+        open well;
+        unprotected swimming pool; or
+        trampoline.
 
 rule acfic_21 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Pets or animals owned or maintained that are of an inherently vicious, aggressive or dangerous":
 a proposal is ineligible under item 21
     if the household of the proposal keeps an animal
-    and the species of the animal is a species
-    and the species is in [wolf, lion, bear, alligator].
+    and the species of the animal is any of the following:
+        wolf;
+        lion;
+        bear; or
+        alligator.
 
 % A dog is named among the examples, but a dog is not dangerous by being a
 % dog: whether this one is, is the underwriter's finding.
@@ -464,8 +524,12 @@ rule acfic_26 with provenance the ACFIC Arkansas underwriting guidelines,
         confer "Risks that have any of the following characteristics:":
 a proposal is ineligible under item 26
     if the proposal is for a dwelling
-    and the inspection report on the dwelling notes a concern
-    and the concern is in [inadequate locks, unsafe steps, poorly maintained sidewalks, unrailed deck, door opening without stairs].
+    and the inspection report on the dwelling notes any of the following:
+        inadequate locks;
+        unsafe steps;
+        poorly maintained sidewalks;
+        unrailed deck; or
+        door opening without stairs.
 
 rule acfic_40_zoning with provenance the ACFIC Arkansas underwriting guidelines,
         confer "One or two family dwellings located in commercially zoned neighborhoods or adjacent to commercial property.":

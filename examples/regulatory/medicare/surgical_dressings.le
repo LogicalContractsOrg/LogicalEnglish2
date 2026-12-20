@@ -212,8 +212,9 @@ rule dressing_full_thickness_stage with provenance LCD L33831,
         confer "Stage 3 Pressure Injury: Full-thickness skin loss":
 a wound is a full thickness wound
     if the type of the wound is pressure ulcer
-    and the stage of the wound is a number
-    and the number is in [3, 4].
+    and the stage of the wound is any of the following:
+        3; or
+        4.
 
 % The wound covers with an adhesive border, by code (the Article's coding
 % guidelines; the composite dressing's barrier "extends out into the
@@ -221,8 +222,25 @@ a wound is a full thickness wound
 rule dressing_adhesive_border with provenance Policy Article A54563,
         confer "A wound cover with adhesive border has an integrated cover and distinct adhesive border designed to adhere tightly to the skin":
 an item has an adhesive border
-    if the HCPCS code of the item is a code
-    and the code is in ["A6203", "A6204", "A6205", "A6212", "A6213", "A6214", "A6219", "A6220", "A6221", "A6237", "A6238", "A6239", "A6245", "A6246", "A6247", "A6254", "A6255", "A6256"].
+    if the HCPCS code of the item is any of the following:
+        "A6203";
+        "A6204";
+        "A6205";
+        "A6212";
+        "A6213";
+        "A6214";
+        "A6219";
+        "A6220";
+        "A6221";
+        "A6237";
+        "A6238";
+        "A6239";
+        "A6245";
+        "A6246";
+        "A6247";
+        "A6254";
+        "A6255"; or
+        "A6256".
 
 % the wounds a dressing is applied to: a count of the record's lines
 rule dressing_wound_count with provenance Policy Article A54563,
@@ -307,8 +325,10 @@ an item meets the dressing criteria for a wound
     if the HCPCS code of the item is a code
     and the dressing category of code the code is alginate under table dressing_category
     and the wound is a full thickness wound
-    and the exudate of the wound is an amount
-    and the amount is in [moderate, heavy, very heavy]
+    and the exudate of the wound is any of the following:
+        moderate;
+        heavy; or
+        very heavy
     and it is not the case that
         the wound is covered with eschar.
 
@@ -346,8 +366,10 @@ rule dressing_composite with provenance LCD L33831,
 an item meets the dressing criteria for a wound
     if the HCPCS code of the item is a code
     and the dressing category of code the code is composite under table dressing_category
-    and the exudate of the wound is an amount
-    and the amount is in [moderate, heavy, very heavy].
+    and the exudate of the wound is any of the following:
+        moderate;
+        heavy; or
+        very heavy.
 
 % the categories whose coverage the LCD ties to no characteristic of the
 % wound (or to "the characteristics of the underlying material(s)", which
@@ -368,8 +390,10 @@ an item meets the dressing criteria for a wound
     and it is not the case that
         the use of the item is secondary dressing
     and the wound is a full thickness wound
-    and the exudate of the wound is an amount
-    and the amount is in [moderate, heavy, very heavy].
+    and the exudate of the wound is any of the following:
+        moderate;
+        heavy; or
+        very heavy.
 
 rule dressing_foam_secondary with provenance LCD L33831,
         confer "When a foam wound cover is used as a secondary dressing for wounds with very heavy exudate, dressing change is up to 3 times per week":
@@ -384,8 +408,9 @@ rule dressing_hydrocolloid with provenance LCD L33831,
 an item meets the dressing criteria for a wound
     if the HCPCS code of the item is a code
     and the dressing category of code the code is hydrocolloid under table dressing_category
-    and the exudate of the wound is an amount
-    and the amount is in [light, moderate].
+    and the exudate of the wound is any of the following:
+        light; or
+        moderate.
 
 rule dressing_hydrogel with provenance LCD L33831,
         confer "Hydrogel dressings are covered when used on full thickness wounds (e.g., stage 3 or 4 ulcers) with minimal or no exudate. Hydrogel dressings are not reasonable and necessary for stage 2 ulcers":
@@ -393,8 +418,9 @@ an item meets the dressing criteria for a wound
     if the HCPCS code of the item is a code
     and the dressing category of code the code is hydrogel under table dressing_category
     and the wound is a full thickness wound
-    and the exudate of the wound is an amount
-    and the amount is in [none, minimal]
+    and the exudate of the wound is any of the following:
+        none; or
+        minimal
     and it is not the case that
         the stage of the wound is 2.
 
@@ -404,8 +430,10 @@ an item meets the dressing criteria for a wound
     if the HCPCS code of the item is a code
     and the dressing category of code the code is specialty absorptive under table dressing_category
     and the wound is a full thickness wound
-    and the exudate of the wound is an amount
-    and the amount is in [moderate, heavy, very heavy].
+    and the exudate of the wound is any of the following:
+        moderate;
+        heavy; or
+        very heavy.
 
 rule dressing_transparent_film_open with provenance LCD L33831,
         confer "Transparent film dressings are covered when used on open partial thickness wounds with minimal exudate or closed wounds":
@@ -538,8 +566,9 @@ rule dressing_documentation with provenance Policy Article A54563,
 the policy specific documentation requirements are met for a claim
     if the policy of the claim is surgical_dressings
     and the claim is for an item
-    and the use of the item is a use
-    and the use is in [primary dressing, secondary dressing]
+    and the use of the item is any of the following:
+        primary dressing; or
+        secondary dressing
     and the item is applied to a wound
     and for all cases in which
             the item is applied to an other wound
@@ -615,8 +644,9 @@ a wound needs weekly evaluation
 rule dressing_weekly_heavy_drainage with provenance Policy Article A54563,
         confer "For beneficiaries in a nursing facility or for beneficiaries with heavily draining or infected wounds, wound evaluations are expected on a weekly basis":
 a wound needs weekly evaluation
-    if the exudate of the wound is an amount
-    and the amount is in [heavy, very heavy].
+    if the exudate of the wound is any of the following:
+        heavy; or
+        very heavy.
 
 rule dressing_weekly_infected with provenance Policy Article A54563,
         confer "For beneficiaries in a nursing facility or for beneficiaries with heavily draining or infected wounds, wound evaluations are expected on a weekly basis":

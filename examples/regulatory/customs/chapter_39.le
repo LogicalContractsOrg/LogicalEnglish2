@@ -704,23 +704,22 @@ rule variant_modified with provenance HTSUS Section VII and Chapter 39,
 the variant of a good is modified
     if the good is chemically modified.
 
+% the variants of a polymer that is not chemically modified
+section unmodified polymers applies where:
+    it is not the case that
+        a good is chemically modified.
+
 rule variant_dispersion with provenance HTSUS Section VII and Chapter 39, confer "In aqueous dispersion":
 the variant of a good is dispersion
-    if it is not the case that
-        the good is chemically modified
-    and the good is in aqueous dispersion.
+    if the good is in aqueous dispersion.
 
 rule variant_expandable with provenance HTSUS Section VII and Chapter 39, confer "Expandable":
 the variant of a good is expandable
-    if it is not the case that
-        the good is chemically modified
-    and the good is of an expandable grade.
+    if the good is of an expandable grade.
 
 rule variant_plasticized with provenance HTSUS Section VII and Chapter 39, confer "Plasticized":
 the variant of a good is plasticized
-    if it is not the case that
-        the good is chemically modified
-    and the good has been plasticized.
+    if the good has been plasticized.
 
 % poly(vinyl chloride) mixed with other substances, not plasticized:
 % subheading 3904.21 (nonplasticized)
@@ -728,33 +727,25 @@ rule variant_mixed with provenance HTSUS Section VII and Chapter 39,
         confer "not mixed with any other substances":
 the variant of a good is mixed
     if it is not the case that
-        the good is chemically modified
-    and it is not the case that
         the good has been plasticized
     and the good is mixed with other substances.
 
 rule variant_viscosity with provenance HTSUS Section VII and Chapter 39,
         confer "Having a viscosity number of 78 ml/g or higher":
 the variant of a good is high viscosity
-    if it is not the case that
-        the good is chemically modified
-    and the viscosity number of the good is a number
+    if the viscosity number of the good is a number
     and the number >= 78.
 
 rule variant_low_density with provenance HTSUS Section VII and Chapter 39,
         confer "Polyethylene having a specific gravity of less than 0.94":
 the variant of a good is low density
-    if it is not the case that
-        the good is chemically modified
-    and the specific gravity of the good is a number
+    if the specific gravity of the good is a number
     and the number < 0.94.
 
 rule variant_high_density with provenance HTSUS Section VII and Chapter 39,
         confer "Polyethylene having a specific gravity of 0.94 or more":
 the variant of a good is high density
-    if it is not the case that
-        the good is chemically modified
-    and the specific gravity of the good is a number
+    if the specific gravity of the good is a number
     and the number >= 0.94.
 
 % none of the above: the plain polymer
@@ -762,8 +753,6 @@ rule variant_plain with provenance HTSUS Section VII and Chapter 39,
         confer "Within any one heading of this chapter, polymers (including copolymers) are to be classified according to the following provisions":
 the variant of a good is plain
     if it is not the case that
-        the good is chemically modified
-    and it is not the case that
         the good is in aqueous dispersion
     and it is not the case that
         the good is of an expandable grade
@@ -776,6 +765,8 @@ the variant of a good is plain
         and the number >= 78
     and it is not the case that
         the specific gravity of the good is a number.
+
+section headings is:
 
 % ---------------------------------------------------------------------------
 % The headings (GRI 1).
@@ -820,8 +811,9 @@ a good is excluded from heading 3916
 rule heading_3917 with provenance HTSUS Section VII and Chapter 39,
         confer "Tubes, pipes and hoses and fittings therefor (for example, joints, elbows, flanges), of plastics":
 a good is described by heading 3917
-    if the form family of the good is a family
-    and the family is in [tube, tube fitting]
+    if the form family of the good is any of the following:
+        tube; or
+        tube fitting
     and the good is an article of plastics.
 
 rule heading_3918 with provenance HTSUS Section VII and Chapter 39,
@@ -830,19 +822,20 @@ a good is described by heading 3918
     if the form family of the good is floor covering
     and the good is an article of plastics.
 
+% headings 3919 to 3921: plates, sheets, film, foil and strip of plastics
+section flat shapes applies where:
+    the form family of a good is flat shape
+    and the good is an article of plastics.
+
 rule heading_3919 with provenance HTSUS Section VII and Chapter 39,
         confer "Self-adhesive plates, sheets, film, foil, tape, strip and other flat shapes, of plastics, whether or not in rolls":
 a good is described by heading 3919
-    if the form family of the good is flat shape
-    and the good is an article of plastics
-    and the good is self-adhesive.
+    if the good is self-adhesive.
 
 rule heading_3920 with provenance HTSUS Section VII and Chapter 39,
         confer "Other plates, sheets, film, foil and strip, of plastics, noncellular and not reinforced, laminated, supported or similarly combined with other materials":
 a good is described by heading 3920
-    if the form family of the good is flat shape
-    and the good is an article of plastics
-    and it is not the case that
+    if it is not the case that
         the good has a cellular structure
     and it is not the case that
         the good is combined with materials other than plastics.
@@ -850,24 +843,24 @@ a good is described by heading 3920
 rule heading_3921_cellular with provenance HTSUS Section VII and Chapter 39,
         confer "Other plates, sheets, film, foil and strip, of plastics":
 a good is described by heading 3921
-    if the form family of the good is flat shape
-    and the good is an article of plastics
-    and the good has a cellular structure.
+    if the good has a cellular structure.
 
 rule heading_3921_combined with provenance HTSUS Section VII and Chapter 39,
         confer "Other plates, sheets, film, foil and strip, of plastics":
 a good is described by heading 3921
-    if the form family of the good is flat shape
-    and the good is an article of plastics
-    and it is not the case that
+    if it is not the case that
         the good has a cellular structure
     and the good is combined with materials other than plastics.
+
+section sanitary ware and other articles is:
 
 rule heading_3922 with provenance HTSUS Section VII and Chapter 39,
         confer "similar sanitary ware, of plastics":
 a good is described by heading 3922
-    if the form family of the good is a family
-    and the family is in [bath, lavatory seat, sanitary ware]
+    if the form family of the good is any of the following:
+        bath;
+        lavatory seat; or
+        sanitary ware
     and the good is an article of plastics.
 
 % a classification controlled by use is decided by the principal use (HTSUS
@@ -894,8 +887,10 @@ a good is described by heading 3924
 rule heading_3925 with provenance HTSUS Section VII and Chapter 39,
         confer "Heading 3925 applies only to the following articles":
 a good is described by heading 3925
-    if the form family of the good is a family
-    and the family is in [door, blind, builders ware]
+    if the form family of the good is any of the following:
+        door;
+        blind; or
+        builders ware
     and the good is an article of plastics.
 
 rule heading_3925_containers with provenance HTSUS Section VII and Chapter 39,
@@ -1054,30 +1049,33 @@ rule artificial_gut with provenance HTSUS Section VII and Chapter 39,
 a good is an artificial gut
     if the good is classified as consisting of a component
     and the kind of the component is sausage casing
-    and the base monomer of the component is a monomer
-    and the monomer is in [cellulose, cellulose acetate, regenerated cellulose, natural polymer].
+    and the base monomer of the component is any of the following:
+        cellulose;
+        cellulose acetate;
+        regenerated cellulose; or
+        natural polymer.
 
 % subheading 3917.40: fittings for tubes, pipes and hoses
 rule group_fitting with provenance HTSUS Section VII and Chapter 39, confer "Fittings":
 the subheading group of a good in chapter thirty-nine is fitting
     if the form family of the good is tube fitting.
 
-rule group_rigid_tube with provenance HTSUS Section VII and Chapter 39, confer "Tubes, pipes and hoses, rigid":
-the subheading group of a good in chapter thirty-nine is rigid tube
-    if the form family of the good is tube
+% subheadings 3917.21 to 3917.39: tubes, pipes and hoses (artificial guts
+% apart)
+section tubes applies where:
+    the form family of a good is tube
     and it is not the case that
         the good is an artificial gut
-    and the good is classified as consisting of a component
-    and the component is of rigid construction.
+    and the good is classified as consisting of a component.
+
+rule group_rigid_tube with provenance HTSUS Section VII and Chapter 39, confer "Tubes, pipes and hoses, rigid":
+the subheading group of a good in chapter thirty-nine is rigid tube
+    if the component is of rigid construction.
 
 rule group_pressure_tube with provenance HTSUS Section VII and Chapter 39,
         confer "having a minimum burst pressure of 27.6 MPa":
 the subheading group of a good in chapter thirty-nine is pressure tube
-    if the form family of the good is tube
-    and it is not the case that
-        the good is an artificial gut
-    and the good is classified as consisting of a component
-    and it is not the case that
+    if it is not the case that
         the component is of rigid construction
     and the minimum burst pressure of the component is a number megapascals
     and the number >= 27.6.
@@ -1085,11 +1083,7 @@ the subheading group of a good in chapter thirty-nine is pressure tube
 rule group_plain_tube with provenance HTSUS Section VII and Chapter 39,
         confer "Other, not reinforced or otherwise combined with other materials, without fittings":
 the subheading group of a good in chapter thirty-nine is plain tube
-    if the form family of the good is tube
-    and it is not the case that
-        the good is an artificial gut
-    and the good is classified as consisting of a component
-    and it is not the case that
+    if it is not the case that
         the component is of rigid construction
     and it is not the case that
         the minimum burst pressure of the component is a number megapascals
@@ -1102,11 +1096,7 @@ the subheading group of a good in chapter thirty-nine is plain tube
 rule group_fitted_tube with provenance HTSUS Section VII and Chapter 39,
         confer "Other, not reinforced or otherwise combined with other materials, with fittings":
 the subheading group of a good in chapter thirty-nine is fitted tube
-    if the form family of the good is tube
-    and it is not the case that
-        the good is an artificial gut
-    and the good is classified as consisting of a component
-    and it is not the case that
+    if it is not the case that
         the component is of rigid construction
     and it is not the case that
         the minimum burst pressure of the component is a number megapascals
@@ -1119,16 +1109,14 @@ the subheading group of a good in chapter thirty-nine is fitted tube
 % 3917.39, "Other"
 rule group_other_tube with provenance HTSUS Section VII and Chapter 39, confer "Other tubes, pipes and hoses":
 the subheading group of a good in chapter thirty-nine is other tube
-    if the form family of the good is tube
-    and it is not the case that
-        the good is an artificial gut
-    and the good is classified as consisting of a component
-    and it is not the case that
+    if it is not the case that
         the component is of rigid construction
     and it is not the case that
         the minimum burst pressure of the component is a number megapascals
         and the number >= 27.6
     and the component is combined with materials other than plastics.
+
+section flat groups is:
 
 rule group_narrow_roll with provenance HTSUS Section VII and Chapter 39,
         confer "In rolls of a width not exceeding 20 cm":

@@ -170,71 +170,79 @@ the subheading of a good in heading a heading is a code
 % The headings (GRI 1). Note 1: only knitted or crocheted articles.
 % ---------------------------------------------------------------------------
 
+% headings 6101 to 6110: knitted or crocheted garments
+section knitted garments applies where:
+    the construction of a garment is knitted.
+
 rule heading_6101 with provenance HTSUS Chapter 61,
         confer "Men's or boys' overcoats, carcoats, capes, cloaks, anoraks (including ski-jackets), windbreakers and similar articles, knitted or crocheted, other than those of heading 6103":
 a garment is described by heading 6101
-    if the construction of the garment is knitted
-    and the gender of the garment is men
+    if the gender of the garment is men
     and the family of the garment is outerwear.
 
 rule heading_6102 with provenance HTSUS Chapter 61,
         confer "Women's or girls' overcoats, carcoats, capes, cloaks, anoraks (including ski-jackets), windbreakers and similar articles, knitted or crocheted, other than those of heading 6104":
 a garment is described by heading 6102
-    if the construction of the garment is knitted
-    and the gender of the garment is women
+    if the gender of the garment is women
     and the family of the garment is outerwear.
 
 rule heading_6103 with provenance HTSUS Chapter 61,
         confer "Men's or boys' suits, ensembles, suit-type jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear), knitted or crocheted":
 a garment is described by heading 6103
-    if the construction of the garment is knitted
-    and the gender of the garment is men
-    and the subheading group of the garment is a group
-    and the group is in [suit, ensemble, suit-type jacket, trousers].
+    if the gender of the garment is men
+    and the subheading group of the garment is any of the following:
+        suit;
+        ensemble;
+        suit-type jacket; or
+        trousers.
 
 rule heading_6104 with provenance HTSUS Chapter 61,
         confer "Women's or girls' suits, ensembles, suit-type jackets, blazers, dresses, skirts, divided skirts, trousers, bib and brace overalls, breeches and shorts (other than swimwear), knitted or crocheted":
 a garment is described by heading 6104
-    if the construction of the garment is knitted
-    and the gender of the garment is women
-    and the subheading group of the garment is a group
-    and the group is in [suit, ensemble, suit-type jacket, dress, skirt, trousers].
+    if the gender of the garment is women
+    and the subheading group of the garment is any of the following:
+        suit;
+        ensemble;
+        suit-type jacket;
+        dress;
+        skirt; or
+        trousers.
 
 rule heading_6105 with provenance HTSUS Chapter 61,
         confer "Men's or boys' shirts, knitted or crocheted":
 a garment is described by heading 6105
-    if the construction of the garment is knitted
-    and the gender of the garment is men
+    if the gender of the garment is men
     and the garment is a shirt.
 
 rule heading_6106 with provenance HTSUS Chapter 61,
         confer "Women's or girls' blouses and shirts, knitted or crocheted":
 a garment is described by heading 6106
-    if the construction of the garment is knitted
-    and the gender of the garment is women
+    if the gender of the garment is women
     and the garment is a blouse-type garment.
 
 rule heading_6107 with provenance HTSUS Chapter 61,
         confer "Men's or boys' underpants, briefs, nightshirts, pajamas, bathrobes, dressing gowns and similar articles, knitted or crocheted":
 a garment is described by heading 6107
-    if the construction of the garment is knitted
-    and the gender of the garment is men
-    and the family of the garment is a family
-    and the family is in [underpants, nightwear, robe].
+    if the gender of the garment is men
+    and the family of the garment is any of the following:
+        underpants;
+        nightwear; or
+        robe.
 
 rule heading_6108 with provenance HTSUS Chapter 61,
         confer "Women's or girls' slips, petticoats, briefs, panties, night dresses, pajamas, negligees, bathrobes, dressing gowns and similar articles, knitted or crocheted":
 a garment is described by heading 6108
-    if the construction of the garment is knitted
-    and the gender of the garment is women
-    and the family of the garment is a family
-    and the family is in [slip, underpants, nightwear, robe].
+    if the gender of the garment is women
+    and the family of the garment is any of the following:
+        slip;
+        underpants;
+        nightwear; or
+        robe.
 
 rule heading_6109 with provenance HTSUS Chapter 61,
         confer "T-shirts, singlets, tank tops and similar garments, knitted or crocheted":
 a garment is described by heading 6109
-    if the construction of the garment is knitted
-    and the garment is of the T-shirt family.
+    if the garment is of the T-shirt family.
 
 % The Explanatory Note to heading 6110: a category of knitted articles, without
 % distinction as to sex, designed to cover the upper parts of the body.
@@ -244,10 +252,11 @@ a garment is described by heading 6109
 rule heading_6110 with provenance BTI FRBTIFR-BTI-2025-06897,
         confer "la présente position couvre une catégorie d'articles en bonneterie, sans distinction quant au sexe, destinés à recouvrir la partie supérieure du corps":
 a garment is described by heading 6110
-    if the construction of the garment is knitted
-    and the garment is a top
+    if the garment is a top
     and it is not the case that
         the garment is presented as a T-shirt.
+
+section other knitted articles is:
 
 rule heading_6111 with provenance HTSUS Chapter 61,
         confer "Babies' garments and clothing accessories, knitted or crocheted":
@@ -259,16 +268,20 @@ rule heading_6112 with provenance HTSUS Chapter 61,
         confer "Track suits, ski-suits and swimwear, knitted or crocheted":
 a garment is described by heading 6112
     if the construction of the garment is knitted
-    and the family of the garment is a family
-    and the family is in [track suit, ski-suit, swimwear].
+    and the family of the garment is any of the following:
+        track suit;
+        ski-suit; or
+        swimwear.
 
 rule heading_6113 with provenance HTSUS Chapter 61,
         confer "Garments, made up of knitted or crocheted fabrics of heading 5903, 5906 or 5907":
 a garment is described by heading 6113
     if the construction of the garment is knitted
     and the garment is a garment
-    and the garment is made up of fabric of heading a heading
-    and the heading is in [5903, 5906, 5907].
+    and the garment is made up of fabric of heading any of the following:
+        5903;
+        5906; or
+        5907.
 
 rule heading_6114 with provenance HTSUS Chapter 61,
         confer "Other garments, knitted or crocheted":
@@ -282,8 +295,9 @@ rule heading_6115 with provenance HTSUS Chapter 61,
         confer "Panty hose, tights, stockings, socks and other hosiery, including graduated compression hosiery":
 a good is described by heading 6115
     if the construction of the good is knitted
-    and the family of the good is a family
-    and the family is in [panty hose, hosiery].
+    and the family of the good is any of the following:
+        panty hose; or
+        hosiery.
 
 rule heading_6116 with provenance HTSUS Chapter 61,
         confer "Gloves, mittens and mitts, knitted or crocheted":
@@ -295,8 +309,12 @@ rule heading_6117 with provenance HTSUS Chapter 61,
         confer "Other made up clothing accessories, knitted or crocheted; knitted or crocheted parts of garments or of clothing accessories":
 a good is described by heading 6117
     if the construction of the good is knitted
-    and the family of the good is a family
-    and the family is in [scarf, handkerchief, tie, other accessory, part].
+    and the family of the good is any of the following:
+        scarf;
+        handkerchief;
+        tie;
+        other accessory; or
+        part.
 
 % The exclusions of notes 4 and 5 (section_xi.le has the shirt headings').
 rule note_61_5 with provenance HTSUS Chapter 61,

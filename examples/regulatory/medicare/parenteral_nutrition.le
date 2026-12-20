@@ -127,8 +127,23 @@ the text of Policy Article A58836 is at "sources/article/A58836.txt".
 rule pn_nutrient_codes with provenance Policy Article A58836,
         confer "When homemix parenteral nutrition solutions are used, the component carbohydrates (B4164, B4180), amino acids (B4168, B4172, B4176, B4178), additives (B4216), and lipids (B4185 or B4187) are all separately billable":
 an item is a parenteral nutrient
-    if the HCPCS code of the item is a code
-    and the code is in ["B4164", "B4168", "B4172", "B4176", "B4178", "B4180", "B4185", "B4187", "B4216", "B4189", "B4193", "B4197", "B4199", "B5000", "B5100", "B5200"].
+    if the HCPCS code of the item is any of the following:
+        "B4164";
+        "B4168";
+        "B4172";
+        "B4176";
+        "B4178";
+        "B4180";
+        "B4185";
+        "B4187";
+        "B4216";
+        "B4189";
+        "B4193";
+        "B4197";
+        "B4199";
+        "B5000";
+        "B5100"; or
+        "B5200".
 
 % The codes this policy decides — outside the section checklist: a claim
 % of another policy fails here without failing its own applicability.
@@ -206,8 +221,11 @@ the caloric intake of a beneficiary is justified
 rule pn_amino_acids with provenance LCD L38953,
         confer "The treating practitioner must document the medical necessity for protein orders outside of the range of 0.8-2.0 gm/kg/day (B4168, B4172, B4176, B4178)":
 the nutrient order of an item is justified for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B4168", "B4172", "B4176", "B4178"]
+    if the HCPCS code of the item is any of the following:
+        "B4168";
+        "B4172";
+        "B4176"; or
+        "B4178"
     and the protein order of the beneficiary is justified.
 
 rule pn_protein_range with provenance LCD L38953,
@@ -221,8 +239,9 @@ the protein order of a beneficiary is justified
 rule pn_carbohydrates with provenance LCD L38953,
         confer "dextrose concentration less than 10":
 the nutrient order of an item is justified for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B4164", "B4180"]
+    if the HCPCS code of the item is any of the following:
+        "B4164"; or
+        "B4180"
     and the dextrose concentration of the beneficiary is justified.
 
 rule pn_dextrose_range with provenance LCD L38953,
@@ -235,8 +254,9 @@ the dextrose concentration of a beneficiary is justified
 rule pn_lipids with provenance LCD L38953,
         confer "lipid use per month in excess of the product-specific, FDA-approved dosing recommendations (B4185, B4187)":
 the nutrient order of an item is justified for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B4185", "B4187"]
+    if the HCPCS code of the item is any of the following:
+        "B4185"; or
+        "B4187"
     and the lipid dose of the beneficiary is justified.
 
 rule pn_lipid_dosing with provenance LCD L38953,
@@ -250,15 +270,21 @@ the lipid dose of a beneficiary is justified
 % device of this model (the LCD sets no range of their own)
 rule pn_premix_and_additives:
 the nutrient order of an item is justified for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B4189", "B4193", "B4197", "B4199", "B4216"]
+    if the HCPCS code of the item is any of the following:
+        "B4189";
+        "B4193";
+        "B4197";
+        "B4199"; or
+        "B4216"
     and the item is furnished to the beneficiary.
 
 rule pn_special_formulas with provenance LCD L38953,
         confer "The beneficiary’s medical record must adequately document the specific condition and the necessity for the special nutrient":
 the nutrient order of an item is justified for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B5000", "B5100", "B5200"]
+    if the HCPCS code of the item is any of the following:
+        "B5000";
+        "B5100"; or
+        "B5200"
     and the item is furnished to the beneficiary
     and the finding special parenteral nutrient necessary about the beneficiary is established.
 
@@ -270,8 +296,10 @@ rule pn_supply_allowance with provenance Policy Article A58836,
         confer "only one supply kit and one administration kit is covered for each day that parenteral nutrition is administered":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4220", "B4222", "B4224"]
+    and the HCPCS code of the item is any of the following:
+        "B4220";
+        "B4222"; or
+        "B4224"
     and the item is furnished to a beneficiary
     and the beneficiary meets the parenteral nutrition coverage criteria
     and the claim is within one parenteral supply allowance a day.
@@ -289,8 +317,9 @@ rule pn_pump with provenance Policy Article A58836,
         confer "When parenteral nutrition is administered in an outpatient facility, the pump used for its administration and IV pole will be denied as not separately payable":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B9004", "B9006"]
+    and the HCPCS code of the item is any of the following:
+        "B9004"; or
+        "B9006"
     and the item is furnished to a beneficiary
     and the beneficiary meets the parenteral nutrition coverage criteria
     and it is not the case that
@@ -324,5 +353,6 @@ a claim is within the dispensing limit for parenteral nutrition
 rule pn_pump_not_dispensed:
 a claim is within the dispensing limit for parenteral nutrition
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B9004", "B9006"].
+    and the HCPCS code of the item is any of the following:
+        "B9004"; or
+        "B9006".

@@ -278,8 +278,9 @@ a good is a good the model describes
 % the model covers dust and powder of gems
 rule precious_scope_dust:
 a good is a good the model describes
-    if the kind of the good is a kind
-    and the kind is in [dust, powder]
+    if the kind of the good is any of the following:
+        dust; or
+        powder
     and the good incorporates pearls or stones.
 
 jewelry is a family of chapter seventy-one goods,
@@ -637,8 +638,10 @@ a good is an article of jewelry or a part thereof
 rule note_71_9a_precious_part with provenance ruling NY N038985,
         confer "They are made of sterling silver and complete the bead prior to being made into jewelry":
 a good is an article of jewelry or a part thereof
-    if the kind of the good is a kind
-    and the kind is in [bead, bead cap, jewelry finding]
+    if the kind of the good is any of the following:
+        bead;
+        bead cap; or
+        jewelry finding
     and the good contains precious metal beyond minor constituents.
 
 rule note_71_9a_precious_charm with provenance ruling NY N343881,
@@ -667,8 +670,11 @@ a good is a loose bead
 rule article_71_family with provenance HTSUS Section XIV and Chapter 71,
         confer "all articles consisting wholly or partly":
 a good is an article of chapter seventy-one
-    if the family of the good is a family
-    and the family is in [jewelry, jewelry part, personal article, goldsmiths ware].
+    if the family of the good is any of the following:
+        jewelry;
+        jewelry part;
+        personal article; or
+        goldsmiths ware.
 
 rule article_71_manufactured with provenance HTSUS Section XIV and Chapter 71,
         confer "all articles consisting wholly or partly":
@@ -678,9 +684,9 @@ a good is an article of chapter seventy-one
         the family of the good is loose gem
     and it is not the case that
         the good is a loose bead
-    and it is not the case that
-        the kind of the good is a kind
-        and the kind is in [dust, powder].
+    and the kind of the good is none of the following:
+        dust;
+        powder.
 
 % ---------------------------------------------------------------------------
 % The headings (GRI 1).
@@ -706,8 +712,9 @@ a good is described by heading a heading
 rule heading_7105 with provenance HTSUS Section XIV and Chapter 71,
         confer "Dust and powder of natural or synthetic precious or semi- precious stones":
 a good is described by heading 7105
-    if the kind of the good is a kind
-    and the kind is in [dust, powder]
+    if the kind of the good is any of the following:
+        dust; or
+        powder
     and the good incorporates stones.
 
 % headings 7106, 7108 and 7110: the precious metal itself, unwrought, semi-
@@ -717,8 +724,10 @@ rule heading_7106 with provenance HTSUS Section XIV and Chapter 71,
         confer "Silver (including silver plated with gold or platinum), unwrought or in semimanufactured forms, or in powder form":
 a good is described by heading 7106
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [unwrought, semimanufactured, powder]
+    and the kind is a form of metal any of the following:
+        unwrought;
+        semimanufactured; or
+        powder
     and the precious metal group of the good is silver
     and it is not the case that
         the good is clad with a metal
@@ -728,8 +737,10 @@ rule heading_7108 with provenance HTSUS Section XIV and Chapter 71,
         confer "Gold (including gold plated with platinum) unwrought or in semi-manufactured forms, or in powder form":
 a good is described by heading 7108
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [unwrought, semimanufactured, powder]
+    and the kind is a form of metal any of the following:
+        unwrought;
+        semimanufactured; or
+        powder
     and the precious metal group of the good is gold
     and it is not the case that
         the good is clad with a metal
@@ -739,8 +750,10 @@ rule heading_7110 with provenance HTSUS Section XIV and Chapter 71,
         confer "Platinum, unwrought or in semimanufactured forms, or in powder form":
 a good is described by heading 7110
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [unwrought, semimanufactured, powder]
+    and the kind is a form of metal any of the following:
+        unwrought;
+        semimanufactured; or
+        powder
     and the precious metal group of the good is platinum.
 
 % headings 7107, 7109 and 7111: metal clad with precious metal, not further
@@ -749,8 +762,9 @@ rule heading_7107 with provenance HTSUS Section XIV and Chapter 71,
         confer "Base metals clad with silver, not further worked than semi- manufactured":
 a good is described by heading 7107
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [unwrought, semimanufactured]
+    and the kind is a form of metal any of the following:
+        unwrought; or
+        semimanufactured
     and the good is of metal clad with precious metal
     and the good is clad with a metal
     and the metal is a precious metal of the group silver.
@@ -759,20 +773,22 @@ rule heading_7109 with provenance HTSUS Section XIV and Chapter 71,
         confer "Base metals or silver, clad with gold, not further worked than semimanufactured":
 a good is described by heading 7109
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [unwrought, semimanufactured]
+    and the kind is a form of metal any of the following:
+        unwrought; or
+        semimanufactured
     and the good is clad with a metal
     and the metal is a precious metal of the group gold
-    and it is not the case that
-        the precious metal group of the good is a group
-        and the group is in [gold, platinum].
+    and the precious metal group of the good is none of the following:
+        gold;
+        platinum.
 
 rule heading_7111 with provenance HTSUS Section XIV and Chapter 71,
         confer "Base metals, silver or gold, clad with platinum, not further worked than semimanufactured":
 a good is described by heading 7111
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [unwrought, semimanufactured]
+    and the kind is a form of metal any of the following:
+        unwrought; or
+        semimanufactured
     and the good is clad with a metal
     and the metal is a precious metal of the group platinum
     and it is not the case that
@@ -783,8 +799,9 @@ rule heading_7112 with provenance HTSUS Section XIV and Chapter 71,
         confer "Waste and scrap of precious metal or of metal clad with precious metal; other waste and scrap containing precious metal or precious metal compounds, of a kind used principally for the recovery of precious metal":
 a good is described by heading 7112
     if the kind of the good is a kind
-    and the kind is a form of metal a form
-    and the form is in [waste, ash]
+    and the kind is a form of metal any of the following:
+        waste; or
+        ash
     and the good contains precious metal beyond minor constituents.
 
 % Note 8: goods of heading 7112 are of that heading and of no other (in the
@@ -880,6 +897,11 @@ a good is excluded from heading a heading
     and the other heading >= 5001
     and the other heading <= 6310.
 
+% The goods that are not of Chapter 39 (headings 3901 to 3926)
+section not of chapter thirty-nine applies where:
+    the heading >= 3901
+    and the heading <= 3926.
+
 % Chapter 39 note 2(r): imitation jewelry of heading 7117 is not of Chapter
 % 39 (CBP, HQ H236523: silicone bands worn as bracelets). Written on the
 % definition of note 11, not on heading 7117 itself, so that an exclusion
@@ -887,9 +909,7 @@ a good is excluded from heading a heading
 rule note_39_2r with provenance HTSUS Section VII and Chapter 39,
         confer "Imitation jewelry of heading 7117":
 a good is excluded from heading a heading
-    if the heading >= 3901
-    and the heading <= 3926
-    and the good is imitation jewelry.
+    if the good is imitation jewelry.
 
 % Chapter 71 note 1: an article consisting wholly or partly of pearls,
 % stones or precious metal (beyond minor constituents, note 2(a)) is of this
@@ -897,16 +917,14 @@ a good is excluded from heading a heading
 rule note_71_1a with provenance HTSUS Section XIV and Chapter 71,
         confer "Of natural or cultured pearls or of precious or semiprecious stones (natural, synthetic or reconstructed), or":
 a good is excluded from heading a heading
-    if the heading >= 3901
-    and the heading <= 3926
-    and the good incorporates pearls or stones.
+    if the good incorporates pearls or stones.
 
 rule note_71_1b with provenance HTSUS Section XIV and Chapter 71,
         confer "Of precious metal or of metal clad with precious metal, are to be classified in this chapter":
 a good is excluded from heading a heading
-    if the heading >= 3901
-    and the heading <= 3926
-    and the good contains precious metal beyond minor constituents.
+    if the good contains precious metal beyond minor constituents.
+
+section most specific heading is:
 
 % GRI 3(a): 7115 ("Other articles of precious metal") is the residual heading
 % of the precious metal articles; the precious metals themselves, the
@@ -955,31 +973,32 @@ the gem class of a good is a group
     and it is not the case that
         the group is diamond.
 
+% Diamonds (heading 7102): unsorted, industrial, nonindustrial
+section diamonds applies where:
+    the gem of a good is a gem
+    and the gem is a gem of the group diamond.
+
 rule gem_class_unsorted with provenance HTSUS Section XIV and Chapter 71,
         confer "7102.10.00":
 the gem class of a good is unsorted diamond
-    if the gem of the good is a gem
-    and the gem is a gem of the group diamond
-    and the good is unsorted.
+    if the good is unsorted.
 
 rule gem_class_industrial with provenance HTSUS Section XIV and Chapter 71,
         confer "Industrial: Unworked or simply sawn, cleaved or bruted":
 the gem class of a good is industrial diamond
-    if the gem of the good is a gem
-    and the gem is a gem of the group diamond
-    and it is not the case that
+    if it is not the case that
         the good is unsorted
     and the good is of industrial quality.
 
 rule gem_class_diamond with provenance HTSUS Section XIV and Chapter 71,
         confer "Nonindustrial: Unworked or simply sawn, cleaved or bruted":
 the gem class of a good is diamond
-    if the gem of the good is a gem
-    and the gem is a gem of the group diamond
-    and it is not the case that
+    if it is not the case that
         the good is unsorted
     and it is not the case that
         the good is of industrial quality.
+
+section gem states is:
 
 rule gem_state_unworked with provenance HTSUS Section XIV and Chapter 71,
         confer "Unworked or simply sawn or roughly shaped":
@@ -1007,9 +1026,13 @@ rule metal_class_group with provenance HTSUS Section XIV and Chapter 71,
         confer "The expression \"precious metal\" means silver, gold and platinum":
 the metal class of a good is a group
     if the precious metal group of the good is the group
-    and it is not the case that
-        the metal of the good is a metal
-        and the metal is in [platinum, palladium, rhodium, iridium, osmium, ruthenium].
+    and the metal of the good is none of the following:
+        platinum;
+        palladium;
+        rhodium;
+        iridium;
+        osmium;
+        ruthenium.
 
 rule metal_class_clad with provenance HTSUS Section XIV and Chapter 71,
         confer "Of gold, including metal clad with gold but excluding sweepings containing other precious metals":
@@ -1043,8 +1066,9 @@ rule article_class_other_precious with provenance HTSUS Section XIV and Chapter 
         confer "Of other precious metal, whether or not plated or clad with precious metal":
 the article class of a good in heading a heading is other precious metal
     if the heading is in [7113, 7114]
-    and the precious metal group of the good is a group
-    and the group is in [gold, platinum].
+    and the precious metal group of the good is any of the following:
+        gold; or
+        platinum.
 
 rule article_class_clad with provenance HTSUS Section XIV and Chapter 71,
         confer "Of base metal clad with precious metal":
@@ -1090,8 +1114,9 @@ the article class of a good in heading 7116 is stone
 rule article_class_cuff_link with provenance HTSUS Section XIV and Chapter 71,
         confer "Cuff links and studs":
 the article class of a good in heading 7117 is cuff link
-    if the kind of the good is a kind
-    and the kind is in [cuff link, dress stud]
+    if the kind of the good is any of the following:
+        cuff link; or
+        dress stud
     and the good is classified as consisting of a component
     and the component is of base metal.
 
@@ -1100,9 +1125,9 @@ rule article_class_base_metal with provenance HTSUS Section XIV and Chapter 71,
 the article class of a good in heading 7117 is base metal
     if the good is classified as consisting of a component
     and the component is of base metal
-    and it is not the case that
-        the kind of the good is a kind
-        and the kind is in [cuff link, dress stud].
+    and the kind of the good is none of the following:
+        cuff link;
+        dress stud.
 
 rule article_class_other_materials with provenance the jewelry publication,
         confer "Heading 7117 includes imitation jewelry of any material other than precious metal or precious or semiprecious stones such as base metal, plastic, wood, etc.":

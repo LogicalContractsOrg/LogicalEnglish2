@@ -359,7 +359,7 @@ the pt 1 ln 4 16 state reinsurance program payments is a number N if
     and the maximum of 0 and M is a number K
     and the pt 2 ln 3 is a number P
     and the maximum of 0 and P is a number Q
-    and the minimum of K and Q is N.
+    and N = min(K, Q).
 
 % Pt 2 Premium and Claims!G56: =MIN(MAX(0,G57),MAX(0,G58))
 the 16 state reinsurance program payments pt 1 ln 4 at g56 is a number N if
@@ -367,7 +367,7 @@ the 16 state reinsurance program payments pt 1 ln 4 at g56 is a number N if
     and the maximum of 0 and M is a number K
     and the pt 2 ln 3 at g58 is a number P
     and the maximum of 0 and P is a number Q
-    and the minimum of K and Q is N.
+    and N = min(K, Q).
 
 % Pt 2 Premium and Claims!H56: =MIN(MAX(0,H57),MAX(0,H58))
 the 16 state reinsurance program payments pt 1 ln 4 at h56 is a number N if
@@ -375,7 +375,7 @@ the 16 state reinsurance program payments pt 1 ln 4 at h56 is a number N if
     and the maximum of 0 and M is a number K
     and the pt 2 ln 3 at h58 is a number P
     and the maximum of 0 and P is a number Q
-    and the minimum of K and Q is N.
+    and N = min(K, Q).
 
 % Pt 3 MLR and Rebate Calculation!E6: =SUM('Pt 1 Summary of Data'!$E$12,'Pt 1 Summary of Data'!$E$22)+SUM('Pt 1 Summary of Data'!$G$12,'Pt 1 Summary of Data'!$G$22)-SUM('Pt 1 Summary of Data'!$H$12,'Pt 1 Summary of Data'!$H$22)
 the 2 adjusted incurred claims as of 3 or for 3 health insurance coverage individual is a number N if
@@ -614,7 +614,7 @@ the 2 federal and state taxes and licensing or for 3 health insurance coverage i
                     and the minimum of NK and NP is a number NQ
                 otherwise the n2b state premium taxes is a number NR
                     and the pt 1 ln n16a is a number NS
-                    and the maximum of NR and NS is NQ
+                    and NQ = max(NR, NS)
             and the n2b state premium taxes for 4 health insurance individual deferred is a number NT
             and the pt 1 ln n16a for 4 health insurance individual deferred is a number NU
             and the maximum of NT and NU is a number NV
@@ -624,7 +624,7 @@ the 2 federal and state taxes and licensing or for 3 health insurance coverage i
                     and the minimum of NW and NX is a number NY
                 otherwise the n2b state premium taxes for 4 health insurance individual deferred is a number NZ
                     and the pt 1 ln n16a for 4 health insurance individual deferred is a number NB
-                    and the maximum of NZ and NB is NY
+                    and NY = max(NZ, NB)
             and the n2b state premium taxes for 5 health insurance individual deferred is a number NC
             and the pt 1 ln n16a for 5 health insurance individual deferred is a number ND
             and the maximum of NC and ND is a number NE
@@ -634,7 +634,7 @@ the 2 federal and state taxes and licensing or for 3 health insurance coverage i
                     and the minimum of NF and NG is a number NH
                 otherwise the n2b state premium taxes for 5 health insurance individual deferred is a number NJ
                     and the pt 1 ln n16a for 5 health insurance individual deferred is a number NL
-                    and the maximum of NJ and NL is NH
+                    and NH = max(NJ, NL)
             and a thing MN = NQ + NY - NH
         otherwise the n2b state premium taxes is a number MM
             and the pt 1 ln n16a is a number MK

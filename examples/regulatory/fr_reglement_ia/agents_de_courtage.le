@@ -81,22 +81,28 @@ un système relève de l'annexe III
     et le système porte sur des personnes physiques.
 
 % La dérogation : un système de l'annexe III qui ne pèse pas sur la décision.
-% Elle ne vaut jamais pour un système qui fait du profilage.
 règle derogation_tache_procedurale avec pour source le règlement IA à "article 6, paragraphe 3, point a)",
     confer "tâche procédurale étroite" :
 un système bénéficie de la dérogation
     si le système relève de l'annexe III
-    et le système accomplit seulement une tâche procédurale étroite
-    et il n'est pas vrai que
-        le système effectue un profilage de personnes physiques.
+    et le système accomplit seulement une tâche procédurale étroite.
 
 règle derogation_tache_preparatoire avec pour source le règlement IA à "article 6, paragraphe 3, point d)",
     confer "le système d'IA est destiné à exécuter une tâche préparatoire en vue d'une évaluation pertinente aux fins des cas d'utilisation visés à l'annexe III" :
 un système bénéficie de la dérogation
     si le système relève de l'annexe III
-    et le système exécute seulement une tâche préparatoire
-    et il n'est pas vrai que
-        le système effectue un profilage de personnes physiques.
+    et le système exécute seulement une tâche préparatoire.
+
+% Elle ne vaut jamais pour un système qui fait du profilage.
+règle profilage_tache_procedurale avec pour source le règlement IA à "article 6, paragraphe 3, troisième alinéa",
+    confer "un système d'IA visé à l'annexe III est toujours considéré comme étant à haut risque lorsqu'il effectue un profilage de personnes physiques" :
+règle derogation_tache_procedurale ne s'applique pas si
+    le système effectue un profilage de personnes physiques.
+
+règle profilage_tache_preparatoire avec pour source le règlement IA à "article 6, paragraphe 3, troisième alinéa",
+    confer "un système d'IA visé à l'annexe III est toujours considéré comme étant à haut risque lorsqu'il effectue un profilage de personnes physiques" :
+règle derogation_tache_preparatoire ne s'applique pas si
+    le système effectue un profilage de personnes physiques.
 
 règle haut_risque avec pour source le règlement IA à "article 6, paragraphes 2 et 3",
     confer "les systèmes d'IA visés à l'annexe III sont considérés comme étant à haut risque" :
@@ -255,15 +261,15 @@ un déployeur doit expliquer les décisions prises avec un système
 
 % Ces deux règles sont de ce programme, pas du règlement : elles comparent
 % la date de chaque obligation à la date du jour.
+section aujourd_hui_ou_plus_tard s'applique lorsque :
+    un opérateur doit assurer une obligation pour un système à compter de une date
+    et la date courante est un jour.
+
 un opérateur doit dès maintenant assurer une obligation pour un système
-    si l'opérateur doit assurer l'obligation pour le système à compter de une date
-    et la date courante est un jour
-    et la date est antérieure ou égale au jour.
+    si la date est antérieure ou égale au jour.
 
 un opérateur devra plus tard assurer une obligation pour un système
-    si l'opérateur doit assurer l'obligation pour le système à compter de une date
-    et la date courante est un jour
-    et la date est postérieure au jour.
+    si la date est postérieure au jour.
 
 % ================================================================ cas
 

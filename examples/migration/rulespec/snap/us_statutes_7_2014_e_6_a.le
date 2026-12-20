@@ -45,7 +45,7 @@ the text of "7 USC 2014(e)(2)" is at "sources/us/statutes/7/2014/e/2.yaml".
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
     a number M = the snap countable earned income of the household - the work supplementation earned income of the household
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if
@@ -62,12 +62,12 @@ the text of "7 USC 2014(d) and (e)" is at "sources/us/statutes/7/2014/e/6/A.yaml
 rule snap_net_income_pre_shelter with provenance "7 USC 2014(e)(6)(A)":
 the snap net income pre shelter of a household is an amount N if
     a number M = the snap monthly household income of the household - the snap standard deduction of the household - the snap earned income deduction of the household - the dependent care deduction of the household - the child support deduction of the household - the medical deduction of the household
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule snap_net_income with provenance "7 USC 2014(d) and (e)":
 the snap net income of a household is an amount N if
     a number M = the snap net income pre shelter of the household - the snap excess shelter deduction of the household
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 % Every rule of the twin applies from 2008-10-01: a case dated earlier is refused, not answered.
 it must not be true that

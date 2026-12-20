@@ -5,17 +5,17 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-20 09:48:24 UTC
+Generated:  2026-12-20 15:21:37 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1053
-Total tests:     12823
-Passed:          12823
+Files processed: 1065
+Total tests:     12852
+Passed:          12850
 Failed:          0
-Errors/Timeouts: 0
+Errors/Timeouts: 2
 -------------
 
 Detailed File Summary:
@@ -80,6 +80,12 @@ Detailed File Summary:
   [PASS] examples/moreExamples/language/templates/subset.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/moreExamples/language/templates/synonyms.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/moreExamples/language/templates/white_rabbit.le: 2 Pass, 0 Fail, 0 Error
+  [PASS] examples/moreExamples/language/wordings/amounts.le: 6 Pass, 0 Fail, 0 Error
+  [PASS] examples/moreExamples/language/wordings/chains.le: 3 Pass, 0 Fail, 0 Error
+  [PASS] examples/moreExamples/language/wordings/lists.le: 6 Pass, 0 Fail, 0 Error
+  [PASS] examples/moreExamples/language/wordings/min_max.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] examples/moreExamples/language/wordings/sections.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] examples/moreExamples/language/wordings/writebacks.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/moreExamples/language/abduction/diagnosis.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/moreExamples/language/abduction/grass_is_wet.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/moreExamples/language/abduction/loan_approval.le: 1 Pass, 0 Fail, 0 Error
@@ -895,7 +901,7 @@ Detailed File Summary:
   [PASS] examples/migration/epilog/graphs/graphs.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/mapcoloring/mapcoloring.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/epilog/base/base.le: 1 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/catala/apl_accession/apl_accession.le: 8 Pass, 0 Fail, 0 Error
+  [FAIL] examples/migration/catala/apl_accession/apl_accession.le: 0 Pass, 0 Fail, 1 Error
   [NONE] examples/migration/catala/calculette_globale/calculette_globale.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/smic/smic.le: 29 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/monthly_base/monthly_base.le: 1 Pass, 0 Fail, 0 Error
@@ -903,7 +909,7 @@ Detailed File Summary:
   [PASS] examples/migration/catala/prestations_familiales/prestations_familiales.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/section_121/section_121.le: 6 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/apl_foyer/apl_foyer.le: 14 Pass, 0 Fail, 0 Error
-  [PASS] examples/migration/catala/apl_locatif/apl_locatif.le: 49 Pass, 0 Fail, 0 Error
+  [FAIL] examples/migration/catala/apl_locatif/apl_locatif.le: 48 Pass, 0 Fail, 1 Error
   [PASS] examples/migration/catala/al_locatif/al_locatif.le: 5 Pass, 0 Fail, 0 Error
   [NONE] examples/migration/catala/eligibilite_apl/eligibilite_apl.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/migration/catala/bmaf/bmaf.le: 6 Pass, 0 Fail, 0 Error
@@ -1025,6 +1031,7 @@ Detailed File Summary:
   [PASS] examples/migration/socotra/miniature/bicycle.le: 28 Pass, 0 Fail, 0 Error
   [PASS] examples/ontologies/shop_words.le: 1 Pass, 0 Fail, 0 Error
   [PASS] examples/ontologies/wordnet.le: 4 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/amount_whichever_after_less.le: 3 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/and_or_precedence.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/apostrophe.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/assumed_coloring.le: 2 Pass, 0 Fail, 0 Error
@@ -1042,11 +1049,16 @@ Detailed File Summary:
   [PASS] testing/fixtures/le/propositional_negation.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/radial_tree_claims.le: 3 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/scenario_element_test.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/section_conditions_end.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/sugar_long_forms.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/tea_party2.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/tea_party3.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/template_folding.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/template_words_up_to.le: 1 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/trace_sample.le: 2 Pass, 0 Fail, 0 Error
   [PASS] testing/fixtures/le/type_check_test.le: 1 Pass, 0 Fail, 0 Error
+  [PASS] testing/fixtures/le/value_list_after_is.le: 1 Pass, 0 Fail, 0 Error
+  [NONE] testing/fixtures/le/writeback_errors.le: 0 Pass, 0 Fail, 0 Error
   [NONE] testing/fixtures/le/renewal/lps_fluent_function_timed.le: 0 Pass, 0 Fail, 0 Error
   [NONE] testing/fixtures/le/renewal/lps_goal_one_line.le: 0 Pass, 0 Fail, 0 Error
   [NONE] testing/fixtures/le/renewal/lps_law_provenance.le: 0 Pass, 0 Fail, 0 Error

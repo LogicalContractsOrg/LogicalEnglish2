@@ -114,16 +114,38 @@ the text of NCD 280 7 is at "sources/ncd/NCD_280.7.txt".
 rule beds_hospital_bed with provenance LCD L33820,
         confer "For any of the above hospital beds (plus those coded E1399 - see Policy Article Coding Guidelines), if documentation does not justify the medical need of the type of bed billed, payment will be denied as not reasonable and necessary":
 an item is a hospital bed
-    if the HCPCS code of the item is a code
-    and the code is in ["E0250", "E0251", "E0290", "E0291", "E0328", "E0255", "E0256", "E0292", "E0293", "E0260", "E0261", "E0294", "E0295", "E0329", "E0301", "E0303", "E0302", "E0304", "E0265", "E0266", "E0296", "E0297"].
+    if the HCPCS code of the item is any of the following:
+        "E0250";
+        "E0251";
+        "E0290";
+        "E0291";
+        "E0328";
+        "E0255";
+        "E0256";
+        "E0292";
+        "E0293";
+        "E0260";
+        "E0261";
+        "E0294";
+        "E0295";
+        "E0329";
+        "E0301";
+        "E0303";
+        "E0302";
+        "E0304";
+        "E0265";
+        "E0266";
+        "E0296"; or
+        "E0297".
 
 % A trapeze bar attached to a bed, used on an ordinary bed (the Policy
 % Article's exclusion; E0940 and E0912 are free standing).
 rule beds_trapeze_ordinary_bed with provenance Policy Article A52508,
         confer "Trapeze bars attached to a bed (E0910, E0911) are noncovered when used on an ordinary bed":
 an item is a trapeze bar used on an ordinary bed
-    if the HCPCS code of the item is a code
-    and the code is in ["E0910", "E0911"]
+    if the HCPCS code of the item is any of the following:
+        "E0910"; or
+        "E0911"
     and the item is used on an ordinary bed.
 
 % The conditions of the head elevation criterion.
@@ -189,8 +211,12 @@ a claim is reasonable and necessary
 rule beds_fixed_height with provenance LCD L33820,
         confer "A fixed height hospital bed (E0250, E0251, E0290, E0291, and E0328) is covered if one or more of the following criteria (1-4) are met":
 an item meets the hospital bed coverage criteria
-    if the HCPCS code of the item is a code
-    and the code is in ["E0250", "E0251", "E0290", "E0291", "E0328"]
+    if the HCPCS code of the item is any of the following:
+        "E0250";
+        "E0251";
+        "E0290";
+        "E0291"; or
+        "E0328"
     and the item is furnished to a beneficiary
     and the beneficiary meets the criteria for a fixed height hospital bed.
 
@@ -231,15 +257,22 @@ rule beds_criterion_4 with provenance LCD L33820,
 the record of a beneficiary states a criterion for a fixed height hospital bed
     if the beneficiary requires traction equipment that can only be attached to a hospital bed.
 
+% The variable height, semi-electric, heavy duty and extra heavy duty beds:
+% each needs one of the criteria for a fixed height bed, and more.
+section question applies where:
+    an item is furnished to a beneficiary
+    and the beneficiary meets the criteria for a fixed height hospital bed.
+
 % A variable height bed: a fixed height criterion, and a bed height for
 % transfers.
 rule beds_variable_height with provenance LCD L33820,
         confer "A variable height hospital bed (E0255, E0256, E0292, and E0293) is covered if the beneficiary meets one of the criteria for a fixed height hospital bed and requires a bed height different than a fixed height hospital bed to permit transfers to chair, wheelchair or standing position":
 an item meets the hospital bed coverage criteria
-    if the HCPCS code of the item is a code
-    and the code is in ["E0255", "E0256", "E0292", "E0293"]
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the criteria for a fixed height hospital bed
+    if the HCPCS code of the item is any of the following:
+        "E0255";
+        "E0256";
+        "E0292"; or
+        "E0293"
     and the finding needs variable height for transfers about the beneficiary is established.
 
 % A semi-electric bed: a fixed height criterion, and frequent changes in
@@ -247,10 +280,12 @@ an item meets the hospital bed coverage criteria
 rule beds_semi_electric with provenance LCD L33820,
         confer "A semi-electric hospital bed (E0260, E0261, E0294, E0295, and E0329) is covered if the beneficiary meets one of the criteria for a fixed height bed and requires frequent changes in body position":
 an item meets the hospital bed coverage criteria
-    if the HCPCS code of the item is a code
-    and the code is in ["E0260", "E0261", "E0294", "E0295", "E0329"]
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the criteria for a fixed height hospital bed
+    if the HCPCS code of the item is any of the following:
+        "E0260";
+        "E0261";
+        "E0294";
+        "E0295"; or
+        "E0329"
     and the finding needs frequent changes in body position about the beneficiary is established.
 
 % A heavy duty extra wide bed: a fixed height criterion, and a weight over
@@ -258,10 +293,9 @@ an item meets the hospital bed coverage criteria
 rule beds_heavy_duty with provenance LCD L33820,
         confer "A heavy duty extra wide hospital bed (E0301, E0303) is covered if the beneficiary meets one of the criteria for a fixed height hospital bed and the beneficiary's weight is more than 350 pounds, but does not exceed 600 pounds":
 an item meets the hospital bed coverage criteria
-    if the HCPCS code of the item is a code
-    and the code is in ["E0301", "E0303"]
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the criteria for a fixed height hospital bed
+    if the HCPCS code of the item is any of the following:
+        "E0301"; or
+        "E0303"
     and the weight of the beneficiary is a number pounds
     and the number > 350
     and the number <= 600.
@@ -271,12 +305,13 @@ an item meets the hospital bed coverage criteria
 rule beds_extra_heavy_duty with provenance LCD L33820,
         confer "An extra heavy-duty hospital bed (E0302, E0304) is covered if the beneficiary meets one of the criteria for a hospital bed and the beneficiary's weight exceeds 600 pounds":
 an item meets the hospital bed coverage criteria
-    if the HCPCS code of the item is a code
-    and the code is in ["E0302", "E0304"]
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the criteria for a fixed height hospital bed
+    if the HCPCS code of the item is any of the following:
+        "E0302"; or
+        "E0304"
     and the weight of the beneficiary is a number pounds
     and the number > 600.
+
+section question is:
 
 % ---------------------------------------------------------------------------
 % Accessories.
@@ -288,8 +323,9 @@ rule beds_trapeze with provenance LCD L33820,
         confer "Trapeze equipment (E0910, E0940) is covered if the beneficiary needs this device to sit up because of a respiratory condition, to change body position for other medical reasons, or to get in or out of bed":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["E0910", "E0940"]
+    and the HCPCS code of the item is any of the following:
+        "E0910"; or
+        "E0940"
     and the item is furnished to a beneficiary
     and the beneficiary meets the criteria for trapeze equipment
     and it is not the case that
@@ -306,8 +342,9 @@ rule beds_heavy_duty_trapeze with provenance LCD L33820,
         confer "Heavy duty trapeze equipment (E0911, E0912) is covered if the beneficiary meets the criteria for regular trapeze equipment and the beneficiary's weight is more than 250 pounds":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["E0911", "E0912"]
+    and the HCPCS code of the item is any of the following:
+        "E0911"; or
+        "E0912"
     and the item is furnished to a beneficiary
     and the beneficiary meets the criteria for trapeze equipment
     and the weight of the beneficiary is a number pounds
@@ -331,8 +368,9 @@ rule beds_side_rails with provenance LCD L33820,
         confer "Side rails (E0305, E0310) or safety enclosures (E0316) are covered when they are required by the beneficiary's condition and they are an integral part of, or an accessory to, a covered hospital bed":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["E0305", "E0310"]
+    and the HCPCS code of the item is any of the following:
+        "E0305"; or
+        "E0310"
     and the item is furnished to a beneficiary
     and the finding side rails required about the beneficiary is established
     and the item is an accessory of a device
@@ -353,8 +391,9 @@ rule beds_mattress with provenance LCD L33820,
         confer "If a beneficiary's condition requires a replacement innerspring mattress (E0271) or foam rubber mattress (E0272) it will be covered for a beneficiary owned hospital bed":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["E0271", "E0272"]
+    and the HCPCS code of the item is any of the following:
+        "E0271"; or
+        "E0272"
     and the item is furnished to a beneficiary
     and the finding replacement mattress required about the beneficiary is established
     and the item is an accessory of a device

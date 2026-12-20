@@ -333,9 +333,7 @@ the gross income limit of a client is an amount
     if the number of children with child benefit of the client is a number N
     and the keycard 62 figure for "gross income limit" is a number L under table keycard_62
     and the keycard 62 figure for "gross income uplift per further child" is a number U under table keycard_62
-    and a number E = N - 4
-    and the maximum of 0 and E is a number F
-    and the amount = L + U * F.
+    and the amount = L + U * max(N - 4, 0).
 
 % ================================================================ disposable income (regulations 23 to 29)
 
@@ -383,8 +381,7 @@ the reduced allowance for a dependant is an amount
     if the age of the dependant is a number A
     and the keycard 62 dependants allowance for an age of A is a number R under table dependants_allowances
     and the own income of the dependant is a number I
-    and a number E = R - I
-    and the maximum of 0 and E is the amount.
+    and the amount is R less I.
 
 rule dependants_allowances with provenance CLA Financial Resources Regulations 2013 at regulation 25(2)(b),
         confer "in respect of the maintenance of any dependent child or dependent relative of the individual, where such persons are members of the individual's household":
@@ -439,8 +436,7 @@ the housing costs before the cap of a client is an amount
     if the client is a householder
     and the monthly rent or mortgage payment of the client is a number P
     and the housing benefit of the client is a number B
-    and a number N = P - B
-    and the maximum of 0 and N is the amount
+    and the amount is P less B
     otherwise the reasonable monthly accommodation cost of the client is the amount
     otherwise the client is a client
     and the amount = 0.
@@ -452,7 +448,7 @@ the housing costs of a client is an amount
     and the housing costs before the cap of the client is the amount
     otherwise the housing costs before the cap of the client is a number H
     and the keycard 62 figure for "housing cap" is a number C under table keycard_62
-    and the minimum of H and C is the amount.
+    and the amount is H, up to C.
 
 rule income_from_capital with provenance CLA Financial Resources Regulations 2013 at regulation 41(1)(b):
 the income from capital of a client is an amount
@@ -480,7 +476,7 @@ the income left after deductions of a client is an amount
 rule disposable_income with provenance CLA Financial Resources Regulations 2013 at regulations 23 to 29:
 the disposable income of a client is an amount
     if the income left after deductions of the client is a number L
-    and the maximum of 0 and L is a number N
+    and a number N = max(L, 0)
     and N rounded to the penny is the amount.
 
 rule disposable_income_excluding_capital_income with provenance CLA Financial Resources Regulations 2013 at regulation 41(1)(b),
@@ -488,8 +484,7 @@ rule disposable_income_excluding_capital_income with provenance CLA Financial Re
 the disposable income excluding income from capital of a client is an amount
     if the income left after deductions of the client is a number L
     and the income from capital of the client is a number I
-    and a number E = L - I
-    and the maximum of 0 and E is a number N
+    and a number N is L less I
     and N rounded to the penny is the amount.
 
 % ================================================================ disposable capital (regulations 30 to 41)
@@ -538,8 +533,7 @@ the equity of a property for a client is an amount
     and the sale value factor for the client is a number F
     and the mortgage taken into account on the property is a number M
     and the share taken into account of the client in the property is a number S
-    and a number E = V * F - M
-    and the maximum of 0 and E is a number N
+    and a number N is V * F less M
     and the amount = N * S.
 
 rule equity_in_property with provenance CLA Financial Resources Regulations 2013 at regulation 37:
@@ -558,7 +552,7 @@ the dispute disregard on the main dwelling of a client is an amount
     and the property is the main dwelling of the client
     and the property is the subject matter of the dispute
     and the equity of the property for the client is a number E
-    and the minimum of E and 100000 is the amount
+    and the amount is E, up to 100000
     otherwise the client is a client
     and the amount = 0.
 
@@ -573,7 +567,7 @@ the dispute disregard on other property of a client is an amount
             the property is the main dwelling of the client
         and the equity of the property for the client is X
     and a number R = 100000 - D
-    and the minimum of O and R is the amount.
+    and the amount is O, up to R.
 
 rule main_dwelling_disregard with provenance CLA Financial Resources Regulations 2013 at regulation 39(1) and (2),
         confer "the value (after the application of regulations 37 and 38) of the individual's interest (if any) in the main or only dwelling in which the individual resides must be disregarded":
@@ -582,8 +576,7 @@ the main dwelling disregard of a client is an amount
     and the property is the main dwelling of the client
     and the equity of the property for the client is a number E
     and the dispute disregard on the main dwelling of the client is a number D
-    and a number R = E - D
-    and the minimum of R and 100000 is the amount
+    and the amount is E less D, up to 100000
     otherwise the client is a client
     and the amount = 0.
 
@@ -615,8 +608,7 @@ the disposable capital of a client is an amount
     and the dispute disregard on other property of the client is a number O
     and the main dwelling disregard of the client is a number H
     and the pensioner disregard of the client is a number R
-    and a number E = L + P - D - O - H - R
-    and the maximum of 0 and E is a number N
+    and a number N = max(L + P - D - O - H - R, 0)
     and N rounded to the penny is the amount.
 
 % ================================================================ the limits (regulations 5 to 8)
@@ -730,8 +722,7 @@ the assessed capital contribution of a client is an amount
     and the keycard 62 figure for "lower capital limit for contributions" is a number T under table keycard_62
     and K > T
     and the likely maximum cost of the case of the client is a number M
-    and a number X = K - T
-    and the minimum of X and M is the amount
+    and the amount is K - T or M, whichever is the lesser
     otherwise the client applies for contributory work
     and the means test result of the client is a second result under a second provision
     and the second result is in ["eligible", "eligible: passported on income"]

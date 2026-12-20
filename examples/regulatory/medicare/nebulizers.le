@@ -247,20 +247,59 @@ the text of Policy Article A52466 is at "sources/article/A52466.txt".
 rule neb_equipment with provenance Policy Article A52466,
         confer "In this policy, nebulization of inhalation solutions is accomplished by two types of devices":
 an item is nebulizer equipment
-    if the HCPCS code of the item is a code
-    and the code is in ["E0565", "E0570", "E0571", "E0572", "E0574", "E0575", "E0580", "E0585"].
+    if the HCPCS code of the item is any of the following:
+        "E0565";
+        "E0570";
+        "E0571";
+        "E0572";
+        "E0574";
+        "E0575";
+        "E0580"; or
+        "E0585".
 
 rule neb_accessory with provenance LCD L33370,
         confer "Accessories are separately payable if the related aerosol compressor and the individual accessories are reasonable and necessary":
 an item is a nebulizer accessory
-    if the HCPCS code of the item is a code
-    and the code is in ["A4619", "A7003", "A7004", "A7005", "A7006", "A7007", "A7010", "A7012", "A7013", "A7014", "A7015", "A7016", "A7017", "A7525", "E1372"].
+    if the HCPCS code of the item is any of the following:
+        "A4619";
+        "A7003";
+        "A7004";
+        "A7005";
+        "A7006";
+        "A7007";
+        "A7010";
+        "A7012";
+        "A7013";
+        "A7014";
+        "A7015";
+        "A7016";
+        "A7017";
+        "A7525"; or
+        "E1372".
 
 rule neb_inhalation_drug with provenance LCD L33370,
         confer "Such supplies include those drugs and biologicals which must be put directly into the equipment in order to achieve the therapeutic benefit of the durable medical equipment":
 an item is an inhalation drug
-    if the HCPCS code of the item is a code
-    and the code is in ["J2545", "J7131", "J7601", "J7605", "J7606", "J7608", "J7611", "J7612", "J7613", "J7614", "J7620", "J7626", "J7631", "J7639", "J7644", "J7669", "J7677", "J7682", "J7686"].
+    if the HCPCS code of the item is any of the following:
+        "J2545";
+        "J7131";
+        "J7601";
+        "J7605";
+        "J7606";
+        "J7608";
+        "J7611";
+        "J7612";
+        "J7613";
+        "J7614";
+        "J7620";
+        "J7626";
+        "J7631";
+        "J7639";
+        "J7644";
+        "J7669";
+        "J7677";
+        "J7682"; or
+        "J7686".
 
 % A supply: a drug, a solution or an accessory, provided on a recurring
 % basis — a device of this model, for the dispensing limit.
@@ -274,16 +313,35 @@ an item is a nebulizer supply
 
 rule neb_supply_solution:
 an item is a nebulizer supply
-    if the HCPCS code of the item is a code
-    and the code is in ["A4216", "A4217", "A4218", "A7018"].
+    if the HCPCS code of the item is any of the following:
+        "A4216";
+        "A4217";
+        "A4218"; or
+        "A7018".
 
 % The drugs a small volume nebulizer and its compressor (E0570) are covered
 % to administer.
 rule neb_small_volume_drugs with provenance LCD L33370,
         confer "A small volume nebulizer (A7003, A7004, A7005), and related compressor (E0570) are considered for coverage when it is reasonable and necessary to administer the following FDA-approved inhalation solutions listed below":
 a drug is a small volume nebulizer drug
-    if the HCPCS code of the drug is a code
-    and the code is in ["J7611", "J7613", "J7605", "J7626", "J7631", "J7606", "J7644", "J7612", "J7614", "J7669", "J7677", "J7639", "J7682", "J2545", "J7608", "J7131", "J7601"].
+    if the HCPCS code of the drug is any of the following:
+        "J7611";
+        "J7613";
+        "J7605";
+        "J7626";
+        "J7631";
+        "J7606";
+        "J7644";
+        "J7612";
+        "J7614";
+        "J7669";
+        "J7677";
+        "J7639";
+        "J7682";
+        "J2545";
+        "J7608";
+        "J7131"; or
+        "J7601".
 
 % The diagnosis of the claim, read against the article's table.
 rule neb_diagnosis_group with provenance Policy Article A52466,
@@ -351,8 +409,9 @@ a device administers a covered small volume nebulizer drug
 rule neb_pentamidine_compressor with provenance LCD L33370,
         confer "it is reasonable and necessary to administer pentamidine to beneficiaries with HIV, pneumocystosis, or complications of organ transplants (refer to the Group 1 Codes in the LCD-related Policy Article for applicable diagnoses)":
 a device meets the nebulizer coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["E0565", "E0572"]
+    if the HCPCS code of the device is any of the following:
+        "E0565"; or
+        "E0572"
     and the device administers covered pentamidine.
 
 rule neb_administers_pentamidine with provenance LCD L33370,
@@ -363,27 +422,31 @@ a device administers covered pentamidine
     and the HCPCS code of the drug is "J2545"
     and the drug is a covered inhalation drug for the beneficiary.
 
+% The large volume nebulizer, its compressor, the combination system and
+% the bottle nebulizer: "to deliver humidity to a beneficiary with thick,
+% tenacious secretions".
+section question applies where:
+    a device is furnished to a beneficiary
+    and the beneficiary meets the humidification criteria.
+
 rule neb_large_volume_compressor with provenance LCD L33370,
         confer "A large volume nebulizer (A7007, A7017), related compressor (E0565 or E0572), and water or saline (A4217 or A7018) are considered for coverage when it is reasonable and necessary to deliver humidity to a beneficiary with thick, tenacious secretions, who has cystic fibrosis, bronchiectasis, a tracheostomy, or a tracheobronchial stent":
 a device meets the nebulizer coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["E0565", "E0572"]
-    and the device is furnished to a beneficiary
-    and the beneficiary meets the humidification criteria.
+    if the HCPCS code of the device is any of the following:
+        "E0565"; or
+        "E0572".
 
 rule neb_combination_system with provenance LCD L33370,
         confer "Combination code E0585 will be covered for the same indications":
 a device meets the nebulizer coverage criteria
-    if the HCPCS code of the device is "E0585"
-    and the device is furnished to a beneficiary
-    and the beneficiary meets the humidification criteria.
+    if the HCPCS code of the device is "E0585".
 
 rule neb_bottle_nebulizer with provenance Policy Article A52466,
         confer "describes the same piece of equipment as A7017, but should only be billed when this type of nebulizer is used with a beneficiary-owned oxygen system":
 a device meets the nebulizer coverage criteria
-    if the HCPCS code of the device is "E0580"
-    and the device is furnished to a beneficiary
-    and the beneficiary meets the humidification criteria.
+    if the HCPCS code of the device is "E0580".
+
+section question is:
 
 rule neb_humidification with provenance LCD L33370,
         confer "reasonable and necessary to deliver humidity to a beneficiary with thick, tenacious secretions, who has cystic fibrosis, bronchiectasis, a tracheostomy, or a tracheobronchial stent (refer to the Group 5 Codes in the LCD-related Policy Article for applicable diagnoses)":
@@ -439,11 +502,15 @@ rule neb_large_volume_water with provenance LCD L33370,
         confer "These codes are only reasonable and necessary when used in a large volume nebulizer (A7007, A7017, or E0585)":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["A4217", "A7018"]
+    and the HCPCS code of the item is any of the following:
+        "A4217"; or
+        "A7018"
     and the item is an accessory of a device
-    and the HCPCS code of the device is an other code
-    and the other code is in ["A7007", "A7017", "E0585", "E0580"]
+    and the HCPCS code of the device is any of the following:
+        "A7007";
+        "A7017";
+        "E0585"; or
+        "E0580"
     and the item is furnished to a beneficiary
     and the beneficiary meets the humidification criteria
     and the claim is within the usual maximum quantity per month.
@@ -452,12 +519,14 @@ rule neb_diluent with provenance LCD L33370,
         confer "separate saline solution (A4216 or A4218 [metered dose]) used to dilute it will be separately reimbursed":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["A4216", "A4218"]
+    and the HCPCS code of the item is any of the following:
+        "A4216"; or
+        "A4218"
     and the item is furnished to a beneficiary
     and an other item is furnished to the beneficiary
-    and the HCPCS code of the other item is an other code
-    and the other code is in ["J7611", "J7612"]
+    and the HCPCS code of the other item is any of the following:
+        "J7611"; or
+        "J7612"
     and the other item is a covered inhalation drug for the beneficiary
     and the claim is within the usual maximum quantity per month.
 
@@ -481,8 +550,18 @@ a claim is reasonable and necessary
 rule neb_drug_obstructive with provenance LCD L33370,
         confer "It is reasonable and necessary to administer albuterol (J7611, J7613), arformoterol (J7605), budesonide (J7626), cromolyn (J7631), formoterol (J7606), ipratropium (J7644), levalbuterol (J7612, J7614), metaproterenol (J7669), or revefenacin (J7677) for the management of obstructive pulmonary disease (refer to the Group 8 Codes in the LCD-related Policy Article for applicable diagnoses)":
 an item is a covered inhalation drug for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["J7611", "J7613", "J7605", "J7626", "J7631", "J7606", "J7644", "J7612", "J7614", "J7669", "J7677"]
+    if the HCPCS code of the item is any of the following:
+        "J7611";
+        "J7613";
+        "J7605";
+        "J7626";
+        "J7631";
+        "J7606";
+        "J7644";
+        "J7612";
+        "J7614";
+        "J7669"; or
+        "J7677"
     and the diagnosis of the beneficiary is in ICD10 group 8.
 
 rule neb_drug_dornase_alfa with provenance LCD L33370,
@@ -527,8 +606,9 @@ an item is a covered inhalation drug for a beneficiary
 rule neb_ensifentrine_criteria with provenance LCD L33370,
         confer "Use of ensifentrine (J7601) without either dual LABA/LAMA maintenance therapy or triple LABA/LAMA/ICS maintenance therapy will be considered not reasonable and necessary":
 a beneficiary meets the ensifentrine criteria
-    if the maintenance therapy of the beneficiary is a therapy
-    and the therapy is in [dual long acting bronchodilator therapy, triple therapy with inhaled corticosteroid]
+    if the maintenance therapy of the beneficiary is any of the following:
+        dual long acting bronchodilator therapy; or
+        triple therapy with inhaled corticosteroid
     and the finding maintenance therapy insufficient about the beneficiary is established.
 
 % Treprostinil: pulmonary arterial hypertension (criteria 1–3) or pulmonary
@@ -631,8 +711,12 @@ an item conflicts with a concurrent inhalation drug
 rule neb_components_with_combination with provenance LCD L33370,
         confer "Claims for J7611, J7612, J7613, J7614, and J7644 billed in addition to J7620 will be denied as not reasonable and necessary":
 an item conflicts with a concurrent inhalation drug
-    if the HCPCS code of the item is a code
-    and the code is in ["J7611", "J7612", "J7613", "J7614", "J7644"]
+    if the HCPCS code of the item is any of the following:
+        "J7611";
+        "J7612";
+        "J7613";
+        "J7614"; or
+        "J7644"
     and the item is furnished to a beneficiary
     and an other item is furnished to the beneficiary
     and the HCPCS code of the other item is "J7620".
@@ -681,8 +765,9 @@ an item is a rescue medication for a beneficiary
     if the HCPCS code of the item is a code
     and the rescue maximum for code the code is a quantity units per month under table nebulizer_rescue_max
     and an other item is furnished to the beneficiary
-    and the HCPCS code of the other item is an other code
-    and the other code is in ["J7606", "J7605"].
+    and the HCPCS code of the other item is any of the following:
+        "J7606"; or
+        "J7605".
 
 section remedy is:
 

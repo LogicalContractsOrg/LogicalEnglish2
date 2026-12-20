@@ -188,97 +188,254 @@ the text of Policy Article A52496 is at "sources/article/A52496.txt".
 rule llp_partial_foot with provenance Policy Article A52496,
         confer "Codes L5000, L5010, and L5020 describe products that are necessary for standing balance and toe off support in beneficiaries who are missing the forefoot or digits":
 an item is a lower limb prosthesis
-    if the HCPCS code of the item is a code
-    and the code is in ["L5000", "L5010", "L5020"].
+    if the HCPCS code of the item is any of the following:
+        "L5000";
+        "L5010"; or
+        "L5020".
 
 rule llp_immediate with provenance Policy Article A52496,
         confer "L5450 and L5460 describe non-weight bearing rigid dressings that are immediate post-surgical or early fitting":
 an item is a lower limb prosthesis
-    if the HCPCS code of the item is a code
-    and the code is in ["L5400", "L5410", "L5420", "L5430", "L5450", "L5460"].
+    if the HCPCS code of the item is any of the following:
+        "L5400";
+        "L5410";
+        "L5420";
+        "L5430";
+        "L5450"; or
+        "L5460".
 
 rule llp_initial with provenance Policy Article A52496,
         confer "Initial L5500 and L5505 describe prosthetic systems which are used during the initial stages of prosthetic limb use":
 an item is a lower limb prosthesis
-    if the HCPCS code of the item is a code
-    and the code is in ["L5500", "L5505"].
+    if the HCPCS code of the item is any of the following:
+        "L5500"; or
+        "L5505".
 
 rule llp_preparatory with provenance Policy Article A52496,
         confer "Preparatory L5510, L5520, L5530, L5535, L5540, L5560, L5570, L5580, L5585, L5590, L5595, and L5600 describe preparatory prosthetic limb systems":
 an item is a lower limb prosthesis
-    if the HCPCS code of the item is a code
-    and the code is in ["L5510", "L5520", "L5530", "L5535", "L5540", "L5560", "L5570", "L5580", "L5585", "L5590", "L5595", "L5600"].
+    if the HCPCS code of the item is any of the following:
+        "L5510";
+        "L5520";
+        "L5530";
+        "L5535";
+        "L5540";
+        "L5560";
+        "L5570";
+        "L5580";
+        "L5585";
+        "L5590";
+        "L5595"; or
+        "L5600".
 
 rule llp_exoskeletal with provenance Policy Article A52496,
         confer "Exoskeletal L5100, L5105, L5150, L5160, L5200, L5250, L5270, and L5280 describe exoskeleton prosthetic limb systems":
 an item is a lower limb prosthesis
-    if the HCPCS code of the item is a code
-    and the code is in ["L5100", "L5105", "L5150", "L5160", "L5200", "L5250", "L5270", "L5280"].
+    if the HCPCS code of the item is any of the following:
+        "L5100";
+        "L5105";
+        "L5150";
+        "L5160";
+        "L5200";
+        "L5250";
+        "L5270"; or
+        "L5280".
 
 rule llp_endoskeletal with provenance Policy Article A52496,
         confer "Endoskeletal L5301, L5312, L5321, L5331, and L5341 describe endoskeletal prosthetic systems":
 an item is a lower limb prosthesis
-    if the HCPCS code of the item is a code
-    and the code is in ["L5301", "L5312", "L5321", "L5331", "L5341"].
+    if the HCPCS code of the item is any of the following:
+        "L5301";
+        "L5312";
+        "L5321";
+        "L5331"; or
+        "L5341".
 
 % The knees the LCD covers at level 2 under limited circumstances, and the
 % microprocessor knees among them.
 rule llp_advanced_knee with provenance LCD L33787,
         confer "is also covered under limited circumstances for beneficiaries whose functional level is 2, when all of the following criteria (1-3) are met":
 an item is an advanced knee component
-    if the HCPCS code of the item is a code
-    and the code is in ["L5610", "L5613", "L5614", "L5615", "L5722", "L5724", "L5726", "L5728", "L5780", "L5814", "L5822", "L5824", "L5826", "L5828", "L5830", "L5840", "L5841", "L5848", "L5856", "L5857", "L5858"].
+    if the HCPCS code of the item is any of the following:
+        "L5610";
+        "L5613";
+        "L5614";
+        "L5615";
+        "L5722";
+        "L5724";
+        "L5726";
+        "L5728";
+        "L5780";
+        "L5814";
+        "L5822";
+        "L5824";
+        "L5826";
+        "L5828";
+        "L5830";
+        "L5840";
+        "L5841";
+        "L5848";
+        "L5856";
+        "L5857"; or
+        "L5858".
 
 rule llp_microprocessor_knee with provenance LCD L33787,
         confer "In addition, for coverage of an electronic/microprocessor-controlled knee system (L5856, L5857, or L5858 plus associated components) for beneficiaries whose functional level is 2, all of the following criteria (1-4) must also be met":
 an item is a microprocessor knee
-    if the HCPCS code of the item is a code
-    and the code is in ["L5856", "L5857", "L5858"].
+    if the HCPCS code of the item is any of the following:
+        "L5856";
+        "L5857"; or
+        "L5858".
 
 rule llp_level_three_foot with provenance LCD L33787,
         confer "A microprocessor-controlled ankle foot system (L5973), energy storing foot (L5976), dynamic response foot with multi-axial ankle (L5979), flex foot system (L5980), flex-walk system or equal (L5981), or shank foot system with vertical loading pylon (L5987) is covered when one of the following criteria is met":
 an item is a level three foot
-    if the HCPCS code of the item is a code
-    and the code is in ["L5973", "L5976", "L5979", "L5980", "L5981", "L5987"].
+    if the HCPCS code of the item is any of the following:
+        "L5973";
+        "L5976";
+        "L5979";
+        "L5980";
+        "L5981"; or
+        "L5987".
 
 % The feet and knees whose design feature needs its functional need
 % documented (section remedy reads this).
 rule llp_foot_or_knee with provenance LCD L33787,
         confer "Coverage is extended only if there is sufficient clinical documentation of functional need for the technologic or design feature of a given type of knee":
 an item is a foot or knee component
-    if the HCPCS code of the item is a code
-    and the code is in ["L5970", "L5972", "L5973", "L5974", "L5976", "L5978", "L5979", "L5980", "L5981", "L5987", "L5610", "L5611", "L5613", "L5614", "L5615", "L5616", "L5710", "L5711", "L5712", "L5714", "L5716", "L5718", "L5722", "L5724", "L5726", "L5728", "L5780", "L5810", "L5811", "L5812", "L5814", "L5816", "L5818", "L5822", "L5824", "L5826", "L5828", "L5830", "L5840", "L5841", "L5848", "L5856", "L5857", "L5858", "L5859", "L5930"].
+    if the HCPCS code of the item is any of the following:
+        "L5970";
+        "L5972";
+        "L5973";
+        "L5974";
+        "L5976";
+        "L5978";
+        "L5979";
+        "L5980";
+        "L5981";
+        "L5987";
+        "L5610";
+        "L5611";
+        "L5613";
+        "L5614";
+        "L5615";
+        "L5616";
+        "L5710";
+        "L5711";
+        "L5712";
+        "L5714";
+        "L5716";
+        "L5718";
+        "L5722";
+        "L5724";
+        "L5726";
+        "L5728";
+        "L5780";
+        "L5810";
+        "L5811";
+        "L5812";
+        "L5814";
+        "L5816";
+        "L5818";
+        "L5822";
+        "L5824";
+        "L5826";
+        "L5828";
+        "L5830";
+        "L5840";
+        "L5841";
+        "L5848";
+        "L5856";
+        "L5857";
+        "L5858";
+        "L5859"; or
+        "L5930".
 
 % The components the LCD denies with an initial or preparatory prosthesis.
 rule llp_excluded_below_knee with provenance LCD L33787,
         confer "When an initial below knee prosthesis (L5500) or a preparatory below knee prosthesis (L5510, L5520, L5530, L5540) is provided, prosthetic substitutions and/or additions of procedures and components are covered in accordance with the functional level assessment except for codes L5629, L5638, L5639, L5646, L5647, L5704, L5785, L5962, and L5980 which will be denied as not reasonable and necessary":
 an item is excluded with the prosthesis a device
-    if the HCPCS code of the device is a code
-    and the code is in ["L5500", "L5510", "L5520", "L5530", "L5540"]
-    and the HCPCS code of the item is an other code
-    and the other code is in ["L5629", "L5638", "L5639", "L5646", "L5647", "L5704", "L5785", "L5962", "L5980"].
+    if the HCPCS code of the device is any of the following:
+        "L5500";
+        "L5510";
+        "L5520";
+        "L5530"; or
+        "L5540"
+    and the HCPCS code of the item is any of the following:
+        "L5629";
+        "L5638";
+        "L5639";
+        "L5646";
+        "L5647";
+        "L5704";
+        "L5785";
+        "L5962"; or
+        "L5980".
 
 rule llp_excluded_below_knee_prefabricated with provenance LCD L33787,
         confer "When a below knee preparatory prefabricated prosthesis (L5535) is provided, prosthetic substitutions and/or additions of procedures are covered in accordance with the functional level assessment except for codes L5620, L5629, L5645, L5646, L5670, L5676, L5704, and L5962 which will be denied as not reasonable and necessary":
 an item is excluded with the prosthesis a device
     if the HCPCS code of the device is "L5535"
-    and the HCPCS code of the item is a code
-    and the code is in ["L5620", "L5629", "L5645", "L5646", "L5670", "L5676", "L5704", "L5962"].
+    and the HCPCS code of the item is any of the following:
+        "L5620";
+        "L5629";
+        "L5645";
+        "L5646";
+        "L5670";
+        "L5676";
+        "L5704"; or
+        "L5962".
 
 rule llp_excluded_above_knee with provenance LCD L33787,
         confer "When an above knee initial prosthesis (L5505) or an above knee preparatory (L5560, L5570, L5580, L5590, L5595, L5600) prosthesis is provided":
 an item is excluded with the prosthesis a device
-    if the HCPCS code of the device is a code
-    and the code is in ["L5505", "L5560", "L5570", "L5580", "L5590", "L5595", "L5600"]
-    and the HCPCS code of the item is an other code
-    and the other code is in ["L5610", "L5631", "L5640", "L5642", "L5644", "L5648", "L5705", "L5706", "L5964", "L5980", "L5710", "L5711", "L5712", "L5714", "L5716", "L5718", "L5722", "L5724", "L5726", "L5728", "L5780", "L5790", "L5795"].
+    if the HCPCS code of the device is any of the following:
+        "L5505";
+        "L5560";
+        "L5570";
+        "L5580";
+        "L5590";
+        "L5595"; or
+        "L5600"
+    and the HCPCS code of the item is any of the following:
+        "L5610";
+        "L5631";
+        "L5640";
+        "L5642";
+        "L5644";
+        "L5648";
+        "L5705";
+        "L5706";
+        "L5964";
+        "L5980";
+        "L5710";
+        "L5711";
+        "L5712";
+        "L5714";
+        "L5716";
+        "L5718";
+        "L5722";
+        "L5724";
+        "L5726";
+        "L5728";
+        "L5780";
+        "L5790"; or
+        "L5795".
 
 rule llp_excluded_above_knee_prefabricated with provenance LCD L33787,
         confer "When an above knee preparatory prefabricated prosthesis (L5585) is provided, prosthetic substitution and/or additions of procedures and components are covered in accordance with the functional level assessment except for codes L5624, L5631, L5648, L5651, L5652, L5705, L5706, L5964, and L5966 which will be denied as not reasonable and necessary":
 an item is excluded with the prosthesis a device
     if the HCPCS code of the device is "L5585"
-    and the HCPCS code of the item is a code
-    and the code is in ["L5624", "L5631", "L5648", "L5651", "L5652", "L5705", "L5706", "L5964", "L5966"].
+    and the HCPCS code of the item is any of the following:
+        "L5624";
+        "L5631";
+        "L5648";
+        "L5651";
+        "L5652";
+        "L5705";
+        "L5706";
+        "L5964"; or
+        "L5966".
 
 % The comorbidities L5859 needs.
 comorbidity of the spine affecting hip extension is a comorbidity qualifying for a powered knee assist,

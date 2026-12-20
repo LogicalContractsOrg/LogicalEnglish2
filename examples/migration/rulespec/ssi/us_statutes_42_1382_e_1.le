@@ -99,7 +99,7 @@ rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)" at "(1)
         confer "the amount which would have been in effect for such month ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase of a statutory dollar amount is an amount N if
     a number M = the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the dollar amount in effect for month of the statutory dollar amount
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)" at "(1)",
         confer "shall be increased by the amount (if any)":
@@ -123,7 +123,7 @@ rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenan
         confer "subsections ... (b)(1) ... of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 1 amount of a statutory dollar amount is an amount N if
     a number M = the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)" at "(1)-(2)",
         confer "subsections ... (b)(1) ... of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
@@ -134,7 +134,7 @@ rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenan
         confer "subsections ... (b)(2) of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 2 amount of a statutory dollar amount is an amount N if
     a number M = the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)" at "(1)-(2)",
         confer "subsections ... (b)(2) of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
@@ -155,14 +155,14 @@ rule annual_benefit_without_eligible_spouse with provenance "42 USC 1382(b)" at 
 the annual benefit without eligible spouse of a person is an amount N if
     the maximum of the statutory base annual rate without eligible spouse and the amount determined under section 1382 f for section 1382 b 1 of the person is a number M
     and a number K = M - the individual income not excluded pursuant to section 1382 a b of the person
-    and the maximum of 0 and K is N.
+    and N = max(0, K).
 
 rule annual_benefit_with_eligible_spouse with provenance "42 USC 1382(b)" at "(2)",
         confer "reduced by the amount of income, not excluded pursuant to section 1382a(b), of such individual and spouse":
 the annual benefit with eligible spouse of a person is an amount N if
     the maximum of the statutory base annual rate with eligible spouse and the amount determined under section 1382 f for section 1382 b 2 of the person is a number M
     and a number K = M - the individual and spouse income not excluded pursuant to section 1382 a b of the person
-    and the maximum of 0 and K is N.
+    and N = max(0, K).
 
 
 % 42 U.S.C. 1382(e)(1) — us:statutes/42/1382/e/1
@@ -254,7 +254,7 @@ the medical facility annual benefit payable of a person is an amount N if
     otherwise the individual of the person has eligible spouse
     and the spouse of the person is in medical treatment facility throughout month
     and a number M = the medical facility couple both in facility annual rate cap - the combined income not excluded pursuant to section 1382 a b of the person
-    and the maximum of 0 and M is N
+    and N = max(0, M)
     otherwise the individual of the person has eligible spouse
     and a number K = the medical facility individual annual rate cap - the individual income not excluded pursuant to section 1382 a b of the person
     and the maximum of 0 and K is a number P
@@ -263,7 +263,7 @@ the medical facility annual benefit payable of a person is an amount N if
     and N = P + R
     otherwise the individual income not excluded pursuant to section 1382 a b of the person is an amount S
     and a number T = the medical facility individual annual rate cap - S
-    and the maximum of 0 and T is N.
+    and N = max(0, T).
 
 rule not_treated_as_eligible_under_section_1382h_for_subparagraph_e_preceding_month_test with provenance "42 USC 1382(e)(1)" at "(F)":
 a person is not treated as eligible under section 1382 h for subparagraph e preceding month test if

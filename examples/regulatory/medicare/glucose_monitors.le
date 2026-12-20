@@ -153,26 +153,32 @@ an item is a home blood glucose monitor
 rule glucose_testing_supply_codes with provenance LCD L33822,
         confer "The quantity of test strips (code A4253) and lancets (code A4259) that are covered depends on the usual medical needs of the beneficiary":
 an item is a blood glucose testing supply
-    if the HCPCS code of the item is a code
-    and the code is in ["A4253", "A4259"].
+    if the HCPCS code of the item is any of the following:
+        "A4253"; or
+        "A4259".
 
 rule glucose_cgm_codes with provenance Policy Article A52464,
         confer "For claims with dates of service on or after January 1, 2023, a non-adjunctive CGM must be billed with code E2103 and code A4239 for the supply allowance":
 an item is a continuous glucose monitor
-    if the HCPCS code of the item is a code
-    and the code is in ["E2102", "E2103", "K0554"].
+    if the HCPCS code of the item is any of the following:
+        "E2102";
+        "E2103"; or
+        "K0554".
 
 rule glucose_non_adjunctive_codes with provenance Policy Article A52464,
         confer "Code E2103 or K0554 describes a non-adjunctive CGM that meets the requirements of the DME benefit":
 an item is a non-adjunctive continuous glucose monitor
-    if the HCPCS code of the item is a code
-    and the code is in ["E2103", "K0554"].
+    if the HCPCS code of the item is any of the following:
+        "E2103"; or
+        "K0554".
 
 rule glucose_supply_allowance_codes with provenance Policy Article A52464,
         confer "The supply allowance for supplies used with a CGM system (A4238, A4239) encompasses all items necessary for the use of the device":
 an item is a CGM supply allowance
-    if the HCPCS code of the item is a code
-    and the code is in ["A4238", "A4239", "K0553"].
+    if the HCPCS code of the item is any of the following:
+        "A4238";
+        "A4239"; or
+        "K0553".
 
 % Units of service (the Article's coding guidelines).
 one unit of service of code "A4253" is 50 pieces,
@@ -326,30 +332,29 @@ a claim is reasonable and necessary
 % criteria (a)-(c) beyond it.
 % ---------------------------------------------------------------------------
 
-rule glucose_testing_supplies_usual with provenance LCD L33822,
-        confer "Lancets (code A4259), blood glucose test reagent strips (code A4253), glucose control solutions (code A4256) and spring powered devices for lancets (code A4258) are covered for beneficiaries for whom the glucose monitor is covered":
-a claim is reasonable and necessary
-    if the claim is for an item
+% The testing supplies: "covered for beneficiaries for whom the glucose
+% monitor is covered", up to a three months' quantity.
+section question applies where:
+    a claim is for an item
     and the item is a blood glucose testing supply
     and the item is furnished to a beneficiary
     and the beneficiary meets the basic glucose monitor coverage criteria
     and it is not the case that
         the beneficiary uses a non-adjunctive CGM
-    and the claim is for at most a three month quantity
-    and the claim is within the usual utilization.
+    and the claim is for at most a three month quantity.
+
+rule glucose_testing_supplies_usual with provenance LCD L33822,
+        confer "Lancets (code A4259), blood glucose test reagent strips (code A4253), glucose control solutions (code A4256) and spring powered devices for lancets (code A4258) are covered for beneficiaries for whom the glucose monitor is covered":
+a claim is reasonable and necessary
+    if the claim is within the usual utilization.
 
 rule glucose_testing_supplies_high with provenance LCD L33822,
         confer "more than 100 test strips and more than 100 lancets every 3 months are covered if criteria (a)–(c) below are met":
 a claim is reasonable and necessary
-    if the claim is for an item
-    and the item is a blood glucose testing supply
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the basic glucose monitor coverage criteria
-    and it is not the case that
-        the beneficiary uses a non-adjunctive CGM
-    and the claim is for at most a three month quantity
-    and the claim exceeds the usual utilization
+    if the claim exceeds the usual utilization
     and the beneficiary meets the high utilization criteria for the claim.
+
+section question is:
 
 % Criteria (b) and (c): the visit within six (calendar) months before the
 % order, and, for continued dispensing, adherence verified every six months.
@@ -389,16 +394,20 @@ adherence to the high utilization regimen is verified for a claim
 % continued-coverage criterion, the supply allowance.
 % ---------------------------------------------------------------------------
 
+% The continuous glucose monitor, under each version of the criteria: a
+% monitor furnished to the beneficiary, and the continued-coverage criterion.
+section question applies where:
+    a claim is for an item
+    and the item is a continuous glucose monitor
+    and the item is furnished to a beneficiary
+    and the CGM continued coverage criterion is met for the claim.
+
 rule glucose_cgm with provenance LCD L33822,
         confer "To be eligible for coverage of a CGM and related supplies, the beneficiary must meet all of the following initial coverage criteria (1)-(5)":
 a claim is reasonable and necessary
-    if the claim is for an item
-    and the item is a continuous glucose monitor
-    and it is not the case that
+    if it is not the case that
         the claim was served before 2023-04-16
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the initial CGM coverage criteria for the item
-    and the CGM continued coverage criterion is met for the claim.
+    and the beneficiary meets the initial CGM coverage criteria for the item.
 
 % Versions. The criteria above are those of 16 April 2023 (version 55). A
 % claim served earlier is judged by the version then in effect, which the
@@ -409,26 +418,20 @@ a claim is reasonable and necessary
 rule glucose_cgm_2021 with provenance LCD L33822 revision history,
         confer "Removed: “The beneficiary is insulin-treated with multiple (three or more) daily administrations of insulin or a continuous subcutaneous insulin infusion (CSII) pump” from CGM coverage criteria":
 a claim is reasonable and necessary
-    if the claim is for an item
-    and the item is a continuous glucose monitor
-    and the claim was served before 2023-04-16
+    if the claim was served before 2023-04-16
     and it is not the case that
         the claim was served before 2021-07-18
-    and the item is furnished to a beneficiary
-    and the beneficiary meets the CGM criteria of July 2021 for the item
-    and the CGM continued coverage criterion is met for the claim.
+    and the beneficiary meets the CGM criteria of July 2021 for the item.
 
 rule glucose_cgm_2017 with provenance LCD L33822 revision history,
         confer "Removed: Four times or more per day testing with blood glucose monitor as prerequisite for CGM coverage":
 a claim is reasonable and necessary
-    if the claim is for an item
-    and the item is a continuous glucose monitor
-    and the claim was served before 2021-07-18
-    and the item is furnished to a beneficiary
+    if the claim was served before 2021-07-18
     and the beneficiary meets the CGM criteria of July 2021 for the item
     and the beneficiary tests blood glucose a number times per day
-    and the number >= 4
-    and the CGM continued coverage criterion is met for the claim.
+    and the number >= 4.
+
+section question is:
 
 rule glucose_cgm_criteria_2021 with provenance LCD L33822 revision history,
         confer "Removed: “The beneficiary’s insulin treatment regimen requires frequent adjustment by the beneficiary on the basis of BGM or CGM testing results” from CGM coverage criteria":
@@ -587,8 +590,9 @@ rule glucose_coding_k_codes with provenance Policy Article A52464,
         confer "For claims with dates of service on or after July 1, 2017, through December 31, 2022, a non-adjunctive CGM must be billed with code K0554 and code K0553 for the supply allowance":
 the CGM coding of a claim is in effect on its date of service
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["K0554", "K0553"]
+    and the HCPCS code of the item is any of the following:
+        "K0554"; or
+        "K0553"
     and the date of service of the claim is a date
     and the date is after or equal to 2017-07-01
     and the date is before or equal to 2022-12-31.
@@ -597,8 +601,9 @@ rule glucose_coding_non_adjunctive with provenance Policy Article A52464,
         confer "For claims with dates of service on or after January 1, 2023, a non-adjunctive CGM must be billed with code E2103 and code A4239 for the supply allowance":
 the CGM coding of a claim is in effect on its date of service
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["E2103", "A4239"]
+    and the HCPCS code of the item is any of the following:
+        "E2103"; or
+        "A4239"
     and the date of service of the claim is a date
     and the date is after or equal to 2023-01-01.
 
@@ -606,7 +611,8 @@ rule glucose_coding_adjunctive with provenance Policy Article A52464,
         confer "For claims with dates of service on or after April 1, 2022, adjunctive CGMs which meet the definition of DME must be billed with code E2102":
 the CGM coding of a claim is in effect on its date of service
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["E2102", "A4238"]
+    and the HCPCS code of the item is any of the following:
+        "E2102"; or
+        "A4238"
     and the date of service of the claim is a date
     and the date is after or equal to 2022-04-01.

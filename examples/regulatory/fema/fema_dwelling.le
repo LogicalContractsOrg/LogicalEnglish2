@@ -596,294 +596,138 @@ a claim is excluded from the Dwelling Form section
     and a flood existed on or before the application date
     and the flood is a continuation of an earlier flood.
 
-% Article IV.1 — personal property outside a building
-rule property_exclusion_outside_building with provenance the policy at article IV.1,
-    confer "Personal property not inside a building.":
+% Article IV — property not insured. The conditions of the section are read
+% after the head of each of its rules (language.md §18.2): the claim component
+% seeks coverage under the cover and concerns the property.
+section property_not_insured applies where:
+    a claim component seeks coverage under a cover
+    and the claim component concerns a property.
+
+% Article IV.1, 3, 4, 6–8, 10 and 12–16 — the kinds of property not insured.
+% Each line is one item of the list; IV.3 has two (open structures, boathouses).
+rule property_not_insured with provenance the policy at article IV,
+    confer "We do not insure any of the following:":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is personal property outside a building.
+    if the property is any of the following:
+        (1) personal property outside a building;
+        (3) an open structure;
+        (3) a boathouse;
+        (4) a recreational vehicle other than an insured travel trailer;
+        (6) land landscaping a growing crop or an animal;
+        (7) money bullion a financial instrument or valuable paper;
+        (8) an underground structure or underground equipment;
+        (10) a container or related equipment;
+        (12) a fence retaining wall seawall bulkhead wharf pier bridge or dock;
+        (13) aircraft watercraft or related furnishings or equipment;
+        (14) a hot tub spa swimming pool or related equipment;
+        (15) ineligible under the Coastal Barrier Resources Act; or
+        (16) owned in common with condominium unit owners.
 
 % Article IV.2 — property over water
 rule property_exclusion_over_water with provenance the policy at article IV.2,
     confer "located entirely in, on, or over water or seaward of mean high tide":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is located entirely in on or over water or seaward of mean high tide
+    if the property is located entirely in on or over water or seaward of mean high tide
     and the construction or substantial improvement date of the property is a date D
     and D is after 1982-09-30.
-
-% Article IV.3 — open structure
-rule property_exclusion_open_structure with provenance the policy at article IV.3,
-    confer "Open structures":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is an open structure.
-
-% Article IV.3 — boathouse
-rule property_exclusion_boathouse with provenance the policy at article IV.3,
-    confer "a building used as a boathouse":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is a boathouse.
-
-% Article IV.4 — recreational vehicle
-rule property_exclusion_recreational_vehicle with provenance the policy at article IV.4,
-    confer "Recreational vehicles other than travel trailers":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is a recreational vehicle other than an insured travel trailer.
 
 % Article IV.5 — self-propelled vehicle
 rule property_exclusion_self_propelled_vehicle with provenance the policy at article IV.5,
     confer "Self-propelled vehicles or machines":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is a self-propelled vehicle or machine
-    and it is not the case that
-        the property is used mainly to service the described location
-    and it is not the case that
-        the property is designed and used to assist handicapped persons.
+    if the property is a self-propelled vehicle or machine.
 
-% Article IV.6 — land and animals
-rule property_exclusion_land with provenance the policy at article IV.6,
-    confer "Land, land values, lawns, trees, shrubs, plants, growing crops, or animals.":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is land landscaping a growing crop or an animal.
-
-% Article IV.7 — money and valuable papers
-rule property_exclusion_money with provenance the policy at article IV.7,
-    confer "money, scrip, stored value cards, postage stamps, securities, bullion, manuscripts, or other valuable papers.":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is money bullion a financial instrument or valuable paper.
-
-% Article IV.8 — underground structures
-rule property_exclusion_underground with provenance the policy at article IV.8,
-    confer "Underground structures":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is an underground structure or underground equipment.
+% Article IV.5 — the write-back of the exclusion above (language.md §18.3)
+rule property_writeback_self_propelled_vehicle with provenance the policy at article IV.5,
+    confer "However, we do cover self-propelled vehicles or machines not licensed for use on public roads that are:":
+rule property_exclusion_self_propelled_vehicle does not apply if
+    the property is used mainly to service the described location
+    or the property is designed and used to assist handicapped persons.
 
 % Article IV.9 — exterior surfaces
 rule property_exclusion_exterior_surface with provenance the policy at article IV.9,
     confer "walks, walkways, decks, driveways, patios and other surfaces":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is an exterior walk walkway deck driveway patio or similar surface
+    if the property is an exterior walk walkway deck driveway patio or similar surface
     and the property is outside the perimeter exterior walls of the insured building.
-
-% Article IV.10 — containers
-rule property_exclusion_container with provenance the policy at article IV.10,
-    confer "Containers, including related equipment":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is a container or related equipment.
 
 % Article IV.11 — substantially below-ground building
 rule property_exclusion_below_ground with provenance the policy at article IV.11,
     confer "more than 49 percent of the actual cash value of the building is below ground":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a building
+    if the claim component concerns a building
     and more than forty-nine percent of the actual cash value of the building is below ground
     and it is not the case that
         the lowest level of the building is at or above base flood elevation
     and it is not the case that
         the building uses earth as insulation in conjunction with energy efficient building techniques.
 
-% Article IV.12 — fences and similar structures
-rule property_exclusion_fence with provenance the policy at article IV.12,
-    confer "Fences, retaining walls, seawalls, bulkheads, wharves, piers, bridges, and docks.":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is a fence retaining wall seawall bulkhead wharf pier bridge or dock.
+% Article V.A — economic loss
+section economic_loss applies where:
+    a claim component seeks coverage under a cover.
 
-% Article IV.13 — aircraft and watercraft
-rule property_exclusion_aircraft_watercraft with provenance the policy at article IV.13,
-    confer "Aircraft or watercraft, or their furnishings and equipment.":
+% Article V.A.1–7 — the economic losses not paid
+rule economic_exclusion with provenance the policy at article V.A,
+    confer "We only pay for direct physical loss by or from flood, which means that we do not pay you for:":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is aircraft watercraft or related furnishings or equipment.
+    if the claim component is for any of the following:
+        (1) loss of revenue or profits;
+        (2) loss of access;
+        (3) loss of use;
+        (4) interruption of business or production;
+        (5) additional living expenses;
+        (6) ordinance or law compliance outside Coverage D; or
+        (7) another economic loss.
 
-% Article IV.14 — pool and spa equipment
-rule property_exclusion_pool with provenance the policy at article IV.14,
-    confer "swimming pools, and their equipment":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is a hot tub spa swimming pool or related equipment.
-
-% Article IV.15 — Coastal Barrier Resources legislation
-rule property_exclusion_coastal_barrier with provenance the policy at article IV.15,
-    confer "Property not eligible for flood insurance pursuant to the provisions of the Coastal Barrier Resources Act":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is ineligible under the Coastal Barrier Resources Act.
-
-% Article IV.16 — condominium common property
-rule property_exclusion_common_condominium_property with provenance the policy at article IV.16,
-    confer "Personal property you own in common with other unit owners":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property is owned in common with condominium unit owners.
-
-% Article V.A.1 — revenue or profits
-rule economic_exclusion_revenue with provenance the policy at article V.A.1,
-    confer "Loss of revenue or profits":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for loss of revenue or profits.
-
-% Article V.A.2 — access
-rule economic_exclusion_access with provenance the policy at article V.A.2,
-    confer "Loss of access to the insured property or described location":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for loss of access.
-
-% Article V.A.3 — use
-rule economic_exclusion_use with provenance the policy at article V.A.3,
-    confer "Loss of use of the insured property or described location":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for loss of use.
-
-% Article V.A.4 — business interruption
-rule economic_exclusion_business_interruption with provenance the policy at article V.A.4,
-    confer "Loss from interruption of business or production":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for interruption of business or production.
-
-% Article V.A.5 — additional living expenses
-rule economic_exclusion_living_expenses with provenance the policy at article V.A.5,
-    confer "Any additional living expenses":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for additional living expenses.
-
-% Article V.A.6 — ordinance and law outside Coverage D
-rule economic_exclusion_ordinance with provenance the policy at article V.A.6,
-    confer "The cost of complying with any ordinance or law":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for ordinance or law compliance outside Coverage D.
-
-% Article V.A.7 — other economic loss
-rule economic_exclusion_other with provenance the policy at article V.A.7,
-    confer "Any other economic loss you suffer.":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for another economic loss.
+% Articles V.C–V.E — excluded causes of the loss of the claim
+section excluded_causes applies where:
+    a claim component seeks coverage under a cover
+    and the claim component belongs to a claim
+    and the claim concerns a loss.
 
 % Article V.C — earth movement
 rule cause_exclusion_earth_movement with provenance the policy at article V.C,
     confer "We do not insure for loss to property caused directly by earth movement even if the earth movement is caused by flood.":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused directly by earth movement
-    and it is not the case that
-        the loss is caused by a flood.
+    if the loss is caused directly by earth movement.
 
-% Article V.D.1 — ice
-rule cause_exclusion_ice with provenance the policy at article V.D.1,
-    confer "The pressure or weight of ice":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused directly or indirectly by pressure or weight of ice.
+% Article V.C — the write-back of the exclusion above
+rule cause_writeback_earth_movement with provenance the policy at article V.C,
+    confer "We do, however, pay for losses from mudflow and land subsidence as a result of erosion that are specifically insured under our definition of flood":
+rule cause_exclusion_earth_movement does not apply if
+    the loss is caused by a flood.
 
-% Article V.D.2 — freezing
-rule cause_exclusion_freezing with provenance the policy at article V.D.2,
-    confer "Freezing or thawing":
+% Article V.D.1–3 — ice, freezing, rain
+rule cause_exclusion_weather with provenance the policy at article V.D,
+    confer "We do not insure for direct physical loss caused directly or indirectly by any of the following:":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused directly or indirectly by freezing or thawing.
-
-% Article V.D.3 — rain and water spray
-rule cause_exclusion_rain with provenance the policy at article V.D.3,
-    confer "Rain, snow, sleet, hail, or water spray":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused directly or indirectly by rain snow sleet hail or water spray.
+    if the loss is caused directly or indirectly by any of the following:
+        (1) pressure or weight of ice;
+        (2) freezing or thawing; or
+        (3) rain snow sleet hail or water spray.
 
 % Article V.D.4.a — confined moisture
 rule cause_exclusion_confined_moisture with provenance the policy at article V.D.4.a,
     confer "Substantially confined to the dwelling":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused directly or indirectly by water moisture mildew or mold
+    if the loss is caused directly or indirectly by water moisture mildew or mold
     and the water moisture mildew or mold condition is substantially confined to the dwelling.
 
 % Article V.D.4.b — controlled moisture
 rule cause_exclusion_controlled_moisture with provenance the policy at article V.D.4.b,
     confer "That is within your control":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused directly or indirectly by water moisture mildew or mold
+    if the loss is caused directly or indirectly by water moisture mildew or mold
     and the water moisture mildew or mold condition is within the insured's control.
 
-% Article V.D.5.a — sewer backup
-rule cause_exclusion_sewer_backup with provenance the policy at article V.D.5.a,
-    confer "Backs up through sewers or drains":
+% Article V.D.5.a–c — water or water-borne material
+rule cause_exclusion_water_borne_material with provenance the policy at article V.D.5,
+    confer "Water or water-borne material that:":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused by sewer or drain backup
-    and it is not the case that
-        a flood exists in the area of the loss
-    and it is not the case that
-        the proximate cause of the loss is flood.
-
-% Article V.D.5.b — sump overflow
-rule cause_exclusion_sump with provenance the policy at article V.D.5.b,
-    confer "Discharges or overflows from a sump, sump pump, or related equipment":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused by discharge or overflow from a sump or related equipment
-    and it is not the case that
-        a flood exists in the area of the loss
-    and it is not the case that
-        the proximate cause of the loss is flood.
-
-% Article V.D.5.c — seepage
-rule cause_exclusion_seepage with provenance the policy at article V.D.5.c,
-    confer "Seeps or leaks on or through the insured property":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused by seepage or leakage through insured property
+    if the loss is caused by any of the following:
+        (a) sewer or drain backup;
+        (b) discharge or overflow from a sump or related equipment; or
+        (c) seepage or leakage through insured property
     and it is not the case that
         a flood exists in the area of the loss
     and it is not the case that
@@ -893,10 +737,7 @@ a claim component is excluded from a cover
 rule cause_exclusion_water_pressure with provenance the policy at article V.D.6,
     confer "The pressure or weight of water unless there is a flood in the area":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused by pressure or weight of water
+    if the loss is caused by pressure or weight of water
     and it is not the case that
         a flood exists in the area of the loss
     and it is not the case that
@@ -906,10 +747,7 @@ a claim component is excluded from a cover
 rule cause_exclusion_utility_failure with provenance the policy at article V.D.7,
     confer "Power, heating, or cooling failure":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused by power heating or cooling failure
+    if the loss is caused by power heating or cooling failure
     and it is not the case that
         the equipment failure resulted from direct physical loss by or from flood at the described location.
 
@@ -917,57 +755,58 @@ a claim component is excluded from a cover
 rule cause_exclusion_wind with provenance the policy at article V.D.8,
     confer "Theft, fire, explosion, wind, or windstorm":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and the loss is caused by theft fire explosion wind or windstorm.
+    if the loss is caused by theft fire explosion wind or windstorm.
 
 % Article V.D.9 — deliberate act
 rule cause_exclusion_deliberate_act with provenance the policy at article V.D.9,
     confer "deliberately cause loss by flood":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and an insured deliberately caused the loss by flood.
+    if an insured deliberately caused the loss by flood.
 
 % Article V.D.9 — conspiracy
 rule cause_exclusion_conspiracy with provenance the policy at article V.D.9,
     confer "conspire to do to deliberately cause loss by flood":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component belongs to a claim
-    and the claim concerns a loss
-    and an insured conspired to deliberately cause the loss by flood.
-
-% Article V.D.10 — alteration
-rule cause_exclusion_alteration with provenance the policy at article V.D.10,
-    confer "Alteration of the insured property that significantly increases the risk of flooding.":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and an alteration significantly increased the flood risk of the property.
+    if an insured conspired to deliberately cause the loss by flood.
 
 % Article V.E — federal lease
 rule cause_exclusion_federal_lease with provenance the policy at article V.E,
     confer "the lease expressly holds the Federal Government harmless":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
+    if the claim component concerns a property
     and the property is on land leased from the Federal Government
-    and the claim component belongs to a claim
-    and the claim concerns a loss
     and the loss arises from or is incident to flooding of federal land by the Federal Government
     and the federal lease holds the Federal Government harmless under federal flood insurance.
+
+% Other exclusions from any cover: they need only that the claim component
+% seeks coverage under the cover
+section other_exclusions applies where:
+    a claim component seeks coverage under a cover.
+
+% Article V.D.10 — alteration
+rule cause_exclusion_alteration with provenance the policy at article V.D.10,
+    confer "Alteration of the insured property that significantly increases the risk of flooding.":
+a claim component is excluded from a cover
+    if the claim component concerns a property
+    and an alteration significantly increased the flood risk of the property.
 
 % Article V.F — pollutant monitoring
 rule cause_exclusion_pollutant_monitoring with provenance the policy at article V.F,
     confer "We do not pay for the testing for or monitoring of pollutants unless required by law or ordinance.":
 a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component is for testing or monitoring pollutants
+    if the claim component is for testing or monitoring pollutants
     and it is not the case that
         pollutant testing or monitoring is required by law or ordinance.
+
+% Article I.G — RCBAP duplicate damage
+rule coverage_exclusion_rcbap_duplicate with provenance the policy at article I.G,
+    confer "Items of damage paid for under an RCBAP cannot also be claimed under the Dwelling Form policy.":
+a claim component is excluded from a cover
+    if the claim component concerns a property
+    and the property has already been paid under an RCBAP.
+
+% The exclusions of single covers have no shared conditions
+section question is:
 
 % Article III.A.3 — detached garage use
 rule coverage_a_exclusion_detached_garage_use with provenance the policy at article III.A.3,
@@ -984,14 +823,6 @@ a claim component is excluded from Coverage B
     if the claim component concerns a property
     and the property floated out during a flood.
 
-% Article I.G — RCBAP duplicate damage
-rule coverage_exclusion_rcbap_duplicate with provenance the policy at article I.G,
-    confer "Items of damage paid for under an RCBAP cannot also be claimed under the Dwelling Form policy.":
-a claim component is excluded from a cover
-    if the claim component seeks coverage under the cover
-    and the claim component concerns a property
-    and the property has already been paid under an RCBAP.
-
 % Article III.D.5.a — Emergency Program
 rule coverage_d_exclusion_emergency_program with provenance the policy at article III.D.5.a,
     confer "communities participating in the Emergency Program.":
@@ -1006,26 +837,16 @@ a claim component is excluded from Coverage D
     if the claim component claims a compliance cost
     and the compliance cost concerns pollutants.
 
-% Article III.D.5.c — loss in value
-rule coverage_d_exclusion_loss_in_value with provenance the policy at article III.D.5.c,
-    confer "The loss in value to any insured building":
+% Article III.D.5.c, d, f and l — costs that Coverage D does not pay
+rule coverage_d_exclusion_costs with provenance the policy at article III.D.5,
+    confer "Under this Coverage D (Increased Cost of Compliance), we will not pay for:":
 a claim component is excluded from Coverage D
     if the claim component claims a compliance cost
-    and the compliance cost is loss in value due to an ordinance or law.
-
-% Article III.D.5.d — residual value
-rule coverage_d_exclusion_residual_value with provenance the policy at article III.D.5.d,
-    confer "The loss in residual value of the undamaged portion of a building":
-a claim component is excluded from Coverage D
-    if the claim component claims a compliance cost
-    and the compliance cost is loss of residual value of an undamaged demolished portion.
-
-% Article III.D.5.f — unrelated code upgrades
-rule coverage_d_exclusion_code_upgrade with provenance the policy at article III.D.5.f,
-    confer "Any code upgrade requirements":
-a claim component is excluded from Coverage D
-    if the claim component claims a compliance cost
-    and the compliance cost is an unrelated code upgrade.
+    and the compliance cost is any of the following:
+        (c) loss in value due to an ordinance or law;
+        (d) loss of residual value of an undamaged demolished portion;
+        (f) an unrelated code upgrade; or
+        (l) a condominium association assessment against an individual unit owner for a commonly owned building.
 
 % Article III.D.5.g — post-loss additions
 rule coverage_d_exclusion_post_loss_additions with provenance the policy at article III.D.5.g,
@@ -1068,12 +889,6 @@ a claim component is excluded from Coverage D
     if the claim component concerns a building
     and the building is insured under an NFIP Group Flood Insurance Policy.
 
-% Article III.D.5.l — condominium assessment
-rule coverage_d_exclusion_condominium_assessment with provenance the policy at article III.D.5.l,
-    confer "commonly owned buildings":
-a claim component is excluded from Coverage D
-    if the claim component claims a compliance cost
-    and the compliance cost is a condominium association assessment against an individual unit owner for a commonly owned building.
 
 section remedy is:
 
@@ -1144,7 +959,7 @@ the settlement amount before deductible for a claim component is an amount P
     and the repair cost with materials of like kind and quality for the claim component is an amount R
     and the amount actually spent to repair or replace the claim component is an amount A
     and repairs for the claim component are completed
-    and the minimum of R and A is P.
+    and P is R or A, whichever is the less.
 
 % Article II.C.2 — calculated ACV
 rule calculated_acv with provenance the policy at article II.C.2,
@@ -1178,9 +993,8 @@ the proportional settlement factor for a dwelling is a number F
     and the claim arises under a policy
     and the schedule for the policy states a limit of an amount L, a basis, for Coverage A
     and the schedule for the policy states a full replacement cost of an amount R for the dwelling
-    and E = R * 0.8
     and the maximum amount of insurance available under the NFIP for Coverage A is an amount M
-    and the minimum of E and M is D
+    and D is R * 0.8 or M, whichever is the less
     and F = L / D.
 
 % Article VII.R.4.a — proportional repair amount
@@ -1200,7 +1014,7 @@ the settlement amount before deductible for a claim component is an amount G
     if proportional loss settlement applies to the claim component
     and the actual cash value of the claim component is an amount A
     and the proportional repair amount for the claim component is an amount P
-    and the maximum of A and P is G.
+    and G is A or P, whichever is the greater.
 
 % Article III.B.8 — category subtotal
 rule contents_category_subtotal with provenance the policy at article III.B.8,
@@ -1219,7 +1033,7 @@ rule special_category_cap with provenance the policy at article III.B.8,
 the special-limit-adjusted subtotal for a property category in a claim component is an amount P
     if the category subtotal for the property category in the claim component is an amount S
     and the special limit for the property category is an amount L per loss
-    and the minimum of S and L is P.
+    and P is S, up to L.
 
 % Article III.B.8 — uncapped ordinary category
 rule ordinary_category_subtotal with provenance the policy at article III.B.8,
@@ -1266,9 +1080,8 @@ the settlement amount before deductible for a claim component is an amount P
     and the claim component belongs to a claim
     and the claim arises under a policy
     and the schedule for the policy states a limit of an amount L, a basis, for Coverage A
-    and S = L / 10
     and the claim component claims an amount C
-    and the minimum of C and S is P.
+    and P is C, up to L / 10.
 
 % Article III.D.4 — Coverage D amount
 rule coverage_d_amount with provenance the policy at article III.D.4,
@@ -1305,8 +1118,7 @@ rule amount_after_deductible with provenance the policy at article VI.A,
 the amount after deductible for a claim component is an amount P
     if the settlement amount before deductible for the claim component is an amount S
     and the applicable deductible for the claim component is an amount D
-    and R = S - D
-    and the maximum of R and 0 is P.
+    and P is S less D.
 
 % Article VI.C — unchanged amount where no deductible applies
 rule amount_without_deductible with provenance the policy at article VI.C,
@@ -1344,7 +1156,7 @@ rule capped_component_amount with provenance the policy at article VI.A,
 the capped amount for a claim component is an amount P
     if the amount after deductible for the claim component is an amount A
     and the applicable limit for the claim component is an amount L
-    and the minimum of A and L is P.
+    and P is A, up to L.
 
 % Article VI.A — positive or zero payment for covered component
 rule component_payment with provenance the policy at article VI.A,
@@ -1366,7 +1178,7 @@ we will pay an amount P in respect of a claim component
     and the claim is covered under the Dwelling Form section
     and the settlement amount before deductible for the claim component is an amount A
     and the increased cost of compliance limit is an amount L
-    and the minimum of A and L is P.
+    and P is A, up to L.
 
 % Article I.C — zero for a component that does not qualify
 rule zero_for_nonqualifying_component with provenance the policy at article I.C,

@@ -684,7 +684,7 @@ the premium assistance amount of a tax unit is an amount N if
     the maximum of 0 and the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of the tax unit is a number M
     and a number K = the adjusted monthly premium for applicable second lowest cost silver plan of the tax unit - the required monthly contribution of the tax unit
     and the maximum of 0 and K is a number P
-    and the minimum of M and P is N.
+    and N = min(M, P).
 
 rule premium_assistance_credit_amount with provenance "paragraph (1)",
         confer "sum of the premium assistance amounts":
@@ -1050,9 +1050,10 @@ a person is household row inputs valid if
         or it is not the case that the person is household row applicant expects_to claim candidate as tax dependent
     and the person is household row applicant expects_to be claimed as tax dependent
         or it is not the case that
-            the household row applicant of the person is described in paragraph f 2 i
-            or the household row applicant of the person is described in paragraph f 2 ii
-            or the household row applicant of the person is described in paragraph f 2 iii
+            the household row applicant of the person is described in paragraph f 2 any of the following:
+                i;
+                ii; or
+                iii
     and it is not the case that
         the household row applicant of the person is described in paragraph f 2 i
         and the household row applicant of the person is described in paragraph f 2 ii
@@ -1064,8 +1065,9 @@ a person is household row inputs valid if
         and the household row applicant of the person is described in paragraph f 2 iii
     and the person is household row applicant under state plan age
         or it is not the case that
-            the household row applicant of the person is described in paragraph f 2 ii
-            or the household row applicant of the person is described in paragraph f 2 iii
+            the household row applicant of the person is described in paragraph f 2 any of the following:
+                ii; or
+                iii
     and the household row candidate age of the person = the household row applicant age of the person
         and it is not the case that the person is household row applicant expects_to claim candidate as tax dependent
         and the household row candidate of the person is described in paragraph f 2 i
@@ -1391,9 +1393,10 @@ a person is medicaid scalar contract valid if
     and the medicaid household age state election of the person is known
     and the person is medicaid applicant expects_to be claimed as tax dependent
         or it is not the case that
-            the medicaid applicant of the person is described in paragraph f 2 i
-            or the medicaid applicant of the person is described in paragraph f 2 ii
-            or the medicaid applicant of the person is described in paragraph f 2 iii
+            the medicaid applicant of the person is described in paragraph f 2 any of the following:
+                i;
+                ii; or
+                iii
     and it is not the case that
         the medicaid applicant of the person is described in paragraph f 2 i
         and the medicaid applicant of the person is described in paragraph f 2 ii

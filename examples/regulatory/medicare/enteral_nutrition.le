@@ -201,22 +201,28 @@ section question is:
 % The coverage criteria of every item.
 % ---------------------------------------------------------------------------
 
+% Enteral nutrition is covered for a beneficiary who requires feedings via
+% an enteral access device and whose adequate nutrition is not possible by
+% dietary adjustment or oral supplements, and who has one of the two
+% conditions below.
+section question applies where:
+    a beneficiary requires feedings via an enteral access device to provide sufficient nutrients
+    and adequate nutrition of the beneficiary is impossible by dietary adjustment or oral supplements.
+
 rule enteral_criteria_structures with provenance LCD L38955,
         confer "full or partial non-function or disease of the structures that normally permit food to reach the small bowel":
 a beneficiary meets the enteral nutrition coverage criteria
-    if the beneficiary requires feedings via an enteral access device to provide sufficient nutrients
-    and the beneficiary has a full or partial nonfunction or disease of the structures normally permitting food to reach the small bowel
-    and adequate nutrition of the beneficiary is impossible by dietary adjustment or oral supplements.
+    if the beneficiary has a full or partial nonfunction or disease of the structures normally permitting food to reach the small bowel.
 
 rule enteral_criteria_digestion with provenance LCD L38955,
         confer "disease that impairs digestion and/or absorption of an oral diet, directly or indirectly, by the small bowel":
 a beneficiary meets the enteral nutrition coverage criteria
-    if the beneficiary requires feedings via an enteral access device to provide sufficient nutrients
-    and the beneficiary has a disease impairing digestion or absorption of an oral diet by the small bowel
-    and adequate nutrition of the beneficiary is impossible by dietary adjustment or oral supplements.
+    if the beneficiary has a disease impairing digestion or absorption of an oral diet by the small bowel.
 
-% (the third condition of both rules: "Adequate nutrition must not be
+% (the second condition of the section: "Adequate nutrition must not be
 % possible by dietary adjustment and/or oral supplements")
+
+section question is:
 
 % ---------------------------------------------------------------------------
 % The formulas.
@@ -226,8 +232,16 @@ rule enteral_formula_claim with provenance LCD L38955,
         confer "Enteral nutrition is covered for a beneficiary who requires feedings via an enteral access device to provide sufficient nutrients to maintain weight and strength commensurate with the beneficiary's overall health status":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4149", "B4150", "B4152", "B4153", "B4154", "B4155", "B4157", "B4161", "B4162"]
+    and the HCPCS code of the item is any of the following:
+        "B4149";
+        "B4150";
+        "B4152";
+        "B4153";
+        "B4154";
+        "B4155";
+        "B4157";
+        "B4161"; or
+        "B4162"
     and the item is furnished to a beneficiary
     and the beneficiary meets the enteral nutrition coverage criteria
     and the item is a justified enteral formula for the beneficiary.
@@ -235,15 +249,22 @@ a claim is reasonable and necessary
 rule enteral_standard_formula with provenance LCD L38955,
         confer "Enteral formulas consisting of semi-synthetic intact protein/protein isolates (B4150 or B4152) are appropriate for the majority of beneficiaries requiring enteral nutrition":
 an item is a justified enteral formula for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B4150", "B4152"]
+    if the HCPCS code of the item is any of the following:
+        "B4150"; or
+        "B4152"
     and the item is furnished to the beneficiary.
 
 rule enteral_special_formula with provenance LCD L38955,
         confer "The medical necessity for special enteral formulas (B4149, B4153, B4154, B4155, B4157, B4161, and B4162) must be justified in each beneficiary":
 an item is a justified enteral formula for a beneficiary
-    if the HCPCS code of the item is a code
-    and the code is in ["B4149", "B4153", "B4154", "B4155", "B4157", "B4161", "B4162"]
+    if the HCPCS code of the item is any of the following:
+        "B4149";
+        "B4153";
+        "B4154";
+        "B4155";
+        "B4157";
+        "B4161"; or
+        "B4162"
     and the item is furnished to the beneficiary
     and the finding special formula necessary about the beneficiary is established.
 
@@ -275,8 +296,10 @@ rule enteral_supply_allowance with provenance LCD L38955,
         confer "If a feeding supply kit does not correspond with the method in which the enteral nutrition is being administered, then the feeding supply kit will be denied as not reasonable and necessary":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4034", "B4036", "B4148"]
+    and the HCPCS code of the item is any of the following:
+        "B4034";
+        "B4036"; or
+        "B4148"
     and the item is furnished to a beneficiary
     and the beneficiary meets the enteral nutrition coverage criteria
     and the item corresponds to the method of administration
@@ -351,8 +374,12 @@ rule enteral_feeding_tube with provenance LCD L38955,
         confer "If the coverage requirements for enteral nutrition are met, medically necessary nutrients, administration supplies, and equipment are covered":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4081", "B4082", "B4083", "B4087", "B4088"]
+    and the HCPCS code of the item is any of the following:
+        "B4081";
+        "B4082";
+        "B4083";
+        "B4087"; or
+        "B4088"
     and the item is furnished to a beneficiary
     and the beneficiary meets the enteral nutrition coverage criteria
     and the claim is within the usual number of feeding tubes.
@@ -361,8 +388,10 @@ rule enteral_nasogastric_tubes with provenance LCD L38955,
         confer "More than three nasogastric tubes (B4081, B4082, and B4083), or one gastrostomy/jejunostomy tube (B4087 or B4088) every three months is not reasonable and necessary":
 a claim is within the usual number of feeding tubes
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4081", "B4082", "B4083"]
+    and the HCPCS code of the item is any of the following:
+        "B4081";
+        "B4082"; or
+        "B4083"
     and the claim is for a supply of a number months
     and the quantity billed on the claim is an other number
     and a limit is 3 * ceiling(the number / 3)
@@ -372,8 +401,9 @@ rule enteral_gastrostomy_tubes with provenance LCD L38955,
         confer "More than three nasogastric tubes (B4081, B4082, and B4083), or one gastrostomy/jejunostomy tube (B4087 or B4088) every three months is not reasonable and necessary":
 a claim is within the usual number of feeding tubes
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4087", "B4088"]
+    and the HCPCS code of the item is any of the following:
+        "B4087"; or
+        "B4088"
     and the claim is for a supply of a number months
     and the quantity billed on the claim is an other number
     and a limit is ceiling(the number / 3)
@@ -388,8 +418,27 @@ rule enteral_documentation with provenance Policy Article A58833,
         confer "In addition, there are specific statutory payment policy requirements, discussed below, that also must be met":
 the policy specific documentation requirements are met for a claim
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["B4149", "B4150", "B4152", "B4153", "B4154", "B4155", "B4157", "B4161", "B4162", "B9002", "B4034", "B4035", "B4036", "B4148", "B4105", "B4081", "B4082", "B4083", "B4087", "B4088"]
+    and the HCPCS code of the item is any of the following:
+        "B4149";
+        "B4150";
+        "B4152";
+        "B4153";
+        "B4154";
+        "B4155";
+        "B4157";
+        "B4161";
+        "B4162";
+        "B9002";
+        "B4034";
+        "B4035";
+        "B4036";
+        "B4148";
+        "B4105";
+        "B4081";
+        "B4082";
+        "B4083";
+        "B4087"; or
+        "B4088"
     and the policy of the claim is enteral_nutrition
     and the item is furnished to a beneficiary
     and the finding permanent gastrointestinal impairment about the beneficiary is established

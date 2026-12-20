@@ -85,3 +85,33 @@ basement-property list" among its known simplifications.
 With these changes every test in `fema_dwelling.le` passes (44), and the
 verifier reports nothing.
 
+
+## Rewritten with the constructs of the wordings
+
+The program was then rewritten by hand with the constructs of language.md
+§18, so that it reads more like the policy. It now has 2,077 lines and 106
+labelled rules; the answers of all 44 tests are unchanged.
+
+- **Sections with conditions (§18.2).** The 41 exclusions from any cover are
+  in four sections whose conditions they share: `property_not_insured`
+  (article IV: the claim component seeks coverage under the cover and
+  concerns the property), `economic_loss` (V.A), `excluded_causes` (V.C–V.E:
+  the claim of the component concerns a loss) and `other_exclusions` (V.D.10,
+  V.F, I.G). Each rule keeps only the conditions of its own clause.
+- **Lists of values (§18.1).** Rules that differed in one value are one rule
+  that cites the sentence before the list: `property_not_insured` (article IV,
+  items 1, 3, 4, 6–8, 10, 12–16), `economic_exclusion` (V.A.1–7),
+  `cause_exclusion_weather` (V.D.1–3), `cause_exclusion_water_borne_material`
+  (V.D.5.a–c) and `coverage_d_exclusion_costs` (III.D.5.c, d, f, l). The 30
+  labels they replace (for example `property_exclusion_open_structure`,
+  `economic_exclusion_revenue`, `cause_exclusion_ice`,
+  `cause_exclusion_sewer_backup`, `coverage_d_exclusion_loss_in_value`) are
+  no longer in the program; the ledger files and `run/delivered.le.txt` still
+  name them, as they record the run.
+- **Write-backs (§18.3).** The "However" passages of IV.5 (self-propelled
+  vehicles) and V.C (earth movement) are rules of their own,
+  `property_writeback_self_propelled_vehicle` and
+  `cause_writeback_earth_movement`.
+- **Amount phrases (§18.4).** The deductible (`P is S less D`), the caps
+  (`up to`) and the settlements of VII.R (`whichever is the less`,
+  `whichever is the greater`) are written as the policy says them.

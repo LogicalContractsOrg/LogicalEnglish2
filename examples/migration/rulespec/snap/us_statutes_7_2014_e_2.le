@@ -37,7 +37,7 @@ the text of "7 USC 2014(e)(2)" is at "sources/us/statutes/7/2014/e/2.yaml".
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
     a number M = the snap countable earned income of the household - the work supplementation earned income of the household
-    and the maximum of 0 and M is N.
+    and N = max(0, M).
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if

@@ -471,36 +471,40 @@ a good is a made up textile article
 % The headings (GRI 1), each with the notes that take goods out of it.
 % ---------------------------------------------------------------------------
 
+% headings 6301 to 6307 (subchapter I): made up textile articles
+section made up articles applies where:
+    a good is a made up textile article.
+
 rule heading_6301 with provenance HTSUS Chapter 63, confer "Blankets and traveling rugs:":
 a good is described by heading 6301
-    if the family of the good is blanket
-    and the good is a made up textile article.
+    if the family of the good is blanket.
 
 rule heading_6302 with provenance HTSUS Chapter 63,
         confer "Bed linen, table linen, toilet linen and kitchen linen:":
 a good is described by heading 6302
-    if the family of the good is a family
-    and the family is in [bed linen, table linen, toilet linen, kitchen linen]
-    and the good is a made up textile article.
+    if the family of the good is any of the following:
+        bed linen;
+        table linen;
+        toilet linen; or
+        kitchen linen.
 
 rule heading_6303 with provenance HTSUS Chapter 63,
         confer "Curtains (including drapes) and interior blinds; curtain or bed":
 a good is described by heading 6303
-    if the family of the good is curtain
-    and the good is a made up textile article.
+    if the family of the good is curtain.
 
 rule heading_6304 with provenance HTSUS Chapter 63,
         confer "Other furnishing articles, excluding those of heading 9404:":
 a good is described by heading 6304
-    if the family of the good is a family
-    and the family is in [bedspread, bed net, furnishing article]
-    and the good is a made up textile article.
+    if the family of the good is any of the following:
+        bedspread;
+        bed net; or
+        furnishing article.
 
 rule heading_6305 with provenance HTSUS Chapter 63,
         confer "Sacks and bags, of a kind used for the packing of goods:":
 a good is described by heading 6305
-    if the family of the good is packing sack
-    and the good is a made up textile article.
+    if the family of the good is packing sack.
 
 % a bag that names no kind of the chapter, of a kind used for packing: the
 % principal use is a judgment of the office (HTSUS Additional U.S. Rule of
@@ -508,35 +512,39 @@ a good is described by heading 6305
 rule heading_6305_use with provenance HTSUS Chapter 63,
         confer "Sacks and bags, of a kind used for the packing of goods:":
 a good is described by heading 6305
-    if the good is a made up textile article
-    and the principal use of the good is packing of goods
+    if the principal use of the good is packing of goods
     and it is not the case that
         the family of the good is a family.
 
 rule heading_6306 with provenance HTSUS Chapter 63,
         confer "Tarpaulins, awnings and sunblinds; tents (including temporary":
 a good is described by heading 6306
-    if the family of the good is a family
-    and the family is in [tarpaulin, tent, sail, pneumatic mattress, camping goods]
-    and the good is a made up textile article.
+    if the family of the good is any of the following:
+        tarpaulin;
+        tent;
+        sail;
+        pneumatic mattress; or
+        camping goods.
 
 rule heading_6307 with provenance HTSUS Chapter 63,
         confer "Other made up articles, including dress patterns:":
 a good is described by heading 6307
-    if the family of the good is a family
-    and the family is in [cleaning cloth, lifejacket, other made up article]
-    and the good is a made up textile article.
+    if the family of the good is any of the following:
+        cleaning cloth;
+        lifejacket; or
+        other made up article.
 
 % the residual heading: a made up textile article that names no kind (a
 % kind that the model does not list leaves the good unplaced)
 rule heading_6307_other with provenance HTSUS Chapter 63,
         confer "Other made up articles, including dress patterns:":
 a good is described by heading 6307
-    if the good is a made up textile article
-    and it is not the case that
+    if it is not the case that
         the kind of the good is a kind
     and it is not the case that
         the family of the good is a family.
+
+section other headings is:
 
 rule heading_6308 with provenance HTSUS Chapter 63,
         confer "Needlecraft sets consisting of woven fabric and yarn, whether":
@@ -587,13 +595,16 @@ rule heading_6310 with provenance HTSUS Chapter 63,
 a good is described by heading 6310
     if the family of the good is rag.
 
+% Note 2: the goods that subchapter I does not cover
+section not of subchapter one applies where:
+    the heading >= 6301
+    and the heading <= 6307.
+
 % Note 2(a): goods of Chapters 56 to 62 are not of subchapter I (here, the
 % garments and clothing accessories of Chapters 61 and 62)
 rule note_63_2a with provenance HTSUS Chapter 63, confer "Goods of chapters 56 to 62; or":
 a good is excluded from heading a heading
-    if the heading >= 6301
-    and the heading <= 6307
-    and the good is described by heading an other heading
+    if the good is described by heading an other heading
     and the other heading >= 6101
     and the other heading <= 6217.
 
@@ -601,9 +612,9 @@ a good is excluded from heading a heading
 rule note_63_2b with provenance HTSUS Chapter 63,
         confer "Worn clothing or other worn articles of heading 6309.":
 a good is excluded from heading a heading
-    if the heading >= 6301
-    and the heading <= 6307
-    and the good is described by heading 6309.
+    if the good is described by heading 6309.
+
+section worn articles is:
 
 % Chapter 61 note 2(b) and Chapter 62 note 2(a): worn clothing of 6309 is
 % not of Chapters 61 and 62
@@ -745,8 +756,9 @@ the chapter sixty-three material of a good is other
 % as consisting of: section_xi.le)
 rule knit_class_knitted with provenance HTSUS Chapter 63, confer "Knitted or crocheted:":
 the knit class of a good is knitted
-    if the construction of the good is a construction
-    and the construction is in [knitted, crocheted].
+    if the construction of the good is any of the following:
+        knitted; or
+        crocheted.
 
 rule knit_class_other with provenance HTSUS Chapter 63, confer "Not knitted or crocheted, of cotton":
 the knit class of a good is other
@@ -806,8 +818,9 @@ the furnishing group of a good is bedspread
 
 rule furnishing_other with provenance HTSUS Chapter 63, confer "Knitted or crocheted":
 the furnishing group of a good is other
-    if the family of the good is a family
-    and the family is in [bed net, furnishing article]
+    if the family of the good is any of the following:
+        bed net; or
+        furnishing article
     and it is not the case that
         the good is a bed net of subheading note one.
 
@@ -840,8 +853,9 @@ the subheading of a good in heading 6302 is a code
 rule toilet_linen_subheading with provenance HTSUS General Rules of Interpretation,
         confer "the classification of goods in the subheadings of a heading shall be determined according to the terms of those subheadings and any related subheading notes":
 the subheading of a good in heading 6302 is a code
-    if the family of the good is a group
-    and the group is in [toilet linen, kitchen linen]
+    if the family of the good is any of the following:
+        toilet linen; or
+        kitchen linen
     and the chapter sixty-three material of the good is a material
     and the towel fabric of the good is a fabric
     and the subheading in heading 6302 for the towel material the material with fabric the fabric is the code under table toilet linen.

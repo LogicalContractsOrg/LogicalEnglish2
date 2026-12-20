@@ -413,6 +413,10 @@ the outer sole class of a good is other
 % The headings (GRI 1), each with the notes that take goods out of it.
 % ---------------------------------------------------------------------------
 
+% headings 6401 to 6405: footwear with outer soles and uppers
+section footwear applies where:
+    the family of a good is footwear.
+
 % heading 6401: waterproof footwear (Additional U.S. note 3) of rubber or
 % plastics whose upper is neither fixed to the sole nor assembled by
 % stitching, riveting, nailing, screwing or plugging. Molding and cementing
@@ -420,8 +424,7 @@ the outer sole class of a good is other
 rule heading_6401 with provenance HTSUS Section XII and Chapter 64,
         confer "Waterproof footwear with outer soles and uppers of rubber or plastics, the uppers of which are neither fixed to the sole nor assembled by stitching, riveting, nailing, screwing, plugging or similar processes":
 a good is described by heading 6401
-    if the family of the good is footwear
-    and the outer sole class of the good is rubber-plastics
+    if the outer sole class of the good is rubber-plastics
     and the upper class of the good is rubber-plastics
     and the good is designed to protect against penetration by water
     and it is not the case that
@@ -447,8 +450,7 @@ plugging is a process named by heading 6401,
 rule heading_6402 with provenance HTSUS Section XII and Chapter 64,
         confer "Other footwear with outer soles and uppers of rubber or plastics":
 a good is described by heading 6402
-    if the family of the good is footwear
-    and the outer sole class of the good is rubber-plastics
+    if the outer sole class of the good is rubber-plastics
     and the upper class of the good is rubber-plastics.
 
 % heading 6403: uppers of leather; outer soles of rubber, plastics, leather
@@ -456,69 +458,85 @@ a good is described by heading 6402
 rule heading_6403 with provenance HTSUS Section XII and Chapter 64,
         confer "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of leather":
 a good is described by heading 6403
-    if the family of the good is footwear
-    and the outer sole class of the good is a class
-    and the class is in [rubber-plastics, leather, composition leather]
+    if the outer sole class of the good is any of the following:
+        rubber-plastics;
+        leather; or
+        composition leather
     and the upper class of the good is leather.
 
 % heading 6404: uppers of textile materials; the same outer soles
 rule heading_6404 with provenance HTSUS Section XII and Chapter 64,
         confer "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials":
 a good is described by heading 6404
-    if the family of the good is footwear
-    and the outer sole class of the good is a class
-    and the class is in [rubber-plastics, leather, composition leather]
+    if the outer sole class of the good is any of the following:
+        rubber-plastics;
+        leather; or
+        composition leather
     and the upper class of the good is textile.
 
 % heading 6405: other footwear — any footwear whose upper and outer sole
 % are known; GRI 3(a) below prefers the headings 6401 to 6404
 rule heading_6405 with provenance HTSUS Section XII and Chapter 64, confer "Other footwear:":
 a good is described by heading 6405
-    if the family of the good is footwear
-    and the outer sole class of the good is a class
+    if the outer sole class of the good is a class
     and the upper class of the good is an other class.
+
+section parts of footwear is:
 
 % heading 6406: parts of footwear, removable insoles, heel cushions,
 % gaiters, leggings and similar articles
 rule heading_6406 with provenance HTSUS Section XII and Chapter 64,
         confer "Parts of footwear (including uppers whether or not attached to soles other than outer soles); removable insoles, heel cushions and similar articles; gaiters, leggings and similar articles, and parts thereof":
 a good is described by heading 6406
-    if the family of the good is a family
-    and the family is in [footwear part, gaiter].
+    if the family of the good is any of the following:
+        footwear part; or
+        gaiter.
+
+% Note 1: the goods that this chapter does not cover
+section not of chapter sixty-four applies where:
+    the heading >= 6401
+    and the heading <= 6406.
 
 % Note 1(a): disposable foot or shoe coverings of flimsy material without
 % applied soles are classified by their material
 rule note_64_1a with provenance HTSUS Section XII and Chapter 64,
         confer "Disposable foot or shoe coverings of flimsy material (for example, paper, sheeting of plastics) without applied soles":
 a good is excluded from heading a heading
-    if the heading >= 6401
-    and the heading <= 6406
-    and the good is a disposable covering of flimsy material without applied soles.
+    if the good is a disposable covering of flimsy material without applied soles.
 
 % Note 1(b): footwear of textile material without an outer sole glued,
 % sewn or otherwise applied to the upper (Section XI)
 rule note_64_1b with provenance HTSUS Section XII and Chapter 64,
         confer "Footwear of textile material, without an outer sole glued, sewn or otherwise affixed or applied to the upper (section XI)":
 a good is excluded from heading a heading
-    if the heading >= 6401
-    and the heading <= 6406
-    and the good is of textile material without an outer sole applied to the upper.
+    if the good is of textile material without an outer sole applied to the upper.
 
 % Note 1(f): skating boots with ice or roller skates attached (Chapter 95)
 rule note_64_1f with provenance HTSUS Section XII and Chapter 64,
         confer "Toy footwear or skating boots with ice or roller skates attached":
 a good is excluded from heading a heading
-    if the heading >= 6401
-    and the heading <= 6406
-    and the good has ice or roller skates attached.
+    if the good has ice or roller skates attached.
+
+section parts excluded is:
 
 % Note 2: pegs, protectors, eyelets, hooks, buckles, ornaments, braid,
 % laces, pompons, trimmings and buttons are not parts of heading 6406
 rule note_64_2 with provenance HTSUS Section XII and Chapter 64,
         confer "the term \"parts\" does not include pegs, protectors, eyelets, hooks, buckles, ornaments, braid, laces, pompons or other trimmings":
 a good is excluded from heading 6406
-    if the kind of the good is a kind
-    and the kind is in [peg, protector, eyelet, hook, buckle, ornament, braid, lace, shoelace, pompon, trimming, button].
+    if the kind of the good is any of the following:
+        peg;
+        protector;
+        eyelet;
+        hook;
+        buckle;
+        ornament;
+        braid;
+        lace;
+        shoelace;
+        pompon;
+        trimming; or
+        button.
 
 % GRI 3(a): waterproof footwear of 6401 is a more specific description than
 % the "other footwear" of rubber or plastics of 6402; 6405 is the
@@ -747,15 +765,17 @@ the part class of a good is upper
 rule part_class_sole with provenance HTSUS Section XII and Chapter 64,
         confer "Outer soles and heels, of rubber or plastics":
 the part class of a good is sole of rubber-plastics
-    if the kind of the good is a kind
-    and the kind is in [outer sole, heel]
+    if the kind of the good is any of the following:
+        outer sole; or
+        heel
     and the good is wholly or mainly of a material
     and the material is of the footwear class rubber-plastics.
 
 rule part_class_other with provenance HTSUS Section XII and Chapter 64, confer "Other: 6406.90":
 the part class of a good is other
-    if the family of the good is a family
-    and the family is in [footwear part, gaiter]
+    if the family of the good is any of the following:
+        footwear part; or
+        gaiter
     and it is not the case that
         the kind of the good is upper
     and it is not the case that

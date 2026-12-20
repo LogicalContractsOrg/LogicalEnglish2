@@ -111,14 +111,18 @@ a proposal is ineligible under contents limit
 rule natgen_arson with provenance the National General California guide,
         confer "Arson or Fraud Ineligible.":
 a proposal is ineligible under applicant history
-    if the applicant of the proposal has a history of an offence
-    and the offence is in [arson, fraud].
+    if the applicant of the proposal has a history of any of the following:
+        arson; or
+        fraud.
 
 rule natgen_occupation with provenance the National General California guide,
         confer "Refer to underwriting if professional athlete, entertainer, journalist, politician, or other high profile profession.":
 a proposal must be referred to underwriting under occupation
-    if the occupation of the applicant of the proposal is an occupation
-    and the occupation is in [professional athlete, entertainer, journalist, politician].
+    if the occupation of the applicant of the proposal is any of the following:
+        professional athlete;
+        entertainer;
+        journalist; or
+        politician.
 
 rule natgen_lapse with provenance the National General California guide,
         confer "Refer to underwriting if coverage lapsed in the past year.":
@@ -130,9 +134,12 @@ rule natgen_prior with provenance the National General California guide,
 a proposal is ineligible under prior insurance
     if the proposal is for a dwelling
     and it is not the case that
-        the dwelling was previously insured
-    and it is not the case that
-        the policy form of the proposal is renters.
+        the dwelling was previously insured.
+
+rule natgen_prior_ho4 with provenance the National General California guide,
+        confer "(Not applicable to HO4)":
+rule natgen_prior does not apply if
+    the policy form of the proposal is renters.
 
 rule natgen_losses with provenance the National General California guide,
         confer "More than 0 claims in last 5 years.":
@@ -162,8 +169,10 @@ rule natgen_vacant with provenance the National General California guide,
         confer "Vacant/Foreclosed/For Sale Not eligible.":
 a proposal is ineligible under occupancy
     if the proposal is for a dwelling
-    and the occupancy of the dwelling is an occupancy
-    and the occupancy is in [vacant, foreclosed, for sale].
+    and the occupancy of the dwelling is any of the following:
+        vacant;
+        foreclosed; or
+        for sale.
 
 rule natgen_rented_primary with provenance the National General California guide,
         confer "Ineligible if primary home is rented.":
@@ -175,8 +184,9 @@ rule natgen_rentals with provenance the National General California guide,
         confer "All home/condominium rentals must be referred to underwriting.":
 a proposal must be referred to underwriting under rentals
     if the proposal is for a dwelling
-    and the occupancy of the dwelling is an occupancy
-    and the occupancy is in [rented, seasonal rental].
+    and the occupancy of the dwelling is any of the following:
+        rented; or
+        seasonal rental.
 
 rule natgen_day_care with provenance the National General California guide,
         confer "Home Day Care Ineligible.":
@@ -250,8 +260,14 @@ rule natgen_construction with provenance the National General California guide,
         confer "The following risks are ineligible: mobile homes, manufactured homes, underground or earth homes, fiberglass, yurts, balloon constructions":
 a proposal is ineligible under types of construction
     if the proposal is for a dwelling
-    and the construction of the dwelling is a construction
-    and the construction is in [mobile home, manufactured home, underground, earth home, fiberglass, yurt, balloon frame].
+    and the construction of the dwelling is any of the following:
+        mobile home;
+        manufactured home;
+        underground;
+        earth home;
+        fiberglass;
+        yurt; or
+        balloon frame.
 
 rule natgen_eifs with provenance the National General California guide,
         confer "EIFS if built prior to 2000":
@@ -272,8 +288,14 @@ rule natgen_foundation with provenance the National General California guide,
         confer "The following types of foundations are ineligible: pilings, piers, wharves, jetties, on stilts or posts, or open foundations.":
 a proposal is ineligible under types of foundation
     if the proposal is for a dwelling
-    and the foundation of the dwelling is a foundation
-    and the foundation is in [pilings, piers, wharves, jetties, stilts, posts, open].
+    and the foundation of the dwelling is any of the following:
+        pilings;
+        piers;
+        wharves;
+        jetties;
+        stilts;
+        posts; or
+        open.
 
 rule natgen_under_construction with provenance the National General California guide,
         confer "Ineligible for new business.":
@@ -292,8 +314,14 @@ rule natgen_roof_material with provenance the National General California guide,
         confer "Wood, tar paper, rolled, plywood boards, stapled roofs, and asbestos":
 a proposal is ineligible under roof
     if the proposal is for a dwelling
-    and the roof of the dwelling is made of a material
-    and the material is in [wood shake, wood shingle, tar paper, rolled roofing, plywood boards, stapled roofing, asbestos].
+    and the roof of the dwelling is made of any of the following:
+        wood shake;
+        wood shingle;
+        tar paper;
+        rolled roofing;
+        plywood boards;
+        stapled roofing; or
+        asbestos.
 
 rule natgen_roof_age with provenance the National General California guide,
         confer "Roof is older than 20 years, unless slate or tile":
@@ -336,8 +364,9 @@ rule natgen_panel with provenance the National General California guide,
         confer "Presence of Federal Pacific Stab Lok or Zinsco electrical panels.":
 a proposal is ineligible under electrical
     if the proposal is for a dwelling
-    and the electrical panel of the dwelling is a panel
-    and the panel is in [Federal Pacific Stab Lok, Zinsco].
+    and the electrical panel of the dwelling is any of the following:
+        Federal Pacific Stab Lok; or
+        Zinsco.
 
 % Heating.
 rule natgen_central_heat with provenance the National General California guide,
@@ -372,8 +401,10 @@ rule natgen_plumbing_material with provenance the National General California gu
         confer "Polybutylene, galvanized steel, or lead plumbing":
 a proposal is ineligible under plumbing
     if the proposal is for a dwelling
-    and the plumbing of the dwelling is a material
-    and the material is in [polybutylene, galvanized steel, lead].
+    and the plumbing of the dwelling is any of the following:
+        polybutylene;
+        galvanized steel; or
+        lead.
 
 rule natgen_plumbing_age with provenance the National General California guide,
         confer "Plumbing that is more than 40 years old and has not been completely updated.":
@@ -395,8 +426,16 @@ a proposal is ineligible under pets
     and the animal is of a listed breed.
 
 an animal is of a listed breed
-    if the breed of the animal is a breed
-    and the breed is in [Akita, American Bulldog, Chow, Doberman, Mastiff, Pit Bull, Presa Canario, Rottweiler, Wolf].
+    if the breed of the animal is any of the following:
+        Akita;
+        American Bulldog;
+        Chow;
+        Doberman;
+        Mastiff;
+        Pit Bull;
+        Presa Canario;
+        Rottweiler; or
+        Wolf.
 
 rule natgen_bites with provenance the National General California guide,
         confer "Dogs that have caused prior liability losses or that have bite history":
@@ -449,8 +488,9 @@ rule natgen_ramps with provenance the National General California guide,
         confer "Presence of skateboard or bicycle ramps on premises":
 a proposal is ineligible under attractive nuisances
     if the proposal is for a dwelling
-    and the premises of the dwelling include a hazard
-    and the hazard is in [skateboard ramp, bicycle ramp].
+    and the premises of the dwelling include any of the following:
+        skateboard ramp; or
+        bicycle ramp.
 
 rule natgen_treehouse with provenance the National General California guide,
         confer "Refer to underwriting when home has a treehouse on the premises.":

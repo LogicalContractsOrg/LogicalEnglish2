@@ -118,8 +118,9 @@ un siniestro es un fenómeno de la naturaleza del reglamento
 regla naturaleza_terremoto con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
     véase "los terremotos y maremotos":
 un siniestro es un fenómeno de la naturaleza del reglamento
-    si la causa del siniestro es "un terremoto"
-    o la causa del siniestro es "un maremoto".
+    si la causa del siniestro es cualquiera de los siguientes:
+        "un terremoto"; o
+        "un maremoto".
 
 regla naturaleza_volcan con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra a)",
     véase "las erupciones volcánicas":
@@ -134,8 +135,9 @@ un siniestro es un acontecimiento extraordinario
 regla extraordinario_violencia con procedencia el Real Decreto 300/2004 en "artículo 1, apartado 1, letra b)",
     véase "Los ocasionados violentamente como consecuencia de terrorismo, rebelión, sedición, motín y tumulto popular":
 un siniestro es un acontecimiento extraordinario
-    si la causa del siniestro es "el terrorismo"
-    o la causa del siniestro es "un tumulto popular".
+    si la causa del siniestro es cualquiera de los siguientes:
+        "el terrorismo"; o
+        "un tumulto popular".
 
 % ================================================================ los riesgos situados en España (art. 1.2)
 
@@ -154,9 +156,10 @@ un bien es un riesgo situado en España
 regla recargo_danos con procedencia el Real Decreto 300/2004 en "artículo 4, apartado 1, letra a)",
     véase "las pólizas de vehículos terrestres, vehículos ferroviarios, incendios y eventos de la naturaleza":
 una póliza lleva recargo obligatorio a favor del Consorcio
-    si el ramo de la póliza es "incendios y eventos de la naturaleza"
-    o el ramo de la póliza es "vehículos terrestres"
-    o el ramo de la póliza es "responsabilidad civil en vehículos terrestres automóviles".
+    si el ramo de la póliza es cualquiera de los siguientes:
+        "incendios y eventos de la naturaleza";
+        "vehículos terrestres"; o
+        "responsabilidad civil en vehículos terrestres automóviles".
 
 % Los seguros agrarios combinados y el transporte de mercancías no llevan
 % recargo ("quedan excluidas, en todo caso, las pólizas de los seguros
@@ -165,8 +168,7 @@ una póliza lleva recargo obligatorio a favor del Consorcio
 % ================================================================ el plazo de carencia (art. 8)
 
 % La póliza tiene que estar en vigor siete días naturales antes del
-% siniestro. La carencia solo vale para los fenómenos de la naturaleza, y no
-% vale para una póliza que reemplaza a otra sin interrupción (apartado 1.a).
+% siniestro. La carencia solo vale para los fenómenos de la naturaleza.
 regla carencia con procedencia el Real Decreto 300/2004 en "artículo 8, apartado 1",
     véase "no preceda en siete días naturales a aquel en que ha ocurrido el siniestro":
 un siniestro ocurre en el plazo de carencia de una póliza
@@ -174,9 +176,13 @@ un siniestro ocurre en el plazo de carencia de una póliza
     y la fecha del siniestro es un día
     y la fecha de efecto de la póliza es un inicio
     y un límite es 7 días después del inicio
-    y el día es anterior al límite
-    y no es el caso que
-        la póliza reemplaza a otra sin solución de continuidad.
+    y el día es anterior al límite.
+
+% La carencia no vale para una póliza que reemplaza a otra sin interrupción.
+regla carencia_reemplazo con procedencia el Real Decreto 300/2004 en "artículo 8, apartado 1, letra a)",
+    véase "Los de reemplazo o sustitución de la póliza, en la misma u otra entidad, sin solución de continuidad":
+regla carencia no se aplica si
+    la póliza reemplaza a otra sin solución de continuidad.
 
 % ================================================================ por qué el Consorcio no indemniza (art. 6)
 

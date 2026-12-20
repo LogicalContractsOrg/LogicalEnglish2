@@ -244,8 +244,17 @@ the text of Policy Article A52521 is at "sources/article/A52521.txt".
 rule uro_indwelling_codes with provenance LCD L33803,
         confer "INDWELLING CATHETERS (A4311, A4312, A4313, A4314, A4315, A4316, A4338, A4340, A4344, and A4346)":
 an item is an indwelling catheter
-    if the HCPCS code of the item is a code
-    and the code is in ["A4311", "A4312", "A4313", "A4314", "A4315", "A4316", "A4338", "A4340", "A4344", "A4346"].
+    if the HCPCS code of the item is any of the following:
+        "A4311";
+        "A4312";
+        "A4313";
+        "A4314";
+        "A4315";
+        "A4316";
+        "A4338";
+        "A4340";
+        "A4344"; or
+        "A4346".
 
 % a beneficiary furnished an indwelling catheter: a device of this model
 rule uro_uses_indwelling:
@@ -364,8 +373,10 @@ a code has a strict urological maximum
 rule uro_leg_bag_bedridden with provenance LCD L33803,
         confer "The use of leg bags for bedridden beneficiaries would be denied as not reasonable and necessary":
 an item is an excluded urinary drainage supply
-    if the HCPCS code of the item is a code
-    and the code is in ["A4358", "A5112", "A5105"]
+    if the HCPCS code of the item is any of the following:
+        "A4358";
+        "A5112"; or
+        "A5105"
     and the item is furnished to a beneficiary
     and the beneficiary is bedridden.
 
@@ -417,8 +428,13 @@ rule uro_drainage_claim with provenance Policy Article A52521,
         confer "If the catheter or the external urinary collection device meets the coverage criteria then the related supplies that are necessary for their effective use are also covered":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["A4354", "A4357", "A4358", "A5102", "A5105", "A5112"]
+    and the HCPCS code of the item is any of the following:
+        "A4354";
+        "A4357";
+        "A4358";
+        "A5102";
+        "A5105"; or
+        "A5112"
     and the item is an accessory of a device
     and the device meets the urological coverage criteria
     and it is not the case that
@@ -429,8 +445,12 @@ rule uro_indwelling_supplies_claim with provenance LCD L33803,
         confer "Adhesive catheter anchoring devices (A4333) and catheter leg straps (A4334) for indwelling urethral catheters are covered":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["A4310", "A4450", "A4452", "A4333", "A4334"]
+    and the HCPCS code of the item is any of the following:
+        "A4310";
+        "A4450";
+        "A4452";
+        "A4333"; or
+        "A4334"
     and the item is an accessory of a device
     and the device is an indwelling catheter
     and the device meets the urological coverage criteria
@@ -442,8 +462,10 @@ a claim is reasonable and necessary
     if the claim is for an item
     and the HCPCS code of the item is "A4355"
     and the item is an accessory of a device
-    and the HCPCS code of the device is a code
-    and the code is in ["A4313", "A4316", "A4346"]
+    and the HCPCS code of the device is any of the following:
+        "A4313";
+        "A4316"; or
+        "A4346"
     and the device meets the urological coverage criteria
     and the claim is within the usual maximum quantity of urological supplies.
 
@@ -451,8 +473,9 @@ rule uro_intermittent_irrigation with provenance LCD L33803,
         confer "Supplies for the intermittent irrigation of an indwelling catheter are covered when they are used on an as needed (non-routine) basis in the presence of acute obstruction of the catheter":
 a claim is reasonable and necessary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["A4320", "A4322"]
+    and the HCPCS code of the item is any of the following:
+        "A4320"; or
+        "A4322"
     and the item is an accessory of a device
     and the device is an indwelling catheter
     and the device meets the urological coverage criteria
@@ -468,14 +491,19 @@ a claim is reasonable and necessary
 rule uro_indwelling_standard with provenance LCD L33803,
         confer "No more than one catheter per month is covered for routine catheter maintenance":
 a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4311", "A4314", "A4338"].
+    if the HCPCS code of the device is any of the following:
+        "A4311";
+        "A4314"; or
+        "A4338".
 
 rule uro_indwelling_specialty with provenance LCD L33803,
         confer "A specialty indwelling catheter (A4340) or an all silicone catheter (A4344, A4312, or A4315) is covered when the criteria for an indwelling catheter (above) are met and there is documentation in the beneficiary's medical record to justify the medical need for that catheter":
 a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4340", "A4344", "A4312", "A4315"]
+    if the HCPCS code of the device is any of the following:
+        "A4340";
+        "A4344";
+        "A4312"; or
+        "A4315"
     and the device is furnished to a beneficiary
     and the need for a specialty catheter is documented for the beneficiary.
 
@@ -491,8 +519,10 @@ the need for a specialty catheter is documented for a beneficiary
 rule uro_indwelling_three_way with provenance LCD L33803,
         confer "A three way indwelling catheter either alone (A4346) or with other components (A4313 or A4316) will be covered only if continuous catheter irrigation is reasonable and necessary":
 a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4346", "A4313", "A4316"]
+    if the HCPCS code of the device is any of the following:
+        "A4346";
+        "A4313"; or
+        "A4316"
     and the device is furnished to a beneficiary
     and continuous irrigation is reasonable and necessary for the beneficiary.
 
@@ -506,22 +536,37 @@ continuous irrigation is reasonable and necessary for a beneficiary
 % Intermittent catheterization.
 % ---------------------------------------------------------------------------
 
+% Intermittent catheterization: "covered when basic coverage criteria are
+% met and the beneficiary or caregiver can perform the procedure".
+section question applies where:
+    a device is furnished to a beneficiary
+    and the beneficiary or a caregiver can perform the procedure.
+
 rule uro_intermittent with provenance LCD L33803,
         confer "Intermittent catheterization is covered when basic coverage criteria are met and the beneficiary or caregiver can perform the procedure":
 a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4351", "A4332", "A4295"]
-    and the device is furnished to a beneficiary
-    and the beneficiary or a caregiver can perform the procedure.
+    if the HCPCS code of the device is any of the following:
+        "A4351";
+        "A4332"; or
+        "A4295".
 
 rule uro_intermittent_coude with provenance LCD L33803,
         confer "When a Coude tip catheter (A4296, A4352) is used, there must be documentation in the beneficiary's medical record of the medical necessity for that catheter":
 a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4352", "A4296"]
-    and the device is furnished to a beneficiary
-    and the beneficiary or a caregiver can perform the procedure
+    if the HCPCS code of the device is any of the following:
+        "A4352"; or
+        "A4296"
     and the need for a coude tip catheter is documented for the beneficiary.
+
+rule uro_sterile_kit with provenance LCD L33803,
+        confer "Intermittent catheterization using a sterile intermittent catheter kit (A4297, A4353) is covered when the beneficiary requires catheterization and the beneficiary meets one of the following criteria (1-4)":
+a device meets the urological coverage criteria
+    if the HCPCS code of the device is any of the following:
+        "A4297"; or
+        "A4353"
+    and the beneficiary meets a sterile intermittent catheter kit criterion.
+
+section question is:
 
 % the LCD's example in the record, otherwise the judgment
 rule uro_coude_need with provenance LCD L33803,
@@ -529,15 +574,6 @@ rule uro_coude_need with provenance LCD L33803,
 the need for a coude tip catheter is documented for a beneficiary
     if the medical record of the beneficiary documents inability to catheterize with a straight tip catheter
     otherwise the finding coude tip catheter necessary about the beneficiary is established.
-
-rule uro_sterile_kit with provenance LCD L33803,
-        confer "Intermittent catheterization using a sterile intermittent catheter kit (A4297, A4353) is covered when the beneficiary requires catheterization and the beneficiary meets one of the following criteria (1-4)":
-a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4297", "A4353"]
-    and the device is furnished to a beneficiary
-    and the beneficiary or a caregiver can perform the procedure
-    and the beneficiary meets a sterile intermittent catheter kit criterion.
 
 rule uro_kit_nursing_facility with provenance LCD L33803,
         confer "The beneficiary resides in a nursing facility":
@@ -565,25 +601,30 @@ a beneficiary meets a sterile intermittent catheter kit criterion
 % External urinary collection devices, and the urethral insert.
 % ---------------------------------------------------------------------------
 
-rule uro_external_devices with provenance LCD L33803,
-        confer "Male external catheters (condom-type) or female external urinary collection devices are covered for beneficiaries who have permanent urinary incontinence when used as an alternative to an indwelling catheter":
-a device meets the urological coverage criteria
-    if the HCPCS code of the device is a code
-    and the code is in ["A4349", "A4327", "A4328", "A4318"]
-    and the device is furnished to a beneficiary
+% The external collection devices: for permanent urinary incontinence, "as
+% an alternative to an indwelling catheter".
+section question applies where:
+    a device is furnished to a beneficiary
     and the medical record of the beneficiary documents urinary incontinence
     and it is not the case that
         the beneficiary uses an indwelling catheter.
+
+rule uro_external_devices with provenance LCD L33803,
+        confer "Male external catheters (condom-type) or female external urinary collection devices are covered for beneficiaries who have permanent urinary incontinence when used as an alternative to an indwelling catheter":
+a device meets the urological coverage criteria
+    if the HCPCS code of the device is any of the following:
+        "A4349";
+        "A4327";
+        "A4328"; or
+        "A4318".
 
 rule uro_specialty_external with provenance LCD L33803,
         confer "Specialty type male external catheters (A4326) such as those that inflate or that include a faceplate or extended wear catheter systems are covered only when documentation substantiates the medical necessity for such a catheter":
 a device meets the urological coverage criteria
     if the HCPCS code of the device is "A4326"
-    and the device is furnished to a beneficiary
-    and the medical record of the beneficiary documents urinary incontinence
-    and it is not the case that
-        the beneficiary uses an indwelling catheter
     and the finding specialty external catheter necessary about the beneficiary is established.
+
+section question is:
 
 rule uro_urethral_insert with provenance LCD L33803,
         confer "Urethral inserts (A4336) are covered for adult females with stress incontinence (refer to the ICD-10 Codes section in the LCD-related Policy Article for applicable diagnoses) when basic coverage criteria are met and the beneficiary or caregiver can perform the procedure":
@@ -647,8 +688,22 @@ rule uro_nonroutine_change with provenance LCD L33803,
         confer "Additional charges will be allowed for reasonable and necessary non-routine changes when the documentation substantiates the medical necessity":
 a claim is a documented nonroutine change for a beneficiary
     if the claim is for an item
-    and the HCPCS code of the item is a code
-    and the code is in ["A4311", "A4312", "A4313", "A4314", "A4315", "A4316", "A4338", "A4340", "A4344", "A4346", "A4354", "A4357", "A4358", "A5102", "A5112"]
+    and the HCPCS code of the item is any of the following:
+        "A4311";
+        "A4312";
+        "A4313";
+        "A4314";
+        "A4315";
+        "A4316";
+        "A4338";
+        "A4340";
+        "A4344";
+        "A4346";
+        "A4354";
+        "A4357";
+        "A4358";
+        "A5102"; or
+        "A5112"
     and the medical record of the beneficiary documents a condition
     and the condition is a nonroutine catheter change indication.
 
