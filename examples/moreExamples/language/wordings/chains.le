@@ -1,0 +1,44 @@
+the target language is: prolog.
+
+the templates are:
+    *an event* is caused directly by *an event*.
+    *an event* is caused directly or indirectly by *an event*; chain of: *an event* is caused directly by *an event*.
+    *an event* is excluded.
+    *an event* is an earthquake.
+    *an event* is a loss.
+
+the knowledge base chains includes:
+
+% language.md §18.5: a causal chain (`; chain of:`). An earthquake three
+% steps back excludes the loss, whatever the other causes; a cycle in the
+% facts ends.
+
+rule earthquake:
+a loss is excluded if
+    the loss is caused directly or indirectly by a cause
+    and the cause is an earthquake.
+
+scenario chain is:
+    loss 1 is caused directly by fire 1.
+    fire 1 is caused directly by gas leak 1.
+    gas leak 1 is caused directly by quake 1.
+    loss 1 is caused directly by storm 1.
+    quake 1 is an earthquake.
+    loss 1 is a loss.
+    ex expects answers ["loss 1 is a loss and loss 1 is excluded"].
+
+scenario storm is:
+    loss 2 is caused directly by storm 2.
+    loss 2 is a loss.
+    ex expects answers [].
+
+scenario cycle is:
+    loss 3 is caused directly by a 3.
+    a 3 is caused directly by b 3.
+    b 3 is caused directly by a 3.
+    loss 3 is a loss.
+    ex expects answers [].
+
+query ex is:
+    an event is a loss
+    and the event is excluded.

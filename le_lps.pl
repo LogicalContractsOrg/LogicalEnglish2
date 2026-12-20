@@ -105,7 +105,14 @@ le_grammar:parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic)
 	split_becomes(Tokens, LitTokens, VarTokens, ExprTokens),
 	update_literal(LitTokens, Templates, VMIn, VM1, Literal),
 	time_or_var(VarTokens, VM1, VM2, Old),
-	lps_expression(ExprTokens, Templates, VM2, VM3, Expr),
+	%  an amount phrase (LE2 language.md §18.4): "becomes reserve less the
+	%  amount, up to the limit"
+	(   le_grammar:has_amount_phrase(ExprTokens),
+	    le_grammar:amount_expr_tokens(ExprTokens, ExprTokens1)
+	->  true
+	;   ExprTokens1 = ExprTokens
+	),
+	lps_expression(ExprTokens1, Templates, VM2, VM3, Expr),
 	Wrapped = lps_becomes(Literal, Old, Expr),
 	(   Children == []
 	->  VMOut = VM3, Logic = Wrapped
@@ -216,14 +223,21 @@ wrap_time(to(T),         G, lps_to(G, T)).
 %   A labelled law or constraint: its label is its id (`rule transfer_credit:`).
 le_grammar:second_pass_item_extension(Templates, lps_labelled(Label, Item),
 				      lps(Kind, Payload, Start, End, Label), M) :-
-	le_grammar:second_pass_item_extension(Templates, Item, lps(Kind, Payload, Start, End, _), M).
+	with_rule_label(Label,
+	    le_grammar:second_pass_item_extension(Templates, Item, lps(Kind, Payload, Start, End, _), M)).
 
 %   A law or constraint whose label carries its provenance: the law as above,
 %   and the provenance recorded against the label, as for a rule.
 le_grammar:second_pass_item_extension(Templates, lps_labelled_prov(Label, ProvTokens, Item),
 				      lps(Kind, Payload, Start, End, Label), M) :-
-	le_grammar:second_pass_item_extension(Templates, Item, lps(Kind, Payload, Start, End, _), M),
+	with_rule_label(Label,
+	    le_grammar:second_pass_item_extension(Templates, Item, lps(Kind, Payload, Start, End, _), M)),
 	le_provenance:record_rule_provenance(M, Label, ProvTokens, Start, End).
+
+%   The label of the law being read, for the write-backs that name it (LE2
+%   language.md §18.3).
+with_rule_label(Label, Goal) :-
+	setup_call_cleanup(b_setval(le_rule_label, Label), once(Goal), b_setval(le_rule_label, none)).
 
 %   `this law replaces law <label> of <base>.` — kept as it is for the loader,
 %   which gives the next law (constraint) of the knowledge base the label it
@@ -234,11 +248,43 @@ le_grammar:second_pass_item_extension(_, lps_replaces(Kind, Label, Base, Start, 
 le_grammar:second_pass_item_extension(Templates, lps_rule(Kind0, AnteToks, ConsToks, Indent, Start, End),
 				      lps(Kind, r(Ante, Cons), Start, End, ID), _M) :-
 	item_id(Start, ID),
-	le_grammar:parse_body(AnteToks, Indent, Templates, [], VM1, Ante),
+	le_grammar:parse_body(AnteToks, Indent, Templates, [], VM0, Ante0),
+	%  The conditions of the section the rule is in (LE2 language.md §18.2),
+	%  after the rule's own conditions, so that a law's trigger stays first.
+	le_grammar:section_conditions_logic(Templates, VM0, VM1, SectionLogic),
+	(   SectionLogic == true
+	->  Ante1 = Ante0
+	;   Ante1 = and(Ante0, SectionLogic),
+	    section_event_issue(Kind0, SectionLogic)
+	),
+	%  The write-backs to the law, by its label: their denied conditions
+	%  after its own.
+	(   nb_current(le_rule_label, Label), Label \== none
+	->  le_grammar:rule_exceptions_logic(Label, Templates, VM1, ExcLogic)
+	;   ExcLogic = true
+	),
+	( ExcLogic == true -> Ante = Ante1 ; Ante = and(Ante1, ExcLogic) ),
 	le_grammar:parse_body(ConsToks, Indent, Templates, VM1, _, Cons),
 	(   Kind0 == if, if_is_when(Ante, Cons)
 	->  Kind = when
 	;   Kind = Kind0
+	).
+
+%   A section's condition that is an event or an action would give a law a
+%   second trigger, and a reactive rule a second event: an error at the
+%   section's conditions.
+section_event_issue(_Kind, SectionLogic) :-
+	( SectionLogic = le_at(Inner, Start, End) -> true ; Inner = SectionLogic, Start = 0, End = 0 ),
+	conjuncts(Inner, Gs),
+	(   member(G, Gs), role_goal([event, action, prolog_event], G),
+	    le_kbs:current_compiling_module(M), M \== (-)
+	->  le_i18n:le_msg(section_conditions_event_desc, [], Desc),
+	    le_i18n:le_msg(section_conditions_event_fix, [], Fix),
+	    (   catch(M:le_issue(_, section_conditions_event, _, _, Start, End), _, fail)
+	    ->  true
+	    ;   assertz(M:le_issue(error, section_conditions_event, Desc, Fix, Start, End))
+	    )
+	;   true
 	).
 
 %   In a language where one word is both "if" and "when" (German `wenn`;

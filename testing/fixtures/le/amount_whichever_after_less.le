@@ -1,0 +1,44 @@
+the target language is: prolog.
+
+the templates are:
+    the capital of *a client* is *an amount*.
+    the threshold is *an amount*.
+    the cost of *a client* is *an amount*.
+    the contribution a of *a client* is *an amount*.
+    the contribution b of *a client* is *an amount*.
+    the contribution c of *a client* is *an amount*.
+
+the knowledge base amount_whichever_after_less includes:
+
+% `K less T or M, whichever is the lesser`: whichever acts on all before it,
+% min(max(K - T, 0), M) (language.md §18.4; testing/test_wordings.pl).
+
+the contribution a of a client is an amount
+    if the capital of the client is a number K
+    and the threshold is a number T
+    and the cost of the client is a number M
+    and the amount is K less T or M, whichever is the lesser.
+
+the contribution b of a client is an amount
+    if the capital of the client is a number K
+    and the threshold is a number T
+    and the cost of the client is a number M
+    and the amount is K - T or M, whichever is the lesser.
+
+the contribution c of a client is an amount
+    if the capital of the client is a number K
+    and the threshold is a number T
+    and the cost of the client is a number M
+    and the amount is K - T or M, whichever is the less.
+
+scenario s is:
+    the capital of hana is 6200.
+    the threshold is 3000.
+    the cost of hana is 2500.
+    a expects answers ["the contribution a of hana is 2500"].
+    b expects answers ["the contribution b of hana is 2500"].
+    c expects answers ["the contribution c of hana is 2500"].
+
+query a is: the contribution a of which client is which amount.
+query b is: the contribution b of which client is which amount.
+query c is: the contribution c of which client is which amount.

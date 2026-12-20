@@ -86,6 +86,13 @@ denied condition can be on the item's own line, as in that example, or in the
 numbered items below it (`1.2.3. it is not the case that:` followed by
 `1.2.3.1. ...`).
 
+A line with words before `any of the following:` (for example `the loss is
+caused by any of the following:`) is not this block: it is a list of values of
+core Logical English ([language.md §18.1](language.md#181-lists-of-values-any-of-the-following)),
+whose lines are values that complete the line, not whole sentences. A write-back
+to a numbered item (`item 4.2 of rule jd does not apply if …`) is not available;
+a write-back names a whole rule ([language.md §18.3](language.md#183-write-backs-rule--does-not-apply-if-)).
+
 ### 15.5 Numbered rule bodies **[requires le_extensions.pl]**
 A rule can have a label, written `rule <name>: Head if ...`. A rule can also have
 `with provenance`, which records the source of the rule. The label and the

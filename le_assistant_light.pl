@@ -493,7 +493,10 @@ load_curated_examples(UserRoles, ExamplesStr) :-
         "examples/moreExamples/domains/tax/1_net_asset_value_test_3.le",
         "examples/moreExamples/domains/tax/payg.le",
         "examples/moreExamples/dates.le",
-        "examples/moreExamples/insureLE2/big_conclusions.le"
+        "examples/moreExamples/insureLE2/big_conclusions.le",
+        % the constructs from the wordings of policies (language.md §18)
+        "examples/moreExamples/language/wordings/sections.le",
+        "examples/moreExamples/language/wordings/writebacks.le"
     ],
     findall(ExContent, (
         member(File, CuratedFiles),

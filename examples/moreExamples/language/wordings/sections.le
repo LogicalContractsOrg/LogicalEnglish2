@@ -1,0 +1,85 @@
+the target language is: prolog.
+
+the templates are:
+    we will pay for *a loss*.
+    *a loss* is excluded.
+    *a loss* is to *a property*.
+    *a property* is part of the buildings.
+    *a loss* happens during the period of insurance.
+    *a loss* is caused by *a cause*.
+    *a loss* is caused gradually.
+    *a property* has been unoccupied for more than 60 consecutive days.
+    *a loss* is a buildings loss.
+
+the knowledge base sections includes:
+
+% language.md §18.2: conditions shared by the rules of a section
+% (`section buildings applies where:`). The conditions of section buildings
+% are read after the head of each of its rules, and its fact
+% (`a loss is a buildings loss.`) becomes a rule with them. The next section
+% marker ends them.
+
+rule buildings_cover:
+we will pay for a loss
+    if the loss is a buildings loss
+    and the loss is caused by any of the following:
+        fire;
+        storm;
+        flood; or
+        escape of water
+    and it is not the case that
+        the loss is excluded.
+
+section buildings applies where:
+    a loss is to a property
+    and the property is part of the buildings
+    and the loss happens during the period of insurance.
+
+a loss is a buildings loss.
+
+rule wear_and_tear:
+a loss is excluded if the loss is caused gradually.
+
+rule unoccupied:
+a loss is excluded if
+    the property has been unoccupied for more than 60 consecutive days
+    and the loss is caused by any of the following:
+        escape of water; or
+        theft.
+
+section other is:
+
+rule nothing:
+a loss is excluded if the loss is caused by war.
+
+scenario leak is:
+    loss 1 is to house 1.
+    house 1 is part of the buildings.
+    loss 1 happens during the period of insurance.
+    loss 1 is caused by escape of water.
+    paid expects answers ["we will pay for loss 1"].
+
+scenario empty is:
+    loss 2 is to house 2.
+    house 2 is part of the buildings.
+    loss 2 happens during the period of insurance.
+    loss 2 is caused by escape of water.
+    house 2 has been unoccupied for more than 60 consecutive days.
+    paid expects answers [].
+
+scenario rot is:
+    loss 3 is to house 3.
+    house 3 is part of the buildings.
+    loss 3 happens during the period of insurance.
+    loss 3 is caused by storm.
+    loss 3 is caused gradually.
+    paid expects answers [].
+
+scenario car is:
+    loss 4 is to car 4.
+    loss 4 happens during the period of insurance.
+    loss 4 is caused by fire.
+    paid expects answers [].
+
+query paid is:
+    we will pay for which loss.

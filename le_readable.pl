@@ -449,7 +449,19 @@ units_([tok(indent, _, _, _)|Ts], Cur, Mode, Prev, Units) :- !,
 units_([T|Ts], Cur, Mode, Prev, Units) :-
     units_(Ts, [T|Cur], Mode, Prev, Units).
 
-closes(_, [tok(punct, _, _, P)|_]) :- memberchk(P, ['.', ':']), !.
+closes(_, [tok(punct, _, _, '.')|_]) :- !.
+%   A colon closes a header, but not a condition whose values follow on the
+%   lines below it (language.md §18.1, §18.4: "the loss is caused by any of
+%   the following:").
+closes(_, [tok(punct, _, _, ':')|Rest]) :- \+ value_list_colon(Rest), !.
+
+value_list_colon(RevToks) :-
+    findall(W, ( member(tok(Type, _, _, W0), RevToks), memberchk(Type, [word, num]), lower_word(W0, W) ), RevWords),
+    reverse(RevWords, Words),
+    member(Key, [any_of_the_following, none_of_the_following, all_of_the_following,
+                 amount_least_of, amount_greatest_of]),
+    kw_synonym_words(Key, P0), maplist(lower_word, P0, P),
+    append(_, P, Words), !.
 closes(templates(_), _) :- !.
 closes((table), Cur) :- !, memberchk(tok(punct, _, _, '|'), Cur).
 closes(table_first, _) :- !.
@@ -741,7 +753,15 @@ header_name(K, Toks, Name) :-
     ;   NP = 0
     ),
     length(Pre, NP), append(Pre, After, Ws), !,
-    take_name(After, NameToks),
+    take_name(After, NameToks0),
+    %  `section <name> applies where:` (language.md §18.2): the name alone
+    (   kw_synonym_words(marker_applies_where, AW0), maplist(lower_word, AW0, AW),
+        length(AW, NAW), length(AWToks, NAW),
+        append(NameToks, AWToks, NameToks0),
+        findall(W, ( member(tok(_, _, _, W1), AWToks), lower_word(W1, W) ), AW)
+    ->  true
+    ;   NameToks = NameToks0
+    ),
     findall(W, ( member(tok(_, _, _, W0), NameToks), format(atom(W), "~w", [W0]) ), Wl),
     atomic_list_concat(Wl, ' ', NA), atom_string(NA, Name).
 header_name(_, _, "").

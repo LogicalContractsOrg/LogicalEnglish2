@@ -1,8 +1,8 @@
 % The test runner must survive the programs it is given.
 %
 % Programs that reach runTestsFor/2 are routinely machine-written and hit
-% run-time errors no verifier can see: `R = min(A, L)` (Logical English has no
-% min function — see the `the minimum of *X* and *Y* is *Z*` system template)
+% run-time errors no verifier can see: `R = mean(A, L)` (Logical English has no
+% mean function; it has `min` and `max` since December 2026, language.md §7)
 % leaves the unevaluated term in a variable, and summing it throws from deep
 % inside the reasoner. That used to abort the whole suite, leaving every file
 % after the offending one silently unrun.
@@ -11,7 +11,7 @@
 
 :- begin_tests(test_runner_robustness).
 
-% `min/2` is not an LE function; the term survives into a sum aggregate, which
+% `mean/2` is not an LE function; the term survives into a sum aggregate, which
 % throws type_error(evaluable, ...) mid-proof.
 throwing_program("the target language is: prolog.
 
@@ -26,7 +26,7 @@ the knowledge base tiny includes:
 an item of a claim pays an amount R
     if the claim has item the item worth an amount A
     and the claim has a sublimit of an amount L
-    and R = min(A, L).
+    and R = mean(A, L).
 
 a claim has subtotal of an amount T
     if the claim has a sublimit of an amount L

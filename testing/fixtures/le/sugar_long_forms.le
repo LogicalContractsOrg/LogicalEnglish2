@@ -1,0 +1,40 @@
+the target language is: prolog.
+
+the templates are:
+    *a loss* is excluded.
+    *a loss* is to *a property*.
+    *a property* is part of the buildings.
+    *a loss* is caused by *a cause*.
+    *a loss* is caused gradually.
+    *a property* is empty.
+
+the knowledge base sugar_long_forms includes:
+
+% The long forms of language.md §18.1 and §18.2, which le_sugar.pl writes
+% short (testing/test_le_sugar.pl).
+
+section exclusions is:
+
+rule wear_and_tear:
+a loss is excluded
+    if the loss is to a property
+    and the property is part of the buildings
+    and the loss is caused gradually.
+
+rule empty:
+a loss is excluded
+    if the loss is to a property
+    and the property is part of the buildings
+    and the property is empty
+    and the loss is caused by a cause
+    and the cause is in [escape of water, theft].
+
+scenario one is:
+    loss 1 is to house 1.
+    house 1 is part of the buildings.
+    house 1 is empty.
+    loss 1 is caused by theft.
+    ex expects answers ["loss 1 is excluded"].
+
+query ex is:
+    which loss is excluded.

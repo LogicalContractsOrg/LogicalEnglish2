@@ -3182,7 +3182,7 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                 ? `${t('In the included resource')} ${describeResourceRange(issue)}: ${issue.message}`
                 : issue.message;
             const marker: any = {
-                severity: issue.severity === 'error' ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
+                severity: issue.severity === 'error' ? monaco.MarkerSeverity.Error : issue.severity === 'info' ? monaco.MarkerSeverity.Info : monaco.MarkerSeverity.Warning,
                 startLineNumber: startPos.lineNumber,
                 startColumn: startPos.column,
                 endLineNumber: endPos.lineNumber,

@@ -107,3 +107,36 @@ query student support is:
 and the scenarios that cover it. `is there a case in which …` looks for a case
 that breaks a property; when there is none, the answer is
 `there is no such case: the search covered every case`.
+
+## The wording of policies and laws
+
+Five short forms follow the way insurance policies and laws are written
+(language reference §18). Use them when the source document is written that
+way; each means the same as the longer Logical English it stands for.
+
+```
+    and the loss is caused by any of the following:
+        fire;
+        storm; or
+        escape of water
+
+section buildings applies where:
+    a loss is to a property
+    and the property is part of the buildings.
+
+rule escape_of_water_writeback:
+rule wear_and_tear does not apply if the loss is caused by escape of water.
+
+the settlement of a claim is
+    the cost of repair of the item or the market value of the item, whichever is the less,
+    less the excess,
+    up to the single article limit
+if the claim is for an item.
+
+    *an event* is caused directly or indirectly by *an event*; chain of: *an event* is caused directly by *an event*.
+```
+
+A list's values fill the last place of the sentence; a section's conditions
+apply to each rule after it, up to the next section; a write-back names the
+label of the rule it limits; `less` never goes below 0; arithmetic also has
+`min(A, B)` and `max(A, B)`.

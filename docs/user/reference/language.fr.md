@@ -1,6 +1,6 @@
 # Référence du Français Logique
 
-*Type : référence · Public : utilisateurs, développeurs, assistants (lue en entier par les fonctions qui utilisent un modèle de langage) · État : à jour (vérifié le 2026-12-08)*
+*Type : référence · Public : utilisateurs, développeurs, assistants (lue en entier par les fonctions qui utilisent un modèle de langage) · État : à jour (vérifié le 2026-12-20)*
 
 Ce document décrit les constructions de Logical English (LE) dans sa version
 française, le **Français Logique**. Une construction est une forme de phrase ou de
@@ -115,6 +115,12 @@ partie du système qui contrôle un programme à chaque chargement).
   - [18.6 Dates](#186-dates)
   - [18.7 Noms, articles et traits d'union](#187-noms-articles-et-traits-dunion)
   - [18.8 Ordre des mots et formes non lues](#188-ordre-des-mots-et-formes-non-lues)
+- [19. Constructions tirées du libellé des contrats et des lois](#19-constructions-tirées-du-libellé-des-contrats-et-des-lois)
+  - [19.1 Listes de valeurs : `un des suivants :`](#191-listes-de-valeurs--un-des-suivants-)
+  - [19.2 Conditions d'une section : `section … s'applique lorsque :`](#192-conditions-dune-section--section--sapplique-lorsque-)
+  - [19.3 Exceptions aux exclusions : `règle … ne s'applique pas si …`](#193-exceptions-aux-exclusions--règle--ne-sapplique-pas-si-)
+  - [19.4 Expressions de montant : `à concurrence de`, `moins`, `le moins élevé des deux`](#194-expressions-de-montant--à-concurrence-de-moins-le-moins-élevé-des-deux)
+  - [19.5 Chaînes de causes : `; chaîne de :`](#195-chaînes-de-causes---chaîne-de-)
 
 ## 1. Sections du document
 Un programme s'écrit en sections. L'en-tête de chaque section dit comment le système
@@ -1021,9 +1027,9 @@ donnerait alors des réponses différentes dans les deux systèmes.
   `mod` (`S = B // 3 + B mod 3`). Le code des contrats qui garde un nombre fixe de
   décimales emploie ces opérations.
 - **Fonctions arithmétiques** : `ceiling`, `floor`, `round`, `truncate`, `integer`,
-  `abs`, `sign` et `sqrt`, chacune avec un argument entre parenthèses :
-  `M = round(N * 0,55 * 100) / 100`. Ces noms restent anglais. Prolog les calcule
-  avec `is/2` pendant la requête.
+  `abs`, `sign` et `sqrt`, chacune avec un argument entre parenthèses, et `min` et
+  `max`, avec deux (voir plus bas) : `M = round(N * 0,55 * 100) / 100`. Ces noms
+  restent anglais. Prolog les calcule avec `is/2` pendant la requête.
 - **Nombres** : virgule décimale et point des milliers (`0,55`, `1.234,5`) ; dans une
   liste, une espace après chaque virgule (`[1, 5, 9]`), pour que la virgule ne soit
   pas lue comme décimale (§18.5).
@@ -1074,11 +1080,17 @@ donnerait alors des réponses différentes dans les deux systèmes.
     et non comme « 183 jours ».
   - **`est le cas`** prouve la phrase que contient une variable : `la phrase est le cas`.
   - **`est dans`** : `5 est dans [1, 5, 9]` est vrai.
-- **Pas de FONCTIONS `min` et `max`.** « Le moindre du plafond et du coût de la
-  réparation » est une condition, pas une expression. Écrivez
-  `et le minimum de L et R est P`, et non `et P = min(L, R)` : la seconde forme est lue
-  sans message d'erreur, mais la requête échoue alors avec le message
-  « min(A,B)/0 is not a function ». Il en va de même pour `max`.
+- **`min` et `max`** prennent deux arguments entre parenthèses, séparés par une
+  virgule : `le paiement = min(le montant après franchise, le plafond)`. Ce sont aussi
+  des fonctions arithmétiques : leurs arguments peuvent être des calculs, des fonctions
+  (§2.4) et des constantes (§2.3), et l'une peut figurer dans l'autre :
+  `P = min(max(R - la franchise, 0), le plafond)`. Un mot `min` ou `max` qui n'est pas
+  suivi d'une parenthèse est un mot ordinaire. Les conditions
+  `le minimum de A et B est C` et `le maximum de A et B est C` ont le même sens et
+  restent valides, mais LE pour LPS ne sait pas les traduire : dans un programme pour
+  LPS, écrivez `min` et `max`. Les expressions de montant du §19.4
+  (`à concurrence de`, `moins`, `le moins élevé des deux`) s'écrivent avec ces
+  fonctions.
 
 ### 7.1 Dates et comparaisons de dates
 Le Français Logique traite une date comme une valeur à part entière, comme un nombre ou
@@ -2756,3 +2768,286 @@ devant une date : `*une personne* naît à *un lieu* le *une date*` donne le fai
   l'instant en anglais.
 - Une condition par ligne : deux conditions reliées par `et` sur une même ligne
   peuvent être lues comme une seule phrase dont un trou contient `et`.
+
+## 19. Constructions tirées du libellé des contrats et des lois
+Les contrats d'assurance, leurs conditions particulières et beaucoup de lois disent
+certaines choses d'une manière fixe : une liste après « l'un des suivants : », des
+conditions qui valent pour toute une section, une exception qui nomme la clause
+qu'elle limite (« cette exclusion ne s'applique pas à … »), des montants avec des
+plafonds et des franchises, et des causes qui agissent « directement ou
+indirectement ». Les constructions de cette section permettent à un programme de dire
+ces choses de la même manière. Chacune est une forme courte du Français Logique
+ordinaire : le système la change en conditions décrites aux §3 à §7, et les réponses,
+les explications et les tests sont ceux de la forme longue. Elles font partie du LE de
+base, et LE pour LPS les lit aussi, sauf quand une sous-section dit le contraire. Les
+exemples de cette section ont été vérifiés en français ; les programmes d'exemple
+cités sont en anglais.
+
+### 19.1 Listes de valeurs : `un des suivants :`
+Une condition qui se termine par `un des suivants :` est une **amorce**. Chaque ligne
+qui la suit donne une valeur qui complète la phrase :
+
+```le
+règle périls_couverts :
+nous payons un sinistre si
+    le sinistre est causé par un des suivants :
+        incendie ;
+        foudre ;
+        tempête ;
+        inondation ; ou
+        dégât des eaux
+    et il n'est pas vrai que
+        le sinistre est exclu.
+```
+
+Les valeurs remplissent le dernier trou de la phrase. Le système lit donc la condition
+comme une seule phrase, avec une variable dans ce trou, et une liste :
+`le sinistre est causé par une cause et la cause est dans [incendie, foudre, tempête,
+inondation, dégât des eaux]` (§7, `est dans`).
+
+- `aucun des suivants :` dit que la phrase n'est vraie pour aucune valeur de la liste :
+  `il n'est pas vrai que` suivi des deux conditions ci-dessus.
+- `tous les suivants :` (ou `chacun des suivants :`) demande chaque valeur à son tour :
+  une condition par valeur, reliées par `et`.
+- **Une liste nommée.** Une liste dont plusieurs règles se servent peut être une
+  constante (§2.3), qu'une condition nomme alors avec `un de` ou `aucun de` :
+  ```le
+  les constantes sont :
+      les périls couverts est [incendie, foudre, tempête, inondation, dégât des eaux].
+  ...
+      et le sinistre est causé par un des périls couverts
+  ```
+  (`des` se lit `de les`, §18.2 : la condition est `un de` suivi du nom de la
+  constante, `les périls couverts`.)
+- **Les éléments.** Chaque élément tient sur une ligne. Le système retire un `;`, une
+  `,`, un `; ou` ou un `; et` à la fin de la ligne, et une marque `(a)`, `(1)`, `(iv)`
+  ou `a)` à son début. (Une marque suivie d'un point, comme `a.`, n'est pas possible,
+  car un point termine une phrase du Français Logique.) Le système ne coupe pas un
+  élément à ses virgules ni à son *ou*, parce que les mots d'un élément peuvent en
+  contenir : `terrains, pelouses, arbres ou récoltes sur pied` est une seule valeur, et
+  un scénario doit donner exactement cette valeur. Écrivez une valeur par ligne quand
+  chaque valeur doit être distincte. Une valeur de plusieurs mots, comme
+  `dégât des eaux`, est une seule valeur.
+- **Des éléments qui ne sont pas des valeurs.** Quand les éléments ne remplissent pas
+  le même trou d'une même phrase (par exemple quand ce sont des morceaux de phrases :
+  `elle dure indéfiniment ; elle n'a pas de traitement connu`), le système lit les
+  phrases complétées, reliées par `ou` (`et` pour `tous les suivants`), et donne la
+  note `value_list_sentences`. L'auteur qui voulait une liste de valeurs voit ainsi que
+  les valeurs n'ont pas rempli un même trou.
+- Les mots qui précèdent l'expression doivent former une amorce : une ligne qui
+  commence par `l'une quelconque des conditions suivantes :`, sans rien devant, est le
+  bloc groupé des extensions InsurLE (§15.4), dont les lignes sont des phrases
+  complètes.
+
+Voir `examples/moreExamples/language/wordings/lists.le`.
+
+### 19.2 Conditions d'une section : `section … s'applique lorsque :`
+Un contrat dit souvent une seule fois ce qui vaut pour tout un groupe de clauses :
+« Les exclusions suivantes s'appliquent à la garantie A », « Ces définitions
+s'appliquent dans la présente section ». Un marqueur de section (§3.1) peut porter de
+telles conditions. Elles s'appliquent à chaque règle de la section, jusqu'au marqueur
+de section suivant :
+
+```le
+section bâtiments s'applique lorsque :
+    un sinistre touche un bien
+    et le bien fait partie des bâtiments
+    et le sinistre survient pendant la période d'assurance.
+
+règle usure :
+un sinistre est exclu si le sinistre est causé progressivement.
+
+règle inoccupation :
+un sinistre est exclu si
+    le bien est inoccupé depuis plus de 60 jours consécutifs
+    et le sinistre est causé par un des suivants :
+        dégât des eaux ; ou
+        vol.
+```
+
+Le système lit les conditions de la section après la conclusion de chaque règle et
+avant les conditions propres à la règle. La `règle usure` signifie donc :
+`un sinistre est exclu si le sinistre touche un bien et le bien fait partie des
+bâtiments et le sinistre survient pendant la période d'assurance et le sinistre est
+causé progressivement`.
+
+- **Les choses de la conclusion.** Dans les conditions de la section, une expression
+  `un <chose>` ou `une <chose>` qui nomme une chose de la conclusion de la règle
+  désigne cette chose : `un sinistre`, ci-dessus, est le sinistre de la conclusion de
+  chaque règle. Toute autre expression avec `un` ou `une` nomme une nouvelle chose,
+  que les règles nomment ensuite avec `le` ou `la`, comme `règle inoccupation` nomme
+  `le bien`.
+- **Les faits.** Un fait de la section devient une règle dont les conditions sont
+  celles de la section : `un sinistre est un sinistre bâtiment.` y signifie
+  `un sinistre est un sinistre bâtiment si` les trois conditions.
+- **Les exceptions aux exclusions** (§19.3) de la section ne prennent pas ses
+  conditions : elles sont lues dans la règle qu'elles limitent, qui les a déjà.
+- Le nom de la section est enregistré comme pour toute section (§3.1), et le marqueur
+  `section <nom> est :` (sans conditions) termine les conditions de la section qui le
+  précède.
+- **LE pour LPS.** Dans une loi causale (`quand … alors …`), les conditions de la
+  section viennent après les conditions propres à la loi, pour que l'événement qui
+  déclenche la loi reste son seul événement. Une condition de la section qui est un
+  événement ou une action est une erreur (`section_conditions_event`) : elle donnerait
+  à chaque loi un second déclencheur.
+- Une condition de la section qui ne peut pas être lue est une erreur à la section
+  (`section_conditions_unread`), et les règles sont lues sans les conditions de la
+  section.
+
+Voir `examples/moreExamples/language/wordings/sections.le`.
+
+### 19.3 Exceptions aux exclusions : `règle … ne s'applique pas si …`
+Une exclusion d'un contrat est souvent suivie d'une exception : « Toutefois, cette
+exclusion ne s'applique pas à … ». Les assureurs anglophones l'appellent un
+*write-back*. Une telle exception est une règle à part entière qui nomme, par son
+étiquette (§15.5), la règle qu'elle limite, et dit quand cette règle ne s'applique
+pas :
+
+```le
+règle véhicules avec pour source la police à "article IV.5",
+    confer "Les véhicules ou engins automoteurs, y compris leurs pièces et équipements." :
+un élément est exclu si
+    l'élément concerne un bien
+    et le bien est un véhicule automoteur.
+
+règle véhicules_de_service avec pour source la police à "article IV.5",
+    confer "Toutefois, nous couvrons les véhicules ou engins automoteurs non autorisés à circuler sur la voie publique" :
+règle véhicules ne s'applique pas si
+    il n'est pas vrai que le bien est autorisé à circuler sur la voie publique
+    et le bien sert surtout à l'entretien du lieu assuré.
+```
+
+Le système ajoute `et il n'est pas vrai que` et les conditions de l'exception à la
+règle qu'elle nomme. La `règle véhicules` ne donne donc aucune réponse pour un bien qui
+n'est pas autorisé à circuler sur la voie publique et qui sert à l'entretien du lieu.
+
+- **Les choses de la règle.** Les conditions de l'exception sont lues dans la règle
+  qu'elle limite : `le bien` est donc le bien de cette règle. Une expression avec `un`
+  ou `une` nomme une nouvelle chose, comme dans toute condition.
+- **Les exceptions aux exceptions.** Une exception peut avoir une étiquette, et une
+  autre exception peut la nommer. Le système applique d'abord la plus intérieure : les
+  conditions de l'exception intérieure vont dans la négation qu'ajoute l'exception
+  extérieure. Les trois niveaux de la clause de gel d'un contrat habitation américain
+  (le gel ; sauf si l'assuré a pris des précautions raisonnables ; mais, pour un
+  bâtiment équipé d'extincteurs automatiques, seules certaines précautions comptent)
+  sont trois règles dans `examples/moreExamples/language/wordings/writebacks.le`.
+- **Une règle qui ne s'applique jamais.** `règle inoccupation ne s'applique pas.`
+  (sans conditions) supprime la règle : elle ne donne jamais de réponse. Un avenant aux
+  conditions particulières qui supprime une clause s'écrit ainsi.
+- **Son sens.** Une exception dit seulement que la règle qu'elle nomme ne s'applique
+  pas. Elle ne rend rien vrai. Quand une exception dit « nous couvrons … », la garantie
+  vient toujours de la règle qui l'accorde ; c'est ce que les contrats veulent dire par
+  « tout sinistre par ailleurs couvert ».
+- **Un fait étiqueté** que nomme une exception devient une règle dont la seule
+  condition est la négation qu'apporte l'exception.
+- **Erreurs.** Une exception qui ne nomme aucune règle du programme
+  (`exception_unknown_rule`), des exceptions qui se limitent l'une l'autre en cycle
+  (`exception_cycle`) et des conditions qui ne peuvent pas être lues dans la règle
+  qu'elles limitent (`exception_unread`) sont des erreurs signalées à l'exception.
+- Le système enregistre chaque exception sous la forme
+  `le_exception(Règle, Exception, Début, Fin)` dans la base de connaissances (§13),
+  pour les explications et pour le rédacteur (`le_writer.pl`).
+- **LE pour LPS.** Une exception peut nommer une loi causale ou une règle réactive
+  étiquetée (`le-for-lps.md` §3.4 de LPS2). Ses conditions viennent après celles de la
+  loi, sous la forme `holds(not …)` pour un fluent.
+
+Voir `examples/moreExamples/language/wordings/writebacks.le`.
+
+### 19.4 Expressions de montant : `à concurrence de`, `moins`, `le moins élevé des deux`
+Une clause d'indemnisation dit comment un montant se calcule, dans l'ordre du calcul :
+« le coût de la réparation ou la valeur vénale, le moins élevé des deux, moins la
+franchise, à concurrence du plafond par objet ». Les mêmes mots peuvent être la valeur
+d'une phrase :
+
+```le
+règle indemnité :
+l'indemnité d'une demande est
+    le coût de réparation de l'objet ou la valeur vénale de l'objet, le moins élevé des deux,
+    moins la franchise,
+    à concurrence du plafond par objet
+si la demande porte sur un objet.
+```
+
+| Expression | Sens | Le système écrit |
+|---|---|---|
+| `A, à concurrence de L` (ou `dans la limite de L`, `jusqu'à L`) | A, mais pas plus que L | `min(A, L)` |
+| `A moins D` (ou `déduction faite de D`) | la part de A au-dessus de D, et 0 quand D dépasse A | `max(A - D, 0)` |
+| `A ou B, le moins élevé des deux` (`le plus petit des deux`) | le plus petit des deux | `min(A, B)` |
+| `A ou B, le plus élevé des deux` (`le plus grand des deux`) | le plus grand des deux | `max(A, B)` |
+| `le plus petit des suivants :` (`le plus grand des suivants :`), une valeur par ligne | le plus petit (le plus grand) d'entre eux | `min(A, min(B, C))` |
+
+Chaque expression porte sur tout ce qui la précède, dans l'ordre où on lit le contrat.
+Les valeurs sont des nombres, des constantes (§2.3), des fonctions (§2.4), des
+variables et des calculs (`le nombre de nuits du séjour * 100, à concurrence de 2000`).
+
+- **Où.** Dans la valeur de la conclusion d'une règle, d'un fait et d'une condition :
+  `et P est la valeur vénale de l'objet moins la franchise, à concurrence du plafond
+  par objet`. La valeur doit remplir le dernier trou d'une phrase dont le type est un
+  montant (`montant`, `plafond`, `franchise`, `indemnité`, `prestation`, `valeur` et
+  autres), ou le trou après `est` quand une variable le précède. Ailleurs, les mots
+  gardent leur sens ordinaire, et `moins que` ou `moins de` n'est jamais une
+  expression de montant.
+- **Quand le montant se calcule.** Dans une conclusion ou un fait, après les conditions
+  propres à la règle, qui nomment ce dont le montant se sert (`l'objet` ci-dessus). La
+  règle signifie alors `l'indemnité d'une demande est un montant AMA si la demande
+  porte sur un objet et AMA = min(max(min(le coût de réparation de l'objet, la valeur
+  vénale de l'objet) - la franchise, 0), le plafond par objet)` (§7).
+- **`moins` ne donne jamais un montant négatif**, parce qu'une franchise ramène
+  l'indemnité à zéro, pas en dessous. Écrivez `A - D` pour une différence qui peut être
+  négative.
+- **Les lignes.** Une expression peut continuer sur plusieurs lignes quand chaque ligne
+  après la première commence par un modificateur (`moins`, `à concurrence de`,
+  `le moins élevé des deux` …). `le plus petit des suivants :` prend ses valeurs dans
+  les lignes qui le suivent, dans une condition seulement, parce qu'un `;` dans la
+  conclusion d'une règle commence un ajout (§2.1) :
+  ```le
+      et P est le plus petit des suivants :
+          le plafond bâtiment ;
+          le coût de remplacement de la demande ; ou
+          la dépense engagée de la demande,
+          moins la franchise
+  ```
+- **LE pour LPS.** Les expressions sont aussi la valeur d'une mise à jour :
+  `alors la réserve qui est une réserve devient réserve moins montant`.
+
+Voir `examples/moreExamples/language/wordings/amounts.le`.
+
+### 19.5 Chaînes de causes : `; chaîne de :`
+Une clause de garantie paie un sinistre « causé par » un péril ; une exclusion retire
+un sinistre « causé directement ou indirectement par » un péril. Un scénario énonce les
+causes directes, et « directement ou indirectement » est leur chaîne. Un ajout de
+modèle (§2.1) dit qu'un modèle est la chaîne d'un autre :
+
+```le
+les modèles sont :
+    *un événement* est causé directement par *un événement*.
+    *un événement* est causé directement ou indirectement par *un événement* ; chaîne de : *un événement* est causé directement par *un événement*.
+```
+
+Le système a alors ces deux règles, que vous n'écrivez pas :
+
+```le
+un événement est causé directement ou indirectement par une cause
+    si l'événement est causé directement par la cause.
+un événement est causé directement ou indirectement par une cause
+    si l'événement est causé directement par un autre événement
+    et l'autre événement est causé directement ou indirectement par la cause.
+```
+
+- Les deux modèles ont deux trous : la chose d'abord, la cause (ou la chose suivante
+  de la chaîne) ensuite (sinon `chain_not_binary`).
+- Un cycle dans les faits (a cause b, b cause a) se termine : le raisonneur ne se
+  repose pas la même question à l'intérieur d'elle-même.
+- **« Quelle que soit toute autre cause. »** La clause de causalité concurrente d'un
+  contrat (« ce sinistre est exclu quelle que soit toute autre cause ou tout autre
+  événement qui y contribue simultanément ou dans n'importe quel ordre ») n'a besoin
+  d'aucune construction. Une exclusion en Français Logique est vraie quand une cause de
+  la chaîne est un péril exclu, et les autres causes ne peuvent pas la rendre fausse.
+  Un contrat sans une telle clause, sous la doctrine de la cause efficiente (*efficient
+  proximate cause*) de certaines juridictions, demande le contraire : une constatation
+  jugée (§17.1.5) de la cause qui a été la cause efficiente.
+- **LE pour LPS.** Pour les modèles intemporels seulement. Une chaîne de fluents ou
+  d'événements est une question d'ordre des événements, à laquelle répondent les lois
+  causales de LPS (`chain_in_time`).
+
+Voir `examples/moreExamples/language/wordings/chains.le`.

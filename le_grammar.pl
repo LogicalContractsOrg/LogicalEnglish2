@@ -330,13 +330,27 @@ rule_provenance_tokens([T|Ts]) --> [T], { \+ T = punctuation(':', _) }, !,
     rule_provenance_tokens(Ts).
 rule_provenance_tokens([]) --> [].
 
-% After a rule's label: the rule, or a fact (label_fact).
+% After a rule's label: a write-back (language.md §18.3), the rule, or a fact
+% (label_fact).
+labelled_item(ID, exception(Target, Body, Indent, Start, End, ID)) -->
+    exception_sentence(Target, Body, Indent, Start, End), !.
 labelled_item(ID, rule(Head, Body, Indent, Start, End, ID)) -->
     rule_after_label(Head, Body, Indent, Start, End), !.
 labelled_item(ID, label_fact(Head, Start, End, ID)) -->
     template_instance(Head),
     { Head = [First|_], get_token_start(First, Start) },
     any_indent, t(punctuation('.', loc(_, End))).
+
+% "rule <label> does not apply if <conditions>." or "rule <label> does not
+% apply."
+exception_sentence(Target, Body, Indent, Start, End) -->
+    any_indent, kw_start(rule, Start), ( t(word(Target)) | t(number(Target)) ),
+    kw(does_not_apply),
+    any_indent(N),
+    (   kw(if) -> body(Body, End)
+    ;   any_indent, t(punctuation('.', loc(_, End))), { Body = none }
+    ),
+    { Indent = N }.
 
 rule_after_label(Head, Body, Indent, Start, End) -->
     template_instance(Head),
@@ -894,6 +908,7 @@ kb_name_tokens_contract([]) --> [].
 % greedily swallow the rest of the document, including the real queries.
 section_name_tokens([T|Ts]) -->
     \+ kw(marker_is),
+    \+ kw(marker_applies_where),
     \+ t(punctuation(':', _)),
     \+ kw(expects),
     \+ t(punctuation('.', _)),
@@ -1152,6 +1167,15 @@ kb_items(_, []) --> [].
 % base into named sections. Every rule that follows the marker belongs to
 % section Name until the next marker (recorded via le_source_section/2). Rules
 % before any marker, or in a KB with no markers, belong to section 'main'.
+% kb_item(section_where(Name, Conds, Start, End)): a section whose rules all
+% share conditions (language.md §18.2): "section cause exclusions applies
+% where: a claim component seeks coverage under a cover and ...". The
+% conditions are a body, read in each rule of the section (second_pass_content).
+kb_item(section_where(Name, Conds, Start, End)) -->
+    kw_start(marker, Start), section_name_tokens(Tokens), { Tokens \== [] },
+    kw(marker_applies_where), t(punctuation(':', _)), !,
+    body(Conds, End),
+    { reconstruct_name(Tokens, Name) }.
 kb_item(section_marker(Name, Start, End)) -->
     kw_start(marker, Start), section_name_tokens(Tokens), { Tokens \== [] },
     kw(marker_is), t(punctuation(':', loc(_, End))),
@@ -1335,6 +1359,13 @@ kb_item(rule_prov(Item, ProvTokens)) -->
     t(punctuation(':')), !,
     labelled_item(ID, Item).
 
+% kb_item(exception(Target, Body, Indent, Start, End, ID)): a write-back,
+% "rule unoccupied does not apply if the property is empty for less than 30
+% days." (language.md §18.3). Body is the conditions, or none: `rule
+% unoccupied does not apply.` Tried before the labelled rule below, whose cut
+% after `rule` would take it.
+kb_item(exception(Target, Body, Indent, Start, End, _)) -->
+    exception_sentence(Target, Body, Indent, Start, End), !.
 % kb_item(rule(Head, Body, Indent, Start, End, ID)) parses a Logical English rule (Head if Body).
 kb_item(Item) -->
     kw(rule), !, (t(word(ID)) | t(number(ID))), t(punctuation(':')),
@@ -1990,6 +2021,15 @@ template_additions(Globals, Opposite, OppositeWV, Prep, Unknown, Synonyms, NTs, 
         % compiling module, like a service binding.
         { record_memorable_template(FunctorArgs) },
         template_additions(Globals, Opposite, OppositeWV, Prep, Unknown, Synonyms, NTs, FunctorArgs, TStart, TEnd)
+    ;   kw(chain_of) ->
+        % "; chain of: *an event* is caused directly by *an event*"
+        % (docs/user/reference/language.md §18.5): this template is the chain
+        % of that one; the second pass writes the two rules of the closure.
+        template_instance(BaseTokens0),
+        { (BaseTokens0 = [punct(':', _)|BaseTokens] -> true ; BaseTokens = BaseTokens0) },
+        { process_template(BaseTokens, BaseFA, _, _) },
+        { record_chain_template(FunctorArgs, BaseFA, TStart, TEnd) },
+        template_additions(Globals, Opposite, OppositeWV, Prep, Unknown, Synonyms, NTs, FunctorArgs, TStart, TEnd)
     ;   kw(one_value) ->
         % "; one value" (docs/user/reference/language.md §2): the template's
         % last place has at most one value for each value of its other places
@@ -2097,6 +2137,59 @@ record_memorable_template(FunctorArgs) :-
         )
     ;   true
     ).
+
+%!  record_chain_template(+FunctorArgs, +BaseFA, +Start, +End) is det.
+%
+%   `; chain of: <template>`: records le_chain(F, BF, Start, End) in the
+%   compiling module, for two templates of two places each.
+record_chain_template([F|Args], [BF|BArgs], Start, End) :-
+    (   le_kbs:current_compiling_module(M), M \== (-)
+    ->  (   length(Args, 2), length(BArgs, 2)
+        ->  assertz(M:le_chain(F, BF, Start, End))
+        ;   le_i18n:le_msg(chain_not_binary_desc, [], Desc),
+            le_i18n:le_msg(chain_not_binary_fix, [], Fix),
+            assertz(M:le_issue(error, chain_not_binary, Desc, Fix, Start, End))
+        )
+    ;   true
+    ).
+
+%   The two rules of each chain (language.md §18.5), added once, to the first
+%   knowledge base of the program: H(X, Z) if B(X, Z); H(X, Z) if B(X, Y) and
+%   H(Y, Z). The reasoner's loop check ends a cycle in the facts.
+chain_clauses(M, Clauses) :-
+    (   current_predicate(M:le_chain/4),
+        \+ nb_current(le_chains_written, true)
+    ->  nb_setval(le_chains_written, true),
+        findall(C, ( M:le_chain(F, BF, S, E),
+                     (   chain_in_time(F, BF)
+                     ->  chain_issue(chain_in_time, S, E), fail
+                     ;   chain_clause(F, BF, S, E, C)
+                     ) ), Clauses)
+    ;   Clauses = []
+    ).
+
+%   In LE for LPS, a chain of fluents or events is a question of the order of
+%   events, which LPS's causal laws answer: refused.
+chain_in_time(F, BF) :-
+    lps_target,
+    member(G, [F/2, BF/2]),
+    catch(lps_section_role(G, Role), _, fail),
+    memberchk(Role, [fluent, event, action, prolog_event]), !.
+
+chain_issue(Type, S, E) :-
+    (   le_kbs:current_compiling_module(M), M \== (-)
+    ->  atom_concat(Type, '_desc', DK), atom_concat(Type, '_fix', FK),
+        le_i18n:le_msg(DK, [], Desc), le_i18n:le_msg(FK, [], Fix),
+        assertz(M:le_issue(error, Type, Desc, Fix, S, E))
+    ;   true
+    ).
+
+chain_clause(F, BF, S, E, clause(H, B, S, E, ID)) :-
+    H =.. [F, X, Z], B =.. [BF, X, Z],
+    format(atom(ID), 'chain_~w_1', [F]).
+chain_clause(F, BF, S, E, clause(H, and(B, H2), S, E, ID)) :-
+    H =.. [F, X, Z], B =.. [BF, X, Y], H2 =.. [F, Y, Z],
+    format(atom(ID), 'chain_~w_2', [F]).
 
 %!  record_one_value_template(+FunctorArgs) is det.
 %
@@ -2443,7 +2536,7 @@ is_terminator_ --> any_indent, kw(if), t(punctuation(':', _)).
 is_terminator_ --> any_indent, kw(unless), t(punctuation(':', _)).
 is_terminator_ --> any_indent, t(punctuation('.', _)), peek_terminator.
 is_terminator_ --> any_indent, t(punctuation(',', _)), { \+ get_allow_commas(true) }.
-is_terminator_ --> any_indent, t(punctuation(',', _)), peek_terminator.
+is_terminator_ --> any_indent, t(punctuation(',', _)), peek_terminator, \+ amount_modifier_ahead.
 is_terminator_ --> any_indent, kw(if).
 is_terminator_ --> any_indent, kw(unless).
 is_terminator_ --> any_indent, kw(either).
@@ -2451,6 +2544,13 @@ is_terminator_ --> any_indent, kw(any_of).
 is_terminator_ --> any_indent, kw(all_of).
 is_terminator_ --> any_indent, kw(and_unless).
 is_terminator_ --> any_indent, kw(expects).
+
+% A line-ending comma does not end a sentence when the next line starts with
+% an amount modifier (language.md §18.4): "... whichever is the less, / less
+% the excess, / up to the limit".
+amount_modifier_ahead(S, S) :-
+    terminator_skip(S, S1),
+    amount_keyword_at(S1, K, _), amount_modifier_key(K), !.
 
 peek_terminator, [T] --> [T], { is_indent_or_comment(T) }, !.
 peek_terminator --> eos.
@@ -3502,6 +3602,7 @@ prepare_templates(DictsIn, DictsOut) :-
 
 % Semantics: Second Pass
 second_pass(Sections, NewSections, M) :-
+    nb_setval(le_chains_written, false),       % chain_clauses/2: once a pass
     retractall(is_a_type(_)),
     retractall(is_a_taxonomy_edge(_, _, _)),
     ( le_kbs:do_log -> length(Sections, L), print_message(informational,'Second pass: ~w sections~n' - [L]); true),
@@ -3643,7 +3744,9 @@ get_dicts(meta(_), []).       % meta carries the target atom, not user dicts
 get_dicts(_, []).
 
 second_pass_section(Templates, M, kb(Name, Content, Start, End), kb(Name, NewContent, Start, End)) :-
-    second_pass_content(Content, Templates, NewContent, M).
+    second_pass_content(Content, Templates, NewContent0, M),
+    ( nonvar(M), M \== (-) -> chain_clauses(M, Chains) ; Chains = [] ),
+    append(NewContent0, Chains, NewContent).
 second_pass_section(Templates, M, constants(Dicts, Facts, Start, End), constants(Dicts, NewFacts, Start, End)) :-
     second_pass_content(Facts, Templates, NewFacts, M).
 second_pass_section(_, _, unknown_section(Tokens, Start, End), unknown_section(Tokens, Start, End)).
@@ -3782,29 +3885,102 @@ second_pass_query_item_with_module(Templates, M, Item, NewItem) :-
     second_pass_query_item(Templates, Item, NewItem, M),
     check_stray_asterisks(Item, NewItem, M).
 
-second_pass_content(Items, Templates, NewItems, M) :-
-    ( le_kbs:do_log -> length(Items, L), print_message(informational,'Second pass content: ~w items~n' - [L]); true),
-    maplist(second_pass_item_with_module(Templates, M), Items, NewItems).
+second_pass_content(Items0, Templates, NewItems, M) :-
+    ( le_kbs:do_log -> length(Items0, L), print_message(informational,'Second pass content: ~w items~n' - [L]); true),
+    section_conditions_items(Items0, none, Items),
+    exceptions_of_items(Items, Exceptions),
+    (   Exceptions == []
+    ->  maplist(second_pass_item_with_module(Templates, M), Items, NewItems)
+    ;   rule_labels_of_items(Items, Labels),
+        exception_label_issues(Exceptions, Labels),
+        setup_call_cleanup(
+            b_setval(le_exceptions, Exceptions),
+            once(maplist(second_pass_item_with_module(Templates, M), Items, NewItems)),
+            b_setval(le_exceptions, []))
+    ).
+
+%!  section_conditions_items(+Items0, +Conds, -Items) is det.
+%
+%   A section with conditions (section_where/4, language.md §18.2) becomes
+%   an ordinary section marker, and each rule or fact after it, until the next
+%   marker, carries the conditions: section_rule(Item, Conds).
+section_conditions_items([], _, []).
+section_conditions_items([section_where(Name, Conds, Start, End)|Is], _, [section_marker(Name, Start, End)|Os]) :- !,
+    section_conditions_items(Is, conds(Conds, Start, End), Os).
+section_conditions_items([I|Is], _, [I|Os]) :-
+    I = section_marker(_, _, _), !,
+    section_conditions_items(Is, none, Os).
+section_conditions_items([I|Is], Conds, [O|Os]) :-
+    (   Conds \== none, section_rule_item(I)
+    ->  O = section_rule(I, Conds)
+    ;   O = I
+    ),
+    section_conditions_items(Is, Conds, Os).
+
+section_rule_item(rule(_, B, _, _, _, _)) :- ( is_list(B) ; B = unless(_) ), !.
+section_rule_item(fact(_, _, _)).
+section_rule_item(label_fact(_, _, _, _)).
+section_rule_item(rule_prov(I, _)) :- section_rule_item(I).
+% LE for LPS: a law, a reactive rule, labelled or not (le_lps.pl reads the
+% conditions after the rule's own).
+section_rule_item(lps_rule(_, _, _, _, _, _)).
+section_rule_item(lps_labelled(_, I)) :- section_rule_item(I).
+section_rule_item(lps_labelled_prov(_, _, I)) :- section_rule_item(I).
 
 % A decision table written among the rules of a knowledge base is a global
 % table, exactly as one written as a section of its own.
 second_pass_item_with_module(Templates, M, Item, NewItem) :-
     is_table_item(Item), !,
     compile_table_item(Templates, M, global, Item, NewItem).
+second_pass_item_with_module(Templates, M, section_rule(Item, Conds), NewItem) :- !,
+    %  The rule is compiled as any other, with the section's conditions read
+    %  after its head (second_pass_item/4 reads them from the global).
+    (   Item = rule_prov(Rule, ProvTokens)
+    ->  second_pass_item_with_module(Templates, M, rule_prov(section_rule(Rule, Conds), ProvTokens), NewItem)
+    ;   Item = label_fact(Head, Start, End, ID)
+    ->  second_pass_item_with_module(Templates, M, section_rule(rule(Head, [], 0, Start, End, ID), Conds), NewItem)
+    ;   Item = fact(Head, Start, End)
+    ->  second_pass_item_with_module(Templates, M, section_rule(rule(Head, [], 0, Start, End, _), Conds), NewItem)
+    ;   %  once/1: a choice point left by the item would put off the
+        %  cleanup, and the conditions would reach the rules after the
+        %  section
+        setup_call_cleanup(
+            b_setval(le_section_conditions, Conds),
+            once(second_pass_item_with_module(Templates, M, Item, NewItem)),
+            b_setval(le_section_conditions, none))
+    ).
 second_pass_item_with_module(Templates, M, rule_prov(Rule, ProvTokens), NewItem) :- !,
     % A rule whose label carries provenance: compile the rule as any other,
     % then record the provenance against its label.
     second_pass_item_with_module(Templates, M, Rule, NewItem),
     labelled_item_span(Rule, Start, End, ID),
     le_provenance:record_rule_provenance(M, ID, ProvTokens, Start, End).
+second_pass_item_with_module(Templates, M, label_fact(Head, Start, End, ID), NewItem) :-
+    %  a labelled fact that a write-back names is a rule with no conditions
+    %  of its own (language.md §18.3)
+    nb_current(le_exceptions, Excs), memberchk(exc(ID, _, _, _, _, _), Excs), !,
+    second_pass_item_with_module(Templates, M, rule(Head, [], 0, Start, End, ID), NewItem).
 second_pass_item_with_module(Templates, M, label_fact(Head, Start, End, ID), NewItem) :- !,
     second_pass_item_with_module(Templates, M, fact(Head, Start, End), Item0),
     named_clause(Item0, ID, NewItem).
-second_pass_item_with_module(Templates, M, Item, NewItem) :-
+second_pass_item_with_module(Templates, M, Item0, NewItem) :-
+    amount_item(Item0, Templates, Item),
     ( second_pass_item_extension(Templates, Item, NewItem, M) -> true
     ; second_pass_item(Templates, Item, NewItem, M)
     ),
     check_stray_asterisks(Item, NewItem, M).
+
+%   A rule or a fact whose head ends with an amount phrase (language.md
+%   §18.4) is read as the rule amount_rule_rewrite/5 writes.
+amount_item(rule(Head, Body, Indent, Start, End, ID), Templates, rule(Head1, Body1, Indent, Start, End, ID)) :-
+    is_list(Body), has_amount_phrase(Head),
+    \+ template_sentence(Head, Templates, []),
+    amount_rule_rewrite(Head, Body, Indent, Templates, Head1, Body1), !.
+amount_item(fact(Head, Start, End), Templates, rule(Head1, Body1, 0, Start, End, _)) :-
+    has_amount_phrase(Head),
+    \+ template_sentence(Head, Templates, []),
+    amount_rule_rewrite(Head, [], 0, Templates, Head1, Body1), !.
+amount_item(Item, _, Item).
 
 %!  check_stray_asterisks(+Item, +NewItem, +M) is det.
 %
@@ -3872,8 +4048,16 @@ second_pass_item(Templates, rule(Head, Body0, Indent, Start, End, ID), NewItem, 
     rule_body_wrapper(Body1, CleanTokens, Wrapper),
     second_pass_item(Templates, rule(Head, Body1, Indent, Start, End, ID), NewItem, M).
 
+% A write-back compiles to no clause of its own: its conditions are in the
+% rule it names (rule_exceptions_logic/4). It is recorded for explanations and
+% the writer (le_kbs: le_exception/4).
+second_pass_item(_Templates, exception(Target, _Body, _Indent, Start, End, ID0), exception_done(Target, ID, Start, End), _M) :- !,
+    ( var(ID0) -> format(atom(ID), 'rule_~w', [Start]) ; ID = ID0 ).
+
 % The source range and the name of a labelled rule or a labelled fact.
+labelled_item_span(exception(_, _, _, Start, End, ID), Start, End, ID).
 labelled_item_span(rule(_, _, _, Start, End, ID), Start, End, ID).
+labelled_item_span(section_rule(Item, _), Start, End, ID) :- labelled_item_span(Item, Start, End, ID).
 labelled_item_span(label_fact(_, Start, End, ID), Start, End, ID).
 
 % A compiled fact under its label's name (le_source_element/3, the rule's
@@ -3929,9 +4113,16 @@ second_pass_item(Templates, rule(Head, only_if(BodyTokens), Indent, Start, End, 
 
 second_pass_item(Templates, rule(Head, unless(BodyTokens), Indent, Start, End, ID), clause(NewHead, NewBody, Start, End, ActualID), _M) :-
     (var(ID) -> format(atom(ActualID), 'rule_~w', [Start]) ; ActualID = ID),
-    (   parse_literal(Head, Templates, [], VM1, NewHead, _, true) ->
-        (   parse_body(BodyTokens, Indent, Templates, VM1, VMOut, SubBody) ->
-            collect_extra_goals(VMOut, ExtraGoals),
+    (   parse_literal(Head, Templates, [], VM0, NewHead, _, true) ->
+        section_conditions_logic(Templates, VM0, VM1, SectionLogic),
+        (   parse_body(BodyTokens, Indent, Templates, VM1, VMOut, SubBody0) ->
+            collect_extra_goals(VMOut, ExtraGoals0),
+            rule_exceptions_logic(ActualID, Templates, VMOut, ExcLogic),
+            (   SectionLogic == true
+            ->  SubBody = SubBody0, ExtraGoals1 = ExtraGoals0
+            ;   SubBody = SubBody0, append([SectionLogic], ExtraGoals0, ExtraGoals1)
+            ),
+            (   ExcLogic == true -> ExtraGoals = ExtraGoals1 ; append(ExtraGoals1, [ExcLogic], ExtraGoals) ),
             % Wrap the "unless" negation in an le_at spanning the whole rule, so the
             % negation node in a failure explanation carries a source range (and
             % navigates to the unless rule) — mirroring how an explicit "it is not
@@ -3984,9 +4175,13 @@ second_pass_item(Templates, rule(Head, numbered(BodyTokens), _Indent, Start, End
 second_pass_item(Templates, rule(Head, BodyTokens, Indent, Start, End, ID), clause(NewHead, NewBody, Start, End, ActualID), _M) :-
     (var(ID) -> format(atom(ActualID), 'rule_~w', [Start]) ; ActualID = ID),
     ( le_kbs:do_log -> maplist(extract_simple_word, Head, Words), print_message(informational,'Processing rule: ~w~n' - [Words]); true),
-    (   parse_literal(Head, Templates, [], VM1, NewHead, HeadInst, true) ->
+    (   parse_literal(Head, Templates, [], VM0, NewHead, HeadInst, true) ->
         maybe_record_synonym_use(Templates, NewHead, HeadInst, Start, End),
-        (   parse_body(BodyTokens, Indent, Templates, VM1, VMOut, Body0) ->
+        section_conditions_logic(Templates, VM0, VM1, SectionLogic),
+        (   rule_body_with_section(BodyTokens, Indent, Templates, VM1, VMOut, SectionLogic, Body00),
+            rule_exceptions_logic(ActualID, Templates, VMOut, ExcLogic),
+            ( ExcLogic == true -> Body0 = Body00 ; Body0 = and(Body00, ExcLogic) ),
+            Body0 \== true ->
             ( le_kbs:do_log -> print_message(informational,'  Rule succeeded~n'); true),
             collect_extra_goals(VMOut, ExtraGoals0),
             order_extra_goals_by_source(ExtraGoals0, ExtraGoals),
@@ -4012,6 +4207,152 @@ second_pass_item(Templates, rule(Head, BodyTokens, Indent, Start, End, ID), clau
         % missing_template report for this one rule.
         ( parse_body(BodyTokens, Indent, Templates, [], _VMOut, NewBody) -> true; NewBody = true)
     ).
+
+		 /*******************************
+		 *     WRITE-BACKS (§18.3)      *
+		 *******************************/
+
+%!  exceptions_of_items(+Items, -Exceptions) is det.
+%
+%   The write-backs of a knowledge base: exc(Target, ID, Body, Indent, Start,
+%   End), ID the write-back's own label (or rule_<Start>).
+exceptions_of_items(Items, Exceptions) :-
+    findall(exc(T, ID, B, I, S, E),
+            ( member(It, Items), item_exception(It, exception(T, B, I, S, E, ID0)),
+              ( var(ID0) -> format(atom(ID), 'rule_~w', [S]) ; ID = ID0 ) ),
+            Exceptions).
+
+item_exception(X, X) :- X = exception(_, _, _, _, _, _), !.
+item_exception(rule_prov(X, _), X) :- X = exception(_, _, _, _, _, _).
+
+rule_labels_of_items(Items, Labels) :-
+    findall(L, ( member(I, Items), item_rule_label(I, L) ), Labels0),
+    sort(Labels0, Labels).
+
+item_rule_label(rule(_, _, _, _, _, ID), ID) :- nonvar(ID).
+item_rule_label(label_fact(_, _, _, ID), ID).
+item_rule_label(rule_prov(I, _), ID) :- item_rule_label(I, ID).
+item_rule_label(section_rule(I, _), ID) :- item_rule_label(I, ID).
+item_rule_label(exception(_, _, _, _, _, ID), ID) :- nonvar(ID).
+item_rule_label(rule_prov(exception(_, _, _, _, _, ID), _), ID) :- nonvar(ID).
+item_rule_label(lps_labelled(ID, _), ID).
+item_rule_label(lps_labelled_prov(ID, _, _), ID).
+
+%   A write-back that names no rule of the program, and a cycle of
+%   write-backs, are errors at the write-back.
+exception_label_issues(Exceptions, Labels) :-
+    forall(( member(exc(T, _, _, _, S, E), Exceptions), \+ memberchk(T, Labels) ),
+           exception_issue(exception_unknown_rule, [label-T], S, E)),
+    forall(( member(exc(T, ID, _, _, S, E), Exceptions), exception_reaches(Exceptions, T, ID, [ID]) ),
+           exception_issue(exception_cycle, [label-T], S, E)).
+
+%   Following the targets from a write-back's target T (T may itself be a
+%   write-back, with its own target) leads back to the write-back ID.
+exception_reaches(_, T, ID, _) :- T == ID, !.
+exception_reaches(Exceptions, T, ID, Seen) :-
+    member(exc(T2, T1, _, _, _, _), Exceptions), T1 == T,
+    (   T2 == ID -> true
+    ;   \+ memberchk(T2, Seen),
+        exception_reaches(Exceptions, T2, ID, [T2|Seen])
+    ), !.
+
+exception_issue(Type, Pairs, S, E) :-
+    (   le_kbs:current_compiling_module(M), M \== (-),
+        \+ catch(M:le_issue(_, Type, _, _, S, E), _, fail)
+    ->  atom_concat(Type, '_desc', DK), atom_concat(Type, '_fix', FK),
+        le_i18n:le_msg(DK, Pairs, Desc),
+        le_i18n:le_msg(FK, Pairs, Fix),
+        assertz(M:le_issue(error, Type, Desc, Fix, S, E))
+    ;   true
+    ).
+
+%!  rule_exceptions_logic(+ID, +Templates, +VM, -Logic, +Seen) is det.
+%
+%   The write-backs to the rule labelled ID, read in the rule's variable map
+%   VM: `not(C)` for each (C true when the write-back has no conditions),
+%   each C itself excepted by the write-backs to it (innermost first). Logic
+%   is true when the rule has none.
+rule_exceptions_logic(ID, Templates, VM, Logic) :-
+    rule_exceptions_logic(ID, Templates, VM, Logic, [ID]).
+
+rule_exceptions_logic(ID, Templates, VM, Logic, Seen) :-
+    (   nb_current(le_exceptions, Excs), Excs \== [],
+        findall(X, ( member(X, Excs), X = exc(T, _, _, _, _, _), T == ID ), Mine),
+        Mine \== []
+    ->  exception_negations(Mine, Templates, VM, Seen, Negs),
+        list_to_conj(Negs, Logic)
+    ;   Logic = true
+    ).
+
+exception_negations([], _, _, _, []).
+exception_negations([exc(_, EID, Body, Indent, S, E)|Xs], Templates, VM, Seen, Negs) :-
+    (   memberchk(EID, Seen)
+    ->  Negs = Negs1
+    ;   (   Body == none
+        ->  C0 = true, VM1 = VM
+        ;   catch(parse_body(Body, Indent, Templates, VM, VM1, C0), _, fail)
+        ->  true
+        ;   C0 = fail, VM1 = VM,
+            exception_issue(exception_unread, [label-EID], S, E)
+        ),
+        rule_exceptions_logic(EID, Templates, VM1, Inner, [EID|Seen]),
+        (   Inner == true -> C = C0 ; C = and(C0, Inner) ),
+        Negs = [le_at(not(C), S, E)|Negs1]
+    ),
+    exception_negations(Xs, Templates, VM, Seen, Negs1).
+
+%!  section_conditions_logic(+Templates, +VM0, -VM, -Logic) is det.
+%
+%   The conditions of the section the rule is in (language.md §18.2), read
+%   after the rule's head: a phrase `a <type>` whose type names a variable of
+%   the head is read as `the <type>`, so it is that variable. Logic is true
+%   outside such a section. A condition that the section's conditions cannot
+%   parse leaves them out, and the rule is read without them, with an error.
+section_conditions_logic(Templates, VM0, VM, Logic) :-
+    (   nb_current(le_section_conditions, conds(Tokens0, Start, End))
+    ->  definite_head_phrases(Tokens0, VM0, Tokens),
+        (   parse_body(Tokens, 0, Templates, VM0, VM, Logic0)
+        ->  Logic = le_at(Logic0, Start, End)
+        ;   VM = VM0, Logic = true,
+            section_conditions_error(Start, End)
+        )
+    ;   VM = VM0, Logic = true
+    ).
+
+section_conditions_error(Start, End) :-
+    (   le_kbs:current_compiling_module(M), M \== (-),
+        \+ catch(M:le_issue(_, section_conditions_unread, _, _, Start, End), _, fail)
+    ->  le_i18n:le_msg(section_conditions_unread_desc, [], Desc),
+        le_i18n:le_msg(section_conditions_unread_fix, [], Fix),
+        assertz(M:le_issue(error, section_conditions_unread, Desc, Fix, Start, End))
+    ;   true
+    ).
+
+%   The body of a rule after its section's conditions; a rule with no body
+%   of its own (a fact of the section) has the section's conditions alone.
+rule_body_with_section([], _, _, VM, VM, SectionLogic, SectionLogic) :- !.
+rule_body_with_section(BodyTokens, Indent, Templates, VM1, VMOut, SectionLogic, Body) :-
+    parse_body(BodyTokens, Indent, Templates, VM1, VMOut, Body0),
+    (   SectionLogic == true -> Body = Body0 ; Body = and(SectionLogic, Body0) ).
+
+%   `a`/`an` (the active language's indefinite articles) before words that
+%   name a variable already in the map become the language's first definite
+%   article.
+definite_head_phrases([], _, []).
+definite_head_phrases([word(A, L)|Ts0], VM, [word(The, L)|Ts]) :-
+    le_i18n:class_member(article_narrow, A),
+    \+ le_i18n:class_member(definite_article, A),
+    once(( between(1, 5, N), length(Ws, N), append(WTs, _, Ts0),
+           length(WTs, N), maplist(word_token_word, WTs, Ws),
+           atomic_list_concat(Ws, ' ', Name0),
+           member_var_name(Name0, _, VM) )),
+    !,
+    le_i18n:class_words(definite_article, [The|_]),
+    definite_head_phrases(Ts0, VM, Ts).
+definite_head_phrases([T|Ts0], VM, [T|Ts]) :-
+    definite_head_phrases(Ts0, VM, Ts).
+
+word_token_word(word(W, _), W).
 
 %!  head_var_type_checks(+HeadLiteral, +VM, +Templates, -Checks) is det.
 %
@@ -5118,7 +5459,7 @@ parse_expression(Parts, VMIn, VMOut, Templates, Expr, AllowVars) :-
     % contains an arithmetic operator, or a known arithmetic function (so a bare
     % "ceiling(...)" without a surrounding operator is still recognised).
     (   (   member(Part, Parts), (Part = punct(Op, _) ; Part = punctuation(Op, _)), member(Op, ['+', '-', '*', '/', '(', ')', '=', '>', '<', '>=', '<=', '=<', '==', '!='])
-        ;   member(FPart, Parts), (FPart = word(Fn, _) ; FPart = word(Fn)), ( is_arith_function(Fn) ; Fn == mod )
+        ;   member(FPart, Parts), (FPart = word(Fn, _) ; FPart = word(Fn)), ( is_arith_function(Fn) ; is_arith_function2(Fn) ; Fn == mod )
         ) ->
             exclude(is_indent_or_comment, Parts, CleanParts),
             maplist(part_to_token, CleanParts, Tokens),
@@ -5137,6 +5478,16 @@ is_arith_function(integer).
 is_arith_function(abs).
 is_arith_function(sign).
 is_arith_function(sqrt).
+
+% Binary arithmetic functions, applied to two bracketed arguments separated by
+% a comma: `min(the cost of repair, the market value)`. They are what the
+% amount phrases of an insurance wording compile to (`up to`, `less`,
+% `whichever is the less`, `the least of the following`; language.md §7) and
+% they are evaluated by is/2, in the reasoner and in LPS alike. A program that
+% uses `min` or `max` as an ordinary word keeps it: only a word followed by a
+% bracket is the function (operand_token//1).
+is_arith_function2(min).
+is_arith_function2(max).
 
 is_indent_or_comment(indent(_, _)).
 is_indent_or_comment(line_comment(_, _)).
@@ -5199,6 +5550,10 @@ factor_logic(F, VMIn, VMOut, Ts, AllowVars) -->
     [word(Fn, _)], { is_arith_function(Fn) },
     function_arg(Arg, VMIn, VMOut, Ts, AllowVars),
     { F =.. [Fn, Arg] }.
+factor_logic(F, VMIn, VMOut, Ts, AllowVars) -->
+    [word(Fn, _)], { is_arith_function2(Fn) },
+    function_args2(A, B, VMIn, VMOut, Ts, AllowVars), !,
+    { F =.. [Fn, A, B] }.
 factor_logic(F, VMIn, VMOut, Ts, AllowVars) --> [expr(E)], { parse_expression(E, VMIn, VMOut, Ts, F, AllowVars) }.
 % A declared function written without its last place (§2.4), or a constant
 % (§2.3), as an operand: `the price of a cup with capacity 200 ml + 5`. The
@@ -5263,9 +5618,14 @@ bracket_group(D, [T|Ts]) -->
 flatten_group(group(G), Ps, Tail) :- !, append(G, Tail, Ps).
 flatten_group(P, [P|Tail], Tail).
 
-operand_token(word(W, L)) --> [word(W, L)], { W \== mod, \+ is_arith_function(W) }.
+operand_token(word(W, L)) -->
+    [word(W, L)], { W \== mod, \+ is_arith_function(W) },
+    (   { is_arith_function2(W) } -> \+ function_bracket_ahead ; [] ).
 operand_token(number(N, L)) --> [number(N, L)].
 operand_token(string(S, L)) --> [string(S, L)].
+
+function_bracket_ahead --> [expr(_)].
+function_bracket_ahead --> [punctuation('(', _)].
 
 % function_arg(Arg, ...) parses the parenthesised argument of a unary function,
 % accepting either a pre-grouped expr(...) token or explicit "( ... )".
@@ -5273,6 +5633,33 @@ function_arg(Arg, VMIn, VMOut, Ts, AllowVars) -->
     [expr(E)], !, { parse_expression(E, VMIn, VMOut, Ts, Arg, AllowVars) }.
 function_arg(Arg, VMIn, VMOut, Ts, AllowVars) -->
     [punctuation('(', _)], expr_logic(Arg, VMIn, VMOut, Ts, AllowVars), [punctuation(')', _)].
+
+% function_args2(A, B, ...) parses the two bracketed arguments of a binary
+% function: a pre-grouped expr(...) token split at its comma, or explicit
+% "( ... , ... )".
+function_args2(A, B, VMIn, VMOut, Ts, AllowVars) -->
+    [expr(E)], !,
+    {   exclude(is_indent_or_comment, E, E1),
+        maplist(part_to_token, E1, Tokens),
+        append(TA, [punctuation(',', _)|TB], Tokens),
+        TA \== [], TB \== [],
+        balanced_tokens(TA), balanced_tokens(TB),
+        phrase(expr_logic(A, VMIn, VM1, Ts, AllowVars), TA),
+        phrase(expr_logic(B, VM1, VMOut, Ts, AllowVars), TB)
+    }.
+function_args2(A, B, VMIn, VMOut, Ts, AllowVars) -->
+    [punctuation('(', _)],
+    expr_logic(A, VMIn, VM1, Ts, AllowVars), [punctuation(',', _)],
+    expr_logic(B, VM1, VMOut, Ts, AllowVars), [punctuation(')', _)].
+
+balanced_tokens(Ts) :- balanced_tokens(Ts, 0).
+balanced_tokens([], 0).
+balanced_tokens([T|Ts], D) :-
+    (   T = punctuation('(', _) -> D1 is D + 1
+    ;   T = punctuation(')', _) -> D1 is D - 1, D1 >= 0
+    ;   D1 = D
+    ),
+    balanced_tokens(Ts, D1).
 
 member_var_name(Name, V, VM) :-
     normalize_var_name(Name, Norm),
@@ -5880,6 +6267,20 @@ parse_node(Tokens, Children, Templates, VMIn, VMOut, Logic) :-
         parse_node(GoalTokens, [], Templates, VMIn, VM1, GoalLogic),
         tokens_range(Tokens, NStart, NEnd),
         fold_nodes(le_at(not(GoalLogic), NStart, NEnd), Children, Templates, VM1, VMOut, Logic)
+    ;   %  A list of values with a stem (language.md §18.1): "the loss is
+        %  caused by any of the following:" with one value a line below.
+        %  Before the extension hook, whose `any of:` block has no stem.
+        value_list_line(Tokens, Children, Kind, Stem, Items) ->
+        value_list_logic(Kind, Stem, Items, Tokens, Templates, VMIn, VMOut, Logic)
+    ;   Children == [], value_list_constant_line(Tokens, Templates, VMIn, Kind, Stem, NameTokens) ->
+        value_list_constant_logic(Kind, Stem, NameTokens, Tokens, Templates, VMIn, VMOut, Logic)
+    ;   %  An amount phrase in the last place (language.md §18.4): "the
+        %  payment is the repair cost, less the excess, up to the limit".
+        has_amount_phrase(Tokens),
+        \+ lps_update_sentence(Tokens),
+        \+ template_sentence(Tokens, Templates, VMIn),
+        amount_condition_logic(Tokens, Children, Templates, VMIn, VMOut, Logic) ->
+        true
     ;   parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic) -> 
         ( le_kbs:do_log -> print_message(informational,'  Extension succeeded: ~w~n' - [Logic]); true),
         true
@@ -5990,6 +6391,500 @@ parse_node(Tokens, Children, Templates, VMIn, VMOut, Logic) :-
     ),
     ( le_kbs:do_log -> print_message(informational,'  Node succeeded: ~w~n' - [Logic]); true).
 
+
+		 /*******************************
+		 *   LISTS OF VALUES (§18.1)    *
+		 *******************************/
+
+%!  value_list_line(+Tokens, +Children, -Kind, -Stem, -Items) is semidet.
+%
+%   Tokens is a condition that ends with `any of the following`, `none of
+%   the following` or `all of the following` (and an optional colon), after
+%   at least one word of a stem; Children are its item lines, one value
+%   each, with no lines of their own. Kind is any, none or all; Items the
+%   item token lists, each without its trailing `;`, `,`, `; or`, `; and`
+%   and without a leading list marker (`(a)`, `(1)`, `a)`).
+value_list_line(Tokens, Children, Kind, Stem, Items) :-
+    Children = [_|_],
+    forall(member(node(_, _, C), Children), C == []),
+    value_list_kind(Key, Kind),
+    le_i18n:kw_synonym_words(Key, KwWords),
+    append(Stem, KwTail, Tokens),
+    Stem = [_|_],
+    \+ ( Stem = [word(W0, _)], ( le_i18n:class_member(and, W0) ; le_i18n:class_member(or, W0) ) ),
+    length(KwWords, NK), length(KwToks, NK),
+    append(KwToks, After, KwTail),
+    tokens_match_words(KwToks, KwWords),
+    ( After == [] -> true ; After = [punctuation(':', _)] ), !,
+    maplist(value_list_item, Children, Items),
+    Items \== [].
+
+value_list_kind(any_of_the_following, any).
+value_list_kind(none_of_the_following, none).
+value_list_kind(all_of_the_following, all).
+
+value_list_item(node(_, Tokens0, []), Tokens) :-
+    exclude(is_indent_or_comment, Tokens0, Tokens1),
+    strip_list_marker(Tokens1, Tokens2),
+    strip_item_end(Tokens2, Tokens),
+    Tokens \== [].
+
+%   (A marker with a full stop, `a.` or `1.`, would end the rule: a full stop
+%   ends a sentence of LE. `(a)`, `(1)`, `(iv)` and `a)` are read.)
+strip_list_marker([punctuation('(', _), _, punctuation(')', _), T|Ts], [T|Ts]) :- !.
+strip_list_marker([word(W, _), punctuation(')', _), T|Ts], [T|Ts]) :-
+    atom_length(W, 1), !.
+strip_list_marker([number(_, _), punctuation(')', _), T|Ts], [T|Ts]) :- !.
+strip_list_marker(Ts, Ts).
+
+strip_item_end(Ts0, Ts) :-
+    (   append(Ts1, [Last], Ts0),
+        (   Last = punctuation(P, _), memberchk(P, [';', ',', '.', ':'])
+        ;   Last = word(W, _), ( le_i18n:class_member(and, W) ; le_i18n:class_member(or, W) )
+        )
+    ->  strip_item_end(Ts1, Ts)
+    ;   Ts = Ts0
+    ).
+
+%!  value_list_logic(+Kind, +Stem, +Items, +Tokens, +Templates, +VMIn, -VMOut, -Logic) is semidet.
+%
+%   When the stem completed by each value is one sentence of one template
+%   that differs only in one place, holding the value, the place gets a
+%   variable and the values a list: `the loss is caused by X and X is in
+%   [fire, ...]` (core list membership, le_is_in/2). `all` gives one
+%   condition per value; `none` the negation of the membership. When the
+%   values do not fill one place, the completed sentences are joined by core
+%   `or` (`and` for all), and the verifier notes it (value_list_sentences).
+value_list_logic(Kind, Stem, Items, Tokens, Templates, VMIn, VMOut, Logic) :-
+    tokens_range(Tokens, Start, End),
+    (   value_list_literals(Stem, Items, Templates, VMIn, VM1, Lits, Place),
+        Place \== none
+    ->  Lits = [L1|_],
+        L1 =.. [F|Args1],
+        nth1(Place, Args1, _, Others),
+        nth1(Place, ArgsV, V, Others),
+        LV =.. [F|ArgsV],
+        findall(C, ( member(L, Lits), L =.. [_|As], nth1(Place, As, C) ), Values),
+        (   Kind == any  -> Logic0 = and(LV, le_is_in(V, Values)), VMOut = VM1
+        ;   Kind == none -> Logic0 = not(and(LV, le_is_in(V, Values))), VMOut = VMIn
+        ;   list_to_conj(Lits, Logic0), VMOut = VM1
+        ),
+        record_wording(le_value_list_range(Start, End))
+    ;   value_list_sentences(Kind, Stem, Items, Templates, VMIn, VMOut, Logic0),
+        value_list_note(Start, End)
+    ),
+    Logic = le_at(Logic0, Start, End).
+
+%   Each completed sentence parsed as a literal of a template, with no goals
+%   of its own (a function or a constant would add some); all of one functor;
+%   the stem's own new variables shared. Place is the one argument that holds
+%   a different value in each (numbers, names, texts), or none.
+value_list_literals(Stem, Items, Templates, VMIn, VM1, Lits, Place) :-
+    Items = [I1|Is],
+    append(Stem, I1, T1),
+    value_list_literal(T1, Templates, VMIn, VM1, L1),
+    functor(L1, F, N), N > 0,
+    maplist(value_list_other(Stem, Templates, VMIn, F, N), Is, Ls),
+    Lits = [L1|Ls],
+    numlist(1, N, Ps),
+    include(value_place(Lits), Ps, Vary),
+    (   Vary = [Place]
+    ->  exclude(==(Place), Ps, Same),
+        forall(member(P, Same), same_place(Lits, P, VMIn))
+    ;   Place = none
+    ).
+
+value_list_other(Stem, Templates, VMIn, F, N, Item, L) :-
+    append(Stem, Item, T),
+    value_list_literal(T, Templates, VMIn, _, L),
+    functor(L, F, N).
+
+value_list_literal(Tokens, Templates, VMIn, VMOut, Lit) :-
+    catch(parse_literal(Tokens, Templates, VMIn, VMOut, Lit0, _), _, fail), !,
+    collect_literal_extra_goals(VMOut, VMIn, Extra), Extra == [],
+    Lit0 \= le_at(_, _, _),
+    Lit = Lit0,
+    \+ fallback_literal(Lit).
+
+value_place(Lits, P) :-
+    findall(A, ( member(L, Lits), arg(P, L, A) ), As),
+    forall(member(A, As), ( atomic(A), A \== [] )),
+    sort(As, Set), length(Set, NS), length(As, NA), NS =:= NA, NS > 1.
+
+%   The other places: the same term in every literal, or each a variable the
+%   stem introduced (not in the variable map before it), which become one.
+same_place(Lits, P, VMIn) :-
+    findall(A, ( member(L, Lits), arg(P, L, A) ), [A1|As]),
+    (   forall(member(A, As), A == A1) -> true
+    ;   var(A1), \+ ( member(_-X, VMIn), X == A1 ),
+        forall(member(A, As), ( var(A), \+ ( member(_-Y, VMIn), Y == A ) )),
+        maplist(=(A1), As)
+    ).
+
+value_list_sentences(Kind, Stem, Items, Templates, VMIn, VMOut, Logic) :-
+    foldl(value_list_sentence(Stem, Templates), Items, Gs, VMIn, VMOut),
+    (   Kind == all  -> list_to_conj(Gs, Logic)
+    ;   list_to_disj(Gs, Disj),
+        ( Kind == none -> Logic = not(Disj) ; Logic = Disj )
+    ).
+
+value_list_sentence(Stem, Templates, Item, G, VM0, VM) :-
+    append(Stem, Item, Ts),
+    parse_node(Ts, [], Templates, VM0, VM, G).
+
+list_to_disj([G], G) :- !.
+list_to_disj([G|Gs], or(G, D)) :- list_to_disj(Gs, D).
+
+value_list_note(Start, End) :-
+    (   le_kbs:current_compiling_module(M), M \== (-),
+        \+ catch(M:le_issue(_, value_list_sentences, _, _, Start, End), _, fail)
+    ->  le_i18n:le_msg(value_list_sentences_desc, [], Desc),
+        le_i18n:le_msg(value_list_sentences_fix, [], Fix),
+        assertz(M:le_issue(info, value_list_sentences, Desc, Fix, Start, End))
+    ;   true
+    ).
+
+%!  value_list_constant_line(+Tokens, +Templates, +VMIn, -Kind, -Stem, -NameTokens) is semidet.
+%
+%   "the loss is caused by any of the named perils": a stem, `any of` (or
+%   `none of`, Kind none), and the name of a constant (§2.3).
+value_list_constant_line(Tokens, Templates, VMIn, Kind, Stem, NameTokens) :-
+    member(Key-Kind, [any_of_list-any, none_of_list-none]),
+    le_i18n:kw_synonym_words(Key, KwWords),
+    append(Stem, KwTail, Tokens),
+    Stem = [_|_],
+    length(KwWords, NK), length(KwToks, NK),
+    append(KwToks, NameTokens, KwTail),
+    NameTokens = [_|_],
+    tokens_match_words(KwToks, KwWords),
+    maplist(extract_simple_word, NameTokens, NameWords),
+    forall(member(W, NameWords), atom(W)),
+    catch(check_global_abbreviation(NameWords, Templates, _, VMIn, _), _, fail), !.
+
+%   The stem completed by a variable of its own (an id the rule does not
+%   use), and the membership of that variable in the constant's list.
+value_list_constant_logic(Kind, Stem, NameTokens, Tokens, Templates, VMIn, VMOut, Logic) :-
+    tokens_range(Tokens, Start, End),
+    fresh_value_list_id(VMIn, Id),
+    Stem = [First|_], arg(2, First, Loc),
+    append(Stem, [word(Id, Loc)], T1),
+    parse_node(T1, [], Templates, VMIn, VM1, G1),
+    member_var_name(Id, V, VM1),
+    maplist(extract_simple_word, NameTokens, NameWords),
+    check_global_abbreviation(NameWords, Templates, List, VM1, VM2),
+    collect_literal_extra_goals(VM2, VM1, Extra),
+    length(Extra, NE),
+    remove_leading_extra_goals(VM2, NE, VM3),
+    append(Extra, [le_is_in(V, List)], Gs),
+    list_to_conj([G1|Gs], Logic1),
+    (   Kind == none
+    ->  Logic0 = not(Logic1), VMOut = VMIn
+    ;   Logic0 = Logic1, VMOut = VM3
+    ),
+    Logic = le_at(Logic0, Start, End).
+
+fresh_value_list_id(VM, Id) :-
+    member(C, `ABCDEFGHIJKLMNOPQRSTUVWXYZ`), atom_codes(Id, [0'L, 0'V, C]),
+    \+ ( member(Name-_, VM), Name == Id ), !.
+
+		 /*******************************
+		 *    AMOUNT PHRASES (§18.4)    *
+		 *******************************/
+
+%   The keys of the amount phrases: modifiers act on all that comes before
+%   them, as a policy is read; the two `of the following` phrases start a
+%   value with a list.
+amount_modifier_key(amount_up_to).
+amount_modifier_key(amount_less).
+amount_modifier_key(amount_whichever_less).
+amount_modifier_key(amount_whichever_greater).
+
+amount_key(K) :- amount_modifier_key(K).
+amount_key(amount_least_of).
+amount_key(amount_greatest_of).
+
+%!  amount_keyword_at(+Tokens, -Key, -Rest) is semidet.
+%
+%   Tokens start with a synonym of an amount key; `less than` is not one.
+amount_keyword_at(Tokens, Key, Rest) :-
+    amount_key(Key),
+    le_i18n:kw_synonym_words(Key, Words),
+    match_word_prefix(Words, Tokens, Rest),
+    \+ ( Key == amount_less, Rest = [word(W, _)|_], memberchk(W, [than, que, de, als, di]) ), !.
+
+%   An LPS update ("… becomes <expression>"): le_lps.pl reads its amount
+%   phrase itself.
+lps_update_sentence(Tokens) :-
+    lps_target,
+    le_i18n:kw_synonym_words(lps_becomes, Ws),
+    append(_, T, Tokens), match_word_prefix(Ws, T, _), !.
+
+%   The line is a sentence of one of the program's templates as it stands:
+%   its words (`up to`, `less`) are the template's, not an amount phrase.
+template_sentence(Tokens, Templates, VMIn) :-
+    Tokens = [_|_],
+    catch(parse_literal(Tokens, Templates, VMIn, _, Lit, _), _, fail), !,
+    \+ fallback_literal(Lit),
+    compound(Lit), functor(Lit, F, N),
+    %  the template's own words hold the phrase
+    member(dict([F|DArgs], _, WV, _, _, _, _, _, _, _), Templates), length(DArgs, N),
+    findall(word(W, loc(0, 0)), ( member(W, WV), atom(W) ), Ts),
+    has_amount_phrase(Ts), !.
+
+%!  has_amount_phrase(+Tokens) is semidet.
+has_amount_phrase(Tokens) :-
+    append(_, T, Tokens), amount_keyword_at(T, _, _), !.
+
+%!  amount_split(+Tokens, +Templates, +VMIn, -Pre, -Value, -Id, -VM, -Lit) is semidet.
+%
+%   Tokens is a sentence whose last place holds an amount phrase: Pre, the
+%   words before that place, and Id (an id the rule does not use) parse as a
+%   sentence of a template, with Id alone in a place whose type is an amount
+%   (value_kind, money_type, amount_kind: amount, limit, excess, payment ...).
+%   The shortest such Pre is taken.
+amount_split(Tokens0, Templates, VMIn, Pre, Value, Id, VM, Lit) :-
+    has_amount_phrase(Tokens0),
+    exclude(is_indent_or_comment, Tokens0, Tokens1),
+    maplist(part_to_token, Tokens1, Tokens),
+    fresh_amount_id(VMIn, Id),
+    append(Pre, Value, Tokens),
+    Pre = [_|_], Value = [V1|_], V1 \= punctuation(_, _),
+    has_amount_phrase(Value),
+    last(Pre, LastPre), LastPre = word(_, Loc),
+    append(Pre, [word(Id, Loc)], T),
+    catch(parse_literal(T, Templates, VMIn, VM, Lit, _), _, fail),
+    member_var_name(Id, X, VM),
+    compound(Lit),
+    (   Lit = le_is(L, R), R == X
+    ->  %  `P is <amount phrase>`: P an id, or a thing whose type is an
+        %  amount (`the amount is ...`); not `the learner is repeating up to
+        %  one full final year` (a template's own words)
+        var(L),
+        member(LName-LV, VM), LV == L, !,
+        ( is_id(LName) -> true ; amount_type(LName) )
+    ;   \+ fallback_literal(Lit),
+        Lit =.. [F|Args],
+        nth1(I, Args, A), A == X,
+        amount_place(F, Args, I, Templates)
+    ), !.
+
+amount_place(F, Args, I, Templates) :-
+    length(Args, N),
+    member(dict([F|DArgs], NTs, _, _, _, _, _, _, _, _), Templates),
+    length(DArgs, N),
+    nth1(I, DArgs, DV),
+    member(DV0-Type, NTs), DV0 == DV, !,
+    amount_type(Type).
+
+amount_type(Type) :-
+    atom(Type),
+    atomic_list_concat(Ws, ' ', Type), last(Ws, W0),
+    atomic_list_concat(Ws2, '_', W0), last(Ws2, W),
+    (   le_i18n:class_member(value_kind, W) -> true
+    ;   le_i18n:class_member(money_type, W) -> true
+    ;   le_i18n:class_member(amount_kind, W)
+    ), W \== date, W \== time, W \== year.
+
+fresh_amount_id(VM, Id) :-
+    member(C, `ABCDEFGHIJKLMNOPQRSTUVWXYZ`), atom_codes(Id, [0'A, 0'M, C]),
+    \+ ( member(Name-_, VM), Name == Id ), !.
+
+%!  amount_expr_tokens(+Value, -Expr) is semidet.
+%
+%   The tokens of an arithmetic expression with min and max (language.md §7)
+%   for an amount phrase: `A or B, whichever is the less` is min(A, B);
+%   `A less D` is max(A - D, 0); `A, up to L` is min(A, L); `the least of the
+%   following: A; B; C` is min(A, min(B, C)). Each operand is put in brackets.
+amount_expr_tokens(Value0, Expr) :-
+    exclude(is_indent_or_comment, Value0, Value1),
+    trim_commas(Value1, Value),
+    Value \== [],
+    amount_expr(Value, Expr).
+
+%   Each phrase acts on all that comes before it, as a policy is read: the
+%   last modifier at the top level (outside brackets) applies to the value
+%   before it. `whichever` takes that value as two, at its last `or`:
+%   `K less T or M, whichever is the lesser` is min(max(K - T, 0), M).
+amount_expr(Tokens, Expr) :-
+    (   last_amount_modifier(Tokens, Before0, K, Arg0)
+    ->  trim_commas(Before0, Before), Before \== [],
+        trim_commas(Arg0, Arg),
+        (   memberchk(K, [amount_whichever_less, amount_whichever_greater])
+        ->  Arg == [],
+            ( K == amount_whichever_less -> Fn = min ; Fn = max ),
+            last_top_or(Before, A, B),
+            amount_expr(A, EA), amount_expr(B, EB),
+            amount_call_e(Fn, EA, EB, Expr)
+        ;   Arg \== [],
+            amount_expr(Before, Acc),
+            amount_modifier(K-Arg, Acc, Expr)
+        )
+    ;   amount_keyword_at(Tokens, K, Rest), memberchk(K, [amount_least_of, amount_greatest_of])
+    ->  ( K == amount_least_of -> Fn = min ; Fn = max ),
+        amount_list_items(Rest, Items), Items = [_, _|_],
+        amount_fold(Fn, Items, Expr)
+    ;   amount_operand(Tokens, Expr)
+    ).
+
+%   The last modifier at the top level, with the tokens before and after it
+%   (the words of `the least of the following` are not a modifier, though
+%   the French one holds `moins`).
+last_amount_modifier(Tokens, Before, K, Arg) :-
+    amount_positions(Tokens, 0, [], Ps),
+    Ps = [_|_], last(Ps, p(Before, K, Arg)).
+
+amount_positions([], _, _, []).
+amount_positions([T|Ts], D, RevBefore, Ps) :-
+    (   D =:= 0, amount_keyword_at([T|Ts], K, After), amount_modifier_key(K)
+    ->  reverse(RevBefore, Before),
+        Ps = [p(Before, K, After)|Ps1],
+        append(KwToks, After, [T|Ts]), reverse(KwToks, RevKw), append(RevKw, RevBefore, RevBefore1),
+        amount_positions(After, D, RevBefore1, Ps1)
+    ;   D =:= 0, amount_keyword_at([T|Ts], _, After)
+    ->  append(KwToks, After, [T|Ts]), reverse(KwToks, RevKw), append(RevKw, RevBefore, RevBefore1),
+        amount_positions(After, D, RevBefore1, Ps)
+    ;   bracket_depth(T, D, D1),
+        amount_positions(Ts, D1, [T|RevBefore], Ps)
+    ).
+
+last_top_or(Tokens, A, B) :-
+    findall(I, ( nth0(I, Tokens, word(W, _)), le_i18n:class_member(or, W),
+                 length(Pre, I), append(Pre, _, Tokens), balanced_tokens(Pre) ), Is),
+    last(Is, I), length(A0, I), append(A0, [_|B0], Tokens),
+    trim_commas(A0, A), trim_commas(B0, B), A \== [], B \== [].
+
+bracket_depth(punctuation('(', _), D, D1) :- !, D1 is D + 1.
+bracket_depth(punctuation(')', _), D, D1) :- !, D1 is D - 1.
+bracket_depth(_, D, D).
+
+trim_commas(Ts0, Ts) :-
+    exclude(is_indent_or_comment, Ts0, Ts1),
+    strip_leading_punct(Ts1, Ts2),
+    strip_item_end(Ts2, Ts).
+
+strip_leading_punct([punctuation(P, _)|Ts0], Ts) :- memberchk(P, [',', ':', ';']), !, strip_leading_punct(Ts0, Ts).
+strip_leading_punct(Ts, Ts).
+
+amount_list_items(Tokens0, Items) :-
+    strip_leading_punct(Tokens0, Tokens),
+    amount_split_semicolons(Tokens, Raw0),
+    maplist(strip_leading_connective, Raw0, Raw),
+    maplist(trim_commas, Raw, Items0),
+    exclude(==([]), Items0, Items1),
+    maplist(strip_list_marker, Items1, Items2),
+    maplist(amount_operand, Items2, Items).
+
+strip_leading_connective([word(W, _)|Ts], Ts) :-
+    ( le_i18n:class_member(or, W) ; le_i18n:class_member(and, W) ), !.
+strip_leading_connective(Ts, Ts).
+
+amount_split_semicolons(Tokens, [Item|Items]) :-
+    (   append(Item, [punctuation(';', _)|Rest], Tokens), balanced_tokens(Item)
+    ->  amount_split_semicolons(Rest, Items)
+    ;   Item = Tokens, Items = []
+    ).
+
+amount_fold(_, [X], X) :- !.
+amount_fold(Fn, [X|Xs], E) :- amount_fold(Fn, Xs, E1), amount_call_e(Fn, X, E1, E).
+
+amount_modifier(amount_up_to-Arg, Acc, E) :- Arg \== [], amount_operand(Arg, L), amount_call_e(min, Acc, L, E).
+amount_modifier(amount_less-Arg, Acc, E) :-
+    Arg \== [], amount_operand(Arg, D),
+    Loc = loc(0, 0),
+    append([[punctuation('(', Loc)], Acc, [punctuation('-', Loc)], D, [punctuation(')', Loc)]], Diff),
+    amount_call_e(max, Diff, [number(0, Loc)], E).
+
+amount_call(Fn, A0, B0, E) :- amount_operand(A0, A), amount_operand(B0, B), amount_call_e(Fn, A, B, E).
+amount_call_e(Fn, A, B, E) :-
+    Loc = loc(0, 0),
+    append([[word(Fn, Loc), punctuation('(', Loc)], A, [punctuation(',', Loc)], B, [punctuation(')', Loc)]], E).
+
+amount_operand(Ts0, Ts) :-
+    trim_commas(Ts0, Ts1), Ts1 \== [],
+    Loc = loc(0, 0),
+    append([[punctuation('(', Loc)], Ts1, [punctuation(')', Loc)]], Ts).
+
+%!  amount_rule_rewrite(+Head, +Body, +Indent, +Templates, -Head1, -Body1) is semidet.
+%
+%   A rule (or a fact, Body []) whose head ends with an amount phrase: the
+%   head with an id in its place, and the body with one more condition at
+%   its end, `Id = <expression>`, so that the amount is calculated after the
+%   rule's conditions have named what it uses.
+amount_rule_rewrite(Head, Body, Indent, Templates, Head1, Body1) :-
+    amount_split(Head, Templates, [], Pre, Value, Id, _, _),
+    amount_expr_tokens(Value, Expr),
+    last(Pre, word(_, Loc)),
+    record_amount_phrase(Loc, Value),
+    append(Pre, [word(Id, Loc)], Head1),
+    Line = [word(Id, Loc), punctuation('=', Loc)|Expr],
+    (   Body == []
+    ->  Body1 = Line
+    ;   findall(N, member(indent(N, _), Body), Ns),
+        ( Ns = [_|_] -> min_list(Ns, MinN) ; MinN = Indent ),
+        le_i18n:class_words(and, [And|_]),
+        append(Body, [indent(MinN, Loc), word(And, Loc)|Line], Body1)
+    ).
+
+%   Where a construct of §18 came from, for the wording of explanations
+%   (le_api:wording_json/3): facts of the compiling module.
+record_wording(Fact) :-
+    (   le_kbs:current_compiling_module(M), M \== (-)
+    ->  ( catch(M:Fact, _, fail) -> true ; assertz(M:Fact) )
+    ;   true
+    ).
+
+record_amount_phrase(loc(S, _), Value0) :-
+    integer(S), !,
+    exclude(is_indent_or_comment, Value0, Value1),
+    maplist(extract_simple_word, Value1, Ws0),
+    exclude(==('()'), Ws0, Ws),
+    phrase_text(Ws, Text),
+    record_wording(le_amount_phrase(S, Text)).
+record_amount_phrase(_, _).
+
+phrase_text(Ws, Text) :-
+    foldl(phrase_word, Ws, "", Text0),
+    normalize_space(string(Text), Text0).
+
+phrase_word(W, Acc, Out) :-
+    (   memberchk(W, [',', ';', ':', ')'])
+    ->  format(string(Out), "~w~w", [Acc, W])
+    ;   Acc == "" -> format(string(Out), "~w", [W])
+    ;   sub_string(Acc, _, 1, 0, "(") -> format(string(Out), "~w~w", [Acc, W])
+    ;   format(string(Out), "~w ~w", [Acc, W])
+    ).
+
+%!  amount_condition_logic(+Tokens, +Children, +Templates, +VMIn, -VMOut, -Logic) is semidet.
+%
+%   A condition whose last place holds an amount phrase: the calculation
+%   first, then the sentence with the amount in its place. The values of a
+%   `the least of the following:` at the end of the line are its lines below.
+amount_condition_logic(Tokens0, Children, Templates, VMIn, VMOut, Logic) :-
+    (   Children == []
+    ->  Tokens = Tokens0
+    ;   amount_children_tokens(Children, Extra),
+        append(Tokens0, Extra, Tokens)
+    ),
+    exclude(is_indent_or_comment, Tokens, TokensC), TokensC \== [],
+    amount_split(Tokens, Templates, VMIn, Pre, Value, Id, _, _),
+    amount_expr_tokens(Value, Expr),
+    last(Pre, word(_, Loc)),
+    record_amount_phrase(Loc, Value),
+    Line = [word(Id, Loc), punctuation('=', Loc)|Expr],
+    parse_node(Line, [], Templates, VMIn, VM1, G1),
+    append(Pre, [word(Id, Loc)], T2),
+    parse_node(T2, [], Templates, VM1, VMOut, G2),
+    tokens_range(Tokens0, Start, End),
+    Logic = le_at(and(G1, G2), Start, End).
+
+%   The lines below the condition (the values of a `the least of the
+%   following:`, and the modifiers on lines of their own), in order, as one
+%   run of tokens: each line keeps its own `;` and `,`.
+amount_children_tokens(Children, Tokens) :-
+    forall(member(node(_, _, C), Children), C == []),
+    findall(Ts, ( member(node(_, Ts0, []), Children), exclude(is_indent_or_comment, Ts0, Ts) ), Lines),
+    Lines \== [],
+    append(Lines, Tokens).
 
 %!  swallowed_connective(+Literal, +Tokens, +Templates, +VMIn) is semidet.
 %

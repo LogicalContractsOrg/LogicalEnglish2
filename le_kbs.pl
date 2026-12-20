@@ -1641,6 +1641,11 @@ assert_dict_with_source(dict(FA, NTs, WV), M) :-
 process_item(table_done(Key, Start, End), M) :- !,
     process_section_acc(table_done(Key, Start, End), M).
 
+% A write-back (language.md §18.3): its conditions are already in the rule it
+% names; record which rule it limits, for explanations and the writer.
+process_item(exception_done(Target, ID, Start, End), M) :- !,
+    assertz(M:le_exception(Target, ID, Start, End)).
+
 % A section marker switches the section that subsequent rules are recorded under.
 process_item(section_marker(Name, _Start, _End), _M) :-
     retractall(current_section(_)),
@@ -3698,6 +3703,13 @@ custom_query_body(KB, Tokens, Goal) :-
 %!  is_system_predicate(?Pred:term) is semidet.
 %
 %   True if Pred is a system-defined predicate used by the LE engine.
+% The constructs from the wordings of policies (language.md §18): which rule a
+% write-back limits, the chains of templates, and where a list of values or an
+% amount phrase was written, for explanations and the writer.
+is_system_predicate(le_exception/4).
+is_system_predicate(le_chain/4).
+is_system_predicate(le_value_list_range/2).
+is_system_predicate(le_amount_phrase/2).
 is_system_predicate(le_source_element/3).
 is_system_predicate(le_source_section/2).
 is_system_predicate(le_kb/1).

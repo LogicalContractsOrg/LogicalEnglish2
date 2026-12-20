@@ -2586,7 +2586,58 @@ convert_why_deduped(Why, KB, JSON) :-
         convert_why(Marked, KB, JSON0)
     ;   convert_why(Why, KB, JSON0)
     ),
-    add_provenance_json(KB, JSON0, JSON).
+    add_provenance_json(KB, JSON0, JSON1),
+    wording_json(KB, JSON1, JSON).
+
+%!  wording_json(+KB, +JSON0, -JSON) is det.
+%
+%   The nodes that a construct of language.md §18 made, worded as the program
+%   is: a write-back's negation names the write-back and the rule it limits
+%   (le_exception/4); a list membership reads "one of the following"
+%   (le_value_list_range/2); a calculated amount shows its phrase
+%   (le_amount_phrase/2).
+wording_json(KB, JSON0, JSON) :-
+    (   is_dict(JSON0)
+    ->  (   get_dict(children, JSON0, Cs0)
+        ->  maplist(wording_json(KB), Cs0, Cs),
+            put_dict(children, JSON0, Cs, JSON1)
+        ;   JSON1 = JSON0
+        ),
+        (   KB \== none, get_dict(start, JSON1, S), integer(S),
+            get_dict(literal, JSON1, Lit), string(Lit),
+            wording_literal(KB, S, JSON1, Lit, Lit1)
+        ->  put_dict(literal, JSON1, Lit1, JSON)
+        ;   JSON = JSON1
+        )
+    ;   is_list(JSON0)
+    ->  maplist(wording_json(KB), JSON0, JSON)
+    ;   JSON = JSON0
+    ).
+
+wording_literal(KB, S, Node, Lit, Lit1) :-
+    catch(KB:le_exception(Target, ID, S, _), _, fail), !,
+    (   get_dict(type, Node, "failure")
+    ->  le_i18n:le_msg(expl_writeback_applies, [label-ID, target-Target, reason-Lit], Lit1)
+    ;   le_i18n:le_msg(expl_writeback_not_applied, [label-ID, target-Target, reason-Lit], Lit1)
+    ).
+wording_literal(KB, S, _, Lit, Lit1) :-
+    catch(KB:le_value_list_range(S, _), _, fail),
+    le_i18n:le_msg(expl_is_in_words, [], InWords0),
+    atom_string(InWords0, InWords),
+    sub_string(Lit, B, L, A, InWords), !,
+    sub_string(Lit, 0, B, _, Value),
+    B2 is B + L, sub_string(Lit, B2, A, 0, List0),
+    (   sub_string(List0, 0, 1, _, "["), sub_string(List0, _, 1, 0, "]")
+    ->  sub_string(List0, 1, _, 1, List)
+    ;   List = List0
+    ),
+    le_i18n:le_msg(expl_value_list, [value-Value, list-List], Lit1).
+wording_literal(KB, S, _, Lit, Lit1) :-
+    catch(KB:le_amount_phrase(S, Phrase), _, fail),
+    sub_string(Lit, B, _, A, " = "), !,
+    sub_string(Lit, 0, B, _, Value),
+    B2 is B + 3, sub_string(Lit, B2, A, 0, Calc),
+    le_i18n:le_msg(expl_amount_phrase, [value-Value, phrase-Phrase, calc-Calc], Lit1).
 
 %!  add_provenance_json(+KB, +JSON0, -JSON) is det.
 %

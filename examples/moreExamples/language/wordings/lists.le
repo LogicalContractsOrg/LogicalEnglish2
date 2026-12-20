@@ -1,0 +1,110 @@
+the target language is: prolog.
+
+the constants are:
+    the named perils is [fire, lightning, explosion, storm, flood, escape of water].
+
+the templates are:
+    we will pay for *a loss*.
+    *a loss* is caused by *a cause*.
+    *a loss* is excluded.
+    the harm of *a loss* is *a harm*.
+    *a loss* is a bodily injury.
+    *a loss* is to *a property*.
+    the kind of *a property* is *a kind*.
+    *a loss* is unusual.
+    *a claimant* has provided *a document*.
+    *a claimant* may claim.
+
+the knowledge base lists includes:
+
+% language.md §18.1: lists of values with a stem (`any of the following:`,
+% `none of the following:`, `all of the following:`), and a list with a name
+% (`any of the named perils`, `none of the named perils`).
+
+rule named_perils:
+we will pay for a loss
+    if the loss is caused by any of the following:
+        fire;
+        lightning;
+        explosion;
+        storm;
+        flood; or
+        escape of water
+    and it is not the case that
+        the loss is excluded.
+
+rule property_not_insured:
+a loss is excluded
+    if the loss is to a property
+    and the kind of the property is any of the following:
+        (a) open structures;
+        (b) land, land values, lawns, trees, shrubs, plants, growing crops, or animals; or
+        (c) aircraft or watercraft.
+
+a loss is a bodily injury if
+    the harm of the loss is any of the following:
+        death;
+        illness;
+        disease; or
+        mental injury.
+
+a loss is unusual if
+    the loss is caused by none of the named perils
+    and the loss is caused by a cause.
+
+a loss is unusual if
+    the loss is caused by a cause
+    and the loss is caused by none of the following:
+        fire;
+        storm.
+
+a claimant may claim if
+    the claimant has provided all of the following:
+        receipt;
+        police report.
+
+scenario leak is:
+    loss 1 is caused by escape of water.
+    loss 1 is to house 1.
+    the kind of house 1 is brick house.
+    paid expects answers ["we will pay for loss 1"].
+
+scenario shed is:
+    loss 2 is caused by storm.
+    loss 2 is to shed 2.
+    the kind of shed 2 is open structures.
+    paid expects answers [].
+
+scenario field is:
+    loss 3 is caused by fire.
+    loss 3 is to field 3.
+    the kind of field 3 is land, land values, lawns, trees, shrubs, plants, growing crops, or animals.
+    paid expects answers [].
+
+scenario harm is:
+    the harm of loss 4 is mental injury.
+    the harm of loss 5 is bruise.
+    injury expects answers ["loss 4 is a bodily injury"].
+
+scenario odd is:
+    loss 6 is caused by meteorite.
+    loss 7 is caused by fire.
+    odd expects answers ["loss 6 is unusual"].
+
+scenario docs is:
+    ann has provided receipt.
+    ann has provided police report.
+    bob has provided receipt.
+    claim expects answers ["ann may claim"].
+
+query paid is:
+    we will pay for which loss.
+
+query injury is:
+    which loss is a bodily injury.
+
+query odd is:
+    which loss is unusual.
+
+query claim is:
+    which claimant may claim.

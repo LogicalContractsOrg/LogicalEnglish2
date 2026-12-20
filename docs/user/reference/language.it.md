@@ -1,6 +1,6 @@
 # Riferimento dell'Italiano Logico
 
-*Tipo: riferimento · Pubblico: utenti, sviluppatori, assistenti (letto per intero dalle funzioni che usano un modello linguistico) · Stato: aggiornato (verificato il 2026-12-08)*
+*Tipo: riferimento · Pubblico: utenti, sviluppatori, assistenti (letto per intero dalle funzioni che usano un modello linguistico) · Stato: aggiornato (verificato il 2026-12-20)*
 
 Questo documento descrive le costruzioni del Logical English (LE) nella sua versione
 italiana, l'**Italiano Logico**. Una costruzione è una forma di frase o di sezione del
@@ -97,6 +97,12 @@ confronta le parole chiave delle sei lingue.
     - [18.4 Date](#184-date)
     - [18.5 Articoli e maiuscole nei nomi](#185-articoli-e-maiuscole-nei-nomi)
     - [18.6 Due spazi di seguito](#186-due-spazi-di-seguito)
+  - [19. Costruzioni dalle formulazioni di polizze e leggi](#19-costruzioni-dalle-formulazioni-di-polizze-e-leggi)
+    - [19.1 Liste di valori: `uno dei seguenti:`](#191-liste-di-valori-uno-dei-seguenti)
+    - [19.2 Condizioni di una sezione: `sezione … si applica quando:`](#192-condizioni-di-una-sezione-sezione--si-applica-quando)
+    - [19.3 Deroghe: `regola … non si applica se …`](#193-deroghe-regola--non-si-applica-se-)
+    - [19.4 Espressioni di importo: `fino a`, `meno`, `il minore dei due`](#194-espressioni-di-importo-fino-a-meno-il-minore-dei-due)
+    - [19.5 Catene causali: `; catena di:`](#195-catene-causali--catena-di)
 
 ## 1. Le sezioni di un programma
 Un programma si scrive per sezioni. L'intestazione di ogni sezione dice come il sistema
@@ -1126,7 +1132,8 @@ i propri individui dà le stesse risposte in entrambi. Un esempio, in inglese, �
   questa aritmetica (sulla rete Ethereum, per esempio, un importo è un numero intero di
   una piccola unità: 1 ether vale 10^18 wei).
 - **Funzioni aritmetiche:** `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`,
-  `sign` e `sqrt` prendono ciascuna un argomento tra parentesi, come in
+  `sign` e `sqrt` prendono ciascuna un argomento tra parentesi, e `min` e `max` ne
+  prendono due (sotto), come in
   `il risultato = il multiplo * ceiling(l'importo / il multiplo)`. Prolog le calcola con
   `is/2` mentre l'interrogazione è in corso. I loro nomi restano in inglese.
 - **Costanti e funzioni come operandi:** il nome di una costante (§2.3) e una funzione
@@ -1174,11 +1181,16 @@ i propri individui dà le stesse risposte in entrambi. Un esempio, in inglese, �
   - `*V1* inizia con *V2*`: `il codice inizia con "IT"`
   - `il minimo di *V1* e *V2* è *V3*` (numeri)
   - `il massimo di *V1* e *V2* è *V3*` (numeri)
-- **Non esistono FUNZIONI `min`/`max`.** «Il minore tra il limite e il costo di
-  riparazione» è una condizione, non un'espressione. Si scrive
-  `e il minimo di L e R è P`, non `e P = min(L, R)`. Il sistema accetta la seconda forma
-  senza messaggi d'errore, ma l'interrogazione fallisce poi con il messaggio
-  «min(A,B)/0 is not a function». Lo stesso vale per `max`.
+- **`min` e `max`** prendono due argomenti tra parentesi, separati da una virgola:
+  `il pagamento = min(l'importo dopo la franchigia, il limite)`. Sono anch'esse
+  funzioni aritmetiche, quindi i loro argomenti possono essere formule, funzioni (§2.4)
+  e costanti (§2.3), e l'una può stare dentro l'altra:
+  `P = min(max(R - la franchigia, 0), il limite)`. Una parola `min` o `max` non seguita
+  da una parentesi è una parola come le altre. Le condizioni
+  `il minimo di A e B è C` e `il massimo di A e B è C` hanno lo stesso significato e
+  restano valide, ma LE per LPS non le sa tradurre: in un programma per LPS si scrivono
+  `min` e `max`. Le espressioni di importo del §19.4 (`fino a`, `meno`,
+  `il minore dei due`) diventano queste funzioni.
 
 ### 7.1 Date e confronti tra date
 Il Logical English tratta una data come un valore a sé, come un numero o un nome:
@@ -3088,3 +3100,282 @@ Il fatto è allora `Marco nasce a Londra in data 2023-05-02.`
 ### 18.6 Due spazi di seguito
 Un modello non può avere due spazi uno accanto all'altro, in nessuna lingua: tra
 `*una persona*` e `*una cosa*` deve esserci almeno una parola fissa.
+
+## 19. Costruzioni dalle formulazioni di polizze e leggi
+
+Le polizze assicurative, le loro schede e molte leggi dicono alcune cose in un modo
+fisso: un elenco dopo «uno dei seguenti:», condizioni che valgono per un'intera
+sezione, un'eccezione che nomina la clausola che limita («questa esclusione non si
+applica a …»), importi con limiti e franchigie, e cause che agiscono «direttamente o
+indirettamente». Le costruzioni di questa sezione permettono a un programma di dire
+queste cose nello stesso modo. Ognuna è una forma breve del Logical English comune: il
+sistema la trasforma nelle condizioni descritte dai §3–§7, e risposte, spiegazioni e
+test sono quelli della forma lunga. Fanno parte di LE di base, e anche LE per LPS le
+legge, salvo dove una sottosezione dice altrimenti. I programmi di esempio indicati sono
+in inglese; gli esempi di questa sezione sono stati verificati in italiano.
+
+### 19.1 Liste di valori: `uno dei seguenti:`
+
+Una condizione che finisce con `uno dei seguenti:` è una **radice**. Ogni riga sotto di
+essa dà un valore che completa la frase:
+
+```le
+regola rischi_nominati:
+paghiamo un sinistro se
+    il sinistro è causato da uno dei seguenti:
+        incendio;
+        fulmine;
+        tempesta;
+        alluvione; o
+        fuoriuscita di acqua
+    e non è il caso che
+        il sinistro è escluso.
+```
+
+I valori riempiono l'ultimo spazio della frase, quindi il sistema legge la condizione
+come una sola frase con una variabile in quello spazio e una lista:
+`il sinistro è causato da una causa e la causa è in [incendio, fulmine, tempesta,
+alluvione, fuoriuscita di acqua]` (§7, `*V1* è in *V2*`).
+
+- `nessuno dei seguenti:` dice che la frase non è vera per nessun valore della lista:
+  `non è il caso che` la coppia di condizioni qui sopra.
+- `tutti i seguenti:` (o `ciascuno dei seguenti:`) chiede ogni valore a turno: una
+  condizione per ogni valore, unite da `e`.
+- **Una lista con un nome.** Una lista che più regole usano può essere una costante
+  (§2.3), e una condizione può allora nominarla con `uno di` o `nessuno di`:
+  ```le
+  le costanti sono:
+      i rischi coperti è [incendio, fulmine, tempesta, alluvione, fuoriuscita di acqua].
+  ...
+      e il sinistro è causato da uno dei rischi coperti
+  ```
+  La preposizione articolata si scioglie come sempre (§18.1): `uno dei rischi coperti`
+  è `uno di` seguito dal nome `i rischi coperti`.
+- **Le voci.** Ogni voce è una riga. Il sistema toglie un `;`, una `,`, un `; o` o un
+  `; e` alla fine della riga, e un contrassegno `(a)`, `(1)`, `(iv)` o `a)` all'inizio.
+  (Un contrassegno con il punto, come `a.`, non è possibile, perché un punto chiude una
+  frase del Logical English.) Il sistema non divide una voce alle sue virgole o alla sua
+  *o*, perché le parole di una voce possono contenerle: `terreni, prati, alberi o
+  colture` è un solo valore, e uno scenario deve dare esattamente quel valore. Si
+  scrive un valore per riga quando ogni valore deve essere separato. Un valore di più
+  parole, come `fuoriuscita di acqua`, è un solo valore.
+- **Voci che non sono valori.** Quando le voci non riempiono lo stesso spazio di una
+  sola frase (per esempio quando sono parti di frasi: `dura indefinitamente; non ha
+  una cura nota`), il sistema legge le frasi completate, unite da `o` (da `e` per
+  `tutti i seguenti`), e dà la nota `value_list_sentences`. Così un autore che voleva
+  una lista di valori vede che i valori non hanno riempito un solo spazio.
+- Le parole prima dell'espressione devono essere una radice. In italiano
+  `uno dei seguenti` e `tutti i seguenti` sono anche parole delle alternative
+  raggruppate delle estensioni di InsurLE ([extensions.md](extensions.md) §15.4, in
+  inglese; §4): una riga che comincia con `uno dei seguenti:` senza nulla prima è quel
+  blocco, e le sue righe sono frasi intere.
+
+Vedere `examples/moreExamples/language/wordings/lists.le`.
+
+### 19.2 Condizioni di una sezione: `sezione … si applica quando:`
+
+Una polizza dice spesso una sola volta ciò che vale per un intero gruppo di clausole:
+«Le seguenti esclusioni si applicano alla garanzia A», «Queste definizioni valgono per
+questa sezione». Un contrassegno di sezione (§3.1) può portare condizioni di questo
+tipo. Valgono per ogni regola della sezione, fino al contrassegno di sezione seguente:
+
+```le
+sezione fabbricati si applica quando:
+    un sinistro riguarda un bene
+    e il bene fa parte dei fabbricati
+    e il sinistro avviene durante il periodo di assicurazione.
+
+regola usura:
+un sinistro è escluso se il sinistro è causato gradualmente.
+
+regola disabitato:
+un sinistro è escluso se
+    il bene è disabitato da più di 60 giorni consecutivi
+    e il sinistro è causato da uno dei seguenti:
+        fuoriuscita di acqua; o
+        furto.
+```
+
+Il sistema legge le condizioni della sezione dopo la testa di ogni regola e prima delle
+condizioni della regola stessa. Quindi `regola usura` significa:
+`un sinistro è escluso se il sinistro riguarda un bene e il bene fa parte dei
+fabbricati e il sinistro avviene durante il periodo di assicurazione e il sinistro è
+causato gradualmente`.
+
+- **Le cose della testa.** Nelle condizioni della sezione, un'espressione `un <cosa>` o
+  `una <cosa>` che nomina una cosa della testa della regola è quella cosa: `un sinistro`
+  qui sopra è il sinistro della testa di ogni regola. Le altre espressioni con `un`
+  nominano cose nuove, che le regole nominano poi con l'articolo determinativo, come
+  `regola disabitato` nomina `il bene`.
+- **Fatti.** Un fatto nella sezione diventa una regola che ha per condizioni quelle
+  della sezione: `un sinistro è un sinistro ai fabbricati.` vi significa
+  `un sinistro è un sinistro ai fabbricati se` le tre condizioni.
+- **Le deroghe** (§19.3) nella sezione non prendono le sue condizioni: si leggono nella
+  regola che limitano, che le ha già.
+- Il nome della sezione è registrato come per ogni sezione (§3.1), e il contrassegno
+  `sezione <nome> è:` (senza condizioni) chiude le condizioni della sezione precedente.
+- **LE per LPS.** In una legge causale (`quando … allora …`) le condizioni della
+  sezione vengono dopo le condizioni della legge, così l'evento che fa scattare la legge
+  resta il suo unico evento. Una condizione della sezione che è un evento o un'azione è
+  un errore (`section_conditions_event`): darebbe a ogni legge un secondo innesco.
+- Una condizione della sezione che il sistema non riesce a leggere è un errore sulla
+  sezione (`section_conditions_unread`), e le regole si leggono senza le condizioni
+  della sezione.
+
+Vedere `examples/moreExamples/language/wordings/sections.le`.
+
+### 19.3 Deroghe: `regola … non si applica se …`
+
+In una polizza, un'esclusione è spesso seguita da un'eccezione: «Questa esclusione non
+si applica tuttavia a …». In inglese gli assicuratori la chiamano **write-back**; qui la
+chiamiamo **deroga**. Una deroga è una regola a sé che nomina, con la sua etichetta
+(§15.5), la regola che limita, e dice quando quella regola non si applica:
+
+```le
+regola veicoli_semoventi con provenienza la polizza a articolo IV.5,
+    confronta "Veicoli o macchine semoventi, comprese le loro parti e attrezzature.":
+una voce di danno è esclusa se
+    la voce di danno riguarda un bene
+    e il bene è un veicolo semovente.
+
+regola veicoli_di_servizio con provenienza la polizza a articolo IV.5,
+    confronta "Copriamo però i veicoli o le macchine semoventi non immatricolati per la circolazione su strade pubbliche":
+regola veicoli_semoventi non si applica se
+    non è il caso che il bene è immatricolato per la circolazione su strade pubbliche
+    e il bene serve principalmente al luogo descritto.
+```
+
+Il sistema aggiunge `e non è il caso che` e le condizioni della deroga alla regola che
+essa nomina. Così `regola veicoli_semoventi` non dà risposta per un bene che non è
+immatricolato per le strade pubbliche e serve al luogo descritto.
+
+- **Le cose della regola.** Le condizioni della deroga si leggono nella regola che
+  limita, quindi `il bene` è il bene di quella regola. Un'espressione con `un` nomina
+  una cosa nuova, come in ogni condizione.
+- **Eccezioni alle eccezioni.** Una deroga può avere un'etichetta, e un'altra deroga può
+  nominarla. Il sistema applica prima la più interna: le condizioni della deroga interna
+  vanno dentro la negazione che aggiunge quella esterna. I tre livelli della clausola
+  sul gelo di una polizza per la casa (il gelo; salvo che si sia usata una cura
+  ragionevole; ma per un edificio con impianto a pioggia conta solo una certa cura) sono
+  tre regole in `examples/moreExamples/language/wordings/writebacks.le`.
+- **Una regola che non si applica mai.** `regola disabitata non si applica.` (senza
+  condizioni) toglie la regola: non dà mai una risposta. Un'appendice alla scheda che
+  cancella una clausola si scrive così.
+- **Il suo significato.** Una deroga dice solo che la regola che nomina non si applica.
+  Non rende vero nulla. Quando una deroga dice «copriamo …», la copertura viene comunque
+  dalla regola che la concede, ed è ciò che le polizze intendono con «un sinistro
+  altrimenti coperto».
+- **Un fatto con etichetta** che una deroga nomina diventa una regola che ha come unica
+  condizione la negazione della deroga.
+- **Errori.** Una deroga che non nomina nessuna regola del programma
+  (`exception_unknown_rule`), deroghe che si limitano a vicenda in un ciclo
+  (`exception_cycle`) e condizioni che non si leggono nella regola che limitano
+  (`exception_unread`) sono errori sulla deroga.
+- Il sistema registra ogni deroga come `le_exception(Regola, Deroga, Inizio, Fine)`
+  nella base di conoscenza (§13), per le spiegazioni e per il writer.
+- **LE per LPS.** Una deroga può nominare una legge causale o una regola reattiva con
+  etichetta (`le-for-lps.md` §3.4 di LPS2). Le sue condizioni vanno dopo quelle della
+  legge, come `holds(not …)` per un fluente.
+
+Vedere `examples/moreExamples/language/wordings/writebacks.le`.
+
+### 19.4 Espressioni di importo: `fino a`, `meno`, `il minore dei due`
+
+Una clausola di liquidazione dice come si calcola un importo, nell'ordine in cui lo si
+calcola: «il costo di riparazione o il valore di mercato, il minore dei due, meno la
+franchigia, fino al limite per oggetto». Le stesse parole possono essere il valore di
+una frase:
+
+```le
+regola indennizzo:
+l'indennizzo di una richiesta è
+    il costo di riparazione dell'oggetto o il valore di mercato dell'oggetto, il minore dei due,
+    meno la franchigia,
+    fino al limite per oggetto
+se la richiesta riguarda un oggetto.
+```
+
+| Espressione | Significa | Il sistema scrive |
+|---|---|---|
+| `A, fino a L` (o `entro il limite di L`) | A, ma non più di L | `min(A, L)` |
+| `A meno D` | la parte di A sopra D, e 0 quando D è più di A | `max(A - D, 0)` |
+| `A o B, il minore dei due` (o `quale che sia il minore`) | il più piccolo dei due | `min(A, B)` |
+| `A o B, il maggiore dei due` (o `quale che sia il maggiore`) | il più grande dei due | `max(A, B)` |
+| `il minore dei seguenti:` (`il maggiore dei seguenti:`), un valore per riga | il più piccolo (il più grande) di essi | `min(A, min(B, C))` |
+
+Ogni espressione agisce su tutto ciò che la precede, come si legge la polizza. I valori
+sono numeri, costanti (§2.3), funzioni (§2.4), variabili e aritmetica
+(`il numero di notti del ricovero * 100, fino a 2000`).
+
+- **Dove.** Nel valore della testa di una regola, di un fatto e di una condizione:
+  `e P è il valore di mercato dell'oggetto meno la franchigia, fino al limite per oggetto`.
+  Il valore deve riempire l'ultimo spazio di una frase il cui tipo è un importo
+  (`importo`, `limite`, `franchigia`, `pagamento`, `prestazione` e simili), o lo spazio
+  dopo `è` quando una variabile lo precede. Altrove le parole conservano il loro
+  significato comune, e `meno di` non è mai un'espressione di importo.
+- **Quando si calcola l'importo.** In una testa o in un fatto, dopo le condizioni della
+  regola, che nominano ciò che l'importo usa (`l'oggetto` qui sopra). La regola
+  significa quindi `l'indennizzo di una richiesta è un importo AMA se la richiesta
+  riguarda un oggetto e AMA = min(max(min(il costo di riparazione dell'oggetto, il
+  valore di mercato dell'oggetto) - la franchigia, 0), il limite per oggetto)` (§7).
+- **`meno` non dà mai un importo negativo**, perché una franchigia o uno scoperto porta
+  il pagamento a zero, non sotto lo zero. Per una differenza che può essere negativa si
+  scrive `A - D`.
+- **Righe.** Un'espressione può continuare su più righe quando ogni riga dopo la prima
+  comincia con un modificatore (`meno`, `fino a`, `il minore dei due` …).
+  `il minore dei seguenti:` prende i suoi valori dalle righe sotto di sé, solo in una
+  condizione, perché un `;` nella testa di una regola apre un'aggiunta (§2.1):
+  ```le
+      e P è il minore dei seguenti:
+          il limite del fabbricato;
+          il costo di ricostruzione per la richiesta; o
+          la spesa sostenuta per la richiesta,
+          meno la franchigia
+  ```
+- La preposizione articolata si scioglie anche qui (§18.1): `fino al limite` è
+  `fino a il limite`.
+- **LE per LPS.** Le espressioni sono anche il valore di un aggiornamento:
+  `allora la riserva che è una riserva diventa riserva meno importo`.
+
+Vedere `examples/moreExamples/language/wordings/amounts.le`.
+
+### 19.5 Catene causali: `; catena di:`
+
+Una clausola di copertura paga un sinistro «causato da» un evento; un'esclusione toglie
+un sinistro «causato direttamente o indirettamente da» un evento. Uno scenario enuncia
+le cause dirette, e «direttamente o indirettamente» è la loro catena. Un'aggiunta a un
+modello (§2.1) dice che un modello è la catena di un altro:
+
+```le
+i modelli sono:
+    *un evento* è causato direttamente da *un evento*.
+    *un evento* è causato direttamente o indirettamente da *un evento*; catena di: *un evento* è causato direttamente da *un evento*.
+```
+
+Il sistema ha allora queste due regole, che non si scrivono:
+
+```le
+un evento è causato direttamente o indirettamente da una causa
+    se l'evento è causato direttamente dalla causa.
+un evento è causato direttamente o indirettamente da una causa
+    se l'evento è causato direttamente da un altro evento
+    e l'altro evento è causato direttamente o indirettamente dalla causa.
+```
+
+- I due modelli hanno due spazi: prima la cosa, poi la causa (o la cosa seguente nella
+  catena); altrimenti l'errore è `chain_not_binary`.
+- Un ciclo nei fatti (a causa b, b causa a) termina: il ragionatore non pone di nuovo
+  una domanda a cui sta già cercando di rispondere.
+- **«Indipendentemente da qualsiasi altra causa».** La clausola di causalità concorrente
+  di una polizza («Tale sinistro è escluso indipendentemente da qualsiasi altra causa o
+  evento che contribuisca al sinistro contemporaneamente o in qualsiasi sequenza») non
+  richiede una costruzione. Un'esclusione in Logical English è vera quando una causa
+  della catena è un evento escluso, e le altre cause non possono renderla falsa. Una
+  polizza senza una clausola di questo tipo, secondo la dottrina della causa prossima
+  efficiente di alcune giurisdizioni, richiede il contrario: un accertamento giudicato
+  (§17.1.5) su quale causa sia stata quella efficiente.
+- **LE per LPS.** Solo per modelli senza tempo. Una catena di fluenti o di eventi è una
+  questione di ordine degli eventi, a cui rispondono le leggi causali di LPS
+  (`chain_in_time`).
+
+Vedere `examples/moreExamples/language/wordings/chains.le`.

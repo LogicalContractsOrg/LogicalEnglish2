@@ -65,6 +65,7 @@
 :- use_module(library(apply)).
 :- use_module(le_grammar).
 :- use_module(le_i18n).
+:- use_module(le_sugar, []).
 :- use_module(le_kbs).
 :- use_module(le_lps).
 :- use_module(le_system_templates).
@@ -124,8 +125,14 @@ le_lps_document(KB, Terms, Text, Options) :-
 	b_setval(le_lps_write_kb_name, KBName),
 	partition_terms(Terms, P),
 	setup_call_cleanup(nb_setval(le_lps_write_whole, true),
-			   with_output_to(string(Text), write_document(KB, P)),
-			   nb_setval(le_lps_write_whole, false)).
+			   with_output_to(string(Text0), write_document(KB, P)),
+			   nb_setval(le_lps_write_whole, false)),
+	%  a membership in a written list as a list of values (language.md
+	%  §18.1), in an English document; sugar(false) keeps the long form
+	(   ( memberchk(sugar(false), Options) ; \+ le_i18n:le_active_language(en) )
+	->  Text = Text0
+	;   le_sugar:le_sugar_lists(Text0, Text)
+	).
 
 %   p(Settings, Fluents, Events, Actions, PrologEvents, Body, Observations)
 partition_terms(Terms, p(S, F, E, A, PE, Body, Obs)) :-
@@ -975,6 +982,8 @@ arith(T) :- compound(T), T =.. [Op, _, _], memberchk(Op, [+, -, *, /, //, mod]).
 %   LE's one-argument arithmetic functions (language.md §7), written with
 %   their argument in brackets: `ceiling(the amount / the multiple)`.
 arith_function(T) :- compound(T), T =.. [F, _], le_grammar:is_arith_function(F).
+%   And its two-argument ones, `min(A, B)` and `max(A, B)`.
+arith_function2(T) :- compound(T), T =.. [F, _, _], le_grammar:is_arith_function2(F).
 
 expr_operand(Ns, T, S) :- var(T), member(V0-m(fn(P), _), Ns), V0 == T, !, S = P.
 expr_operand(Ns, T, S) :- var(T), !, name_of(Ns, T, S0), drop_article(S0, S).
@@ -983,6 +992,10 @@ expr_operand(Ns, T, S) :-
 	arith_function(T), !, T =.. [F, A],
 	expr_operand(Ns, A, AS),
 	format(atom(S), '~w(~w)', [F, AS]).
+expr_operand(Ns, T, S) :-
+	arith_function2(T), !, T =.. [F, A, B],
+	expr_operand(Ns, A, AS), expr_operand(Ns, B, BS),
+	format(atom(S), '~w(~w, ~w)', [F, AS, BS]).
 expr_operand(Ns, T, S) :-
 	arith(T), !, T =.. [Op, A, B],
 	sub_operand(Ns, Op, left, A, AS), sub_operand(Ns, Op, right, B, BS),

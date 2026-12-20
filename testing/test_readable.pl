@@ -206,6 +206,19 @@ test(nothing_stays_on_the_server) :-
     aggregate_all(count, ( current_module(X), sub_atom(X, 0, _, _, le_readable_kb_) ), NM),
     assertion(NM =< 1).
 
+%   A list of values (language.md §18.1) stays inside its rule: its colon
+%   does not end the statement, as a header's does; a section with
+%   conditions (§18.2) is headed by its name.
+test(lists_of_values_and_section_conditions) :-
+    read_file_to_string('examples/moreExamples/language/wordings/sections.le', Text, []),
+    ir(Text, [], Doc),
+    findall(T, ( member(B, Doc.blocks), get_dict(type, B, heading), get_dict(text, B, T) ), Hs),
+    assertion(memberchk("Section: buildings", Hs)),
+    assertion(\+ memberchk("Section", Hs)),
+    statement_starting(Doc, 'we will pay for', B1),
+    length(B1.lines, NL),
+    assertion(NL >= 7).
+
 :- end_tests(readable).
 
 has_seg(Segs, Text, Class) :-

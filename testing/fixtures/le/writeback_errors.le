@@ -1,0 +1,22 @@
+the target language is: prolog.
+
+the templates are:
+    *a thing* is bad.
+    *a thing* is odd.
+
+the knowledge base writeback_errors includes:
+
+% A write-back to no rule, and two write-backs in a cycle: errors
+% (language.md §18.3; testing/test_wordings.pl).
+
+rule a1:
+a thing is bad if the thing is odd.
+
+rule b1:
+rule nosuch does not apply if the thing is odd.
+
+rule c1:
+rule d1 does not apply if the thing is odd.
+
+rule d1:
+rule c1 does not apply if the thing is odd.

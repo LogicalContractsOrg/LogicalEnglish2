@@ -66,6 +66,12 @@ This document summarises the constructs of Logical English (LE) that the system 
     - [17.9 Facts from a document](#179-facts-from-a-document)
     - [17.10 Views: how a screen shows a program](#1710-views-how-a-screen-shows-a-program)
     - [17.11 Case searches: every case, and properties](#1711-case-searches-every-case-and-properties)
+  - [18. Constructs from the wordings of policies and laws](#18-constructs-from-the-wordings-of-policies-and-laws)
+    - [18.1 Lists of values: `any of the following:`](#181-lists-of-values-any-of-the-following)
+    - [18.2 Conditions of a section: `section … applies where:`](#182-conditions-of-a-section-section--applies-where)
+    - [18.3 Write-backs: `rule … does not apply if …`](#183-write-backs-rule--does-not-apply-if-)
+    - [18.4 Amount phrases: `up to`, `less`, `whichever is the less`](#184-amount-phrases-up-to-less-whichever-is-the-less)
+    - [18.5 Causal chains: `; chain of:`](#185-causal-chains--chain-of)
 
 ## 1. Document Sections
 A program is written in sections. Each section header says how the system reads the sentences that follow it, and ends with a colon `:`.
@@ -994,7 +1000,7 @@ same attitude.
 
 ## 7. Arithmetic and Comparisons
 - **Math:** `+`, `-`, `*`, `/`, `( )`, integer division `//` and remainder `mod` (`S = B // 3 + B mod 3`). Contract code that keeps a fixed number of decimals uses this arithmetic. (For example, contracts on Ethereum keep an amount as a whole number of a small unit: 1 ether is 10^18 wei.)
-- **Functions:** the arithmetic functions `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign` and `sqrt` each take one argument in brackets, as in `the result is the multiple * ceiling(the amount / the multiple)`. Prolog calculates them with `is/2` while the query runs.
+- **Functions:** the arithmetic functions `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign` and `sqrt` each take one argument in brackets, and `min` and `max` take two (below), as in `the result is the multiple * ceiling(the amount / the multiple)`. Prolog calculates them with `is/2` while the query runs.
 - **Constants and functions as operands:** the name of a constant (§2.3) and a function written without its last place (§2.4) can be operands, as in the condition `the amount = the price of a cup with capacity 200 ml + the fee`.
 - **Comparison:** `=`, `>`, `<`, `>=`, `<=`, `==`, `!=` (`==` is `is equal to`, `!=` is `is different from`). A formula can be on **each side**: `N mod 3 = 2`, `2 = N mod 3`, `N mod 3 == 2` and `N mod 3 is equal to 2` all calculate `N mod 3` and compare the numbers. When one side has no value yet, `=` gives it the value of the other side, as in `R = N mod 3`. The system compares values that are not formulas (names, pieces of text, dates) exactly as they are written.
 - **Variable names in expressions:** in an arithmetic expression, the system takes a word as a variable only when the word is an **id**. An id is one capital letter, or a short word in capital letters (see §6.1), as in `ENT = ETI * ATR - TO`. A descriptive word in lower case or mixed case, such as `amount` or `exposure`, is part of a *type* and not a variable name, so in an expression it is not the same thing as a variable of the head of the rule. Use ids (for example `EXP`, `IAOR`, `A`) for variables in arithmetic.
@@ -1025,11 +1031,16 @@ same attitude.
   - `*V1* is in *V2*` (V1 is one of the members of the list V2)
   - `the minimum of *V1* and *V2* is *V3*` (for numbers)
   - `the maximum of *V1* and *V2* is *V3*` (for numbers)
-- **There are no `min`/`max` FUNCTIONS.** "The least of the limit and the repair
-  cost" is a condition, not an expression. Write
-  `and the minimum of L and R is P`. Do not write `and P = min(L, R)`. The system
-  reads the second form without an error message, but the query then fails with the
-  message "min(A,B)/0 is not a function". The same is true for `max`.
+- **`min` and `max`** take two arguments in brackets, separated by a comma:
+  `the payment = min(the amount after the excess, the limit)`. They are also
+  arithmetic functions, so their arguments can be formulas, functions (§2.4)
+  and constants (§2.3), and one can be inside the other:
+  `P = min(max(R - the excess, 0), the limit)`. A word `min` or `max` that
+  no bracket follows is an ordinary word. The conditions
+  `the minimum of A and B is C` and `the maximum of A and B is C` mean the
+  same and stay valid, but LE for LPS cannot translate them: write `min`
+  and `max` in a program for LPS. The amount phrases of §18.4 (`up to`,
+  `less`, `whichever is the less`) are written as these functions.
 
 ### 7.1 Date Handling and Comparisons
 Logical English uses a date as a value of its own kind, the same as a number or a name:
@@ -2711,3 +2722,286 @@ the cases that a program permits, without a scenario.
 See `examples/regulatory/case_search.le`, and the query `rn cases` of
 `examples/regulatory/medicare/aeds_cases.le` (41 cases of the Medicare coverage
 of external defibrillators, of which the test claims of the program cover nine).
+
+## 18. Constructs from the wordings of policies and laws
+
+Insurance policies, schedules and many laws say some things in a fixed way:
+a list after "any of the following:", conditions that apply to a whole
+section, an exception that names the clause it limits ("this exclusion does
+not apply to …"), amounts with limits and excesses, and causes that act
+"directly or indirectly". The constructs of this section let a program say
+these things in the same way. Each one is a short form of ordinary Logical
+English: the system changes it into the conditions that §3–§7 describe,
+and answers, explanations and tests are those of the long form. They are
+part of core Logical English, and LE for LPS reads them too, except where a
+section says otherwise.
+
+### 18.1 Lists of values: `any of the following:`
+
+A condition that ends with `any of the following:` is a **stem**. Each line
+below it gives one value that completes the sentence:
+
+```le
+rule named_perils:
+we will pay for a loss if
+    the loss is caused by any of the following:
+        fire;
+        lightning;
+        storm;
+        flood; or
+        escape of water
+    and it is not the case that
+        the loss is excluded.
+```
+
+The values fill the last place of the sentence, so the system reads the
+condition as one sentence with a variable in that place and a list:
+`the loss is caused by a cause and the cause is in [fire, lightning, storm,
+flood, escape of water]` (§7, `*V1* is in *V2*`).
+
+- `none of the following:` says that the sentence is true of no value of the
+  list: `it is not the case that` the pair of conditions above. As every
+  negation (§4), it comes after a condition that names the thing: as the first
+  condition of a rule asked `which loss …`, it asks whether any loss is caused
+  by one of the values.
+- `all of the following:` (or `each of the following:`) asks for each value
+  in turn: one condition for each value, joined by `and`.
+- **A list with a name.** A list that several rules use can be a constant
+  (§2.3), and a condition can then name it with `any of` or `none of`:
+  ```le
+  the constants are:
+      the named perils is [fire, lightning, storm, flood, escape of water].
+  ...
+      and the loss is caused by any of the named perils
+  ```
+- **The items.** Each item is one line. The system removes a `;`, a `,`, a
+  `; or` or a `; and` at the end of the line, and a marker `(a)`, `(1)`,
+  `(iv)` or `a)` at its start. (A marker with a full stop, such as `a.`, is
+  not possible, because a full stop ends a sentence of Logical English.) The
+  system does not divide an item at its commas or at its *or*, because the
+  words of one item can contain them: `land, lawns, trees, shrubs or growing
+  crops` is one value, and a scenario must give exactly that value. Write
+  one value on each line when each value must be separate. A value of
+  several words, such as `escape of water`, is one value.
+- **Values that are not values.** When the items do not fill the same place
+  of one sentence (for example, when they are parts of sentences: `it
+  continues indefinitely; it has no known cure`), the system reads the
+  completed sentences, joined by `or` (`and` for `all of the following`),
+  and gives the note `value_list_sentences`, so that an author who meant a
+  list of values sees that the values did not fill one place.
+- The words before the phrase must be a stem: a line that starts with
+  `any of:` and nothing before it is the grouped block of the InsurLE
+  extensions (extensions.md §15.4), which has whole sentences on its lines.
+
+See `examples/moreExamples/language/wordings/lists.le`.
+
+### 18.2 Conditions of a section: `section … applies where:`
+
+A policy often says once what holds for a whole group of clauses: "The
+following exclusions apply to Coverage A", "These meanings apply within this
+section". A section marker (§3.1) can carry such conditions. They apply to
+each rule of the section, up to the next section marker:
+
+```le
+section buildings applies where:
+    a loss is to a property
+    and the property is part of the buildings
+    and the loss happens during the period of insurance.
+
+rule wear_and_tear:
+a loss is excluded if the loss is caused gradually.
+
+rule unoccupied:
+a loss is excluded if
+    the property has been unoccupied for more than 60 consecutive days
+    and the loss is caused by any of the following:
+        escape of water; or
+        theft.
+```
+
+The system reads the section's conditions after the head of each rule and
+before the rule's own conditions. So `rule wear_and_tear` means:
+`a loss is excluded if the loss is to a property and the property is part of
+the buildings and the loss happens during the period of insurance and the
+loss is caused gradually`.
+
+- **The things of the head.** In the section's conditions, a phrase `a
+  <thing>` or `an <thing>` that names a thing of the rule's head is that
+  thing: `a loss` above is the loss of each rule's head. The other phrases
+  with `a` name new things, which the rules then name with `the`, as
+  `rule unoccupied` names `the property`.
+- **Facts.** A fact in the section becomes a rule whose conditions are the
+  section's: `a loss is a buildings loss.` there means `a loss is a
+  buildings loss if` the three conditions.
+- **Write-backs** (§18.3) in the section do not take its conditions: they are
+  read in the rule they limit, which has them already.
+- The name of the section is recorded as for any section (§3.1), and the
+  marker `section <name> is:` (without conditions) ends the conditions of the
+  section before it.
+- **LE for LPS.** In a causal law (`when … then …`) the section's conditions
+  come after the law's own conditions, so that the event that triggers the
+  law stays its only event. A condition of the section that is an event or an
+  action is an error (`section_conditions_event`): it would give each law a
+  second trigger.
+- A condition of the section that cannot be read is an error at the section
+  (`section_conditions_unread`), and the rules are read without the
+  section's conditions.
+
+See `examples/moreExamples/language/wordings/sections.le`.
+
+### 18.3 Write-backs: `rule … does not apply if …`
+
+An exclusion in a policy is often followed by an exception to it: "However,
+this exclusion does not apply to …". Insurers call this a **write-back**. A
+write-back is a rule of its own that names, by its label (§15.5), the rule it
+limits, and says when that rule does not apply:
+
+```le
+rule self_propelled_vehicles with provenance the policy at article IV.5,
+    confer "Self-propelled vehicles or machines, including their parts and equipment.":
+a claim component is excluded if
+    the claim component concerns a property
+    and the property is a self-propelled vehicle.
+
+rule unlicensed_service_vehicles with provenance the policy at article IV.5,
+    confer "However, we do cover self-propelled vehicles or machines not licensed for use on public roads":
+rule self_propelled_vehicles does not apply if
+    it is not the case that the property is licensed for use on public roads
+    and the property is used mainly to service the described location.
+```
+
+The system adds `and it is not the case that` and the write-back's
+conditions to the rule it names. So `rule self_propelled_vehicles` gives no
+answer for a property that is not licensed for public roads and services the
+location.
+
+- **The things of the rule.** The write-back's conditions are read in the rule
+  that it limits, so `the property` is that rule's property. A phrase with
+  `a` names a new thing, as in any condition.
+- **Exceptions to exceptions.** A write-back can have a label, and another
+  write-back can name it. The system applies the innermost first: the
+  conditions of the inner write-back go inside the negation that the outer one
+  adds. The three levels of the freezing clause of a homeowners policy
+  (freezing; unless reasonable care was used; but for a building with a
+  sprinkler system, only some care counts) are three rules in
+  `examples/moreExamples/language/wordings/writebacks.le`.
+- **A rule that never applies.** `rule unoccupied does not apply.` (without
+  conditions) removes the rule: it never gives an answer. An endorsement of
+  a schedule that deletes a clause is written in this way.
+- **Its meaning.** A write-back says only that the rule it names does not apply.
+  It does not make anything true. When a write-back says "we do cover …", the
+  cover still comes from the rule that grants it, which is what the wordings
+  mean by "any otherwise covered claim".
+- **A labelled fact** that a write-back names becomes a rule with the
+  write-back's negation as its only condition.
+- **Errors.** A write-back that names no rule of the program
+  (`exception_unknown_rule`), write-backs that limit each other in a cycle
+  (`exception_cycle`), and conditions that cannot be read in the rule they
+  limit (`exception_unread`) are errors at the write-back.
+- The system records each write-back as `le_exception(Rule, WriteBack, Start,
+  End)` in the knowledge base (§13), for explanations and for the writer.
+- **LE for LPS.** A write-back can name a labelled causal law or reactive
+  rule (LPS2's `le-for-lps.md` §3.4). Its conditions go after the law's own,
+  as `holds(not …)` for a fluent.
+
+See `examples/moreExamples/language/wordings/writebacks.le`.
+
+### 18.4 Amount phrases: `up to`, `less`, `whichever is the less`
+
+A settlement clause says how an amount is calculated, in the order in which
+it is calculated: "the cost of repair or the market value, whichever is the
+less, less the excess, up to the single article limit". The same words can
+be the value of a sentence:
+
+```le
+rule settlement:
+the settlement of a claim is
+    the cost of repair of the item or the market value of the item, whichever is the less,
+    less the excess,
+    up to the single article limit
+if the claim is for an item.
+```
+
+| Phrase | Means | The system writes |
+|---|---|---|
+| `A, up to L` (or `but not more than L`) | A, but not more than L | `min(A, L)` |
+| `A less D` | the part of A above D, and 0 when D is more than A | `max(A - D, 0)` |
+| `A or B, whichever is the less` (`the lesser`, `the lower`) | the smaller of the two | `min(A, B)` |
+| `A or B, whichever is the greater` (`the higher`) | the larger of the two | `max(A, B)` |
+| `the least of the following:` (`the greatest of the following:`), one value a line | the smallest (largest) of them | `min(A, min(B, C))` |
+
+Each phrase acts on all that comes before it, as the policy is read. The
+values are numbers, constants (§2.3), functions (§2.4), variables and
+arithmetic (`the nights of the stay * 100, up to 2000`).
+
+- **Where.** In the value of a rule's head, of a fact, and of a condition:
+  `and P is the market value of the item less the excess, up to the limit`.
+  The value must fill the last place of a sentence whose type is an amount
+  (`amount`, `limit`, `excess`, `payment`, `benefit` and the like), or the
+  place after `is` when a variable comes before it. Elsewhere the words keep
+  their ordinary meaning, and `less than` is never a phrase.
+- **When the amount is calculated.** In a head or a fact, after the rule's
+  own conditions, which name what the amount uses (`the item` above). The
+  rule then means `the settlement of a claim is an amount AMA if the claim is
+  for an item and AMA = min(max(min(the cost of repair of the item, the
+  market value of the item) - the excess, 0), the single article limit)`
+  (§7).
+- **`less` never gives a negative amount**, because an excess or a deductible
+  takes the payment to nothing, not below it. Write `A - D` for a difference
+  that can be negative.
+- **Lines.** A phrase can go on over several lines when each line after the
+  first starts with a modifier (`less`, `up to`, `whichever is …`). `the
+  least of the following:` takes its values from the lines below it, in a
+  condition only, because a `;` in a rule's head starts an addition (§2.1):
+  ```le
+      and P is the least of the following:
+          the building limit;
+          the replacement cost of the claim; or
+          the amount spent of the claim,
+          less the excess
+  ```
+- **LE for LPS.** The phrases are also the value of an update:
+  `then the reserve that is a reserve becomes reserve less amount`.
+
+See `examples/moreExamples/language/wordings/amounts.le`.
+
+### 18.5 Causal chains: `; chain of:`
+
+A cover clause pays for a loss "caused by" a peril; an exclusion takes away
+a loss "caused directly or indirectly by" a peril. A scenario states the
+direct causes, and "directly or indirectly" is the chain of them. A template
+addition (§2.1) says that one template is the chain of another:
+
+```le
+the templates are:
+    *an event* is caused directly by *an event*.
+    *an event* is caused directly or indirectly by *an event*; chain of: *an event* is caused directly by *an event*.
+```
+
+The system then has these two rules, which you do not write:
+
+```le
+an event is caused directly or indirectly by a cause
+    if the event is caused directly by the cause.
+an event is caused directly or indirectly by a cause
+    if the event is caused directly by an other event
+    and the other event is caused directly or indirectly by the cause.
+```
+
+- Both templates have two places: the thing first, the cause (or the next
+  thing in the chain) second (`chain_not_binary` otherwise).
+- A cycle in the facts (a causes b, b causes a) ends: the reasoner does not
+  ask the same question again inside itself.
+- **"Regardless of any other cause."** A policy's anti-concurrent causation
+  clause ("Such loss is excluded regardless of any other cause or event
+  contributing concurrently or in any sequence to the loss") needs no
+  construct. An exclusion in Logical English is true when one cause in the
+  chain is an excluded peril, and the other causes cannot make it false. A
+  policy without such a clause, under the efficient proximate cause doctrine
+  of some jurisdictions, needs the opposite: a judged finding (§17.1.5) of
+  which cause was the efficient one.
+- **LE for LPS.** For timeless templates only. A chain of fluents or events is
+  a question of the order of events, which the causal laws of LPS answer
+  (`chain_in_time`).
+
+See `examples/moreExamples/language/wordings/chains.le`.

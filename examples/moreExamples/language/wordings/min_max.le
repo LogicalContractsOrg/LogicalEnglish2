@@ -1,0 +1,56 @@
+the target language is: prolog.
+
+the templates are:
+    *a claim* is for *an item*.
+
+the functions are:
+    the cost of repair of *an item* is *an amount*.
+    the market value of *an item* is *an amount*.
+    the excess is *an amount*.
+    the single article limit is *an amount*.
+    the settlement of *a claim* is *an amount*.
+    the capped of *a number* is *an amount*.
+
+the knowledge base min_max includes:
+
+% language.md §7: `min` and `max` of two values, written as arithmetic. The
+% settlement of a claim is the cost of repair or the market value of the item,
+% whichever is the less, less the excess, up to the single article limit.
+
+
+the settlement of a claim is an amount P
+    if the claim is for an item
+    and P = min(max(min(the cost of repair of the item, the market value of the item) - the excess, 0), the single article limit).
+
+the capped of a number N is an amount P
+    if P = max(N, 10) + min(N * 2, 3).
+
+the excess is 100.
+the single article limit is 1500.
+
+scenario tv is:
+    claim 1 is for tv 1.
+    the cost of repair of tv 1 is 900.
+    the market value of tv 1 is 700.
+    settle expects answers ["the settlement of claim 1 is 600"].
+
+scenario piano is:
+    claim 2 is for piano 1.
+    the cost of repair of piano 1 is 4000.
+    the market value of piano 1 is 9000.
+    settle expects answers ["the settlement of claim 2 is 1500"].
+
+scenario mug is:
+    claim 3 is for mug 1.
+    the cost of repair of mug 1 is 20.
+    the market value of mug 1 is 15.
+    settle expects answers ["the settlement of claim 3 is 0"].
+
+scenario cap is:
+    capq expects answers ["the capped of 4 is 13"].
+
+query settle is:
+    the settlement of which claim is which amount.
+
+query capq is:
+    the capped of 4 is which amount.

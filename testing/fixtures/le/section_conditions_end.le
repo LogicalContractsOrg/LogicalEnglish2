@@ -1,0 +1,28 @@
+the target language is: prolog.
+
+the templates are:
+    *a person* is adult.
+    *a person* is rich.
+    *a person* votes.
+    *a person* pays.
+
+the knowledge base section_conditions_end includes:
+
+% A plain section marker ends the conditions of the section before it
+% (language.md §18.2; testing/test_wordings.pl).
+
+section voting applies where:
+    a person is adult.
+
+a person votes.
+
+section other is:
+
+a person pays if the person is rich.
+
+scenario s is:
+    Rui is rich.
+    q expects answers ["Rui pays"].
+
+query q is:
+    which person pays.

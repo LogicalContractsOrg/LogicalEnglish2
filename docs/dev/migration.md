@@ -656,6 +656,8 @@ program(Header, Items)
 | `scenarios([File, ...])` | `the knowledge base N includes these scenarios:` (language.md §14.3) |
 | `functions(auto)` | Every template of the form `... is *a value*` (`le_writer:function_shaped/1`) is declared a function, for a translator that does not say which of its templates are. `write_migration/5` writes the long form instead when the short one passes fewer source tests (since 9 December 2026) |
 | `library_functions(false)` | Keep a template marked `included` a plain template even when a library of `lib/` declares its words as a function. By default it becomes that function, so its value is written the short way (since 9 December 2026) |
+| `min_max(conditions)` | Write a `min`/`max` of the IR as the condition `the minimum of A and B is C`, as before December 2026. By default it stays arithmetic, `min(A, B)` and `max(A, B)` (language.md §7, since 20 December 2026), which LE for LPS can also translate |
+| `sugar(false)` | Keep the long forms. By default, an English program's text goes through `le_sugar.pl` after it is written: a condition that introduces a thing followed by that thing's membership in a written list is written as a list of values (language.md §18.1), and the conditions that all the rules of a `section … is:` start with become the section's conditions (§18.2) |
 
 ### Items
 

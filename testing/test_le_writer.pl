@@ -570,9 +570,19 @@ test(scasp_pred_annotations_give_the_wording) :-
     assertion(all_pass(Results)).
 
 %   `Z is max(X, Y)` (min, and either inside a formula or a comparison) is
-%   the system condition `the maximum of X and Y is Z`: it used to loop in
-%   the writer. The written rules compute what Prolog's max/min compute.
-test(min_max_in_arithmetic_are_conditions) :-
+%   written as LE's own arithmetic max and min (language.md §7, since
+%   December 2026). The written rules compute what Prolog's max/min compute.
+test(min_max_in_arithmetic_stay_arithmetic) :-
+    min_max_program(H, Items),
+    call_with_time_limit(20, le_write(program(H, Items), Text, Issues)),
+    assertion(\+ member(issue(error, _, _), Issues)),
+    assertion(sub_string(Text, _, _, _, "max(")),
+    assertion(sub_string(Text, _, _, _, "min(")),
+    assertion(\+ sub_string(Text, _, _, _, "the maximum of")),
+    text_results(Text, Results),
+    assertion(all_pass(Results)).
+
+min_max_program(H, Items) :-
     Clauses = [ (bigger(X, Y, Z) :- num(X), num(Y), Z is max(X, Y)),
                 (lesser(X1, Y1, Z1) :- num(X1), num(Y1), Z1 is min(X1, Y1) + 1),
                 (capped(X2, Y2) :- num(X2), num(Y2), Y2 > max(X2 * 2, 5)) ],
@@ -582,7 +592,13 @@ test(min_max_in_arithmetic_are_conditions) :-
                                  expects(less, [lesser(3, 3, 4), lesser(3, 7, 4), lesser(7, 3, 4), lesser(7, 7, 8)]),
                                  expects(cap, [capped(3, 7)])], []),
                     query(big, bigger(_, _, _)), query(less, lesser(_, _, _)), query(cap, capped(_, _))],
-           Items),
+           Items).
+
+%   With min_max(conditions) in the header, the system condition `the
+%   maximum of X and Y is Z`, as before (it used to loop in the writer).
+test(min_max_in_arithmetic_are_conditions) :-
+    min_max_program(H0, Items),
+    H = [min_max(conditions)|H0],
     call_with_time_limit(20, le_write(program(H, Items), Text, Issues)),
     assertion(\+ member(issue(error, _, _), Issues)),
     assertion(sub_string(Text, _, _, _, "the maximum of")),

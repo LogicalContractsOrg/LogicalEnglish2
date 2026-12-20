@@ -1,0 +1,25 @@
+the target language is: prolog.
+
+the templates are:
+    *a learner* is repeating up to one full final year.
+    *a learner* is on a t level.
+    *a learner* is funded.
+
+the knowledge base template_words_up_to includes:
+
+% A template whose own words hold `up to` (language.md §18.4): its sentences
+% are not amount phrases (testing/test_wordings.pl).
+
+a learner is repeating up to one full final year
+    if the learner is on a t level.
+
+a learner is funded
+    if the learner is on a t level
+    and the learner is repeating up to one full final year.
+
+scenario s is:
+    ann is on a t level.
+    q expects answers ["ann is funded"].
+
+query q is:
+    which learner is funded.

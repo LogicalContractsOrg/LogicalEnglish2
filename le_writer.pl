@@ -104,6 +104,7 @@
 :- use_module(le_grammar).
 :- use_module(le_tables).
 :- use_module(tokenizer).
+:- use_module(le_sugar).
 
 :- dynamic issue_sink/1.
 :- dynamic block_sink/1.         % the hoisting pass's record (hoist_blocks/3)
@@ -151,6 +152,8 @@ le_write(IR, Text) :-
     le_write(IR, Text, _).
 
 le_write(program(Header, Items0), Text, Issues) :-
+    option(min_max(MinMax), Header, arithmetic),
+    b_setval(le_writer_min_max, MinMax),
     %  in the program's language: the copula of "... is *a value*" is its
     option(language(Lang0), Header, en),
     le_i18n:with_le_language(Lang0, le_writer:ladder_tables(Header, Items0, ItemsL)),
@@ -159,9 +162,15 @@ le_write(program(Header, Items0), Text, Issues) :-
     one_query_per_name(Items1, Items),
     setup_call_cleanup(
         asserta(issue_sink([]), Ref),
-        ( write_program(Header, Items, Text),
+        ( write_program(Header, Items, Text0),
           collect_issues(Issues) ),
-        erase(Ref)).
+        erase(Ref)),
+    %  the long forms that language.md §18 can say shorter: lists of values
+    %  and the conditions of a section (le_sugar.pl); sugar(false) keeps them
+    (   ( option(sugar(false), Header) ; Lang0 \== en )
+    ->  Text = Text0
+    ;   le_sugar:le_sugar(Text0, [], Text)
+    ).
 
 %!  ladder_tables(+Header, +Items0, -Items) is det.
 %
@@ -1006,6 +1015,7 @@ addition_text(opposite(O), T)   :- kw(opposite, K), format(atom(T), '; ~w: ~w', 
 addition_text(synonym(S), T)    :- kw(synonym, K), format(atom(T), '; ~w ~w', [K, S]).
 addition_text(via_service(S), T) :- kw(via_service, K), format(atom(T), '; ~w ~w', [K, S]).
 addition_text(known_as(F), T)   :- kw(known_as, K), format(atom(T), '; ~w ~w', [K, F]).
+addition_text(chain_of(B), T)   :- kw(chain_of, K), format(atom(T), '; ~w: ~w', [K, B]).
 addition_text(default(V), T)    :- kw(by_default, K), render_constant(V, VT), format(atom(T), '; ~w ~w', [VT, K]).
 %   `; defines global` is no longer in the language (§2.3 replaced it with
 %   `the constants are:` and §2.4 with functions): a translator that still
@@ -1846,7 +1856,7 @@ operand_input(I) :- ( var(I) -> true ; number(I) ).
 operand_word(W) :-
     atom_codes(W, Cs), Cs \== [],
     forall(member(Ch, Cs), ( code_type(Ch, alnum) ; Ch =:= 0'_ ; Ch =:= 0'\' )),
-    \+ memberchk(W, [mod, ceiling, floor, round, truncate, integer, abs, sign, sqrt]).
+    \+ memberchk(W, [mod, ceiling, floor, round, truncate, integer, abs, sign, sqrt, min, max]).
 
 %   V is an operand of a formula somewhere in T.
 value_in_arithmetic(V, T) :-
@@ -2754,6 +2764,10 @@ simplify_body(T, T).
 %   computed first (`the maximum of` takes numbers). Goals are rewritten one
 %   min/max at a time; simplify_body/2 repeats until none is left.
 min_max_goal(G, S) :-
+    %  Since December 2026 LE has min and max in its arithmetic (language.md
+    %  §7): the conditions are written only when the header asks for them,
+    %  min_max(conditions).
+    nb_current(le_writer_min_max, conditions),
     nonvar(G),
     (   assign_goal(G, _, _) -> true ; comparison_goal(G, _, _, _) ),
     G =.. [F|Args],
@@ -3515,6 +3529,10 @@ expr_text(Ctx, St, X, T) :-
     compound(X), X =.. [Fn, A], memberchk(Fn, [ceiling, floor, round, truncate, integer, abs, sign, sqrt]), !,
     expr_text(Ctx, St, A, AT),
     format(atom(T), '~w(~w)', [Fn, AT]).
+expr_text(Ctx, St, X, T) :-
+    compound(X), X =.. [Fn, A, B], memberchk(Fn, [min, max]), !,
+    expr_text(Ctx, St, A, AT), expr_text(Ctx, St, B, BT),
+    format(atom(T), '~w(~w, ~w)', [Fn, AT, BT]).
 expr_text(Ctx, St, -(A), T) :- !, expr_text(Ctx, St, 0 - A, T).
 %   An arithmetic function LE has no form for (min and max included: they are
 %   conditions in LE, which simplify_body/2 writes them as). arg_text/4 would
@@ -4167,6 +4185,9 @@ template_additions(KB, F, N, Args, Globals, Opp, Prep, Unknown, Adds) :-
             ;   current_predicate(KB:le_one_value/2), KB:le_one_value(F, N), A = one_value
             ;   current_predicate(KB:le_lps_functor/2), KB:le_lps_functor(F/N, KA), A = known_as(KA)
             ;   current_predicate(KB:le_lps_default/2), KB:le_lps_default(F/N, DV), A = default(DV)
+            ;   current_predicate(KB:le_chain/4), KB:le_chain(F, BF, _, _), N == 2,
+                KB:le_dict(dict([BF|_], BNTs, BWV, _, _, _, _)), length(BWVArgs, 2),
+                template_fa_vars(BWV, BWVArgs), once(wv_template_text(BWV, BNTs, BT)), A = chain_of(BT)
             ),
             Adds).
 
@@ -4240,6 +4261,7 @@ kb_clauses(KB, Items) :-
               clause(KB:H, B, Ref),
               \+ B = le_table(_, _),
               catch(KB:le_source_info(Ref, Start, End, ID), _, fail),
+              \+ ( atom(ID), atom_concat(chain_, _, ID) ),     % a chain's rules (§18.5)
               own_range(Start),
               clause_item(KB, H, B, ID, Start, Item0),
               with_source(Item0, Start, End, Item) ),

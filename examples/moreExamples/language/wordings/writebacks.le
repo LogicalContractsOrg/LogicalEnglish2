@@ -1,0 +1,93 @@
+the target language is: prolog.
+
+the templates are:
+    *a claim component* is excluded.
+    *a claim component* concerns *a property*.
+    *a property* is a self-propelled vehicle.
+    *a property* is licensed for use on public roads.
+    *a property* is used mainly to service the described location.
+    *a loss* is caused by freezing.
+    *an insured* used reasonable care to maintain heat.
+    *an insured* shut off the water supply.
+    *a loss* is suffered by *an insured*.
+    *an insured* has a sprinkler system.
+    *an insured* used reasonable care to continue the water supply.
+    *a loss* is unoccupied.
+
+the knowledge base writebacks includes:
+
+% language.md §18.3: write-backs, `rule <label> does not apply if ...`. Three
+% levels from the ISO homeowners form (freezing; reasonable care; sprinkler
+% systems), a write-back from the FEMA flood policy (article IV.5), and an
+% endorsement that deletes a clause (`rule unoccupied does not apply.`).
+
+rule self_propelled_vehicles with provenance the policy at article IV.5,
+    confer "Self-propelled vehicles or machines, including their parts and equipment.":
+a claim component is excluded if
+    the claim component concerns a property
+    and the property is a self-propelled vehicle.
+
+rule unlicensed_service_vehicles with provenance the policy at article IV.5,
+    confer "However, we do cover self-propelled vehicles or machines not licensed for use on public roads":
+rule self_propelled_vehicles does not apply if
+    it is not the case that the property is licensed for use on public roads
+    and the property is used mainly to service the described location.
+
+rule freezing:
+a claim component is excluded if
+    the claim component is caused by freezing.
+
+rule reasonable_care:
+rule freezing does not apply if
+    the claim component is suffered by an insured
+    and the insured used reasonable care to maintain heat
+        or the insured shut off the water supply.
+
+rule sprinkler_systems:
+rule reasonable_care does not apply if
+    the insured has a sprinkler system
+    and it is not the case that
+        the insured used reasonable care to continue the water supply.
+
+rule unoccupied:
+a claim component is excluded if the claim component is unoccupied.
+
+rule endorsement_3:
+rule unoccupied does not apply.
+
+scenario tractor is:
+    c1 concerns tractor 1.
+    tractor 1 is a self-propelled vehicle.
+    tractor 1 is used mainly to service the described location.
+    ex expects answers [].
+
+scenario car is:
+    c2 concerns car 2.
+    car 2 is a self-propelled vehicle.
+    car 2 is licensed for use on public roads.
+    car 2 is used mainly to service the described location.
+    ex expects answers ["c2 is excluded"].
+
+scenario heated is:
+    c3 is caused by freezing.
+    c3 is suffered by ann.
+    ann used reasonable care to maintain heat.
+    ex expects answers [].
+
+scenario sprinkler is:
+    c4 is caused by freezing.
+    c4 is suffered by bob.
+    bob shut off the water supply.
+    bob has a sprinkler system.
+    ex expects answers ["c4 is excluded"].
+
+scenario careless is:
+    c5 is caused by freezing.
+    ex expects answers ["c5 is excluded"].
+
+scenario empty is:
+    c6 is unoccupied.
+    ex expects answers [].
+
+query ex is:
+    which claim component is excluded.

@@ -2182,6 +2182,11 @@ call_reasoner_built_in(G, _) :- call(G).
 %   (a division by zero, an undefined result) gives no value, rather than the
 %   formula itself as an answer.
 le_assign_fallback(error(evaluation_error(_), _), _, _) :- !, fail.
+%   min and max (language.md §7, the amount phrases of §18.4) take numbers:
+%   with a value not known, there is no amount, as `the minimum of A and B is
+%   C` has none, rather than a formula as the answer.
+le_assign_fallback(error(instantiation_error, _), _, Y) :-
+    sub_term(T, Y), compound(T), functor(T, F, 2), memberchk(F, [min, max]), !, fail.
 le_assign_fallback(_, X, Y) :- X = Y.
 
 %!  le_snap_rounding(+Expr, -Expr1) is det.

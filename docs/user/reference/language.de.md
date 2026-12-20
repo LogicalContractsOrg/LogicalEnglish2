@@ -1,6 +1,6 @@
 # Referenz zu Logisches Deutsch
 
-*Art: Referenz · Zielgruppe: Anwenderinnen und Anwender, Entwickler, die Assistenten (von den LLM-Funktionen vollständig gelesen) · Stand: aktuell (geprüft am 2026-12-08)*
+*Art: Referenz · Zielgruppe: Anwenderinnen und Anwender, Entwickler, die Assistenten (von den LLM-Funktionen vollständig gelesen) · Stand: aktuell (geprüft am 2026-12-20)*
 
 Dieses Dokument beschreibt die Sprachmittel von Logical English (LE) in seiner
 deutschen Fassung, **Logisches Deutsch**. Ein Sprachmittel ist eine Satzform oder ein
@@ -123,6 +123,12 @@ ausführt (in der Software `le_verifier.pl`). Die übrigen Begriffe sind im
     - [18.13 Zahlen und Daten](#1813-zahlen-und-daten)
     - [18.14 Wie Antworten und Erklärungen geschrieben sind](#1814-wie-antworten-und-erklärungen-geschrieben-sind)
     - [18.15 Was Logisches Deutsch nicht liest](#1815-was-logisches-deutsch-nicht-liest)
+  - [19. Konstrukte aus den Wortlauten von Versicherungsbedingungen und Gesetzen](#19-konstrukte-aus-den-wortlauten-von-versicherungsbedingungen-und-gesetzen)
+    - [19.1 Wertelisten: `einem der folgenden:`](#191-wertelisten-einem-der-folgenden)
+    - [19.2 Bedingungen eines Abschnitts: `Abschnitt … gilt wenn:`](#192-bedingungen-eines-abschnitts-abschnitt--gilt-wenn)
+    - [19.3 Rückausnahmen: `Regel … gilt nicht, wenn …`](#193-rückausnahmen-regel--gilt-nicht-wenn-)
+    - [19.4 Betragswendungen: `bis zu`, `abzüglich`, `der niedrigere der beiden`](#194-betragswendungen-bis-zu-abzüglich-der-niedrigere-der-beiden)
+    - [19.5 Kausalketten: `; Kette von:`](#195-kausalketten--kette-von)
 
 ## 1. Abschnitte eines Dokuments
 Ein Programm besteht aus Abschnitten. Die Überschrift eines Abschnitts sagt, wie das
@@ -1078,7 +1084,7 @@ anderes System, das LE liest, kann ihnen dort die Bedeutung „es gibt eine“ g
   (`S = B // 3 + B mod 3`). Zahlen stehen in deutscher Schreibweise (`0,2`, `12.570`,
   §18.13).
 - **Funktionen:** `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`, `sign` und
-  `sqrt` nehmen je ein Argument in Klammern, etwa
+  `sqrt` nehmen je ein Argument in Klammern, `min` und `max` zwei (unten), etwa
   `R = M * ceiling(B / M)`. Prolog berechnet sie mit `is/2`, während die Abfrage läuft.
 - **Konstanten und Funktionen als Operanden:** Der Name einer Konstanten (§2.3) und eine
   Funktion ohne ihre letzte Leerstelle (§2.4) dürfen Operanden sein.
@@ -1128,14 +1134,16 @@ anderes System, das LE liest, kann ihnen dort die Bedeutung „es gibt eine“ g
   Mit dem Fakt `F1 beginnt am 31.08.2026.` antwortet die Abfrage
   `welche Frist endet an welchem Datum` mit `F1 endet am 2027-02-28`.
 - **`*S* ist der Fall`** beweist den Satz, den eine Variable enthält.
-- **Es gibt keine FUNKTIONEN `min`/`max`.** „Der niedrigere von Grenze und Kosten“ ist
-  eine Bedingung, kein Ausdruck:
-  ```le
-  der niedrigere Betrag von einem Betrag und einem zweiten Betrag ist ein dritter Betrag,
-      wenn das Minimum von dem Betrag und dem zweiten Betrag der dritte Betrag ist.
-  ```
-  `P = min(L, R)` liest das System ohne Fehlermeldung, aber die Abfrage scheitert dann
-  mit der Meldung „min(A,B)/0 is not a function“. Dasselbe gilt für `max`.
+- **`min` und `max`** nehmen zwei Argumente in Klammern, durch ein Komma getrennt:
+  `die Zahlung = min(der Betrag nach der Selbstbeteiligung, die Grenze)`. Sie sind
+  Rechenfunktionen wie die anderen, daher dürfen ihre Argumente Rechenausdrücke,
+  Funktionen (§2.4) und Konstanten (§2.3) sein, und eine darf in der anderen stehen:
+  `P = min(max(R - die Selbstbeteiligung, 0), die Grenze)`. Ein Wort `min` oder `max`, auf
+  das keine Klammer folgt, ist ein gewöhnliches Wort. Die Bedingungen
+  `das Minimum von A und B ist C` und `das Maximum von A und B ist C` bedeuten dasselbe
+  und bleiben gültig, aber LE für LPS kann sie nicht übersetzen: In einem Programm für
+  LPS schreibt man `min` und `max`. Die Betragswendungen von §19.4 (`bis zu`,
+  `abzüglich`, `der niedrigere der beiden`) werden als diese Funktionen geschrieben.
 
 ### 7.1 Daten und Datumsvergleiche
 Logical English behandelt ein Datum als Wert eigener Art, wie eine Zahl oder einen Namen:
@@ -2906,3 +2914,308 @@ fehlgeschlagener Test.
 | Eine Zahl `1.5`, `1 000`, `1.250,50 €`; ein Datum `2. März 2026` | Ein Name; Warnung `name_like_number` | `1,5`, `1.000`, `1.250,50` (Einheit in der Vorlage), `02.03.2026` |
 | Eine englische Ressource oder Bibliothek | Fehler `unknown_section` in der Ressource | Eine eigene Ressource in Logischem Deutsch (§14, §14.2) |
 | Ein Komma vor `wer` oder `die` in einem Satz einer Ansicht | Fehler `view_unknown_sentence` | Ohne Komma (§17.10) |
+
+## 19. Konstrukte aus den Wortlauten von Versicherungsbedingungen und Gesetzen
+Versicherungsbedingungen, Versicherungsscheine und viele Gesetze sagen manches in einer
+festen Form: eine Liste nach „einem der folgenden:“, Bedingungen für einen ganzen
+Abschnitt, eine Ausnahme, die die Klausel nennt, die sie einschränkt („dieser
+Ausschluss gilt nicht für …“), Beträge mit Grenzen und Selbstbeteiligungen, und
+Ursachen, die „unmittelbar oder mittelbar“ wirken. Mit den Konstrukten dieses
+Abschnitts sagt ein Programm diese Dinge in derselben Form. Jedes ist eine Kurzform von
+gewöhnlichem Logical English: Das System verwandelt es in die Bedingungen, die §3 bis §7
+beschreiben, und Antworten, Erklärungen und Tests sind die der langen Form. Die
+Konstrukte gehören zum Kern von Logical English, und LE für LPS liest sie ebenfalls,
+außer wo ein Unterabschnitt etwas anderes sagt. Die Beispiele dieses Abschnitts wurden
+auf Deutsch geprüft; die Beispielprogramme in `examples/moreExamples/language/wordings/`
+sind englisch.
+
+### 19.1 Wertelisten: `einem der folgenden:`
+Eine Bedingung, die mit `einem der folgenden:` endet, ist ein **Stamm**. Jede Zeile
+darunter nennt einen Wert, der den Satz vervollständigt:
+
+```le
+Regel versicherte_risiken:
+wir zahlen für einen Schaden,
+    wenn der Schaden beruht auf einem der folgenden:
+        Feuer;
+        Blitzschlag;
+        Sturm;
+        Hochwasser; oder
+        Leitungswasser
+    und es ist nicht der Fall, dass
+        der Schaden ausgeschlossen ist.
+```
+
+Die Vorlage ist `*ein Schaden* beruht auf *einer Ursache*`. Die Werte füllen die letzte
+Leerstelle des Satzes. Der Stamm steht deshalb in der Stellung der Vorlage, mit dem
+Verb vorn (`der Schaden beruht auf`), was nach `wenn` ebenfalls richtig ist (§18.2), und
+die Leerstelle für die Werte muss die letzte der Vorlage sein. Das System liest die
+Bedingung als einen Satz mit einer Variablen in dieser Leerstelle und einer Liste:
+`der Schaden beruht auf einer Ursache und die Ursache ist in [Feuer, Blitzschlag, Sturm,
+Hochwasser, Leitungswasser]` (§7, `*V1* ist in *V2*`).
+
+- `keinem der folgenden:` sagt, dass der Satz für keinen Wert der Liste wahr ist:
+  `es ist nicht der Fall, dass` die beiden Bedingungen oben.
+- `allen folgenden:` (auch `alle folgenden:` oder `jedem der folgenden:`) verlangt jeden
+  Wert: eine Bedingung für jeden Wert, mit `und` verbunden, etwa
+  `der Antragsteller ist im Besitz von allen folgenden:`.
+- Die Formen stehen in dem Kasus, den der Satz verlangt; `i18n/keywords.csv` nennt sie
+  alle (`einer der folgenden`, `eines der folgenden`, `eine der folgenden`). Die
+  Beispiele hier verwenden Vorlagen, die den Dativ verlangen.
+- **Eine Liste mit Namen.** Eine Liste, die mehrere Regeln verwenden, kann eine
+  Konstante sein (§2.3), und eine Bedingung nennt sie dann mit `einem von` oder
+  `keinem von`:
+  ```le
+  Die Konstanten sind:
+      den versicherten Risiken ist [Feuer, Blitzschlag, Sturm, Hochwasser, Leitungswasser].
+  ...
+  Ein Schaden ist ungewöhnlich,
+      wenn der Schaden auf einer Ursache beruht
+      und der Schaden beruht auf keinem von den versicherten Risiken.
+  ```
+  Das System beugt Namen nicht (§18.15). Der Name der Konstanten steht daher so, wie die
+  Bedingung ihn schreibt, hier im Dativ nach `von`.
+- **Die Stellung von `keinem`.** Eine Bedingung mit `keinem von` oder
+  `keinem der folgenden` ist eine Verneinung (§4): Sie steht nach einer Bedingung, die das
+  Ding schon nennt (oben `der Schaden auf einer Ursache beruht`). Als erste Bedingung einer
+  Regel, die nach `welcher Schaden` gefragt wird, fragt sie, ob der Satz für irgendeinen
+  Schaden wahr ist, und gibt keine Antwort, sobald ein Schaden auf einem der Werte beruht.
+- **Die Einträge.** Jeder Eintrag ist eine Zeile. Das System entfernt ein `;`, ein `,`,
+  ein `; oder` oder ein `; und` am Ende der Zeile und eine Markierung `(a)`, `(1)`,
+  `(iv)` oder `a)` am Anfang. (Eine Markierung mit Punkt, etwa `a.`, ist nicht möglich,
+  weil ein Punkt einen Satz von Logical English beendet.) Das System teilt einen Eintrag
+  nicht an seinen Kommas oder an seinem *oder*, weil die Wörter eines Eintrags sie
+  enthalten können: `Grund und Boden, Rasen, Bäume oder Tiere` ist ein Wert, und ein
+  Szenario muss genau diesen Wert nennen. Sollen die Werte getrennt sein, steht jeder auf
+  einer eigenen Zeile. Ein Wert aus mehreren Wörtern ist ein Wert.
+- **Einträge, die keine Werte sind.** Füllen die Einträge nicht dieselbe Leerstelle
+  eines Satzes (etwa weil sie Satzteile sind: `sie dauert unbegrenzt an; sie ist nicht
+  heilbar`), liest das System die vervollständigten Sätze, mit `oder` verbunden (mit
+  `und` bei `allen folgenden`), und gibt den Hinweis `value_list_sentences`. So sieht
+  eine Autorin, die eine Werteliste meinte, dass die Werte keine gemeinsame Leerstelle
+  füllten.
+- Vor der Wendung muss ein Stamm stehen: Eine Zeile, die mit `mindestens eine der
+  folgenden Bedingungen` und nichts davor beginnt, ist der gruppierte Block der
+  InsurLE-Erweiterungen ([extensions.md](extensions.md) §15.4), der auf seinen Zeilen
+  ganze Sätze hat.
+
+Englisches Beispiel: `examples/moreExamples/language/wordings/lists.le`.
+
+### 19.2 Bedingungen eines Abschnitts: `Abschnitt … gilt wenn:`
+Versicherungsbedingungen sagen oft einmal, was für eine ganze Gruppe von Klauseln gilt:
+„Die folgenden Ausschlüsse gelten für Deckung A“, „Diese Begriffe gelten in diesem
+Abschnitt“. Eine Abschnittsmarke (§3.1) kann solche Bedingungen tragen. Sie gelten für
+jede Regel des Abschnitts, bis zur nächsten Abschnittsmarke:
+
+```le
+Abschnitt Gebäude gilt wenn:
+    ein Schaden eine Sache betrifft
+    und die Sache zu den Gebäuden gehört
+    und der Schaden während der Versicherungsdauer eintritt.
+
+Regel verschleiss:
+Ein Schaden ist ausgeschlossen, wenn der Schaden allmählich entsteht.
+
+Regel unbewohnt:
+Ein Schaden ist ausgeschlossen,
+    wenn die Sache seit mehr als 60 aufeinanderfolgenden Tagen unbewohnt ist
+    und der Schaden beruht auf einem der folgenden:
+        Leitungswasser; oder
+        Diebstahl.
+```
+
+Die Bedingungen des Abschnitts stehen wie nach `wenn`, mit dem Verb am Ende (§18.2);
+`Abschnitt Gebäude gilt, wenn:` mit Komma liest das System ebenso. Es liest die
+Bedingungen des Abschnitts nach dem Kopf jeder Regel und vor den eigenen Bedingungen der
+Regel. `Regel verschleiss` bedeutet also: `Ein Schaden ist ausgeschlossen, wenn der
+Schaden eine Sache betrifft und die Sache zu den Gebäuden gehört und der Schaden während
+der Versicherungsdauer eintritt und der Schaden allmählich entsteht`.
+
+- **Die Dinge des Kopfes.** In den Bedingungen des Abschnitts bezeichnet eine Wortgruppe
+  `ein <Ding>` oder `eine <Ding>`, die ein Ding aus dem Kopf der Regel nennt, dieses
+  Ding: `ein Schaden` oben ist der Schaden aus dem Kopf jeder Regel. Die anderen
+  Wortgruppen mit unbestimmtem Artikel nennen neue Dinge, die die Regeln dann mit dem
+  bestimmten Artikel nennen, wie `Regel unbewohnt` `die Sache` nennt.
+- **Fakten.** Ein Fakt im Abschnitt wird zu einer Regel mit den Bedingungen des
+  Abschnitts: `Ein Schaden ist ein Gebäudeschaden.` bedeutet dort `Ein Schaden ist ein
+  Gebäudeschaden, wenn` die drei Bedingungen gelten.
+- **Rückausnahmen** (§19.3) im Abschnitt erhalten dessen Bedingungen nicht: Das System
+  liest sie in der Regel, die sie einschränken, und die hat sie schon.
+- Der Name des Abschnitts wird wie bei jedem Abschnitt festgehalten (§3.1), und die
+  Marke `Abschnitt <Name> ist:` (ohne Bedingungen) beendet die Bedingungen des
+  Abschnitts davor.
+- **LE für LPS.** In einem Kausalgesetz (`wenn … dann …`) stehen die Bedingungen des
+  Abschnitts nach den eigenen Bedingungen des Gesetzes, damit das Ereignis, das das
+  Gesetz auslöst, sein einziges Ereignis bleibt. Eine Bedingung des Abschnitts, die ein
+  Ereignis oder eine Aktion ist, ist ein Fehler (`section_conditions_event`): Sie gäbe
+  jedem Gesetz einen zweiten Auslöser.
+- Eine Bedingung des Abschnitts, die das System nicht lesen kann, ist ein Fehler an der
+  Abschnittsmarke (`section_conditions_unread`), und das System liest die Regeln ohne die
+  Bedingungen des Abschnitts.
+
+Englisches Beispiel: `examples/moreExamples/language/wordings/sections.le`.
+
+### 19.3 Rückausnahmen: `Regel … gilt nicht, wenn …`
+Auf einen Ausschluss in Versicherungsbedingungen folgt oft eine Ausnahme davon: „Dieser
+Ausschluss gilt jedoch nicht für …“. Versicherer nennen das eine **Rückausnahme**
+(englisch *write-back*). Eine Rückausnahme ist eine eigene Regel, die die Regel, die sie
+einschränkt, mit ihrer Bezeichnung (§15.5) nennt und sagt, wann diese Regel nicht gilt:
+
+```le
+Regel selbstfahrende_fahrzeuge mit Quellenangabe die Police bei Artikel IV.5,
+    vergleiche "Selbstfahrende Fahrzeuge oder Maschinen einschließlich ihrer Teile und Ausrüstung.":
+Ein Anspruchsteil ist ausgeschlossen,
+    wenn der Anspruchsteil eine Sache betrifft
+    und die Sache ein selbstfahrendes Fahrzeug ist.
+
+Regel nicht_zugelassene_fahrzeuge mit Quellenangabe die Police bei Artikel IV.5,
+    vergleiche "Wir decken jedoch selbstfahrende Fahrzeuge oder Maschinen, die nicht für öffentliche Straßen zugelassen sind":
+Regel selbstfahrende_fahrzeuge gilt nicht,
+    wenn es nicht der Fall ist, dass die Sache für öffentliche Straßen zugelassen ist
+    und die Sache hauptsächlich der Versorgung des beschriebenen Grundstücks dient.
+```
+
+Das System fügt `und es ist nicht der Fall, dass` und die Bedingungen der Rückausnahme
+der Regel hinzu, die sie nennt. `Regel selbstfahrende_fahrzeuge` gibt daher keine Antwort
+für eine Sache, die nicht für öffentliche Straßen zugelassen ist und das Grundstück
+versorgt.
+
+- **Die Dinge der Regel.** Das System liest die Bedingungen der Rückausnahme in der
+  Regel, die sie einschränkt; `die Sache` ist also die Sache dieser Regel. Eine
+  Wortgruppe mit unbestimmtem Artikel nennt ein neues Ding, wie in jeder Bedingung.
+- **Ausnahmen von Ausnahmen.** Eine Rückausnahme kann eine Bezeichnung haben, und eine
+  andere Rückausnahme kann sie nennen. Das System wendet die innerste zuerst an: Die
+  Bedingungen der inneren Rückausnahme kommen in die Verneinung, die die äußere hinzufügt.
+  Die drei Stufen der Frostklausel einer Wohngebäudeversicherung (Frost; außer bei
+  angemessener Sorgfalt; aber bei einem Gebäude mit Sprinkleranlage zählt nur eine
+  bestimmte Sorgfalt) sind drei Regeln in
+  `examples/moreExamples/language/wordings/writebacks.le`.
+- **Eine Regel, die nie gilt.** `Regel unbewohnt gilt nicht.` (ohne Bedingungen)
+  entfernt die Regel: Sie gibt nie eine Antwort. So schreibt man einen Nachtrag zum
+  Versicherungsschein, der eine Klausel streicht.
+- **Ihre Bedeutung.** Eine Rückausnahme sagt nur, dass die Regel, die sie nennt, nicht
+  gilt. Sie macht nichts wahr. Sagt eine Rückausnahme „wir decken jedoch …“, kommt die
+  Deckung weiter aus der Regel, die sie gewährt; das meinen die Bedingungen mit „ein
+  sonst gedeckter Anspruch“.
+- **Ein Fakt mit Bezeichnung**, den eine Rückausnahme nennt, wird zu einer Regel, deren
+  einzige Bedingung die Verneinung der Rückausnahme ist.
+- **Fehler.** Eine Rückausnahme, die keine Regel des Programms nennt
+  (`exception_unknown_rule`), Rückausnahmen, die einander im Kreis einschränken
+  (`exception_cycle`), und Bedingungen, die das System in der eingeschränkten Regel nicht
+  lesen kann (`exception_unread`), sind Fehler an der Rückausnahme.
+- Das System hält jede Rückausnahme als `le_exception(Rule, WriteBack, Start, End)` in der
+  Wissensbasis fest (§13), für Erklärungen und für den Writer.
+- **LE für LPS.** Eine Rückausnahme kann ein Kausalgesetz oder eine reaktive Regel mit
+  Bezeichnung nennen (`le-for-lps.md` §3.4 in LPS2). Ihre Bedingungen stehen nach den
+  eigenen Bedingungen des Gesetzes, als `holds(not …)` bei einem Fluenten.
+
+Englisches Beispiel: `examples/moreExamples/language/wordings/writebacks.le`.
+
+### 19.4 Betragswendungen: `bis zu`, `abzüglich`, `der niedrigere der beiden`
+Eine Regulierungsklausel sagt, wie ein Betrag berechnet wird, in der Reihenfolge der
+Berechnung: „der Reparaturaufwand oder der Marktwert, der niedrigere der beiden,
+abzüglich der Selbstbeteiligung, bis zur Einzelstückgrenze“. Dieselben Wörter können
+der Wert eines Satzes sein:
+
+```le
+Regel abrechnung:
+die Entschädigung für einen Anspruch ist
+    der Reparaturaufwand des Gegenstands oder der Marktwert des Gegenstands, der niedrigere der beiden,
+    abzüglich der Selbstbeteiligung,
+    bis zur Einzelstückgrenze,
+wenn der Anspruch einen Gegenstand betrifft.
+```
+
+Hier sind `der Reparaturaufwand *eines Gegenstands* ist *ein Betrag*`, `die
+Selbstbeteiligung ist *ein Betrag*` und die anderen Beträge Funktionen (§2.4).
+
+| Wendung | Bedeutung | Das System schreibt |
+|---|---|---|
+| `A, bis zu L` (auch `höchstens L`) | A, aber nicht mehr als L | `min(A, L)` |
+| `A abzüglich D` | der Teil von A über D, und 0, wenn D größer als A ist | `max(A - D, 0)` |
+| `A oder B, der niedrigere der beiden` (auch `der kleinere der beiden`) | der kleinere der beiden Werte | `min(A, B)` |
+| `A oder B, der höhere der beiden` (auch `der größere der beiden`) | der größere der beiden Werte | `max(A, B)` |
+| `der niedrigste der folgenden:` (`der höchste der folgenden:`), ein Wert pro Zeile | der kleinste (größte) der Werte | `min(A, min(B, C))` |
+
+Jede Wendung wirkt auf alles, was vor ihr steht, so wie man die Bedingungen liest. Die
+Werte sind Zahlen, Konstanten (§2.3), Funktionen (§2.4), Variablen und Rechenausdrücke
+(`die Zahl der Nächte des Aufenthalts * 100, bis zu 2000`).
+
+- **Wo.** Im Wert des Kopfes einer Regel, eines Fakts und einer Bedingung:
+  `und P ist der Marktwert des Gegenstands abzüglich der Selbstbeteiligung, bis zur
+  Einzelstückgrenze`. Der Wert muss die letzte Leerstelle eines Satzes füllen, deren Typ
+  ein Betrag ist (`Betrag`, `Grenze`, `Selbstbehalt`, `Leistung`, `Entschädigung` und
+  ähnliche, Klassen `value_kind`, `money_type` und `amount_kind` von
+  `i18n/keywords.csv`), oder die Stelle nach `ist`, wenn davor eine Variable steht. Eine
+  solche Bedingung steht in der Stellung der Vorlage (`und P ist …`). Anderswo behalten
+  die Wörter ihre gewöhnliche Bedeutung.
+- **Wann der Betrag berechnet wird.** In einem Kopf oder einem Fakt nach den eigenen
+  Bedingungen der Regel, die nennen, was der Betrag verwendet (oben `den Gegenstand`).
+  Die Regel bedeutet dann `die Entschädigung für einen Anspruch ist ein Betrag AMA, wenn
+  der Anspruch einen Gegenstand betrifft und AMA = min(max(min(der Reparaturaufwand des
+  Gegenstands, der Marktwert des Gegenstands) - die Selbstbeteiligung, 0), die
+  Einzelstückgrenze)` (§7).
+- **`abzüglich` gibt nie einen negativen Betrag**, weil eine Selbstbeteiligung die
+  Zahlung auf null bringt, nicht darunter. Für eine Differenz, die negativ sein darf,
+  schreibt man `A - D`.
+- **Namen nach der Wendung.** Das System beugt Namen nicht (§18.15). Eine Funktion,
+  deren Artikel sich nach `abzüglich` ändert (`der Selbstbehalt`, `des Selbstbehalts`),
+  findet es nicht; `die Selbstbeteiligung` nach `abzüglich der` und `die
+  Einzelstückgrenze` nach `bis zur` (§18.12) findet es.
+- **Zeilen.** Eine Wendung kann über mehrere Zeilen gehen, wenn jede Zeile nach der
+  ersten mit einer Wendung beginnt (`abzüglich`, `bis zu`, `der niedrigere der beiden`
+  …). `der niedrigste der folgenden:` nimmt seine Werte aus den Zeilen darunter, nur in
+  einer Bedingung, weil ein `;` im Kopf einer Regel einen Zusatz beginnt (§2.1):
+  ```le
+      und P ist der niedrigste der folgenden:
+          die Gebäudegrenze;
+          der Wiederherstellungswert des Anspruchs; oder
+          der Aufwand des Anspruchs,
+          abzüglich der Selbstbeteiligung
+  ```
+- **LE für LPS.** Die Wendungen sind auch der Wert einer Änderung mit `wird zu`
+  (`le-for-lps.md` in LPS2).
+
+Englisches Beispiel: `examples/moreExamples/language/wordings/amounts.le`.
+
+### 19.5 Kausalketten: `; Kette von:`
+Eine Deckungsklausel zahlt für einen Schaden, der durch eine Gefahr „verursacht“ ist;
+ein Ausschluss nimmt einen Schaden aus, der „unmittelbar oder mittelbar“ durch eine
+Gefahr verursacht ist. Ein Szenario nennt die unmittelbaren Ursachen, und „unmittelbar
+oder mittelbar“ ist ihre Kette. Ein Zusatz zur Vorlage (§2.1) sagt, dass eine Vorlage
+die Kette einer anderen ist:
+
+```le
+Die Vorlagen sind:
+    *ein Ereignis* wird unmittelbar verursacht durch *ein Ereignis*.
+    *ein Ereignis* wird unmittelbar oder mittelbar verursacht durch *ein Ereignis*; Kette von: *ein Ereignis* wird unmittelbar verursacht durch *ein Ereignis*.
+```
+
+Das System hat dann diese beiden Regeln, die man nicht schreibt:
+
+```le
+Ein Ereignis wird unmittelbar oder mittelbar verursacht durch eine Ursache,
+    wenn das Ereignis unmittelbar verursacht durch die Ursache wird.
+Ein Ereignis wird unmittelbar oder mittelbar verursacht durch eine Ursache,
+    wenn das Ereignis unmittelbar verursacht durch ein anderes Ereignis wird
+    und das andere Ereignis unmittelbar oder mittelbar verursacht durch die Ursache wird.
+```
+
+- Beide Vorlagen haben zwei Leerstellen: zuerst das Ding, an zweiter Stelle die Ursache
+  (oder das nächste Ding der Kette); sonst meldet das System `chain_not_binary`.
+- Ein Kreis in den Fakten (a verursacht b, b verursacht a) endet: Das System stellt
+  dieselbe Frage nicht noch einmal in sich selbst.
+- **„Ungeachtet jeder anderen Ursache.“** Die Klausel gegen mitwirkende Ursachen
+  („Ein solcher Schaden ist ausgeschlossen, ungeachtet jeder anderen Ursache oder jedes
+  anderen Ereignisses, die gleichzeitig oder in beliebiger Reihenfolge zum Schaden
+  beitragen“) braucht kein Konstrukt. Ein Ausschluss in Logical English ist wahr, wenn
+  eine Ursache in der Kette eine ausgeschlossene Gefahr ist, und die anderen Ursachen
+  können ihn nicht falsch machen. Bedingungen ohne eine solche Klausel brauchen in
+  manchen Rechtsordnungen, nach der Lehre von der wirksamen nächsten Ursache (*efficient
+  proximate cause*), das Gegenteil: eine beurteilte Feststellung (§17.1.5), welche
+  Ursache die wirksame war.
+- **LE für LPS.** Nur für zeitlose Vorlagen. Eine Kette von Fluenten oder Ereignissen ist
+  eine Frage der Reihenfolge von Ereignissen, die die Kausalgesetze von LPS beantworten
+  (`chain_in_time`).
+
+Englisches Beispiel: `examples/moreExamples/language/wordings/chains.le`.

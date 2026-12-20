@@ -1,0 +1,95 @@
+the target language is: prolog.
+
+the templates are:
+    *a claim* is for *an item*.
+    *a claim* is for *a stay*.
+
+the functions are:
+    the cost of repair of *an item* is *an amount*.
+    the market value of *an item* is *an amount*.
+    the excess is *an amount*.
+    the single article limit is *an amount*.
+    the settlement of *a claim* is *an amount*.
+    the nights of *a stay* is *a number*.
+    the hospital cash benefit for *a stay* is *an amount*.
+    the replacement payment for *a claim* is *an amount*.
+    the building limit is *an amount*.
+    the amount spent of *a claim* is *an amount*.
+    the replacement cost of *a claim* is *an amount*.
+    the payment for *a claim* is *an amount*.
+
+the knowledge base amounts includes:
+
+% language.md §18.4: amount phrases. `whichever is the less`, `less` (the
+% part above, never below 0), `up to`, and `the least of the following:`,
+% in the value of a head, of a fact and of a condition.
+
+rule settlement:
+the settlement of a claim is
+    the cost of repair of the item or the market value of the item, whichever is the less,
+    less the excess,
+    up to the single article limit
+if the claim is for an item.
+
+rule hospital_cash:
+the hospital cash benefit for a stay is the nights of the stay * 100, up to 2000.
+
+rule replacement:
+the replacement payment for a claim is a payment P
+    if the claim is for an item
+    and P is the least of the following:
+        the building limit;
+        the replacement cost of the claim; or
+        the amount spent of the claim,
+        less the excess.
+
+rule payment:
+the payment for a claim is a payment P
+    if the claim is for an item
+    and P is the market value of the item less the excess, up to the single article limit.
+
+the excess is 100.
+the single article limit is 1500.
+the building limit is 50000.
+
+scenario tv is:
+    claim 1 is for tv 1.
+    the cost of repair of tv 1 is 900.
+    the market value of tv 1 is 700.
+    settle expects answers ["the settlement of claim 1 is 600"].
+    pay expects answers ["the payment for claim 1 is 600"].
+
+scenario piano is:
+    claim 2 is for piano 1.
+    the cost of repair of piano 1 is 4000.
+    the market value of piano 1 is 9000.
+    settle expects answers ["the settlement of claim 2 is 1500"].
+
+scenario mug is:
+    claim 3 is for mug 1.
+    the cost of repair of mug 1 is 20.
+    the market value of mug 1 is 15.
+    settle expects answers ["the settlement of claim 3 is 0"].
+
+scenario stay is:
+    the nights of stay 1 is 3.
+    the nights of stay 2 is 30.
+    cash expects answers ["the hospital cash benefit for stay 1 is 300", "the hospital cash benefit for stay 2 is 2000"].
+
+scenario house is:
+    claim 4 is for house 4.
+    the replacement cost of claim 4 is 80000.
+    the amount spent of claim 4 is 42000.
+    repl expects answers ["the replacement payment for claim 4 is 41900"].
+
+query settle is:
+    the settlement of which claim is which amount.
+
+query cash is:
+    the hospital cash benefit for which stay is which amount.
+
+query repl is:
+    the replacement payment for which claim is which amount.
+
+query pay is:
+    the payment for which claim is which amount.

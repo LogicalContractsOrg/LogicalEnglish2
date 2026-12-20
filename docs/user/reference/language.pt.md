@@ -1,6 +1,6 @@
 # Resumo da Sintaxe do Português Lógico (LE)
 
-*Tipo: referência · Público: utilizadores, programadores, assistentes (lido por inteiro pelas funcionalidades LLM) · Estado: atual (verificado em 2026-12-08)*
+*Tipo: referência · Público: utilizadores, programadores, assistentes (lido por inteiro pelas funcionalidades LLM) · Estado: atual (verificado em 2026-12-20)*
 
 Este documento resume as construções de Logical English (LE) na sua variante
 portuguesa, o **Português Lógico**. Uma construção é uma forma de frase ou de secção
@@ -96,6 +96,12 @@ correspondente.
     - [17.9 Factos a partir de um documento](#179-factos-a-partir-de-um-documento)
     - [17.10 Vistas: como um ecrã mostra um programa](#1710-vistas-como-um-ecrã-mostra-um-programa)
     - [17.11 Pesquisas de casos: todos os casos, e propriedades](#1711-pesquisas-de-casos-todos-os-casos-e-propriedades)
+  - [18. Construções das redações de apólices e de leis](#18-construções-das-redações-de-apólices-e-de-leis)
+    - [18.1 Listas de valores: `qualquer dos seguintes:`](#181-listas-de-valores-qualquer-dos-seguintes)
+    - [18.2 Condições de uma secção: `secção … aplica-se quando:`](#182-condições-de-uma-secção-secção--aplica-se-quando)
+    - [18.3 Ressalvas: `regra … não se aplica se …`](#183-ressalvas-regra--não-se-aplica-se-)
+    - [18.4 Expressões de montantes: `até`, `menos`, `o que for menor`](#184-expressões-de-montantes-até-menos-o-que-for-menor)
+    - [18.5 Cadeias causais: `; cadeia de:`](#185-cadeias-causais--cadeia-de)
 
 ## 1. Secções do documento
 Um programa escreve-se em secções. O cabeçalho de cada secção diz como o sistema lê
@@ -1069,7 +1075,8 @@ as mesmas respostas em ambos.
   decimais usa esta aritmética: um contrato em Ethereum, por exemplo, guarda um
   montante como um número inteiro de uma unidade pequena (1 ether são 10^18 wei).
 - **Funções aritméticas:** `ceiling`, `floor`, `round`, `truncate`, `integer`, `abs`,
-  `sign` e `sqrt`, cada uma com um argumento entre parênteses, como em
+  `sign` e `sqrt`, cada uma com um argumento entre parênteses, e `min` e `max`, com
+  dois (abaixo), como em
   `o resultado = o múltiplo * ceiling(o montante / o múltiplo)`. O Prolog calcula-as
   com `is/2` enquanto a consulta corre.
 - **Constantes e funções como operandos:** o nome de uma constante (§2.3) e uma função
@@ -1121,10 +1128,16 @@ as mesmas respostas em ambos.
   - `*V1* começa por *V2*` (ou `começa com`): o texto V1 começa pelo texto V2.
   - `o mínimo de *V1* e *V2* é *V3*` (números)
   - `o máximo de *V1* e *V2* é *V3*` (números)
-- **Não há FUNÇÕES `min`/`max`.** "O menor do limite e do custo" é uma condição, e não
-  uma expressão: escreva `e o mínimo de L e R é P`, e não `e P = min(L, R)`. A segunda
-  forma passa a leitura sem mensagem de erro, mas a consulta falha com a mensagem
-  "min(A,B)/0 is not a function", e com `max` acontece o mesmo.
+- **`min` e `max`** têm dois argumentos entre parênteses, separados por uma vírgula:
+  `o pagamento = min(o montante depois da franquia, o limite)`. São também funções
+  aritméticas, por isso os seus argumentos podem ser fórmulas, funções (§2.4) e
+  constantes (§2.3), e uma pode estar dentro da outra:
+  `P = min(max(R - a franquia, 0), o limite)`. Uma palavra `min` ou `max` que não é
+  seguida de um parêntese é uma palavra comum. As condições `o mínimo de A e B é C` e
+  `o máximo de A e B é C` querem dizer o mesmo e continuam válidas, mas o LE para LPS
+  não as consegue traduzir: num programa para LPS, escreva `min` e `max`. As expressões
+  de montantes da §18.4 (`até`, `menos`, `o que for menor`) escrevem-se com estas
+  funções.
 
 ### 7.1 Datas e comparações de datas
 O Português Lógico trata uma data como um valor de tipo próprio, tal como um número ou
@@ -2810,3 +2823,276 @@ Ver `examples/regulatory/case_search.le` e a consulta `rn cases` de
 `examples/regulatory/medicare/aeds_cases.le` (41 casos da cobertura do Medicare para
 desfibrilhadores externos, dos quais as reclamações de teste do programa cobrem nove),
 em inglês.
+
+## 18. Construções das redações de apólices e de leis
+
+As apólices de seguro, as condições particulares e muitas leis dizem algumas coisas de
+uma maneira fixa: uma lista depois de "qualquer dos seguintes:", condições que valem
+para uma secção inteira, uma exceção que nomeia a cláusula que limita ("esta exclusão
+não se aplica a …"), montantes com limites e franquias, e causas que atuam "direta ou
+indiretamente". As construções desta secção deixam um programa dizer estas coisas da
+mesma maneira. Cada uma é uma forma abreviada de Português Lógico comum: o sistema
+muda-a nas condições que as §3–§7 descrevem, e as respostas, as explicações e os testes
+são os da forma longa. Fazem parte do núcleo do Português Lógico, e o LE para LPS
+também as lê, exceto onde uma subsecção diz o contrário.
+
+Os exemplos completos estão em `examples/moreExamples/language/wordings/`, em inglês.
+Os exemplos desta secção foram verificados em português.
+
+### 18.1 Listas de valores: `qualquer dos seguintes:`
+
+Uma condição que acaba em `qualquer dos seguintes:` é um **tronco**. Cada linha abaixo
+dela dá um valor que completa a frase:
+
+```le
+regra perigos_cobertos:
+pagamos um sinistro se
+    o sinistro é causado por qualquer dos seguintes:
+        incêndio;
+        raio;
+        tempestade;
+        inundação; ou
+        fuga de água
+    e não é o caso que
+        o sinistro está excluído.
+```
+
+Os valores preenchem o último lugar da frase, por isso o sistema lê a condição como uma
+só frase, com uma variável nesse lugar, e uma lista:
+`o sinistro é causado por uma causa e a causa está em [incêndio, raio, tempestade,
+inundação, fuga de água]` (§7, `*V1* está em *V2*`).
+
+- `nenhum dos seguintes:` diz que a frase não é verdadeira para nenhum valor da lista:
+  `não é o caso que` o par de condições acima.
+- `todos os seguintes:` (ou `cada um dos seguintes:`) pede cada valor por sua vez: uma
+  condição para cada valor, ligadas por `e`.
+- **Uma lista com nome.** Uma lista que várias regras usam pode ser uma constante
+  (§2.3), e uma condição pode então nomeá-la com `qualquer de` ou `nenhum de`:
+  ```le
+  as constantes são:
+      os perigos cobertos é [incêndio, raio, tempestade, inundação, fuga de água].
+  ...
+      e o sinistro é causado por qualquer dos perigos cobertos
+  ```
+- **Os itens.** Cada item é uma linha. O sistema retira um `;`, uma `,`, um `; ou` ou
+  um `; e` no fim da linha, e um marcador `(a)`, `(1)`, `(iv)` ou `a)` no seu início.
+  (Um marcador com ponto final, como `a.`, não é possível, porque um ponto final acaba
+  uma frase de Português Lógico.) O sistema não divide um item nas suas vírgulas nem
+  no seu *ou*, porque as palavras de um item podem contê-los: `terrenos, relvados,
+  árvores, arbustos ou culturas` é um só valor, e um cenário tem de dar exatamente esse
+  valor. Escreva um valor em cada linha quando cada valor tem de ficar separado. Um
+  valor de várias palavras, como `fuga de água`, é um só valor.
+- **Valores que não são valores.** Quando os itens não preenchem o mesmo lugar de uma
+  frase (por exemplo, quando são partes de frases: `continua indefinidamente; não tem
+  cura conhecida`), o sistema lê as frases completas, ligadas por `ou` (`e` para
+  `todos os seguintes`), e dá a nota `value_list_sentences`. Assim, quem escreveu o
+  programa e queria uma lista de valores vê que os valores não preencheram um lugar.
+- As palavras antes da expressão têm de formar um tronco: uma linha que começa por
+  `uma das seguintes:` sem nada antes é o bloco agrupado das extensões InsurLE
+  (§15.4), que tem frases inteiras nas suas linhas.
+
+Ver `examples/moreExamples/language/wordings/lists.le`.
+
+### 18.2 Condições de uma secção: `secção … aplica-se quando:`
+
+Uma apólice diz muitas vezes uma só vez o que vale para um grupo inteiro de cláusulas:
+"As exclusões seguintes aplicam-se à Cobertura A", "Estas definições aplicam-se nesta
+secção". Um marcador de secção (§3.1) pode levar essas condições. Elas aplicam-se a
+cada regra da secção, até ao marcador de secção seguinte:
+
+```le
+secção edifícios aplica-se quando:
+    um sinistro atinge um bem
+    e o bem faz parte dos edifícios
+    e o sinistro ocorre durante o período de seguro.
+
+regra desgaste:
+um sinistro está excluído se o sinistro é causado gradualmente.
+
+regra desocupado:
+um sinistro está excluído se
+    o bem está desocupado há mais de 60 dias consecutivos
+    e o sinistro é causado por qualquer dos seguintes:
+        fuga de água; ou
+        furto.
+```
+
+O sistema lê as condições da secção depois da cabeça de cada regra e antes das
+condições da própria regra. Assim, `regra desgaste` quer dizer:
+`um sinistro está excluído se o sinistro atinge um bem e o bem faz parte dos edifícios
+e o sinistro ocorre durante o período de seguro e o sinistro é causado gradualmente`.
+
+- **As coisas da cabeça.** Nas condições da secção, uma expressão `um <coisa>` ou
+  `uma <coisa>` que nomeia uma coisa da cabeça da regra é essa coisa: `um sinistro`
+  acima é o sinistro da cabeça de cada regra. As outras expressões com `um` ou `uma`
+  nomeiam coisas novas, que as regras depois nomeiam com `o` ou `a`, como
+  `regra desocupado` nomeia `o bem`.
+- **Factos.** Um facto na secção torna-se uma regra cujas condições são as da secção:
+  `um sinistro é um sinistro de edifícios.` quer dizer ali
+  `um sinistro é um sinistro de edifícios se` as três condições.
+- **As ressalvas** (§18.3) na secção não recebem as suas condições: são lidas na regra
+  que limitam, que já as tem.
+- O nome da secção fica registado como o de qualquer secção (§3.1), e o marcador
+  `secção <nome> é:` (sem condições) acaba as condições da secção anterior.
+- **LE para LPS.** Numa lei causal (`quando … então …`), as condições da secção vêm
+  depois das condições da própria lei, para que o evento que desencadeia a lei continue
+  a ser o seu único evento. Uma condição da secção que é um evento ou uma ação é um
+  erro (`section_conditions_event`), porque daria a cada lei um segundo desencadeador.
+- Uma condição da secção que não se consegue ler é um erro no marcador da secção
+  (`section_conditions_unread`), e as regras são lidas sem as condições da secção.
+
+Ver `examples/moreExamples/language/wordings/sections.le`.
+
+### 18.3 Ressalvas: `regra … não se aplica se …`
+
+Uma exclusão numa apólice é muitas vezes seguida de uma exceção a ela: "No entanto,
+esta exclusão não se aplica a …". Os seguradores de língua inglesa chamam-lhe
+*write-back*; aqui chama-se **ressalva**. Uma ressalva é uma regra própria que nomeia,
+pela sua etiqueta (§15.5), a regra que limita, e diz quando essa regra não se aplica:
+
+```le
+regra veiculos_automotores com proveniência a apólice em artigo IV.5,
+    confira "Veículos ou máquinas automotores, incluindo as suas peças e equipamento.":
+uma parcela está excluída se
+    a parcela diz respeito a um bem
+    e o bem é um veículo automotor.
+
+regra veiculos_de_servico com proveniência a apólice em artigo IV.5,
+    confira "No entanto, cobrimos veículos ou máquinas automotores não licenciados para circular na via pública":
+regra veiculos_automotores não se aplica se
+    não é o caso que o bem está licenciado para circular na via pública
+    e o bem serve principalmente o local descrito.
+```
+
+O sistema junta `e não é o caso que` e as condições da ressalva à regra que ela nomeia.
+Assim, `regra veiculos_automotores` não dá resposta para um bem que não está
+licenciado para a via pública e serve o local.
+
+- **As coisas da regra.** As condições da ressalva são lidas na regra que ela limita,
+  por isso `o bem` é o bem dessa regra. Uma expressão com `um` ou `uma` nomeia uma coisa
+  nova, como em qualquer condição.
+- **Exceções a exceções.** Uma ressalva pode ter uma etiqueta, e outra ressalva pode
+  nomeá-la. O sistema aplica primeiro a mais interior: as condições da ressalva
+  interior vão para dentro da negação que a exterior junta. Os três níveis da cláusula
+  de congelamento de uma apólice de habitação (congelamento; a menos que se tenha
+  tido um cuidado razoável; mas, num edifício com sistema de aspersores, só conta
+  certo cuidado) são três regras em
+  `examples/moreExamples/language/wordings/writebacks.le`.
+- **Uma regra que nunca se aplica.** `regra desocupada não se aplica.` (sem condições)
+  retira a regra: ela nunca dá uma resposta. É assim que se escreve uma alteração às
+  condições particulares que elimina uma cláusula.
+- **O seu significado.** Uma ressalva diz apenas que a regra que nomeia não se aplica.
+  Não torna nada verdadeiro. Quando uma ressalva diz "cobrimos …", a cobertura continua
+  a vir da regra que a concede, que é o que as redações querem dizer com "qualquer
+  sinistro coberto de outro modo".
+- **Um facto com etiqueta** que uma ressalva nomeia torna-se uma regra que tem a
+  negação da ressalva como única condição.
+- **Erros.** Uma ressalva que não nomeia nenhuma regra do programa
+  (`exception_unknown_rule`), ressalvas que se limitam umas às outras em ciclo
+  (`exception_cycle`) e condições que não se conseguem ler na regra que limitam
+  (`exception_unread`) são erros na ressalva.
+- O sistema regista cada ressalva como `le_exception(Regra, Ressalva, Início, Fim)` na
+  base de conhecimento (§13), para as explicações e para o escritor.
+- **LE para LPS.** Uma ressalva pode nomear uma lei causal ou uma regra reativa com
+  etiqueta (`le-for-lps.md` §3.4 do LPS2). As suas condições vão depois das da própria
+  lei, como `holds(not …)` para um fluente.
+
+Ver `examples/moreExamples/language/wordings/writebacks.le`.
+
+### 18.4 Expressões de montantes: `até`, `menos`, `o que for menor`
+
+Uma cláusula de liquidação diz como um montante se calcula, pela ordem em que se
+calcula: "o custo de reparação ou o valor de mercado, o que for menor, menos a
+franquia, até ao limite por objeto". As mesmas palavras podem ser o valor de uma frase:
+
+```le
+regra indemnizacao:
+a indemnização de um pedido é
+    o custo de reparação do objeto ou o valor de mercado do objeto, o que for menor,
+    menos a franquia,
+    até o limite por objeto
+se o pedido é relativo a um objeto.
+```
+
+| Expressão | Significa | O sistema escreve |
+|---|---|---|
+| `A, até L` (ou `até ao máximo de L`, `no máximo L`) | A, mas não mais do que L | `min(A, L)` |
+| `A menos D` (ou `deduzido de D`) | a parte de A acima de D, e 0 quando D é maior do que A | `max(A - D, 0)` |
+| `A ou B, o que for menor` (`consoante o que for menor`) | o menor dos dois | `min(A, B)` |
+| `A ou B, o que for maior` (`consoante o que for maior`) | o maior dos dois | `max(A, B)` |
+| `o menor dos seguintes:` (`o maior dos seguintes:`), um valor por linha | o menor (o maior) deles | `min(A, min(B, C))` |
+
+Cada expressão atua sobre tudo o que vem antes dela, tal como a apólice se lê. Os
+valores são números, constantes (§2.3), funções (§2.4), variáveis e aritmética
+(`as noites da estadia * 100, até 2000`).
+
+- **Onde.** No valor da cabeça de uma regra, de um facto e de uma condição:
+  `e P é o valor de mercado do objeto menos a franquia, até o limite por objeto`.
+  O valor tem de preencher o último lugar de uma frase cujo tipo é um montante
+  (`montante`, `limite`, `franquia`, `pagamento`, `benefício` e semelhantes), ou o
+  lugar depois de `é` quando uma variável vem antes dele. Noutros sítios, as palavras
+  mantêm o seu significado comum, e `menos que` e `menos de` nunca são uma destas
+  expressões.
+- **Quando o montante se calcula.** Numa cabeça ou num facto, depois das condições da
+  própria regra, que nomeiam o que o montante usa (`o objeto` acima). A regra quer
+  então dizer `a indemnização de um pedido é um montante AMA se o pedido é relativo a
+  um objeto e AMA = min(max(min(o custo de reparação do objeto, o valor de mercado do
+  objeto) - a franquia, 0), o limite por objeto)` (§7).
+- **`menos` nunca dá um montante negativo**, porque uma franquia leva o pagamento a
+  zero, e não abaixo de zero. Escreva `A - D` para uma diferença que pode ser negativa.
+- **Linhas.** Uma expressão pode continuar por várias linhas quando cada linha depois
+  da primeira começa por um modificador (`menos`, `até`, `o que for …`).
+  `o menor dos seguintes:` toma os seus valores das linhas abaixo dele, só numa
+  condição, porque um `;` na cabeça de uma regra começa uma adição (§2.1):
+  ```le
+      e P é o menor dos seguintes:
+          o limite do edifício;
+          o custo de substituição do pedido; ou
+          o montante gasto do pedido,
+          menos a franquia
+  ```
+- **LE para LPS.** As expressões são também o valor de uma atualização:
+  `então a reserva que é uma reserva torna-se reserva menos montante`.
+
+Ver `examples/moreExamples/language/wordings/amounts.le`.
+
+### 18.5 Cadeias causais: `; cadeia de:`
+
+Uma cláusula de cobertura paga um sinistro "causado por" um perigo; uma exclusão
+retira um sinistro "causado direta ou indiretamente por" um perigo. Um cenário enuncia
+as causas diretas, e "direta ou indiretamente" é a cadeia delas. Uma adição de modelo
+(§2.1) diz que um modelo é a cadeia de outro:
+
+```le
+os modelos são:
+    *um evento* é causado diretamente por *um evento*.
+    *um evento* é causado direta ou indiretamente por *um evento*; cadeia de: *um evento* é causado diretamente por *um evento*.
+```
+
+O sistema tem então estas duas regras, que não se escrevem:
+
+```le
+um evento é causado direta ou indiretamente por uma causa
+    se o evento é causado diretamente pela causa.
+um evento é causado direta ou indiretamente por uma causa
+    se o evento é causado diretamente por um outro evento
+    e o outro evento é causado direta ou indiretamente pela causa.
+```
+
+- Os dois modelos têm dois lugares: a coisa primeiro, a causa (ou a coisa seguinte na
+  cadeia) em segundo (caso contrário, `chain_not_binary`).
+- Um ciclo nos factos (a causa b, b causa a) termina: o raciocinador não volta a fazer
+  a mesma pergunta dentro de si próprio.
+- **"Independentemente de qualquer outra causa."** A cláusula de causalidade
+  concorrente de uma apólice ("Tal sinistro está excluído independentemente de
+  qualquer outra causa ou evento que contribua em simultâneo ou em qualquer sequência
+  para o sinistro") não precisa de construção. Uma exclusão em Português Lógico é
+  verdadeira quando uma causa da cadeia é um perigo excluído, e as outras causas não a
+  podem tornar falsa. Uma apólice sem essa cláusula, segundo a doutrina da causa
+  próxima eficiente de algumas jurisdições, precisa do contrário: uma conclusão julgada
+  (§17.1.5) sobre qual das causas foi a eficiente.
+- **LE para LPS.** Só para modelos intemporais. Uma cadeia de fluentes ou de eventos é
+  uma questão da ordem dos eventos, à qual as leis causais do LPS respondem
+  (`chain_in_time`).
+
+Ver `examples/moreExamples/language/wordings/chains.le`.
