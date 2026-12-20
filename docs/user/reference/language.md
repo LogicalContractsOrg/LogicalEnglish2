@@ -1,6 +1,6 @@
 # Logical English (LE) Syntax Summary
 
-*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-12-13)*
+*Kind: reference · Audience: users, developers, the assistants (read whole by the LLM features) · Status: current (2026-12-20)*
 
 This document summarises the constructs of Logical English (LE) that the system understands. A construct is one form of sentence or section of the language. The list is that of the constructs which `le_grammar.pl`, the part of the software that reads an LE document, accepts.
 
@@ -1755,8 +1755,12 @@ the text of ruling NY N362700 is at "sources/cbp/N362700.txt".
   trailer (`confer "a zipper garage at the top of the collar"`) in the text of the
   document, when that text is a file in the folder of the program or in a folder
   under it. It ignores differences of white space, of no-break spaces, of letter
-  case, and of typographic and plain quotation marks and apostrophes (’ and '). It
-  gives the warning `quote_not_found` when it cannot find the passage, and the
+  case, and of typographic and plain quotation marks and apostrophes (’ and '). If
+  it still cannot find the passage, it compares letters and digits only, so that
+  punctuation, dashes and the marks of markdown (`*`, `_`, `#`, `|`) do not count.
+  A passage that leaves words out with `...` is found when each of its parts is in
+  the text, in order, and each part has three words or more. A changed word still
+  counts. It gives the warning `quote_not_found` when it cannot find the passage, and the
   warning `text_not_read` when it cannot read the file, for example because the
   address leaves the folder of the program (`../sources/act.txt`), and then it cannot
   check the quotations of that document. A locator in quotes,

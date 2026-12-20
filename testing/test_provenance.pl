@@ -395,6 +395,21 @@ test(quote_with_typographic_marks_and_escaped_quotes) :-
     le_provenance:quote_in_normalized("the expression \\\"denim\\\" means fabrics", N),
     \+ le_provenance:quote_in_normalized("the expression \\\"satin\\\" means", N).
 
+% The ladder of quote_placement/3: exact, then letters and digits only
+% (markdown marks, dashes and punctuation do not count), then the parts of
+% a quotation elided with "...", in order. Words changed still count.
+test(quote_placement_ladder) :-
+    T = "## 2.2 French Counterparty.\n\nThe **French Counterparty** is incorporated under French law and has one of the legal forms \u2013 identified in Annex 2 below.",
+    le_provenance:quote_placement("is incorporated under French law", T, exact),
+    le_provenance:quote_placement("The French Counterparty is incorporated", T, normalised),
+    le_provenance:quote_placement("legal forms - identified in Annex 2", T, normalised),
+    le_provenance:quote_placement("French law and has one of ... in Annex 2 below", T, parts),
+    \+ le_provenance:quote_placement("French law and has one of ... in Annex 3 below", T, _),
+    \+ le_provenance:quote_placement("is not incorporated under French law", T, _),
+    le_provenance:quote_offsets("The French Counterparty is incorporated", T, S, E),
+    sub_string(T, S, 7, _, "The **F"),
+    L is E - S, sub_string(T, S, L, _, P), once(string_concat(_, "incorporated", P)).
+
 % A document whose text cannot be read (here: outside the program's folder)
 % is said, not passed over: its quotations would go unchecked.
 test(a_text_that_cannot_be_read_is_said, [setup(resource_dir(Dir)), cleanup(delete_directory_and_contents(Dir))]) :-

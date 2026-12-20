@@ -35,6 +35,10 @@
     quote_in_text/2,              % +Quote, +Text
     normalized_text/2,            % +Text, -Norm
     quote_in_normalized/2,        % +Quote, +Norm
+    quote_placement/3,            % +Quote, +Text, -How
+    quote_placement_in/3,         % +Quote, +Norm, -How
+    quote_offsets/4,              % +Quote, +Text, -Start, -End
+    loose_text/2,                 % +Text, -Loose
     quoted_text/2,                % +Locator, -Quote
     plain_locator/2,              % +Locator, -At
     same_document/2,              % +Doc1, +Doc2
@@ -52,6 +56,9 @@
 ]).
 
 :- use_module(le_i18n).
+:- if(exists_source(library(pcre))).
+:- use_module(library(pcre), []).
+:- endif.
 
 % While parsing custom scenario text (the editor's free-form scenario), the
 % source offsets are relative to that text, not to the program: its provenance
@@ -281,24 +288,183 @@ quote_in_text(Quote, Text) :-
 %
 %   Text prepared for quote_in_normalized/2: Unicode spaces as plain ones,
 %   typographic quotation marks and apostrophes as plain ones,
-%   white space collapsed, and a lower-case copy — norm(Exact, Lower).
+%   white space collapsed, and a lower-case copy — norm(Exact, Lower). The
+%   loose copy (loose_text/2) is made when a quotation needs it, once for
+%   each text (cached_loose/2).
 normalized_text(Text, norm(T, TL)) :-
     plain_spaces(Text, Text1),
     normalize_space(string(T), Text1),
     string_lower(T, TL).
 
-quote_in_normalized(Quote0, norm(T, TL)) :-
-    % a quotation mark inside a passage is written \" in the program
-    split_string(Quote0, "", "", [Q0]),
-    atomic_list_concat(Parts, '\\"', Q0), atomic_list_concat(Parts, '"', QA),
-    atom_string(QA, Quote),
+%!  quote_in_normalized(+Quote, +Norm) is semidet.
+%
+%   The quotation is placed in the text by quote_placement_in/3, in any of
+%   its ways.
+quote_in_normalized(Quote, Norm) :-
+    quote_placement_in(Quote, Norm, _).
+
+%!  quote_placement(+Quote, +Text, -How) is semidet.
+%!  quote_placement_in(+Quote, +Norm, -How) is semidet.
+%
+%   How a quotation is found in a document's text, trying in turn:
+%
+%   - `exact`: as it stands, white space collapsed, Unicode spaces and
+%     typographic quotation marks made plain, and failing that with letter
+%     case ignored;
+%   - `normalised`: letters and digits only, in lower case (loose_text/2):
+%     markdown marks (`*`, `_`, `|`, `#`), punctuation, dashes and the
+%     escapes a writer typed (`\n`, `\"`) do not count. Words left out or
+%     put in still do;
+%   - `parts`: a quotation that elides words with an ellipsis (`...`, `…`)
+%     has each of its parts found, in order, each of at least three words.
+%
+%   Fails when the quotation is not placed. One check for the verifier
+%   (quote_not_found), the Contract Assistant's checks of its Prolog form
+%   and its ledger: OntologyAnything.md §5.1 found that a matcher stricter
+%   than this rejects one quotation in ten that is in the document word for
+%   word, and that one looser than this (words near each other) accepts
+%   quotations that are not.
+quote_placement(Quote, Text, How) :-
+    normalized_text(Text, Norm),
+    quote_placement_in(Quote, Norm, How).
+
+quote_placement_in(Quote0, norm(T, TL), How) :-
+    unescape_quote(Quote0, Quote),
     plain_spaces(Quote, Quote1),
     normalize_space(string(Q), Quote1),
     Q \== "",
+    string_lower(Q, QL),
     (   sub_string(T, _, _, _, Q)
-    ->  true
-    ;   string_lower(Q, QL),
-        sub_string(TL, _, _, _, QL)
+    ->  How = exact
+    ;   sub_string(TL, _, _, _, QL)
+    ->  How = exact
+    ;   loose_text(QL, LQ), LQ \== "",
+        cached_loose(TL, Loose),
+        sub_string(Loose, _, _, _, LQ)
+    ->  How = normalised
+    ;   elided_parts(QL, Parts), Parts = [_, _|_],
+        cached_loose(TL, Loose),
+        parts_in_order(Parts, Loose, 0)
+    ->  How = parts
+    ).
+
+%   The loose copy of a document's text, made once: a verifier run checks
+%   every quotation of a program against the same few documents, and making
+%   the loose copy of a 200-page opinion takes about a second.
+:- dynamic loose_cache/3.          % Hash, Text, Loose
+cached_loose(Text, Loose) :-
+    term_hash(Text, H),
+    (   loose_cache(H, Text, Loose0)
+    ->  Loose = Loose0
+    ;   loose_text(Text, Loose),
+        (   predicate_property(loose_cache(_, _, _), number_of_clauses(N)), N >= 8
+        ->  once(retract(loose_cache(_, _, _)))
+        ;   true
+        ),
+        assertz(loose_cache(H, Text, Loose))
+    ).
+
+% a quotation mark inside a passage is written \" in the program; a writer
+% (a model) sometimes types \n for a line break
+unescape_quote(Q0, Q) :-
+    split_string(Q0, "", "", [Q1]),
+    atomic_list_concat(Parts, '\\"', Q1), atomic_list_concat(Parts, '"', QA),
+    atomic_list_concat(Parts2, '\\n', QA), atomic_list_concat(Parts2, ' ', QB),
+    atom_string(QB, Q).
+
+elided_parts(Q, Parts) :-
+    (   sub_string(Q, _, _, _, "...") ; sub_string(Q, _, _, _, "\u2026") ), !,
+    atomic_list_concat(Ps0, '...', Q), atomic_list_concat(Ps0, '\u2026', Q1),
+    atomic_list_concat(Ps1, '\u2026', Q1),
+    findall(L, ( member(P, Ps1), loose_text(P, L), L \== "" ), Parts),
+    forall(member(L, Parts), ( split_string(L, " ", "", Ws), length(Ws, NW), NW >= 3 )).
+
+parts_in_order([], _, _).
+parts_in_order([P|Ps], Loose, From) :-
+    sub_string(Loose, B, L, _, P), B >= From, !,
+    Next is B + L,
+    parts_in_order(Ps, Loose, Next).
+
+%!  loose_text(+Text, -Loose) is det.
+%
+%   Text with letters and digits only, in lower case, one space between
+%   words.
+loose_text(Text, Loose) :-
+    catch(pcre:re_replace("[^\\p{L}\\p{N}]+"/g, " ", Text, L0), _, fail), !,
+    string_lower(L0, L1),
+    split_string(L1, "", " ", [Loose]).
+loose_text(Text, Loose) :-
+    loose_text_codes(Text, Loose).
+
+loose_text_codes(Text, Loose) :-
+    string_codes(Text, Cs0),
+    loose_codes(Cs0, Cs),
+    string_codes(Loose, Cs).
+
+loose_codes(Cs0, Cs) :-
+    loose_codes_(Cs0, true, Cs1),
+    ( append(Cs2, [0' ], Cs1) -> Cs = Cs2 ; Cs = Cs1 ).
+
+loose_codes_([], _, []).
+loose_codes_([C0|Cs0], Gap, Out) :-
+    (   code_type(C0, alnum), C0 \== 0'_
+    ->  ( code_type(C0, upper(L)) -> C = L ; C = C0 ),
+        Out = [C|Out1], loose_codes_(Cs0, false, Out1)
+    ;   Gap == true
+    ->  loose_codes_(Cs0, true, Out)
+    ;   Out = [0' |Out1], loose_codes_(Cs0, true, Out1)
+    ).
+
+%!  quote_offsets(+Quote, +Text, -Start, -End) is semidet.
+%
+%   Where in Text (character offsets, End exclusive) a quotation that
+%   quote_placement/3 places begins and ends; for an elided quotation, from
+%   the start of its first part to the end of its last. For a page map
+%   (where a passage is) and for highlighting.
+quote_offsets(Quote0, Text, Start, End) :-
+    unescape_quote(Quote0, Quote),
+    loose_text_codes(Quote, LQ0),
+    (   elided_parts(Quote, Parts), Parts = [_, _|_]
+    ->  Parts = [First|_], last(Parts, Last)
+    ;   LQ0 \== "", First = LQ0, Last = LQ0
+    ),
+    loose_index(Text, idx(Loose, Pos)),
+    sub_string(Loose, B, _, _, First), !,
+    sub_string(Loose, B2, L2, _, Last), B2 >= B, !,
+    B1 is B + 1, arg(B1, Pos, Start),
+    E1 is B2 + L2, arg(E1, Pos, E0), End is E0 + 1.
+
+%   The loose copy of a text with, for each of its characters, the offset of
+%   the character of the text it comes from; made once for each text (a
+%   ledger places every quotation of a program in the same document).
+:- dynamic loose_index_cache/3.          % Hash, Text, Index
+loose_index(Text, Index) :-
+    term_hash(Text, H),
+    (   loose_index_cache(H, Text, Index0)
+    ->  Index = Index0
+    ;   string_codes(Text, Cs),
+        loose_map(Cs, 0, true, LCs, Map),
+        string_codes(Loose, LCs),
+        Pos =.. [map|Map],
+        Index = idx(Loose, Pos),
+        (   predicate_property(loose_index_cache(_, _, _), number_of_clauses(N)), N >= 4
+        ->  once(retract(loose_index_cache(_, _, _)))
+        ;   true
+        ),
+        assertz(loose_index_cache(H, Text, Index))
+    ).
+
+%   The loose codes of a text, and for each the offset of the character of
+%   the text it comes from.
+loose_map([], _, _, [], []).
+loose_map([C0|Cs0], I, Gap, Out, Map) :-
+    I1 is I + 1,
+    (   code_type(C0, alnum), C0 \== 0'_
+    ->  ( code_type(C0, upper(L)) -> C = L ; C = C0 ),
+        Out = [C|Out1], Map = [I|Map1], loose_map(Cs0, I1, false, Out1, Map1)
+    ;   Gap == true
+    ->  loose_map(Cs0, I1, true, Out, Map)
+    ;   Out = [0' |Out1], Map = [I|Map1], loose_map(Cs0, I1, true, Out1, Map1)
     ).
 
 % Unicode spaces (no-break, thin, ...) as plain ones: documents copied from
