@@ -1,6 +1,6 @@
 # Glossary
 
-*Kind: reference · Audience: users of Logical English 2 · Status: current (checked 2026-12-08)*
+*Kind: reference · Audience: users of Logical English 2 · Status: current (checked 2026-12-20)*
 
 The terms of Logical English (LE), of its editor, and of the translators of other
 systems, in alphabetical order. Each entry gives a short definition and a link to
@@ -24,6 +24,11 @@ Camunda), in that system's format, from the twin. See
 `count`, `average`, `min`, `max` or `list`, as in
 `the total is the sum of each amount such that …`. See
 [the reference, §5](language.md#5-aggregates).
+
+**Amount phrase** — A way to write a calculation as a policy does:
+`up to the limit`, `the loss less the deductible`, `whichever is the less`,
+`the least of the following:`. The system calculates it with `min` and `max`. See
+[the reference, §18.4](language.md#184-amount-phrases-up-to-less-whichever-is-the-less).
 
 **Answer** — One way in which a query is true, written as a sentence with the
 values found, such as `alice is a british citizen`. An answer can depend on
@@ -49,6 +54,11 @@ boxes the facts. See [the tutorial, §12](../tutorials/intro-to-le/intro-to-le.m
 true (`which cases make it the case that …`), or looks for a case that breaks a
 property (`is there a case in which …`). See
 [the reference, §17.11](language.md#1711-case-searches-every-case-and-properties).
+
+**Causal chain** — A template marked `; chain of: <template>`: a sentence of
+the first template is true when sentences of the second one link the two things
+through any number of steps, as in *caused directly or indirectly*. See
+[the reference, §18.5](language.md#185-causal-chains--chain-of).
 
 **Citation** — The part of a fact or a rule that names the document it comes from,
 with `according to`, `as stated in`, `because` or `confer`. In an explanation, a §
@@ -179,6 +189,11 @@ decides rather than rules calculate; a sentence of it is a *judgment*. See
 explanations, ledgers and **View Original Text** use to identify it. See
 [the reference, §15.5](language.md#155-rule-labels-and-provenance).
 
+**List of values** — A condition that a value is one of the items listed
+under it, `the cause is any of the following:`, or one of the items of a list
+with a name, `any of the insured perils`. `none of` and `all of` are the other
+forms. See [the reference, §18.1](language.md#181-lists-of-values-any-of-the-following).
+
 **LE Assistant** — A chat with a language model about the program in the open tab,
 in the bottom panel of the editor: it explains, fixes and drafts rules. See
 [the assistants](../guide/assistants.md#the-le-assistant).
@@ -281,8 +296,10 @@ run the queries again, without changing the program. See
 
 **Section** — A part of a program that starts with a header ending in a colon, such
 as `the templates are:` or `query one is:`. Inside a knowledge base, a rule section
-(`section <name> is:`) is only a label for the rules that follow. See
-[the reference, §1](language.md#1-document-sections) and [§3.1](language.md#31-rule-sections).
+(`section <name> is:`) is only a label for the rules that follow, while
+`section <name> applies where:` adds its conditions to each of those rules. See
+[the reference, §1](language.md#1-document-sections), [§3.1](language.md#31-rule-sections)
+and [§18.2](language.md#182-conditions-of-a-section-section--applies-where).
 
 **Sentence** — A statement of the program that matches a template, with a value or
 a variable in each place. See [the reference, §2](language.md#2-templates).
@@ -354,6 +371,12 @@ and [LE Views](../tutorials/views.md).
 
 **Why not** — The explanation of a query that has no answer: the conditions that
 failed, and why. See [the editor guide](../guide/editor.md#why-not-a-query-with-no-answer).
+
+**Write-back** — A sentence that limits a labelled rule from elsewhere in
+the program, as a policy writes back cover that an exclusion took away:
+`rule flood does not apply if the property is in zone a.` Not to be confused with
+a program *written back* to another system (below). See
+[the reference, §18.3](language.md#183-write-backs-rule--does-not-apply-if-).
 
 **Written back, the way back** — A program is *written back* when an exporter turns
 it into another system's format, usually to run it on that system's engine as a

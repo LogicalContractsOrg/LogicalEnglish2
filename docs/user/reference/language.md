@@ -2766,6 +2766,13 @@ flood, escape of water]` (§7, `*V1* is in *V2*`).
   by one of the values.
 - `all of the following:` (or `each of the following:`) asks for each value
   in turn: one condition for each value, joined by `and`.
+- **A thing and its values.** After a thing that the rule already names,
+  `the heading is any of the following:` is the membership of that thing:
+  `the heading is in [3920, 3921]`.
+- **The order of the conditions.** The system asks the sentence first, with
+  its place open, then checks the value against the list. When the sentence
+  is slow to answer with its place open (it tries every heading), write the
+  membership first, as `the heading is in [...]`, and the sentence after it.
 - **A list with a name.** A list that several rules use can be a constant
   (§2.3), and a condition can then name it with `any of` or `none of`:
   ```le

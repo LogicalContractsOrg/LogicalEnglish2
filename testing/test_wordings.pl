@@ -5,6 +5,7 @@
 
     swipl -g run_tests -t halt testing/test_wordings.pl
 */
+:- module(test_wordings, []).
 :- use_module(library(plunit)).
 :- use_module('../le_kbs').
 
@@ -65,5 +66,14 @@ test(whichever_after_less) :-
 %   `the learner is repeating up to one full final year of T level`).
 test(template_words_are_not_a_phrase) :-
     assertion(passes('testing/fixtures/le/template_words_up_to.le')).
+
+%   `the heading is any of the following:` is the membership of the heading,
+%   without the note for values that are not values.
+test(value_list_after_is) :-
+    F = 'testing/fixtures/le/value_list_after_is.le',
+    load(F, KB),
+    issues(KB, Ts),
+    assertion(\+ memberchk(value_list_sentences, Ts)),
+    assertion(passes(F)).
 
 :- end_tests(wordings).

@@ -43,7 +43,7 @@ resugar_file(Dry, File, c(C0, U0, K0), c(C, U, K)) :-
     read_file_to_string(File, T0, []),
     (   \+ english(T0)
     ->  format("~w: not English, left~n", [File]), C = C0, U is U0 + 1, K = K0
-    ;   resugar_text(T0, T1),
+    ;   catch(resugar_text(T0, T1), E, ( print_message(error, E), T1 = T0 )),
         (   T1 == T0
         ->  U is U0 + 1, C = C0, K = K0
         ;   same_results(File, T0, T1, Verdict),
@@ -84,7 +84,11 @@ same_results(File, T0, T1, Verdict) :-
         ( open(Tmp, write, S), write(S, T1), close(S) ),
         results(Tmp, T1, R1),
         delete_file(Tmp)),
-    (   R0 == R1 -> Verdict = same
+    (   R0 == error
+    ->  Verdict = differ("its tests could not run")
+    ;   R0 == [] , \+ re_match("expects", T0)
+    ->  Verdict = differ("it has no tests")
+    ;   R0 == R1 -> Verdict = same
     ;   format(string(Why), "results differ: ~w before, ~w after", [R0, R1]),
         Verdict = differ(Why)
     ).

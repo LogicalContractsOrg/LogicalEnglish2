@@ -4,6 +4,7 @@
 
     swipl -g run_tests -t halt testing/test_le_sugar.pl
 */
+:- module(test_le_sugar, []).
 :- use_module(library(plunit)).
 :- use_module('../le_kbs').
 :- use_module('../le_sugar').
@@ -46,5 +47,15 @@ test(thing_used_elsewhere_is_kept) :-
     T0 = "a loss is odd\n    if the loss is caused by a cause\n    and the cause is in [fire, storm]\n    and the cause is recent.\n",
     le_sugar_lists(T0, T),
     assertion(T == T0).
+
+%   An or-chain that is a whole block becomes a list of values; one that
+%   starts with `and` (which groups otherwise) is left.
+test(or_chain_whole_block) :-
+    T0 = "a roles is natural if\n    the roles is equal to \"Buyer\"\n    or the roles is equal to \"Seller\".\n",
+    le_sugar_lists(T0, T),
+    assertion(sub_string(T, _, _, _, "the roles is equal to any of the following:\n        \"Buyer\"; or\n        \"Seller\".")),
+    T1 = "a loss is odd if\n    the loss is late\n    and the loss is caused by fire\n    or the loss is caused by storm.\n",
+    le_sugar_lists(T1, T2),
+    assertion(T2 == T1).
 
 :- end_tests(le_sugar).

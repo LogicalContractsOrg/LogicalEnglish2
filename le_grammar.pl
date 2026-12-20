@@ -6457,7 +6457,14 @@ strip_item_end(Ts0, Ts) :-
 %   `or` (`and` for all), and the verifier notes it (value_list_sentences).
 value_list_logic(Kind, Stem, Items, Tokens, Templates, VMIn, VMOut, Logic) :-
     tokens_range(Tokens, Start, End),
-    (   value_list_literals(Stem, Items, Templates, VMIn, VM1, Lits, Place),
+    (   %  `the heading is any of the following: 3920; 3921`: a thing the
+        %  rule names, and its values (the generic `is`, or `is equal to`)
+        Kind \== all,
+        value_list_is(Stem, Items, Templates, VMIn, X, Values)
+    ->  (   Kind == any -> Logic0 = le_is_in(X, Values) ; Logic0 = not(le_is_in(X, Values)) ),
+        VMOut = VMIn,
+        record_wording(le_value_list_range(Start, End))
+    ;   value_list_literals(Stem, Items, Templates, VMIn, VM1, Lits, Place),
         Place \== none
     ->  Lits = [L1|_],
         L1 =.. [F|Args1],
@@ -6493,6 +6500,21 @@ value_list_literals(Stem, Items, Templates, VMIn, VM1, Lits, Place) :-
         forall(member(P, Same), same_place(Lits, P, VMIn))
     ;   Place = none
     ).
+
+value_list_is(Stem, Items, Templates, VMIn, X, Values) :-
+    maplist(value_list_is_item(Stem, Templates, VMIn), Items, Pairs),
+    Pairs = [X-_|_],
+    forall(member(Y-_, Pairs), Y == X),
+    findall(V, member(_-V, Pairs), Values),
+    sort(Values, Set), length(Set, NS), length(Values, NV), NS =:= NV.
+
+value_list_is_item(Stem, Templates, VMIn, Item, X-V) :-
+    append(Stem, Item, T),
+    catch(parse_literal(T, Templates, VMIn, VM1, Lit, _), _, fail), !,
+    VM1 == VMIn,
+    (   Lit = le_is(X, V) -> true ; Lit = le_equal_to(X, V) ),
+    var(X), ( member(_-Y, VMIn), Y == X -> true ),
+    atomic(V), V \== [].
 
 value_list_other(Stem, Templates, VMIn, F, N, Item, L) :-
     append(Stem, Item, T),

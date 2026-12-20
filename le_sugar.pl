@@ -73,7 +73,48 @@ sugar_rule_lists(Rule0, Rule) :-
         list_pair(L1, L2, Rule0, New)
     ->  append(Before, New, R1), append(R1, After, Rule1),
         sugar_rule_lists(Rule1, Rule)
+    ;   append(Before, [L0|After0], Rule0),
+        or_chain(Before, L0, After0, New, After)
+    ->  append(Before, New, R1), append(R1, After, Rule1),
+        sugar_rule_lists(Rule1, Rule)
     ;   Rule = Rule0
+    ).
+
+%   An or-chain that is a whole block: "<ind>if <stem> <v1>" (or the first
+%   line under a line that ends with `that` or a colon), then "<ind>or <stem>
+%   <v2>" ..., each value one word or one quoted text, and nothing more at
+%   that level after it. An `and` line before an `or` line groups otherwise
+%   in Logical English ((x and A) or B), so a chain that starts with `and`
+%   is left as it is.
+or_chain(Before, L0, After0, New, After) :-
+    re_matchsub("^(?<ind>\\s*)(?<conn>if\\s+)?(?<stem>\\S.*\\S)\\s+(?<v>\"[^\"]*\"|[A-Za-z0-9_]+)\\s*$", L0, M0, []),
+    get_dict(ind, M0, Ind), get_dict(stem, M0, Stem), get_dict(v, M0, V0),
+    (   get_dict(conn, M0, C), C \== "" -> true
+    ;   last(Before, P), re_match("(\\bthat|:|\\bif)\\s*$", P)
+    ),
+    \+ sub_string(Stem, _, _, _, " if "),
+    \+ re_match("^(and|or|otherwise|either|it is not)\\b", Stem),
+    or_lines(After0, Ind, Stem, Vs, Stop, After),
+    Vs = [_|_],
+    (   Stop == "."
+    ->  true
+    ;   After = [Next|_], re_matchsub("^(?<ind>\\s*)", Next, MN, []), get_dict(ind, MN, NInd),
+        string_length(NInd, NL), string_length(Ind, IL), NL < IL
+    ;   After == []
+    ),
+    get_dict(conn, M0, Conn0), ( Conn0 == "" -> Conn = "" ; Conn = "if " ),
+    format(string(Head), "~w~w~w any of the following:", [Ind, Conn, Stem]),
+    string_concat(Ind, "    ", ItemInd),
+    items_lines([V0|Vs], ItemInd, Stop, Items),
+    New = [Head|Items].
+
+or_lines([L|Ls], Ind, Stem, [V|Vs], Stop, After) :-
+    re_matchsub("^(?<ind>\\s*)or\\s+(?<stem>\\S.*\\S)\\s+(?<v>\"[^\"]*\"|[A-Za-z0-9_]+)(?<stop>\\.?)\\s*$", L, M, []),
+    get_dict(ind, M, Ind), get_dict(stem, M, Stem), get_dict(v, M, V), !,
+    get_dict(stop, M, Stop0),
+    (   Stop0 == "." -> Vs = [], Stop = ".", After = Ls
+    ;   or_lines(Ls, Ind, Stem, Vs, Stop, After) -> true
+    ;   Vs = [], Stop = "", After = Ls
     ).
 
 %   L1: "<indent><words> a <type>" (or "an"), perhaps with an id after the

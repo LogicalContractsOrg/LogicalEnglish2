@@ -1,0 +1,24 @@
+the target language is: prolog.
+
+the templates are:
+    *a good* is in heading *a heading*.
+    *a good* is excluded.
+
+the knowledge base value_list_after_is includes:
+
+% `the heading is any of the following:` after a thing the rule names: a
+% membership, with no note (language.md §18.1; testing/test_wordings.pl).
+
+a good is excluded
+    if the good is in heading a heading
+    and the heading is any of the following:
+        3920; or
+        3921.
+
+scenario s is:
+    g1 is in heading 3920.
+    g2 is in heading 3900.
+    q expects answers ["g1 is excluded"].
+
+query q is:
+    which good is excluded.
