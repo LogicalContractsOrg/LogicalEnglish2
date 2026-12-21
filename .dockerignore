@@ -30,6 +30,11 @@ tmp
 *.log
 ._*
 examples/moreExamples/._*
+#  The unlisted examples (le_kbs:le_private_examples_dir/2) come into the image
+#  through vendor/lpsplus/examples/private (vendor_lpsplus.sh). tar -h would
+#  copy them a second time through the link examples/moreExamples/lpsPlus,
+#  where a licensed visitor saw them listed under lpsPlus/private/.
+examples/moreExamples/lpsPlus/private
 # Not for the image, which serves docs/ (docs/project/plans/NewDocumentationStructure.md §1.3):
 # private notes, and papers and research material that are not published.
 docs/vibeCodingNotes.md

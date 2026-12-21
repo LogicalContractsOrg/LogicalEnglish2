@@ -894,10 +894,28 @@ landing_focus(DirParam, Dir, UserRoles, ExampleItems, FocusNote) :-
     ;   example_focus_dir(DirParam, Dir, SubDirPath, UserRoles) ->
         atom_concat(DirParam, '/', Prefix),
         landing_example_items(SubDirPath, Prefix, UserRoles, ExampleItems),
-        FocusNote = span([' showing ', b([DirParam, '/']), ' ', a(href('/'), '[show all]')])
+        focus_readme(SubDirPath, DirParam, Prefix, Readme),
+        append([' showing ', b([DirParam, '/']), ' '|Readme], [a(href('/'), '[show all]')], Note),
+        FocusNote = span(Note)
     ;   landing_example_items(Dir, UserRoles, ExampleItems),
         format(atom(NotFoundMsg), ' Example directory \'~w\' not found.', [DirParam]),
         FocusNote = span(style('color: red;'), NotFoundMsg)
+    ).
+
+%!  focus_readme(+SubDirPath, +DirParam, +Prefix, -Elements:list) is det.
+%
+%   On a page focused on one folder, that folder's own README: its text for
+%   the panel (folder_readme_src/3) and a link that opens it
+%   (?dir=<folder>&readme=<folder>). The only way to the README of a folder
+%   of the unlisted tree, whose parent is never listed. [] without a README.
+focus_readme(SubDirPath, DirParam, Prefix, Elements) :-
+    folder_readme_src(SubDirPath, Prefix, Src),
+    (   Src == ''
+    ->  Elements = []
+    ;   uit('About this folder', About),
+        uri_encoded(query_value, DirParam, Enc),
+        format(atom(Url), '/?dir=~w&readme=~w', [Enc, Enc]),
+        Elements = [Src, a([href(Url), class('readme-button')], ['📖 ', About]), ' ']
     ).
 
 %!  example_current_dir(+Dir0:atom, -Dir:atom) is det.

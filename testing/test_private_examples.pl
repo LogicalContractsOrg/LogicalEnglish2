@@ -52,7 +52,11 @@ make_private_example :-
     setup_call_cleanup(open(File, write, Out, [encoding(utf8)]),
                        format(Out, "% The ~w contract, for a test.~nthe templates are:~n*a person* is a ~w.~n~nthe knowledge base ~w includes:~nalice is a ~w.~n~nquery one is:~nwhich person is a ~w.~n",
                               [W, W, W, W, W]),
-                       close(Out)).
+                       close(Out)),
+    atomic_list_concat([Dir, '/README.md'], Readme),
+    setup_call_cleanup(open(Readme, write, R, [encoding(utf8)]),
+                       format(R, "# The ~w folder~n~nWhat it holds.~n", [W]),
+                       close(R)).
 
 remove_private_example :-
     example_dir(Dir),
@@ -152,5 +156,34 @@ test(absent_from_example_suite) :-
 
 test(not_in_the_browser_build) :-
     assertion(le_wasm_pack:never('examples/moreExamples/lpsPlus/private/README.md')).
+
+%   The server's image is built from a copy that follows the links
+%   (buildPush.sh, tar -h): there examples/moreExamples/lpsPlus/private is
+%   a real folder, a second copy, not the same file as the private tree. It
+%   is still the private tree (it was listed under lpsPlus/private/ on the
+%   hosted service, December 2026); a folder beside it is not.
+test(copy_through_the_link_is_private) :-
+    tmp_file(copy, Tmp),
+    atom_concat(Tmp, '/examples/moreExamples/lpsPlus/private', Copy),
+    atom_concat(Tmp, '/examples/moreExamples/lpsPlus/public', Other),
+    setup_call_cleanup(( make_directory_path(Copy), make_directory_path(Other) ),
+                       ( assertion(private_examples_dir(Copy)),
+                         atom_concat(Copy, '/', CopySlash),
+                         assertion(private_examples_dir(CopySlash)),
+                         assertion(\+ private_examples_dir(Other)) ),
+                       delete_directory_and_contents(Tmp)).
+
+%   A page focused on a folder of the private tree (?dir=private/<folder>)
+%   shows that folder's README, and a link that opens it: the only way to
+%   it, since nothing lists the folder.
+test(focused_folder_shows_its_readme) :-
+    sub_folder(Sub), program_word(W),
+    atomic_list_concat([private, Sub], '/', DirParam),
+    le_examples_dir(Dir),
+    classic_web_api:landing_focus(DirParam, Dir, [], _, Note),
+    format(atom(Heading), 'The ~w folder', [W]),
+    assertion(term_mentions(Note, Heading)),
+    format(atom(Url), 'readme=private/~w', [Sub]),
+    assertion(term_mentions(Note, Url)).
 
 :- end_tests(private_examples).

@@ -129,9 +129,18 @@ le_private_examples_dir(private, Dir) :-
 %   such as examples/moreExamples/lpsPlus/private), is the unlisted example
 %   tree of le_private_examples_dir/2. Every walker of an example tree asks
 %   this of each folder it would go into, and does not go into this one.
+%   The server's image is built from a copy that follows the links
+%   (buildPush.sh, tar -h), where examples/moreExamples/lpsPlus/private is a
+%   second copy of the tree and no longer the same file: that folder is
+%   recognised by its path too.
 private_examples_dir(Dir) :-
-    le_private_examples_dir(_, PrivateDir),
-    catch(same_file(Dir, PrivateDir), _, fail).
+    (   le_private_examples_dir(_, PrivateDir),
+        catch(same_file(Dir, PrivateDir), _, fail)
+    ->  true
+    ;   catch(absolute_file_name(Dir, Abs), _, fail),
+        ( sub_atom(Abs, B, 1, 0, '/') -> sub_atom(Abs, 0, B, 1, Abs1) ; Abs1 = Abs ),
+        sub_atom(Abs1, _, _, 0, '/moreExamples/lpsPlus/private')
+    ).
 
 %!  example_alias(?Old:atom, ?New:atom) is nondet.
 %!  example_dir_alias(?OldDir:atom, ?NewDir:atom) is nondet.
