@@ -153,6 +153,12 @@ var keywords = {
         "is"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "applies",
+        "where"
+      ]
+    ],
     "annexes": [
       [
         "the",
@@ -173,6 +179,11 @@ var keywords = {
       ]
     ],
     "guard": [
+      [
+        "the",
+        "facts",
+        "background"
+      ],
       [
         "the",
         "constants",
@@ -292,6 +303,13 @@ var keywords = {
         "rule"
       ]
     ],
+    "does_not_apply": [
+      [
+        "does",
+        "not",
+        "apply"
+      ]
+    ],
     "if": [
       [
         "if"
@@ -339,6 +357,201 @@ var keywords = {
       [
         "all",
         "of"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "any",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "none",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "each",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "all",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "any",
+        "of"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "none",
+        "of"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "subject",
+        "to",
+        "a",
+        "maximum",
+        "of"
+      ],
+      [
+        "but",
+        "not",
+        "more",
+        "than"
+      ],
+      [
+        "up",
+        "to"
+      ]
+    ],
+    "amount_less": [
+      [
+        "less"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "whichever",
+        "is",
+        "the",
+        "smaller"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "lesser"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "lower"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "less"
+      ],
+      [
+        "whichever",
+        "is",
+        "smaller"
+      ],
+      [
+        "whichever",
+        "is",
+        "lower"
+      ],
+      [
+        "whichever",
+        "is",
+        "less"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "whichever",
+        "is",
+        "the",
+        "greater"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "higher"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "larger"
+      ],
+      [
+        "whichever",
+        "is",
+        "greater"
+      ],
+      [
+        "whichever",
+        "is",
+        "higher"
+      ],
+      [
+        "whichever",
+        "is",
+        "larger"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "the",
+        "smallest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "lesser",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "lowest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "least",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "the",
+        "greatest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "highest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "largest",
+        "of",
+        "the",
+        "following"
       ]
     ],
     "at_least_one_of": [
@@ -948,6 +1161,50 @@ var keywords = {
         "tax"
       ]
     ],
+    "amount_kind": [
+      [
+        "compensation"
+      ],
+      [
+        "deductible"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "indemnity"
+      ],
+      [
+        "benefit"
+      ],
+      [
+        "reserve"
+      ],
+      [
+        "balance"
+      ],
+      [
+        "excess"
+      ],
+      [
+        "payout"
+      ],
+      [
+        "limit"
+      ],
+      [
+        "value"
+      ],
+      [
+        "total"
+      ],
+      [
+        "loss"
+      ],
+      [
+        "rate"
+      ]
+    ],
     "image": [
       [
         "image"
@@ -1094,6 +1351,12 @@ var keywords = {
       ],
       [
         "cached"
+      ]
+    ],
+    "chain_of": [
+      [
+        "chain",
+        "of"
       ]
     ],
     "one_value": [
@@ -1896,6 +2159,16 @@ var keywords = {
         "\xE9"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "aplica-se",
+        "quando"
+      ],
+      [
+        "aplica-se",
+        "onde"
+      ]
+    ],
     "annexes": [
       [
         "os",
@@ -1920,6 +2193,12 @@ var keywords = {
         "base",
         "de",
         "conhecimento"
+      ],
+      [
+        "o",
+        "contexto",
+        "dos",
+        "factos"
       ],
       [
         "os",
@@ -2039,6 +2318,13 @@ var keywords = {
         "regra"
       ]
     ],
+    "does_not_apply": [
+      [
+        "n\xE3o",
+        "se",
+        "aplica"
+      ]
+    ],
     "if": [
       [
         "se"
@@ -2121,6 +2407,170 @@ var keywords = {
       [
         "todos",
         "os",
+        "seguintes"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "qualquer",
+        "dos",
+        "seguintes"
+      ],
+      [
+        "qualquer",
+        "das",
+        "seguintes"
+      ],
+      [
+        "uma",
+        "das",
+        "seguintes"
+      ],
+      [
+        "um",
+        "dos",
+        "seguintes"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "nenhuma",
+        "das",
+        "seguintes"
+      ],
+      [
+        "nenhum",
+        "dos",
+        "seguintes"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "cada",
+        "um",
+        "dos",
+        "seguintes"
+      ],
+      [
+        "todos",
+        "os",
+        "seguintes"
+      ],
+      [
+        "todas",
+        "as",
+        "seguintes"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "qualquer",
+        "de"
+      ],
+      [
+        "alguma",
+        "de"
+      ],
+      [
+        "algum",
+        "de"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "nenhuma",
+        "de"
+      ],
+      [
+        "nenhum",
+        "de"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "at\xE9",
+        "ao",
+        "m\xE1ximo",
+        "de"
+      ],
+      [
+        "no",
+        "m\xE1ximo"
+      ],
+      [
+        "at\xE9"
+      ]
+    ],
+    "amount_less": [
+      [
+        "deduzido",
+        "de"
+      ],
+      [
+        "deduzida",
+        "de"
+      ],
+      [
+        "menos"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "consoante",
+        "o",
+        "que",
+        "for",
+        "menor"
+      ],
+      [
+        "o",
+        "que",
+        "for",
+        "menor"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "consoante",
+        "o",
+        "que",
+        "for",
+        "maior"
+      ],
+      [
+        "o",
+        "que",
+        "for",
+        "maior"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "o",
+        "menor",
+        "dos",
+        "seguintes",
+        "valores"
+      ],
+      [
+        "o",
+        "menor",
+        "dos",
+        "seguintes"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "o",
+        "maior",
+        "dos",
+        "seguintes",
+        "valores"
+      ],
+      [
+        "o",
+        "maior",
+        "dos",
         "seguintes"
       ]
     ],
@@ -2905,6 +3355,41 @@ var keywords = {
         "taxa"
       ]
     ],
+    "amount_kind": [
+      [
+        "indemniza\xE7\xE3o"
+      ],
+      [
+        "compensa\xE7\xE3o"
+      ],
+      [
+        "benef\xEDcio"
+      ],
+      [
+        "franquia"
+      ],
+      [
+        "reserva"
+      ],
+      [
+        "limite"
+      ],
+      [
+        "valor"
+      ],
+      [
+        "saldo"
+      ],
+      [
+        "perda"
+      ],
+      [
+        "total"
+      ],
+      [
+        "taxa"
+      ]
+    ],
     "image": [
       [
         "imagem"
@@ -3063,6 +3548,12 @@ var keywords = {
       ],
       [
         "memor\xE1vel"
+      ]
+    ],
+    "chain_of": [
+      [
+        "cadeia",
+        "de"
       ]
     ],
     "one_value": [
@@ -3947,6 +4438,18 @@ var keywords = {
         "es"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "se",
+        "aplica",
+        "cuando"
+      ],
+      [
+        "se",
+        "aplica",
+        "donde"
+      ]
+    ],
     "annexes": [
       [
         "los",
@@ -3967,6 +4470,13 @@ var keywords = {
       ]
     ],
     "guard": [
+      [
+        "el",
+        "contexto",
+        "de",
+        "los",
+        "hechos"
+      ],
       [
         "la",
         "base",
@@ -4091,6 +4601,13 @@ var keywords = {
         "regla"
       ]
     ],
+    "does_not_apply": [
+      [
+        "no",
+        "se",
+        "aplica"
+      ]
+    ],
     "if": [
       [
         "si"
@@ -4176,6 +4693,173 @@ var keywords = {
       ],
       [
         "todos",
+        "los",
+        "siguientes"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "cualquiera",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "cualquiera",
+        "de",
+        "las",
+        "siguientes"
+      ],
+      [
+        "uno",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "una",
+        "de",
+        "las",
+        "siguientes"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "ninguno",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "ninguna",
+        "de",
+        "las",
+        "siguientes"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "cada",
+        "uno",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "todos",
+        "los",
+        "siguientes"
+      ],
+      [
+        "todas",
+        "las",
+        "siguientes"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "cualquiera",
+        "de"
+      ],
+      [
+        "alguno",
+        "de"
+      ],
+      [
+        "alguna",
+        "de"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "ninguno",
+        "de"
+      ],
+      [
+        "ninguna",
+        "de"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "con",
+        "un",
+        "m\xE1ximo",
+        "de"
+      ],
+      [
+        "hasta"
+      ]
+    ],
+    "amount_less": [
+      [
+        "deducido"
+      ],
+      [
+        "deducida"
+      ],
+      [
+        "menos"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "el",
+        "que",
+        "sea",
+        "menor"
+      ],
+      [
+        "lo",
+        "que",
+        "sea",
+        "menor"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "el",
+        "que",
+        "sea",
+        "mayor"
+      ],
+      [
+        "lo",
+        "que",
+        "sea",
+        "mayor"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "el",
+        "menor",
+        "de",
+        "los",
+        "siguientes",
+        "importes"
+      ],
+      [
+        "el",
+        "menor",
+        "de",
+        "los",
+        "siguientes"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "el",
+        "mayor",
+        "de",
+        "los",
+        "siguientes",
+        "importes"
+      ],
+      [
+        "el",
+        "mayor",
+        "de",
         "los",
         "siguientes"
       ]
@@ -4488,6 +5172,12 @@ var keywords = {
       ],
       [
         "pr\xF3xima"
+      ],
+      [
+        "primer"
+      ],
+      [
+        "tercer"
       ],
       [
         "cuarto"
@@ -4953,6 +5643,44 @@ var keywords = {
         "pago"
       ]
     ],
+    "amount_kind": [
+      [
+        "indemnizaci\xF3n"
+      ],
+      [
+        "compensaci\xF3n"
+      ],
+      [
+        "franquicia"
+      ],
+      [
+        "prestaci\xF3n"
+      ],
+      [
+        "deducible"
+      ],
+      [
+        "reserva"
+      ],
+      [
+        "p\xE9rdida"
+      ],
+      [
+        "l\xEDmite"
+      ],
+      [
+        "valor"
+      ],
+      [
+        "saldo"
+      ],
+      [
+        "total"
+      ],
+      [
+        "tasa"
+      ]
+    ],
     "image": [
       [
         "imagen"
@@ -5105,6 +5833,12 @@ var keywords = {
       ],
       [
         "memorable"
+      ]
+    ],
+    "chain_of": [
+      [
+        "cadena",
+        "de"
       ]
     ],
     "one_value": [
@@ -5948,6 +6682,16 @@ var keywords = {
         "est"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "s'applique",
+        "lorsque"
+      ],
+      [
+        "s'applique",
+        "quand"
+      ]
+    ],
     "annexes": [
       [
         "les",
@@ -5985,6 +6729,12 @@ var keywords = {
         "les",
         "\xE9v\xE9nements",
         "prolog"
+      ],
+      [
+        "le",
+        "contexte",
+        "des",
+        "faits"
       ],
       [
         "les",
@@ -6129,6 +6879,13 @@ var keywords = {
         "r\xE8gle"
       ]
     ],
+    "does_not_apply": [
+      [
+        "ne",
+        "s'applique",
+        "pas"
+      ]
+    ],
     "if": [
       [
         "si"
@@ -6221,6 +6978,169 @@ var keywords = {
       [
         "tous",
         "les",
+        "suivants"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "l'une",
+        "des",
+        "suivantes"
+      ],
+      [
+        "une",
+        "des",
+        "suivantes"
+      ],
+      [
+        "l'un",
+        "des",
+        "suivants"
+      ],
+      [
+        "un",
+        "des",
+        "suivants"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "aucune",
+        "des",
+        "suivantes"
+      ],
+      [
+        "aucun",
+        "des",
+        "suivants"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "toutes",
+        "les",
+        "suivantes"
+      ],
+      [
+        "chacun",
+        "des",
+        "suivants"
+      ],
+      [
+        "tous",
+        "les",
+        "suivants"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "une",
+        "de"
+      ],
+      [
+        "un",
+        "de"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "aucune",
+        "de"
+      ],
+      [
+        "aucun",
+        "de"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "dans",
+        "la",
+        "limite",
+        "de"
+      ],
+      [
+        "\xE0",
+        "concurrence",
+        "de"
+      ],
+      [
+        "jusqu'\xE0"
+      ]
+    ],
+    "amount_less": [
+      [
+        "d\xE9duction",
+        "faite",
+        "de"
+      ],
+      [
+        "moins"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "le",
+        "moins",
+        "\xE9lev\xE9",
+        "des",
+        "deux"
+      ],
+      [
+        "le",
+        "plus",
+        "petit",
+        "des",
+        "deux"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "le",
+        "plus",
+        "\xE9lev\xE9",
+        "des",
+        "deux"
+      ],
+      [
+        "le",
+        "plus",
+        "grand",
+        "des",
+        "deux"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "le",
+        "moins",
+        "\xE9lev\xE9",
+        "des",
+        "montants",
+        "suivants"
+      ],
+      [
+        "le",
+        "plus",
+        "petit",
+        "des",
+        "suivants"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "le",
+        "plus",
+        "\xE9lev\xE9",
+        "des",
+        "montants",
+        "suivants"
+      ],
+      [
+        "le",
+        "plus",
+        "grand",
+        "des",
         "suivants"
       ]
     ],
@@ -7011,6 +7931,47 @@ var keywords = {
         "co\xFBt"
       ]
     ],
+    "amount_kind": [
+      [
+        "indemnisation"
+      ],
+      [
+        "compensation"
+      ],
+      [
+        "prestation"
+      ],
+      [
+        "franchise"
+      ],
+      [
+        "indemnit\xE9"
+      ],
+      [
+        "plafond"
+      ],
+      [
+        "r\xE9serve"
+      ],
+      [
+        "limite"
+      ],
+      [
+        "valeur"
+      ],
+      [
+        "solde"
+      ],
+      [
+        "perte"
+      ],
+      [
+        "total"
+      ],
+      [
+        "taux"
+      ]
+    ],
     "image": [
       [
         "image"
@@ -7161,6 +8122,12 @@ var keywords = {
       ],
       [
         "m\xE9moris\xE9"
+      ]
+    ],
+    "chain_of": [
+      [
+        "cha\xEEne",
+        "de"
       ]
     ],
     "one_value": [
@@ -8014,6 +8981,18 @@ var keywords = {
         "\xE8"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "si",
+        "applica",
+        "quando"
+      ],
+      [
+        "si",
+        "applica",
+        "dove"
+      ]
+    ],
     "annexes": [
       [
         "gli",
@@ -8043,6 +9022,12 @@ var keywords = {
         "base",
         "di",
         "conoscenza"
+      ],
+      [
+        "il",
+        "contesto",
+        "dei",
+        "fatti"
       ],
       [
         "gli",
@@ -8166,6 +9151,13 @@ var keywords = {
         "regola"
       ]
     ],
+    "does_not_apply": [
+      [
+        "non",
+        "si",
+        "applica"
+      ]
+    ],
     "if": [
       [
         "se"
@@ -8251,6 +9243,167 @@ var keywords = {
       [
         "tutti",
         "i",
+        "seguenti"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "uno",
+        "qualsiasi",
+        "dei",
+        "seguenti"
+      ],
+      [
+        "una",
+        "delle",
+        "seguenti"
+      ],
+      [
+        "uno",
+        "dei",
+        "seguenti"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "nessuna",
+        "delle",
+        "seguenti"
+      ],
+      [
+        "nessuno",
+        "dei",
+        "seguenti"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "ciascuno",
+        "dei",
+        "seguenti"
+      ],
+      [
+        "tutte",
+        "le",
+        "seguenti"
+      ],
+      [
+        "tutti",
+        "i",
+        "seguenti"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "qualsiasi",
+        "di"
+      ],
+      [
+        "uno",
+        "di"
+      ],
+      [
+        "una",
+        "di"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "nessuno",
+        "di"
+      ],
+      [
+        "nessuna",
+        "di"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "fino",
+        "a",
+        "un",
+        "massimo",
+        "di"
+      ],
+      [
+        "entro",
+        "il",
+        "limite",
+        "di"
+      ],
+      [
+        "fino",
+        "a"
+      ]
+    ],
+    "amount_less": [
+      [
+        "dedotto"
+      ],
+      [
+        "dedotta"
+      ],
+      [
+        "meno"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "quale",
+        "che",
+        "sia",
+        "il",
+        "minore"
+      ],
+      [
+        "il",
+        "minore",
+        "dei",
+        "due"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "quale",
+        "che",
+        "sia",
+        "il",
+        "maggiore"
+      ],
+      [
+        "il",
+        "maggiore",
+        "dei",
+        "due"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "il",
+        "minore",
+        "dei",
+        "seguenti",
+        "importi"
+      ],
+      [
+        "il",
+        "minore",
+        "dei",
+        "seguenti"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "il",
+        "maggiore",
+        "dei",
+        "seguenti",
+        "importi"
+      ],
+      [
+        "il",
+        "maggiore",
+        "dei",
         "seguenti"
       ]
     ],
@@ -9061,6 +10214,44 @@ var keywords = {
         "euro"
       ]
     ],
+    "amount_kind": [
+      [
+        "prestazione"
+      ],
+      [
+        "franchigia"
+      ],
+      [
+        "indennizzo"
+      ],
+      [
+        "scoperto"
+      ],
+      [
+        "compenso"
+      ],
+      [
+        "riserva"
+      ],
+      [
+        "perdita"
+      ],
+      [
+        "limite"
+      ],
+      [
+        "valore"
+      ],
+      [
+        "totale"
+      ],
+      [
+        "saldo"
+      ],
+      [
+        "tasso"
+      ]
+    ],
     "image": [
       [
         "immagine"
@@ -9212,6 +10403,12 @@ var keywords = {
       ],
       [
         "memorabile"
+      ]
+    ],
+    "chain_of": [
+      [
+        "catena",
+        "di"
       ]
     ],
     "one_value": [
@@ -10087,6 +11284,16 @@ var keywords = {
         "ist"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "gilt",
+        "sofern"
+      ],
+      [
+        "gilt",
+        "wenn"
+      ]
+    ],
     "annexes": [
       [
         "die",
@@ -10107,6 +11314,10 @@ var keywords = {
       [
         "die",
         "Prolog-Ereignisse"
+      ],
+      [
+        "der",
+        "Faktenhintergrund"
       ],
       [
         "die",
@@ -10276,6 +11487,17 @@ var keywords = {
         "regel"
       ]
     ],
+    "does_not_apply": [
+      [
+        "findet",
+        "keine",
+        "Anwendung"
+      ],
+      [
+        "gilt",
+        "nicht"
+      ]
+    ],
     "if": [
       [
         "falls"
@@ -10423,6 +11645,165 @@ var keywords = {
       ],
       [
         "alle",
+        "folgenden"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "einem",
+        "der",
+        "folgenden"
+      ],
+      [
+        "einer",
+        "der",
+        "folgenden"
+      ],
+      [
+        "eines",
+        "der",
+        "folgenden"
+      ],
+      [
+        "eine",
+        "der",
+        "folgenden"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "keinem",
+        "der",
+        "folgenden"
+      ],
+      [
+        "keiner",
+        "der",
+        "folgenden"
+      ],
+      [
+        "keines",
+        "der",
+        "folgenden"
+      ],
+      [
+        "keine",
+        "der",
+        "folgenden"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "jedem",
+        "der",
+        "folgenden"
+      ],
+      [
+        "allen",
+        "folgenden"
+      ],
+      [
+        "alle",
+        "folgenden"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "einem",
+        "von"
+      ],
+      [
+        "einer",
+        "von"
+      ],
+      [
+        "eines",
+        "von"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "keinem",
+        "von"
+      ],
+      [
+        "keiner",
+        "von"
+      ],
+      [
+        "keines",
+        "von"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "h\xF6chstens"
+      ],
+      [
+        "bis",
+        "zu"
+      ]
+    ],
+    "amount_less": [
+      [
+        "abz\xFCglich"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "der",
+        "niedrigere",
+        "der",
+        "beiden"
+      ],
+      [
+        "der",
+        "kleinere",
+        "der",
+        "beiden"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "der",
+        "gr\xF6\xDFere",
+        "der",
+        "beiden"
+      ],
+      [
+        "der",
+        "h\xF6here",
+        "der",
+        "beiden"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "der",
+        "niedrigste",
+        "der",
+        "folgenden",
+        "Betr\xE4ge"
+      ],
+      [
+        "der",
+        "niedrigste",
+        "der",
+        "folgenden"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "der",
+        "h\xF6chste",
+        "der",
+        "folgenden",
+        "Betr\xE4ge"
+      ],
+      [
+        "der",
+        "h\xF6chste",
+        "der",
         "folgenden"
       ]
     ],
@@ -10697,6 +12078,18 @@ var keywords = {
         "irgendein"
       ],
       [
+        "dieser"
+      ],
+      [
+        "dieses"
+      ],
+      [
+        "diesem"
+      ],
+      [
+        "diesen"
+      ],
+      [
         "einige"
       ],
       [
@@ -10710,6 +12103,9 @@ var keywords = {
       ],
       [
         "eines"
+      ],
+      [
+        "diese"
       ],
       [
         "eine"
@@ -11174,6 +12570,21 @@ var keywords = {
       ]
     ],
     "definite_article": [
+      [
+        "dieser"
+      ],
+      [
+        "dieses"
+      ],
+      [
+        "diesem"
+      ],
+      [
+        "diesen"
+      ],
+      [
+        "diese"
+      ],
       [
         "der"
       ],
@@ -11674,6 +13085,41 @@ var keywords = {
         "Euro"
       ]
     ],
+    "amount_kind": [
+      [
+        "Entsch\xE4digung"
+      ],
+      [
+        "H\xF6chstbetrag"
+      ],
+      [
+        "Selbstbehalt"
+      ],
+      [
+        "Leistung"
+      ],
+      [
+        "Reserve"
+      ],
+      [
+        "Verlust"
+      ],
+      [
+        "Grenze"
+      ],
+      [
+        "Saldo"
+      ],
+      [
+        "Summe"
+      ],
+      [
+        "Wert"
+      ],
+      [
+        "Satz"
+      ]
+    ],
     "image": [
       [
         "Bild"
@@ -11954,6 +13400,12 @@ var keywords = {
       ],
       [
         "gemerkt"
+      ]
+    ],
+    "chain_of": [
+      [
+        "Kette",
+        "von"
       ]
     ],
     "one_value": [
@@ -12714,6 +14166,17 @@ var keywords = {
       ],
       [
         "nie"
+      ]
+    ],
+    "genitive_article": [
+      [
+        "eines"
+      ],
+      [
+        "einer"
+      ],
+      [
+        "des"
       ]
     ],
     "lps_if_as_when": [

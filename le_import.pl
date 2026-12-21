@@ -19,7 +19,8 @@
                      or the directory an uploaded archive was extracted into;
                      the translation (the .le and what it includes or cites)
                      is written into the empty directory OutDir; Notes is a
-                     list of strings. An importer may take the upload's
+                     list of strings, and of `link(Title, Url)` terms: next
+                     steps the editor offers as links (link_dict/4). An importer may take the upload's
                      options too, as call(Import, +Input, +OutDir,
                      +Options, -imported(LEFile, Notes)); Options then holds
                      target(lps) when the LPS2 IDE is the one opening the
@@ -155,6 +156,7 @@
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(uri)).
 :- use_module(library(filesex)).
 :- use_module(library(readutil)).
 :- use_module(library(zip)).
@@ -586,7 +588,8 @@ extract_zip(Zip, Tree) :-
         zip_close(Z)).
 
 extract_members(Z, Tree) :-
-    zipper_file_info(Z, Name, _Info),
+    zipper_file_info(Z, Name0, _Info),
+    zip_member_name(Name0, Name),
     (   safe_member(Name)
     ->  atomic_list_concat([Tree, '/', Name], Path),
         (   sub_atom(Name, _, 1, 0, '/')
@@ -604,6 +607,14 @@ extract_members(Z, Tree) :-
     ->  extract_members(Z, Tree)
     ;   true
     ).
+
+%   A member name with backslashes for separators, as some Windows tools
+%   write them (the zip format says `/`): the same path with `/`, so that
+%   the archive extracts as its folders and not as files named
+%   `folder\file` (an InsurML bundle zipped on Windows did this).
+zip_member_name(Name0, Name) :-
+    atomic_list_concat(Parts, '\\', Name0),
+    atomic_list_concat(Parts, '/', Name).
 
 safe_member(Name) :-
     atom_string(Name, S),
@@ -726,10 +737,35 @@ imported_reply(Id, OutDir, LEFile, Title, Notes, Reply) :-
     file_base_name(LEFile, Base),
     format(atom(Source), 'imported/~w/~w', [Id, RelStem]),
     written_files(OutDir, Files),
-    maplist(to_string, Notes, NoteStrs),
+    partition(link_note, Notes, LinkNotes, TextNotes),
+    maplist(to_string, TextNotes, NoteStrs),
+    maplist(link_dict(Id, RelStem), LinkNotes, Links),
     ( ledger_json_of(LEFile, _) -> Ledger = true ; Ledger = false ),
     Reply = _{document: Text, fileName: Base, source: Source,
-              importer: Title, notes: NoteStrs, files: Files, ledger: Ledger}.
+              importer: Title, notes: NoteStrs, files: Files, ledger: Ledger,
+              links: Links}.
+
+%   A note `link(Title, Url)` is a next step the editor offers as a link
+%   under the report (an importer that hands its program to the Contract
+%   Assistant does this). In Url, `{source}` is replaced by the name the
+%   program is opened as (`imported/<id>/<stem>`) and `{folder}` by its
+%   folder (`imported/<id>`), which the importer cannot know.
+link_note(link(_, _)).
+
+link_dict(Id, RelStem, link(Title, Url0), _{title: T, url: U}) :-
+    to_string(Title, T),
+    format(string(Source), "imported/~w/~w", [Id, RelStem]),
+    format(string(Folder), "imported/~w", [Id]),
+    uri_encoded(query_value, Source, SourceQ),
+    uri_encoded(query_value, Folder, FolderQ),
+    to_string(Url0, U0),
+    replace_all(U0, "{source}", SourceQ, U1),
+    replace_all(U1, "{folder}", FolderQ, U).
+
+replace_all(S0, From, To, S) :-
+    atomic_list_concat(Parts, From, S0),
+    atomic_list_concat(Parts, To, A),
+    atom_string(A, S).
 
 error_text(E, S) :-
     catch(( '$messages':translate_message(E, Lines, []),

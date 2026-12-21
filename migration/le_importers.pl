@@ -13,6 +13,7 @@
 :- module(le_importers, []).
 
 :- use_module(le2(le_import)).
+:- use_module(le2(le_plus)).
 
 :- multifile le_import:importer/6.
 :- multifile le_import:exporter/6.
@@ -231,3 +232,13 @@ le_import:export_check(dmn, dmn_export:check_dmn).
 le_import:export_check(ruml, ruml_export:check_ruml).
 le_import:export_check(lomo, lomo_export:check_lomo).
 le_import:export_check(regelrecht, rr_export:check_regelrecht).
+
+%   Translators of the private lpsPlus repository, where this installation
+%   has it (le_plus.pl): its `migration/le_importers.pl` registers them, in
+%   this same table, each with its own licence check (the InsurML importer
+%   asks for the capability `le_extensions`). Without lpsPlus this does
+%   nothing.
+:- (   catch(le_plus:le_plus_file('migration/le_importers.pl', PlusImporters), _, fail)
+   ->  load_files(PlusImporters, [if(not_loaded)])
+   ;   true
+   ).

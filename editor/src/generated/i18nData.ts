@@ -159,6 +159,12 @@ export const keywords: Record<string, KeywordTable> = {
         "is"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "applies",
+        "where"
+      ]
+    ],
     "annexes": [
       [
         "the",
@@ -179,6 +185,11 @@ export const keywords: Record<string, KeywordTable> = {
       ]
     ],
     "guard": [
+      [
+        "the",
+        "facts",
+        "background"
+      ],
       [
         "the",
         "constants",
@@ -298,6 +309,13 @@ export const keywords: Record<string, KeywordTable> = {
         "rule"
       ]
     ],
+    "does_not_apply": [
+      [
+        "does",
+        "not",
+        "apply"
+      ]
+    ],
     "if": [
       [
         "if"
@@ -345,6 +363,201 @@ export const keywords: Record<string, KeywordTable> = {
       [
         "all",
         "of"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "any",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "none",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "each",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "all",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "any",
+        "of"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "none",
+        "of"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "subject",
+        "to",
+        "a",
+        "maximum",
+        "of"
+      ],
+      [
+        "but",
+        "not",
+        "more",
+        "than"
+      ],
+      [
+        "up",
+        "to"
+      ]
+    ],
+    "amount_less": [
+      [
+        "less"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "whichever",
+        "is",
+        "the",
+        "smaller"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "lesser"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "lower"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "less"
+      ],
+      [
+        "whichever",
+        "is",
+        "smaller"
+      ],
+      [
+        "whichever",
+        "is",
+        "lower"
+      ],
+      [
+        "whichever",
+        "is",
+        "less"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "whichever",
+        "is",
+        "the",
+        "greater"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "higher"
+      ],
+      [
+        "whichever",
+        "is",
+        "the",
+        "larger"
+      ],
+      [
+        "whichever",
+        "is",
+        "greater"
+      ],
+      [
+        "whichever",
+        "is",
+        "higher"
+      ],
+      [
+        "whichever",
+        "is",
+        "larger"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "the",
+        "smallest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "lesser",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "lowest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "least",
+        "of",
+        "the",
+        "following"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "the",
+        "greatest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "highest",
+        "of",
+        "the",
+        "following"
+      ],
+      [
+        "the",
+        "largest",
+        "of",
+        "the",
+        "following"
       ]
     ],
     "at_least_one_of": [
@@ -954,6 +1167,50 @@ export const keywords: Record<string, KeywordTable> = {
         "tax"
       ]
     ],
+    "amount_kind": [
+      [
+        "compensation"
+      ],
+      [
+        "deductible"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "indemnity"
+      ],
+      [
+        "benefit"
+      ],
+      [
+        "reserve"
+      ],
+      [
+        "balance"
+      ],
+      [
+        "excess"
+      ],
+      [
+        "payout"
+      ],
+      [
+        "limit"
+      ],
+      [
+        "value"
+      ],
+      [
+        "total"
+      ],
+      [
+        "loss"
+      ],
+      [
+        "rate"
+      ]
+    ],
     "image": [
       [
         "image"
@@ -1100,6 +1357,12 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "cached"
+      ]
+    ],
+    "chain_of": [
+      [
+        "chain",
+        "of"
       ]
     ],
     "one_value": [
@@ -1902,6 +2165,16 @@ export const keywords: Record<string, KeywordTable> = {
         "é"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "aplica-se",
+        "quando"
+      ],
+      [
+        "aplica-se",
+        "onde"
+      ]
+    ],
     "annexes": [
       [
         "os",
@@ -1926,6 +2199,12 @@ export const keywords: Record<string, KeywordTable> = {
         "base",
         "de",
         "conhecimento"
+      ],
+      [
+        "o",
+        "contexto",
+        "dos",
+        "factos"
       ],
       [
         "os",
@@ -2045,6 +2324,13 @@ export const keywords: Record<string, KeywordTable> = {
         "regra"
       ]
     ],
+    "does_not_apply": [
+      [
+        "não",
+        "se",
+        "aplica"
+      ]
+    ],
     "if": [
       [
         "se"
@@ -2127,6 +2413,170 @@ export const keywords: Record<string, KeywordTable> = {
       [
         "todos",
         "os",
+        "seguintes"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "qualquer",
+        "dos",
+        "seguintes"
+      ],
+      [
+        "qualquer",
+        "das",
+        "seguintes"
+      ],
+      [
+        "uma",
+        "das",
+        "seguintes"
+      ],
+      [
+        "um",
+        "dos",
+        "seguintes"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "nenhuma",
+        "das",
+        "seguintes"
+      ],
+      [
+        "nenhum",
+        "dos",
+        "seguintes"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "cada",
+        "um",
+        "dos",
+        "seguintes"
+      ],
+      [
+        "todos",
+        "os",
+        "seguintes"
+      ],
+      [
+        "todas",
+        "as",
+        "seguintes"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "qualquer",
+        "de"
+      ],
+      [
+        "alguma",
+        "de"
+      ],
+      [
+        "algum",
+        "de"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "nenhuma",
+        "de"
+      ],
+      [
+        "nenhum",
+        "de"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "até",
+        "ao",
+        "máximo",
+        "de"
+      ],
+      [
+        "no",
+        "máximo"
+      ],
+      [
+        "até"
+      ]
+    ],
+    "amount_less": [
+      [
+        "deduzido",
+        "de"
+      ],
+      [
+        "deduzida",
+        "de"
+      ],
+      [
+        "menos"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "consoante",
+        "o",
+        "que",
+        "for",
+        "menor"
+      ],
+      [
+        "o",
+        "que",
+        "for",
+        "menor"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "consoante",
+        "o",
+        "que",
+        "for",
+        "maior"
+      ],
+      [
+        "o",
+        "que",
+        "for",
+        "maior"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "o",
+        "menor",
+        "dos",
+        "seguintes",
+        "valores"
+      ],
+      [
+        "o",
+        "menor",
+        "dos",
+        "seguintes"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "o",
+        "maior",
+        "dos",
+        "seguintes",
+        "valores"
+      ],
+      [
+        "o",
+        "maior",
+        "dos",
         "seguintes"
       ]
     ],
@@ -2911,6 +3361,41 @@ export const keywords: Record<string, KeywordTable> = {
         "taxa"
       ]
     ],
+    "amount_kind": [
+      [
+        "indemnização"
+      ],
+      [
+        "compensação"
+      ],
+      [
+        "benefício"
+      ],
+      [
+        "franquia"
+      ],
+      [
+        "reserva"
+      ],
+      [
+        "limite"
+      ],
+      [
+        "valor"
+      ],
+      [
+        "saldo"
+      ],
+      [
+        "perda"
+      ],
+      [
+        "total"
+      ],
+      [
+        "taxa"
+      ]
+    ],
     "image": [
       [
         "imagem"
@@ -3069,6 +3554,12 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "memorável"
+      ]
+    ],
+    "chain_of": [
+      [
+        "cadeia",
+        "de"
       ]
     ],
     "one_value": [
@@ -3953,6 +4444,18 @@ export const keywords: Record<string, KeywordTable> = {
         "es"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "se",
+        "aplica",
+        "cuando"
+      ],
+      [
+        "se",
+        "aplica",
+        "donde"
+      ]
+    ],
     "annexes": [
       [
         "los",
@@ -3973,6 +4476,13 @@ export const keywords: Record<string, KeywordTable> = {
       ]
     ],
     "guard": [
+      [
+        "el",
+        "contexto",
+        "de",
+        "los",
+        "hechos"
+      ],
       [
         "la",
         "base",
@@ -4097,6 +4607,13 @@ export const keywords: Record<string, KeywordTable> = {
         "regla"
       ]
     ],
+    "does_not_apply": [
+      [
+        "no",
+        "se",
+        "aplica"
+      ]
+    ],
     "if": [
       [
         "si"
@@ -4182,6 +4699,173 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "todos",
+        "los",
+        "siguientes"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "cualquiera",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "cualquiera",
+        "de",
+        "las",
+        "siguientes"
+      ],
+      [
+        "uno",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "una",
+        "de",
+        "las",
+        "siguientes"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "ninguno",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "ninguna",
+        "de",
+        "las",
+        "siguientes"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "cada",
+        "uno",
+        "de",
+        "los",
+        "siguientes"
+      ],
+      [
+        "todos",
+        "los",
+        "siguientes"
+      ],
+      [
+        "todas",
+        "las",
+        "siguientes"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "cualquiera",
+        "de"
+      ],
+      [
+        "alguno",
+        "de"
+      ],
+      [
+        "alguna",
+        "de"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "ninguno",
+        "de"
+      ],
+      [
+        "ninguna",
+        "de"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "con",
+        "un",
+        "máximo",
+        "de"
+      ],
+      [
+        "hasta"
+      ]
+    ],
+    "amount_less": [
+      [
+        "deducido"
+      ],
+      [
+        "deducida"
+      ],
+      [
+        "menos"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "el",
+        "que",
+        "sea",
+        "menor"
+      ],
+      [
+        "lo",
+        "que",
+        "sea",
+        "menor"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "el",
+        "que",
+        "sea",
+        "mayor"
+      ],
+      [
+        "lo",
+        "que",
+        "sea",
+        "mayor"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "el",
+        "menor",
+        "de",
+        "los",
+        "siguientes",
+        "importes"
+      ],
+      [
+        "el",
+        "menor",
+        "de",
+        "los",
+        "siguientes"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "el",
+        "mayor",
+        "de",
+        "los",
+        "siguientes",
+        "importes"
+      ],
+      [
+        "el",
+        "mayor",
+        "de",
         "los",
         "siguientes"
       ]
@@ -4965,6 +5649,44 @@ export const keywords: Record<string, KeywordTable> = {
         "pago"
       ]
     ],
+    "amount_kind": [
+      [
+        "indemnización"
+      ],
+      [
+        "compensación"
+      ],
+      [
+        "franquicia"
+      ],
+      [
+        "prestación"
+      ],
+      [
+        "deducible"
+      ],
+      [
+        "reserva"
+      ],
+      [
+        "pérdida"
+      ],
+      [
+        "límite"
+      ],
+      [
+        "valor"
+      ],
+      [
+        "saldo"
+      ],
+      [
+        "total"
+      ],
+      [
+        "tasa"
+      ]
+    ],
     "image": [
       [
         "imagen"
@@ -5117,6 +5839,12 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "memorable"
+      ]
+    ],
+    "chain_of": [
+      [
+        "cadena",
+        "de"
       ]
     ],
     "one_value": [
@@ -5960,6 +6688,16 @@ export const keywords: Record<string, KeywordTable> = {
         "est"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "s'applique",
+        "lorsque"
+      ],
+      [
+        "s'applique",
+        "quand"
+      ]
+    ],
     "annexes": [
       [
         "les",
@@ -5997,6 +6735,12 @@ export const keywords: Record<string, KeywordTable> = {
         "les",
         "événements",
         "prolog"
+      ],
+      [
+        "le",
+        "contexte",
+        "des",
+        "faits"
       ],
       [
         "les",
@@ -6141,6 +6885,13 @@ export const keywords: Record<string, KeywordTable> = {
         "règle"
       ]
     ],
+    "does_not_apply": [
+      [
+        "ne",
+        "s'applique",
+        "pas"
+      ]
+    ],
     "if": [
       [
         "si"
@@ -6233,6 +6984,169 @@ export const keywords: Record<string, KeywordTable> = {
       [
         "tous",
         "les",
+        "suivants"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "l'une",
+        "des",
+        "suivantes"
+      ],
+      [
+        "une",
+        "des",
+        "suivantes"
+      ],
+      [
+        "l'un",
+        "des",
+        "suivants"
+      ],
+      [
+        "un",
+        "des",
+        "suivants"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "aucune",
+        "des",
+        "suivantes"
+      ],
+      [
+        "aucun",
+        "des",
+        "suivants"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "toutes",
+        "les",
+        "suivantes"
+      ],
+      [
+        "chacun",
+        "des",
+        "suivants"
+      ],
+      [
+        "tous",
+        "les",
+        "suivants"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "une",
+        "de"
+      ],
+      [
+        "un",
+        "de"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "aucune",
+        "de"
+      ],
+      [
+        "aucun",
+        "de"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "dans",
+        "la",
+        "limite",
+        "de"
+      ],
+      [
+        "à",
+        "concurrence",
+        "de"
+      ],
+      [
+        "jusqu'à"
+      ]
+    ],
+    "amount_less": [
+      [
+        "déduction",
+        "faite",
+        "de"
+      ],
+      [
+        "moins"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "le",
+        "moins",
+        "élevé",
+        "des",
+        "deux"
+      ],
+      [
+        "le",
+        "plus",
+        "petit",
+        "des",
+        "deux"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "le",
+        "plus",
+        "élevé",
+        "des",
+        "deux"
+      ],
+      [
+        "le",
+        "plus",
+        "grand",
+        "des",
+        "deux"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "le",
+        "moins",
+        "élevé",
+        "des",
+        "montants",
+        "suivants"
+      ],
+      [
+        "le",
+        "plus",
+        "petit",
+        "des",
+        "suivants"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "le",
+        "plus",
+        "élevé",
+        "des",
+        "montants",
+        "suivants"
+      ],
+      [
+        "le",
+        "plus",
+        "grand",
+        "des",
         "suivants"
       ]
     ],
@@ -7023,6 +7937,47 @@ export const keywords: Record<string, KeywordTable> = {
         "coût"
       ]
     ],
+    "amount_kind": [
+      [
+        "indemnisation"
+      ],
+      [
+        "compensation"
+      ],
+      [
+        "prestation"
+      ],
+      [
+        "franchise"
+      ],
+      [
+        "indemnité"
+      ],
+      [
+        "plafond"
+      ],
+      [
+        "réserve"
+      ],
+      [
+        "limite"
+      ],
+      [
+        "valeur"
+      ],
+      [
+        "solde"
+      ],
+      [
+        "perte"
+      ],
+      [
+        "total"
+      ],
+      [
+        "taux"
+      ]
+    ],
     "image": [
       [
         "image"
@@ -7173,6 +8128,12 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "mémorisé"
+      ]
+    ],
+    "chain_of": [
+      [
+        "chaîne",
+        "de"
       ]
     ],
     "one_value": [
@@ -8026,6 +8987,18 @@ export const keywords: Record<string, KeywordTable> = {
         "è"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "si",
+        "applica",
+        "quando"
+      ],
+      [
+        "si",
+        "applica",
+        "dove"
+      ]
+    ],
     "annexes": [
       [
         "gli",
@@ -8055,6 +9028,12 @@ export const keywords: Record<string, KeywordTable> = {
         "base",
         "di",
         "conoscenza"
+      ],
+      [
+        "il",
+        "contesto",
+        "dei",
+        "fatti"
       ],
       [
         "gli",
@@ -8178,6 +9157,13 @@ export const keywords: Record<string, KeywordTable> = {
         "regola"
       ]
     ],
+    "does_not_apply": [
+      [
+        "non",
+        "si",
+        "applica"
+      ]
+    ],
     "if": [
       [
         "se"
@@ -8263,6 +9249,167 @@ export const keywords: Record<string, KeywordTable> = {
       [
         "tutti",
         "i",
+        "seguenti"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "uno",
+        "qualsiasi",
+        "dei",
+        "seguenti"
+      ],
+      [
+        "una",
+        "delle",
+        "seguenti"
+      ],
+      [
+        "uno",
+        "dei",
+        "seguenti"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "nessuna",
+        "delle",
+        "seguenti"
+      ],
+      [
+        "nessuno",
+        "dei",
+        "seguenti"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "ciascuno",
+        "dei",
+        "seguenti"
+      ],
+      [
+        "tutte",
+        "le",
+        "seguenti"
+      ],
+      [
+        "tutti",
+        "i",
+        "seguenti"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "qualsiasi",
+        "di"
+      ],
+      [
+        "uno",
+        "di"
+      ],
+      [
+        "una",
+        "di"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "nessuno",
+        "di"
+      ],
+      [
+        "nessuna",
+        "di"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "fino",
+        "a",
+        "un",
+        "massimo",
+        "di"
+      ],
+      [
+        "entro",
+        "il",
+        "limite",
+        "di"
+      ],
+      [
+        "fino",
+        "a"
+      ]
+    ],
+    "amount_less": [
+      [
+        "dedotto"
+      ],
+      [
+        "dedotta"
+      ],
+      [
+        "meno"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "quale",
+        "che",
+        "sia",
+        "il",
+        "minore"
+      ],
+      [
+        "il",
+        "minore",
+        "dei",
+        "due"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "quale",
+        "che",
+        "sia",
+        "il",
+        "maggiore"
+      ],
+      [
+        "il",
+        "maggiore",
+        "dei",
+        "due"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "il",
+        "minore",
+        "dei",
+        "seguenti",
+        "importi"
+      ],
+      [
+        "il",
+        "minore",
+        "dei",
+        "seguenti"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "il",
+        "maggiore",
+        "dei",
+        "seguenti",
+        "importi"
+      ],
+      [
+        "il",
+        "maggiore",
+        "dei",
         "seguenti"
       ]
     ],
@@ -9073,6 +10220,44 @@ export const keywords: Record<string, KeywordTable> = {
         "euro"
       ]
     ],
+    "amount_kind": [
+      [
+        "prestazione"
+      ],
+      [
+        "franchigia"
+      ],
+      [
+        "indennizzo"
+      ],
+      [
+        "scoperto"
+      ],
+      [
+        "compenso"
+      ],
+      [
+        "riserva"
+      ],
+      [
+        "perdita"
+      ],
+      [
+        "limite"
+      ],
+      [
+        "valore"
+      ],
+      [
+        "totale"
+      ],
+      [
+        "saldo"
+      ],
+      [
+        "tasso"
+      ]
+    ],
     "image": [
       [
         "immagine"
@@ -9224,6 +10409,12 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "memorabile"
+      ]
+    ],
+    "chain_of": [
+      [
+        "catena",
+        "di"
       ]
     ],
     "one_value": [
@@ -10099,6 +11290,16 @@ export const keywords: Record<string, KeywordTable> = {
         "ist"
       ]
     ],
+    "marker_applies_where": [
+      [
+        "gilt",
+        "sofern"
+      ],
+      [
+        "gilt",
+        "wenn"
+      ]
+    ],
     "annexes": [
       [
         "die",
@@ -10119,6 +11320,10 @@ export const keywords: Record<string, KeywordTable> = {
       [
         "die",
         "Prolog-Ereignisse"
+      ],
+      [
+        "der",
+        "Faktenhintergrund"
       ],
       [
         "die",
@@ -10288,6 +11493,17 @@ export const keywords: Record<string, KeywordTable> = {
         "regel"
       ]
     ],
+    "does_not_apply": [
+      [
+        "findet",
+        "keine",
+        "Anwendung"
+      ],
+      [
+        "gilt",
+        "nicht"
+      ]
+    ],
     "if": [
       [
         "falls"
@@ -10435,6 +11651,165 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "alle",
+        "folgenden"
+      ]
+    ],
+    "any_of_the_following": [
+      [
+        "einem",
+        "der",
+        "folgenden"
+      ],
+      [
+        "einer",
+        "der",
+        "folgenden"
+      ],
+      [
+        "eines",
+        "der",
+        "folgenden"
+      ],
+      [
+        "eine",
+        "der",
+        "folgenden"
+      ]
+    ],
+    "none_of_the_following": [
+      [
+        "keinem",
+        "der",
+        "folgenden"
+      ],
+      [
+        "keiner",
+        "der",
+        "folgenden"
+      ],
+      [
+        "keines",
+        "der",
+        "folgenden"
+      ],
+      [
+        "keine",
+        "der",
+        "folgenden"
+      ]
+    ],
+    "all_of_the_following": [
+      [
+        "jedem",
+        "der",
+        "folgenden"
+      ],
+      [
+        "allen",
+        "folgenden"
+      ],
+      [
+        "alle",
+        "folgenden"
+      ]
+    ],
+    "any_of_list": [
+      [
+        "einem",
+        "von"
+      ],
+      [
+        "einer",
+        "von"
+      ],
+      [
+        "eines",
+        "von"
+      ]
+    ],
+    "none_of_list": [
+      [
+        "keinem",
+        "von"
+      ],
+      [
+        "keiner",
+        "von"
+      ],
+      [
+        "keines",
+        "von"
+      ]
+    ],
+    "amount_up_to": [
+      [
+        "höchstens"
+      ],
+      [
+        "bis",
+        "zu"
+      ]
+    ],
+    "amount_less": [
+      [
+        "abzüglich"
+      ]
+    ],
+    "amount_whichever_less": [
+      [
+        "der",
+        "niedrigere",
+        "der",
+        "beiden"
+      ],
+      [
+        "der",
+        "kleinere",
+        "der",
+        "beiden"
+      ]
+    ],
+    "amount_whichever_greater": [
+      [
+        "der",
+        "größere",
+        "der",
+        "beiden"
+      ],
+      [
+        "der",
+        "höhere",
+        "der",
+        "beiden"
+      ]
+    ],
+    "amount_least_of": [
+      [
+        "der",
+        "niedrigste",
+        "der",
+        "folgenden",
+        "Beträge"
+      ],
+      [
+        "der",
+        "niedrigste",
+        "der",
+        "folgenden"
+      ]
+    ],
+    "amount_greatest_of": [
+      [
+        "der",
+        "höchste",
+        "der",
+        "folgenden",
+        "Beträge"
+      ],
+      [
+        "der",
+        "höchste",
+        "der",
         "folgenden"
       ]
     ],
@@ -10709,6 +12084,18 @@ export const keywords: Record<string, KeywordTable> = {
         "irgendein"
       ],
       [
+        "dieser"
+      ],
+      [
+        "dieses"
+      ],
+      [
+        "diesem"
+      ],
+      [
+        "diesen"
+      ],
+      [
         "einige"
       ],
       [
@@ -10722,6 +12109,9 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "eines"
+      ],
+      [
+        "diese"
       ],
       [
         "eine"
@@ -11186,6 +12576,21 @@ export const keywords: Record<string, KeywordTable> = {
       ]
     ],
     "definite_article": [
+      [
+        "dieser"
+      ],
+      [
+        "dieses"
+      ],
+      [
+        "diesem"
+      ],
+      [
+        "diesen"
+      ],
+      [
+        "diese"
+      ],
       [
         "der"
       ],
@@ -11686,6 +13091,41 @@ export const keywords: Record<string, KeywordTable> = {
         "Euro"
       ]
     ],
+    "amount_kind": [
+      [
+        "Entschädigung"
+      ],
+      [
+        "Höchstbetrag"
+      ],
+      [
+        "Selbstbehalt"
+      ],
+      [
+        "Leistung"
+      ],
+      [
+        "Reserve"
+      ],
+      [
+        "Verlust"
+      ],
+      [
+        "Grenze"
+      ],
+      [
+        "Saldo"
+      ],
+      [
+        "Summe"
+      ],
+      [
+        "Wert"
+      ],
+      [
+        "Satz"
+      ]
+    ],
     "image": [
       [
         "Bild"
@@ -11966,6 +13406,12 @@ export const keywords: Record<string, KeywordTable> = {
       ],
       [
         "gemerkt"
+      ]
+    ],
+    "chain_of": [
+      [
+        "Kette",
+        "von"
       ]
     ],
     "one_value": [
@@ -12775,6 +14221,7 @@ export const keywordCategories: Record<string, string> = {
   "meta_target": "section",
   "marker": "section",
   "marker_is": "section",
+  "marker_applies_where": "section",
   "annexes": "section",
   "guard": "section",
   "reserved_word": "section",
@@ -12783,6 +14230,7 @@ export const keywordCategories: Record<string, string> = {
   "and_unknowns": "expect",
   "and_any_unknowns": "expect",
   "rule": "rule",
+  "does_not_apply": "rule",
   "if": "rule",
   "only_if": "rule",
   "unless": "rule",
@@ -12792,6 +14240,17 @@ export const keywordCategories: Record<string, string> = {
   "either": "connective",
   "any_of": "connective",
   "all_of": "connective",
+  "any_of_the_following": "connective",
+  "none_of_the_following": "connective",
+  "all_of_the_following": "connective",
+  "any_of_list": "connective",
+  "none_of_list": "connective",
+  "amount_up_to": "connective",
+  "amount_less": "connective",
+  "amount_whichever_less": "connective",
+  "amount_whichever_greater": "connective",
+  "amount_least_of": "connective",
+  "amount_greatest_of": "connective",
   "at_least_one_of": "connective",
   "one": "connective",
   "of": "connective",
@@ -12843,6 +14302,7 @@ export const keywordCategories: Record<string, string> = {
   "connective_heuristic": "class",
   "value_kind": "class",
   "money_type": "class",
+  "amount_kind": "class",
   "image": "fact_addition",
   "lps_when": "lps",
   "lps_then": "lps",
@@ -12865,6 +14325,7 @@ export const keywordCategories: Record<string, string> = {
   "lps_of": "lps",
   "provenance_required": "section",
   "memorable": "template_addition",
+  "chain_of": "template_addition",
   "one_value": "template_addition",
   "judged": "template_addition",
   "according_to": "provenance",

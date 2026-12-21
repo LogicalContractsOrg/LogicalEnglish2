@@ -144,7 +144,7 @@ translator that builds its IR itself from a foreign format, read
 
 This is the row in `migration/le_importers.pl`:
 
-<!-- from: migration/le_importers.pl lines 66-69 -->
+<!-- from: migration/le_importers.pl lines 67-70 -->
 ```prolog
 le_import:importer(scasp, "s(CASP) or Prolog program (LE1's s(CASP) translations too)",
                    [pl, scasp, lp], File,
@@ -177,6 +177,22 @@ into `OutDir/sources/`, builds the migration term, calls
 report it gets back. An import predicate may take a fourth argument,
 `Options`, which holds `target(lps)` when the LPS2 IDE is the one opening the
 file.
+
+A note can also be a next step: `link(Title, Url)`. The reply carries it in
+`links`, not in `notes`, and the editor shows it as a link under its report,
+opened in a new tab (only a link to a page of the same server, a `Url` that
+starts with `/`). In `Url`, `{source}` stands for the name the program opens
+as (`imported/<id>/<name>`) and `{folder}` for its folder (`imported/<id>`),
+which the translator cannot know when it writes the note. The InsurML
+importer of lpsPlus uses one to open the Contract Assistant on its program.
+
+Some translators are in the private lpsPlus repository. Where the
+installation has lpsPlus (`le_plus.pl`), the end of
+`migration/le_importers.pl` loads lpsPlus's own `migration/le_importers.pl`,
+whose rows join the same table and check their own licence.
+
+An archive whose member names use `\` between folders (some Windows tools
+write them) is extracted as its folders.
 
 An exporter has a row of the same shape, `le_import:exporter/6`, and usually
 a check, `le_import:export_check/2` (§3.5).

@@ -70,6 +70,20 @@ import_asker(_Input, OutDir, Options, imported(LEFile, [Note])) :-
         format(S, "the target language is: prolog.~n~nthe templates are:~n    *a thing* is ready.~n~nthe knowledge base asker includes:~n~nx is ready.~n", []),
         close(S)).
 
+%   A made-up translator whose reply offers a next step: a link note
+%   (`link(Title, Url)`), with the placeholders that le_import.pl fills.
+le_import:importer(linker, "Linker (test)", [linker], File,
+                   test_le_import:import_linker, test_le_import:detect_linker) :-
+    this_file(File).
+
+detect_linker(Input) :- file_name_extension(_, linker, Input).
+
+import_linker(_Input, OutDir, imported(LEFile, ["linked", link("Next step", "/next/?program={source}&text={folder}/sources/a.txt")])) :-
+    atomic_list_concat([OutDir, '/linker.le'], LEFile),
+    setup_call_cleanup(open(LEFile, write, S),
+        format(S, "the target language is: prolog.~n~nthe templates are:~n    *a thing* is ready.~n~nthe knowledge base linker includes:~n~nx is ready.~n", []),
+        close(S)).
+
 %   The made-up exporter: a program with `*a thing* is ready` rules written
 %   back as arrows (the importer's own format), with a link.
 :- multifile le_import:exporter/6.
@@ -169,6 +183,29 @@ test(archive_of_one_folder) :-
     import_upload("proj.zip", base64(B64), R, []),
     R.importer == "Arrow rules (test)",
     once(sub_string(R.document, _, _, _, "q is ready if")).
+
+%   Some Windows tools write `\\` between the folders of a member's name:
+%   the archive still extracts as its folders (an InsurML bundle did this).
+test(archive_with_backslash_names) :-
+    tmp_file_stream(Zip, S, [extension(zip)]), close(S),
+    zip_of(Zip, ['proj\\rules.arrows'-"b => c\n", 'proj\\docs\\readme.txt'-"hello"]),
+    base64_of_file(Zip, B64),
+    import_upload("back.zip", base64(B64), R, []),
+    R.importer == "Arrow rules (test)",
+    once(sub_string(R.document, _, _, _, "c is ready if")),
+    memberchk("sources/docs/readme.txt", R.files).
+
+%   A link note is not a note: it is a link of the reply, its placeholders
+%   filled with where the program opens.
+test(a_link_note_becomes_a_link) :-
+    import_upload("x.linker", text("anything"), R, []),
+    R.notes == ["linked"],
+    R.links = [L],
+    L.title == "Next step",
+    atom_string(Src, R.source),
+    file_directory_name(Src, Folder),
+    format(string(Expected), "/next/?program=~w&text=~w/sources/a.txt", [Src, Folder]),
+    L.url == Expected.
 
 test(archive_members_leaving_the_tree_are_skipped) :-
     tmp_file_stream(Zip, S, [extension(zip)]), close(S),

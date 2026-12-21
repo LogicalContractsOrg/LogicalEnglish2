@@ -1510,7 +1510,8 @@ const queryChannel = new BroadcastChannel('le-query-editor');
                       : t('Everything was translated.'),
                 ...((data.notes || []) as string[]).slice(0, 12).map((n: string) => '• ' + n),
             ];
-            showImportReport(lines, data.ledger ? () => showLedger({ example }) : undefined);
+            const links = ((data.links || []) as { title: string; url: string }[]);
+            showImportReport(lines, data.ledger ? () => showLedger({ example }) : undefined, links);
         } catch (err: any) {
             if (!cancelled) alert(`${t('Could not open')} ${file.name}: ${err.message}`);
         } finally {
@@ -1520,7 +1521,8 @@ const queryChannel = new BroadcastChannel('le-query-editor');
         }
     };
     // A dismissable note under the menu bar: what was translated, and how.
-    const showImportReport = (lines: string[], openLedger?: () => void) => {
+    const showImportReport = (lines: string[], openLedger?: () => void,
+                              links: { title: string; url: string }[] = []) => {
         document.getElementById('import-report')?.remove();
         const box = document.createElement('div');
         box.id = 'import-report';
@@ -1538,6 +1540,18 @@ const queryChannel = new BroadcastChannel('le-query-editor');
             link.style.cssText = 'display:block;margin-top:6px';
             link.onclick = (e) => { e.preventDefault(); openLedger(); };
             box.appendChild(link);
+        }
+        // The next steps the translator offers (le_import.pl, link notes):
+        // opened in a new tab, on this server only.
+        for (const l of links) {
+            if (!l.url.startsWith('/')) continue;
+            const a = document.createElement('a');
+            a.className = 'import-report-link';
+            a.href = l.url;
+            a.target = '_blank';
+            a.textContent = l.title;
+            a.style.cssText = 'display:block;margin-top:6px';
+            box.appendChild(a);
         }
         const close = document.createElement('span');
         close.textContent = '×';
