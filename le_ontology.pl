@@ -43,6 +43,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(zip)).
+:- use_module(le_zip_check).   % before library(zip) opens a downloaded archive
 :- use_module(library(readutil)).
 
 :- dynamic loaded_ontology/1.
@@ -220,6 +221,7 @@ zip_member_lines(Dir, Base, Goal) :-
                        stream_lines(In, Goal),
                        close(In)).
 zip_member_lines(Zip, Base, Goal) :-
+    zip_must_be_safe(Zip, [max_unpacked(4294967296)]),
     setup_call_cleanup(
         zip_open(Zip, read, Z, []),
         (   zip_member_named(Z, Base)

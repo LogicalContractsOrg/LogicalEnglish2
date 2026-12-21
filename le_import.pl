@@ -160,6 +160,7 @@
 :- use_module(library(filesex)).
 :- use_module(library(readutil)).
 :- use_module(library(zip)).
+:- use_module(le_zip_check).   % before library(zip) opens an upload
 :- use_module(library(base64)).
 :- use_module(library(option)).
 :- use_module(library(modules)).      % in_temporary_module/3: partial exports
@@ -221,6 +222,20 @@ import_upload(FileName0, Content, Reply, Options) :-
     write_upload(InFile, Content),
     file_name_extension(Stem0, Ext0, FileName),
     downcase_atom(Ext0, Ext),
+    (   Ext == zip, zip_refusal(InFile, Refusal)
+    ->  Reply = _{error: Refusal}
+    ;   import_written(FileName, InFile, InDir, OutDir, Stem0, Ext, Id, Options, Reply)
+    ).
+
+%   An uploaded zip that SWI-Prolog's library(zip) cannot be given: the
+%   message saying why (le_zip_check.pl: opening some damaged archives
+%   aborts the whole process).
+zip_refusal(Zip, Message) :-
+    catch(( zip_must_be_safe(Zip), fail ),
+          error(format(F, A), zip_refused(_)),
+          format(string(Message), F, A)).
+
+import_written(FileName, InFile, InDir, OutDir, Stem0, Ext, Id, Options, Reply) :-
     (   Ext == zip
     ->  atomic_list_concat([InDir, '/', Stem0], Tree),
         extract_zip(InFile, Tree),
@@ -577,8 +592,10 @@ stem_code(_, 0'_).
 		 *******************************/
 
 %   Every member of the archive, below Tree. A member whose name would leave
-%   Tree (an absolute path, `..`) is skipped.
+%   Tree (an absolute path, `..`) is skipped. The archive is checked first
+%   (zip_must_be_safe/1): library(zip) aborts the process on some damaged ones.
 extract_zip(Zip, Tree) :-
+    zip_must_be_safe(Zip),
     make_directory_path(Tree),
     setup_call_cleanup(
         zip_open(Zip, read, Z, []),

@@ -45,6 +45,7 @@
 :- use_module(library(http/json)).
 :- endif.
 :- use_module(library(zip)).
+:- use_module(le2(le_zip_check)).   % before library(zip) opens a container
 :- use_module(library(crypto)).
 :- use_module(jsonata_parser).
 
@@ -305,6 +306,7 @@ container_files(File, Files, Issues) :-
     b_setval(ruml_container_dir, Dir).
 
 zip_extract(File, Dir) :-
+    zip_must_be_safe(File),     % library(zip) aborts the process on some damaged archives
     setup_call_cleanup(zip_open(File, read, Z, []),
         ( zip_goto(Z, first), extract_all(Z, Dir) ),
         zip_close(Z)).

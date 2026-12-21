@@ -194,6 +194,20 @@ whose rows join the same table and check their own licence.
 An archive whose member names use `\` between folders (some Windows tools
 write them) is extracted as its folders.
 
+Before an archive is opened, `le_zip_check.pl` reads its structure in plain
+Prolog (it also runs in the WebAssembly build). SWI-Prolog's `library(zip)`
+can stop the whole server on a damaged archive. In SWI-Prolog 10.1.12,
+`zip_open/4` aborts the process on an empty file, on bytes that are not a
+zip, on a zip cut short or encoded as UTF-8 on the way, and on an end record
+with a wrong offset or count. An entry whose local header disagrees with its
+central header makes `zipper_open_current/3` start the debugger: with no
+terminal, that ends the main thread's process or aborts a server thread past
+`catch/3`. File ▸ Open answers such an upload with the reason, and nothing is
+extracted. A translator that opens a zip itself calls
+`zip_must_be_safe(File)` first. That predicate throws
+`error(format(Msg), zip_refused(Reason))`. Use `zip_check(File, Result)` when
+you want the reason as a term.
+
 An exporter has a row of the same shape, `le_import:exporter/6`, and usually
 a check, `le_import:export_check/2` (§3.5).
 
