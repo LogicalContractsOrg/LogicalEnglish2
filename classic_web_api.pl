@@ -466,7 +466,9 @@ handle_landing_page(Request) :-
     % editor keeps (Misc > Language).
     le_i18n:set_le_language(default),
     http_parameters(Request, [run_tests(RunTests, [boolean, optional(true), default(false)]),
-                              dir(DirParam0, [optional(true), default('')])]),
+                              dir(DirParam00, [optional(true), default('')]),
+                              readme(ReadmeParam, [optional(true), default('')])]),
+    readme_dir_param(DirParam00, ReadmeParam, DirParam0),
     visitor(UserEmail, UserRoles),
     (   RunTests == true ->
         le_examples_dir(Dir), le_kbs:runTestsInDir(Dir, Results),
@@ -874,6 +876,22 @@ normalize_dir_param(D0, D) :-
         normalize_dir_param(D1, D)
     ;   D0 == '/' -> D = ''
     ;   D = D0
+    ).
+
+%!  readme_dir_param(+DirParam0:atom, +ReadmeParam:atom, -DirParam:atom) is det.
+%
+%   ?readme=<folder> alone, the address the README panel copies, focuses the
+%   page on that folder when it is a folder of the unlisted tree
+%   (?readme=private/acme): the full list never shows such a folder, so its
+%   README would have nowhere to come from. Any other folder's README is on
+%   the full list already.
+readme_dir_param(DirParam0, ReadmeParam, DirParam) :-
+    (   DirParam0 == '',
+        normalize_dir_param(ReadmeParam, Readme),
+        atomic_list_concat([Root, _|_], '/', Readme),
+        le_kbs:le_private_examples_dir(Root, _)
+    ->  DirParam = Readme
+    ;   DirParam = DirParam0
     ).
 
 %!  landing_focus(+DirParam:atom, +Dir:atom, +UserRoles:list, -ExampleItems:list, -FocusNote) is det.

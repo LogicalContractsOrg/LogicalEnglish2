@@ -454,6 +454,9 @@ closes(_, [tok(punct, _, _, '.')|_]) :- !.
 %   lines below it (language.md §18.1, §18.4: "the loss is caused by any of
 %   the following:").
 closes(_, [tok(punct, _, _, ':')|Rest]) :- \+ value_list_colon(Rest), !.
+closes(templates(_), _) :- !.
+closes((table), Cur) :- !, memberchk(tok(punct, _, _, '|'), Cur).
+closes(table_first, _) :- !.
 
 value_list_colon(RevToks) :-
     findall(W, ( member(tok(Type, _, _, W0), RevToks), memberchk(Type, [word, num]), lower_word(W0, W) ), RevWords),
@@ -462,9 +465,6 @@ value_list_colon(RevToks) :-
                  amount_least_of, amount_greatest_of]),
     kw_synonym_words(Key, P0), maplist(lower_word, P0, P),
     append(_, P, Words), !.
-closes(templates(_), _) :- !.
-closes((table), Cur) :- !, memberchk(tok(punct, _, _, '|'), Cur).
-closes(table_first, _) :- !.
 
 %   make_unit(+Toks, +Mode, -Unit, -HeaderMode)
 make_unit(Toks, Mode, u(Kind, S, E, Toks), HMode) :-
