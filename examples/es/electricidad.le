@@ -1,0 +1,205 @@
+% Documento de referencia — Pregunta 2
+% Diseño de un sistema de soporte con baterías para un hogar regular.
+%
+% Supuestos:
+%   - Apagón de hasta 8 horas.
+%   - Potencias promedio; no se modelan picos de arranque del compresor.
+%   - La iluminación es una sola carga de 180 W (20 bombillos de 9 W).
+%   - Baterías de 12 V y 200 Ah; 4 en serie por cadena (48 V).
+%   - Profundidad de descarga 80 %, eficiencia del inversor 90 %,
+%     margen del inversor 25 %.
+%   - Límite de espacio y presupuesto: 8 baterías y 3 kW.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un artefacto* consume *una potencia*.
+    *un artefacto* se usa *unas horas*.
+    *un artefacto* consume *una energía* en total.
+    *un artefacto* es una carga crítica.
+    la vivienda soporta *un artefacto*.
+    la vivienda soporta *una energía* en total.
+    la vivienda exige *una potencia*.
+    el banco requiere *una capacidad*.
+    la capacidad instalada es *una capacidad*.
+    el sistema usa *un número* de baterías.
+    el inversor entrega *una potencia*.
+    el veredicto es *un veredicto*.
+    se recomienda *una acción*.
+
+las constantes son:
+    la profundidad de descarga es 80.
+    la eficiencia del inversor es 90.
+    el voltaje del sistema es 48.
+    la capacidad de la batería es 200.
+    el margen del inversor es 125.
+
+las funciones son:
+    el factor es *un número*.
+
+la base de conocimiento inversor incluye:
+
+% Energía de cada carga: potencia por horas de uso.
+un artefacto consume una energía en total si
+    el artefacto consume una potencia
+    y el artefacto se usa unas horas
+    y la energía = la potencia * las horas.
+
+% Solo se soportan las cargas críticas.
+la vivienda soporta un artefacto si
+    el artefacto es una carga crítica.
+
+% Energía total soportada: suma de las energías de las cargas soportadas.
+la vivienda soporta una energía en total si
+    la energía es la suma de cada consumo tal que
+        la vivienda soporta un artefacto
+        y el artefacto consume el consumo en total.
+
+% Potencia simultánea de las cargas soportadas.
+la vivienda exige una potencia si
+    la potencia es la suma de cada P tal que
+        la vivienda soporta un artefacto
+        y el artefacto consume P.
+
+% Capacidad mínima del banco, en Ah a 48 V:
+%   E / (DoD * eficiencia * voltaje), redondeada hacia arriba.
+% El factor reúne la profundidad de descarga y la eficiencia.
+el factor es un número si
+    el número = la profundidad de descarga / 100 * la eficiencia del inversor / 100.
+
+el banco requiere una capacidad si
+    la vivienda soporta una energía en total
+    y la capacidad = ceiling(la energía / (el factor * el voltaje del sistema)).
+
+% Capacidad instalada: cada cadena de 4 baterías aporta 200 Ah a 48 V.
+la capacidad instalada es una capacidad si
+    el sistema usa un número de baterías
+    y la capacidad = (el número / 4) * la capacidad de la batería.
+
+% Número de baterías: 4 en serie por cadena y ceiling de las cadenas necesarias.
+el sistema usa un número de baterías si
+    el banco requiere una capacidad
+    y el número = 4 * ceiling(la capacidad / la capacidad de la batería).
+
+% Potencia mínima del inversor, con el margen del 25 %.
+el inversor entrega una potencia si
+    la vivienda exige una potencia requerida
+    y la potencia = ceiling(la potencia requerida * el margen del inversor / 100).
+
+% Veredicto: viable si no supera 8 baterías ni 3 kW.
+el veredicto es "viable" si
+    el sistema usa un número de baterías
+    y el número =< 8
+    y el inversor entrega una potencia
+    y la potencia =< 3000.
+
+el veredicto es "no viable" si
+    el sistema usa un número de baterías
+    y el número > 8.
+
+el veredicto es "no viable" si
+    el sistema usa un número de baterías
+    y el número =< 8
+    y el inversor entrega una potencia
+    y la potencia > 3000.
+
+% Recomendación según el veredicto.
+se recomienda "mantener el diseño esencial" si
+    el veredicto es "viable".
+
+se recomienda "no soportar la cocina eléctrica" si
+    el veredicto es "no viable".
+
+% ---------------------------------------------------------------------------
+% Escenario base: se soportan iluminación, nevera, computador y televisor.
+% La cocina eléctrica está presente, pero no se soporta.
+% ---------------------------------------------------------------------------
+escenario esencial es:
+    la iluminación consume 180.
+    la iluminación se usa 8.
+    la iluminación es una carga crítica.
+
+    la nevera consume 150.
+    la nevera se usa 8.
+    la nevera es una carga crítica.
+
+    el computador consume 200.
+    el computador se usa 4.
+    el computador es una carga crítica.
+
+    la television consume 80.
+    la television se usa 4.
+    la television es una carga crítica.
+
+    la cocina consume 8000.
+    la cocina se usa 2.
+
+    energia espera respuestas ["la vivienda soporta 3760 en total"].
+    potencia espera respuestas ["la vivienda exige 610"].
+    capacidad espera respuestas ["el banco requiere 109"].
+    instalada espera respuestas ["la capacidad instalada es 200"].
+    baterias espera respuestas ["el sistema usa 4 de baterías"].
+    inversor espera respuestas ["el inversor entrega 763"].
+    veredicto espera respuestas ["el veredicto es viable"].
+    recomendacion espera respuestas ["se recomienda mantener el diseño esencial"].
+
+% ---------------------------------------------------------------------------
+% Segundo escenario: se soporta también la cocina eléctrica.
+% Sirve para mostrar el costo de soportar una carga de 8 kW.
+% ---------------------------------------------------------------------------
+escenario con_cocina es:
+    la iluminación consume 180.
+    la iluminación se usa 8.
+    la iluminación es una carga crítica.
+
+    la nevera consume 150.
+    la nevera se usa 8.
+    la nevera es una carga crítica.
+
+    el computador consume 200.
+    el computador se usa 4.
+    el computador es una carga crítica.
+
+    la television consume 80.
+    la television se usa 4.
+    la television es una carga crítica.
+
+    la cocina consume 8000.
+    la cocina se usa 2.
+    la cocina es una carga crítica.
+
+    energia espera respuestas ["la vivienda soporta 19760 en total"].
+    potencia espera respuestas ["la vivienda exige 8610"].
+    capacidad espera respuestas ["el banco requiere 572"].
+    instalada espera respuestas ["la capacidad instalada es 600"].
+    baterias espera respuestas ["el sistema usa 12 de baterías"].
+    inversor espera respuestas ["el inversor entrega 10763"].
+    veredicto espera respuestas ["el veredicto es no viable"].
+    recomendacion espera respuestas ["se recomienda no soportar la cocina eléctrica"].
+
+% ---------------------------------------------------------------------------
+% Consultas (las mismas se usan en ambos escenarios).
+% ---------------------------------------------------------------------------
+consulta energia es:
+    la vivienda soporta cuál energía en total.
+
+consulta potencia es:
+    la vivienda exige cuál potencia.
+
+consulta capacidad es:
+    el banco requiere cuál capacidad.
+
+consulta instalada es:
+    la capacidad instalada es cuál capacidad.
+
+consulta baterias es:
+    el sistema usa cuál número de baterías.
+
+consulta inversor es:
+    el inversor entrega cuál potencia.
+
+consulta veredicto es:
+    el veredicto es cuál veredicto.
+
+consulta recomendacion es:
+    se recomienda cuál acción.
