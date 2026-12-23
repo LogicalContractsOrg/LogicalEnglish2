@@ -5,15 +5,15 @@ To gate CI, use the exit status of testing/run_tests.sh.
 Suite:      core (this repository alone; extension-dependent trees excluded)
 Command:    testing/run_tests.sh le   (or: runTests)
 Sibling:    testSuiteStatus.txt — all (core + trees requiring the proprietary le_extensions.pl)
-Generated:  2026-12-21 08:34:08 UTC
+Generated:  2026-12-23 17:09:40 UTC
 SWI-Prolog: 10.1.12
 Tree:       /work/
 
 Test Summary:
 -------------
-Files processed: 1065
-Total tests:     12859
-Passed:          12859
+Files processed: 1067
+Total tests:     12936
+Passed:          12936
 Failed:          0
 Errors/Timeouts: 0
 -------------
@@ -303,6 +303,7 @@ Detailed File Summary:
   [NONE] examples/regulatory/medicare/wheelchair_seating.le: 0 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/medicare/wheelchair_seating_cases.le: 30 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/pt_prestacao_social_unica/prestacao_social_unica.le: 67 Pass, 0 Fail, 0 Error
+  [PASS] examples/regulatory/uk_corporation_tax_small_profits/corporation_tax_small_profits.le: 58 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/fr_reglement_ia/agents_de_courtage.le: 16 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/dfe_funding/dfe_16_19_funding.le: 376 Pass, 0 Fail, 0 Error
   [PASS] examples/regulatory/dfe_funding/dfe_16_19_funding_tests.le: 920 Pass, 0 Fail, 0 Error
@@ -1077,7 +1078,8 @@ Detailed File Summary:
   [PASS] examples/es/ciudadania.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/es/conjuntos.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/es/dragon_feliz.le: 3 Pass, 0 Fail, 0 Error
-  [NONE] examples/es/justa.le: 0 Pass, 0 Fail, 0 Error
+  [PASS] examples/es/electricidad.le: 16 Pass, 0 Fail, 0 Error
+  [PASS] examples/es/justa.le: 3 Pass, 0 Fail, 0 Error
   [PASS] examples/fr/citoyennete.le: 2 Pass, 0 Fail, 0 Error
   [PASS] examples/it/bonus_asilo_nido.le: 4 Pass, 0 Fail, 0 Error
   [PASS] examples/it/cittadinanza.le: 2 Pass, 0 Fail, 0 Error

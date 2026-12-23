@@ -1,0 +1,1439 @@
+% The small profits rate and marginal relief: Part 3A of the Corporation Tax
+% Act 2010 (sections 18A to 18N), with the control rules it borrows (sections
+% 450 and 451), written by hand in Logical English from the text of the Act.
+%
+% A company resident in the United Kingdom pays corporation tax at 19 per cent
+% when its profits are small, at 25 per cent when they are not, and at 25 per
+% cent less a "marginal relief" in between. The two limits, £50,000 and
+% £250,000, are shared out among a company and its associated companies, so
+% most of Part 3A, and most of this program, is about which companies count.
+%
+% Sources (copies of their text are in sources/, beside this program):
+% - Corporation Tax Act 2010, as revised on legislation.gov.uk on 23 December 2026;
+% - Corporation Tax Act 2009, section 8;
+% - the Finance Acts that set the rates for the financial years 2022 to 2027;
+% - S.I. 2022/1203 and paragraph 3 of Schedule 1 to the National Insurance
+%   Contributions Act 2014 (substantial commercial interdependence);
+% - HMRC's Company Taxation Manual, CTM03905 to CTM03958, for its examples and
+%   for the method where the Act says only "proportionately".
+%
+% Contains public sector information licensed under the Open Government
+% Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+% This program is an adaptation of that information. It is not published or
+% endorsed by HM Revenue and Customs. It is provided "as is", without
+% warranty, and is not tax advice.
+%
+% HOW TO READ IT. A scenario states one company with its accounting period and
+% its profits, and who holds what in it and in other companies. Amounts are in
+% pounds. README.md says what was checked, how, and what is left out.
+
+the target language is: prolog.
+
+the knowledge base corporation_tax_small_profits includes these resources:
+    groups.pl.
+
+the templates are:
+
+% ---------------------------------------------------------------- the company (stated by a scenario)
+
+the accounting period of *a company* runs from *a date* to *a second date*; undefined.
+the taxable total profits of *a company* are *an amount*; undefined.
+*a company* received exempt distributions of *an amount* from *a payer*; undefined.
+*a company* is UK resident; undefined.
+*a company* has ring fence profits; undefined.
+*a company* is a close company; undefined.
+*a company* is incorporated; undefined.
+
+% ---------------------------------------------------------------- who holds what (stated by a scenario)
+
+*a holder* holds *a number* out of *a total* of the *a right* in *a company*; undefined.
+*a holder* holds *a right* in *a company* as *a capacity*; undefined.
+*a holder* is a nominee of *a person*; undefined.
+*a person* is a relative or partner of *a second person*; undefined.
+*a holder* takes part in the management of *a company*; undefined.
+the business of *a holder* includes the provision of finance; undefined.
+*a holder* lent to *a company* in the ordinary course of its business; undefined.
+there is another connection between *a company* and *a second company*; undefined.
+*a company* and *a second company* are under common control from *a date* to *a second date*; undefined.
+the commercial interdependence of *a company* and *a second company* is *a finding*; undefined.
+
+% ---------------------------------------------------------------- what the companies do (stated by a scenario)
+
+*a company* carried on no trade or business; undefined.
+*a company* carries on a business of making investments; undefined.
+*a company* carries on a trade; undefined.
+*a company* has assets other than shares in its subsidiaries; undefined.
+*a company* has income other than dividends; undefined.
+*a company* received dividends of *an amount*; undefined.
+*a company* paid dividends of *an amount*; undefined.
+the dividends received by *a company* are not exempt distributions; undefined.
+*a company* has chargeable gains; undefined.
+*a company* has expenses of management; undefined.
+*a company* has deductible charitable donations; undefined.
+*a payer* is a trading company or relevant holding company; undefined.
+there are arrangements for *a payer* to become a 75 per cent subsidiary; undefined.
+the main purpose of *a company* throughout the period is *a purpose*; undefined.
+*a company* lets its land to *a tenant*; undefined.
+*a tenant* is connected with *a company*; undefined.
+*a company* is in the period after its winding up started; undefined.
+*a company* was not a close investment holding company before its winding up; undefined.
+
+% ---------------------------------------------------------------- the law's figures (Finance Acts)
+
+financial year *a year* runs from *a date* to *a second date*.
+the main rate for financial year *a year* is *a rate*.
+the small profits rate for financial year *a year* is *a rate*.
+the marginal relief fraction for financial year *a year* is *a fraction*.
+the lower limit is changed to *an amount* for financial year *a year*; undefined.
+the upper limit is changed to *an amount* for financial year *a year*; undefined.
+
+% ---------------------------------------------------------------- tables
+
+*a right* gives control under *a paragraph* under table control_tests.
+the purpose *a purpose* is of kind *a kind* under table permitted_purposes.
+
+% ---------------------------------------------------------------- the period and the financial years
+
+the later of *a date* and *a second date* is *a third date*.
+the earlier of *a date* and *a second date* is *a third date*.
+the accounting period of *a company* has *a number* days.
+the accounting period of *a company* includes *a number* days of financial year *a year*; memorable.
+financial year *a year* has *a number* days.
+the lower limit of financial year *a year* is *an amount*.
+the upper limit of financial year *a year* is *an amount*.
+the limits change during the accounting period of *a company*; memorable.
+associated companies of *a company* for financial year *a year* are counted from *a date* to *a second date*; memorable.
+the days that scale the limits of *a company* for financial year *a year* are *a number*.
+
+% ---------------------------------------------------------------- control and association
+
+*a person* has an interest in some company; memorable.
+*a company* and *a second company* are connected in another way.
+*a company* is commercially interdependent with *a second company*.
+a finding is needed on the commercial interdependence of *a company* and *a second company*.
+*a holder* has another right in *a company* than as *a capacity*.
+*a right* of *a holder* in *a company* is left out under *a provision* when *a first company* is compared with *a second company*.
+the rights of *a holder* count as those of *a person* when *a first company* is compared with *a second company*; memorable.
+*a person* has control of *a company* when *a first company* is compared with *a second company*; memorable.
+*a group* leaving out *a person* has control of *a company*.
+*a group* is a smallest controlling group of *a company*.
+*a company* is an associated company of *a second company* because *a ground*; memorable.
+*a company* is associated with *a second company* between *a date* and *a second date*.
+*a company* is a 51 per cent subsidiary of *a second company*.
+the share of *a right* of *a company* held by *a holder* is half or less.
+*a company* is a passive holding company.
+*a company* is ignored under *a provision*.
+*a company* counts against the limits of *a second company* for financial year *a year*; memorable.
+the number of associated companies of *a company* for financial year *a year* is *a number*; memorable.
+
+% ---------------------------------------------------------------- close investment-holding companies
+
+*a company* is a qualifying company for *a second company*.
+the letting of *a company* is not commercial.
+*a company* exists for a permitted purpose under *a paragraph*.
+*a company* is a close investment holding company.
+
+% ---------------------------------------------------------------- augmented profits
+
+*a holder* is a member of the consortium that owns *a payer*.
+*a payer* is owned by a consortium.
+*a payer* is a 75 per cent subsidiary of some company.
+the distributions of *a payer* to *a company* are excluded under *a paragraph*.
+the augmented profits of *a company* are *an amount*; memorable.
+
+% ---------------------------------------------------------------- the tax
+
+*a company* is within the small profits rules.
+the profits of *a company* in financial year *a year* are *an amount*.
+the augmented profits of *a company* in financial year *a year* are *an amount*.
+the lower limit of *a company* for financial year *a year* with *a number* associated companies is *an amount*.
+the upper limit of *a company* for financial year *a year* with *a number* associated companies is *an amount*.
+*a company* pays *a basis* for financial year *a year* with *a number* associated companies; memorable.
+the marginal relief of *a company* for financial year *a year* with *a number* associated companies is *an amount*; memorable.
+the tax of *a company* for financial year *a year* with *a number* associated companies is *an amount*; memorable.
+*a number* to the millionth is *a rounded number*.
+*a number* to the penny is *a rounded number*.
+*a company* pays *a basis* for financial year *a year*.
+the marginal relief of *a company* is *an amount*.
+the corporation tax of *a company* is *an amount*; memorable.
+the corporation tax of *a company* without its associated companies would be *an amount*; memorable.
+the associated companies of *a company* cost it *an amount*.
+the effective rate of *a company* is *a number* per cent.
+*a company* gets marginal relief of *an amount*.
+
+the knowledge base corporation_tax_small_profits includes:
+
+% ================================================================ the documents
+
+CTA 2010 is published at "https://www.legislation.gov.uk/ukpga/2010/4/part/3A".
+the text of CTA 2010 is at "sources/cta_2010.txt".
+CTA 2009 is published at "https://www.legislation.gov.uk/ukpga/2009/4/section/8".
+the text of CTA 2009 is at "sources/cta_2009_section_8.txt".
+the Finance Acts is published at "https://www.gov.uk/government/publications/rates-and-allowances-corporation-tax/rates-and-allowances-corporation-tax".
+the text of the Finance Acts is at "sources/finance_acts_rates.txt".
+SI 2022 1203 is published at "https://www.legislation.gov.uk/uksi/2022/1203".
+the text of SI 2022 1203 is at "sources/commercial_interdependence.txt".
+the HMRC manual is published at "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm03900".
+the text of the HMRC manual is at "sources/hmrc_company_taxation_manual.txt".
+
+% ================================================================ the rates set by Parliament
+
+the main rate for financial year 2022 is 0.19, as stated in the Finance Acts at Finance Act 2021 section 6, confer "is 19% for the financial year 2022".
+the main rate for financial year 2023 is 0.25, as stated in the Finance Acts at Finance Act 2021 section 6, confer "is 25% for the financial year 2023".
+the main rate for financial year 2024 is 0.25, as stated in the Finance Acts at Finance No 2 Act 2023 section 5, confer "Corporation tax is charged for the financial year 2024.".
+the main rate for financial year 2025 is 0.25, as stated in the Finance Acts at Finance No 2 Act 2024 section 12, confer "Corporation tax is charged for the financial year 2025.".
+the main rate for financial year 2026 is 0.25, as stated in the Finance Acts at Finance Act 2025 section 13, confer "Corporation tax is charged for the financial year 2026.".
+the main rate for financial year 2027 is 0.25, as stated in the Finance Acts at Finance Act 2026 section 11, confer "Corporation tax is charged for the financial year 2027.".
+
+the small profits rate for financial year 2023 is 0.19, as stated in the Finance Acts at Finance Act 2021 section 7, confer "the standard small profits rate is 19%, and".
+the small profits rate for financial year 2024 is 0.19, as stated in the Finance Acts at Finance No 2 Act 2023 section 6, confer "for the financial year 2024—".
+the small profits rate for financial year 2025 is 0.19, as stated in the Finance Acts at Finance No 2 Act 2024 section 13, confer "for the financial year 2025—".
+the small profits rate for financial year 2026 is 0.19, as stated in the Finance Acts at Finance Act 2025 section 14, confer "for the financial year 2026—".
+the small profits rate for financial year 2027 is 0.19, as stated in the Finance Acts at Finance Act 2026 section 12, confer "for the financial year 2027—".
+
+the marginal relief fraction for financial year 2023 is 0.015, as stated in the Finance Acts at Finance Act 2021 section 7, confer "the standard marginal relief fraction is 3/200ths.".
+the marginal relief fraction for financial year 2024 is 0.015, as stated in the Finance Acts at Finance No 2 Act 2023 section 6, confer "the standard marginal relief fraction is 3/200ths.".
+the marginal relief fraction for financial year 2025 is 0.015, as stated in the Finance Acts at Finance No 2 Act 2024 section 13, confer "the standard marginal relief fraction is 3/200ths.".
+the marginal relief fraction for financial year 2026 is 0.015, as stated in the Finance Acts at Finance Act 2025 section 14, confer "the standard marginal relief fraction is 3/200ths.".
+the marginal relief fraction for financial year 2027 is 0.015, as stated in the Finance Acts at Finance Act 2026 section 12, confer "the standard marginal relief fraction is 3/200ths.".
+
+% A financial year begins on 1 April and has the name of the year it begins in
+% (section 1119). The years after 2027 are here for HMRC's two examples of
+% assumed future law; no rate is set for them.
+financial year 2021 runs from 2021-04-01 to 2022-03-31.
+financial year 2022 runs from 2022-04-01 to 2023-03-31.
+financial year 2023 runs from 2023-04-01 to 2024-03-31.
+financial year 2024 runs from 2024-04-01 to 2025-03-31.
+financial year 2025 runs from 2025-04-01 to 2026-03-31.
+financial year 2026 runs from 2026-04-01 to 2027-03-31.
+financial year 2027 runs from 2027-04-01 to 2028-03-31.
+financial year 2028 runs from 2028-04-01 to 2029-03-31.
+financial year 2029 runs from 2029-04-01 to 2030-03-31.
+financial year 2030 runs from 2030-04-01 to 2031-03-31.
+financial year 2031 runs from 2031-04-01 to 2032-03-31.
+
+% ================================================================ tables
+
+% Section 450(3): four ways of having control, each "the greater part" of something.
+the table control_tests is, with first match, with provenance CTA 2010 at section 450(3):
+    row | right                         | paragraph             | confer
+    a   | "share capital"               | "section 450(3)(a)"   | "the greater part of the share capital or issued share capital of C"
+    b   | "voting power"                | "section 450(3)(b)"   | "the greater part of the voting power in C"
+    c   | "income on full distribution" | "section 450(3)(c)"   | "entitle P to receive the greater part of the amount so distributed"
+    d   | "assets on winding up"        | "section 450(3)(d)"   | "to receive the greater part of the assets of C"
+
+% Section 18N(2): the permitted purposes, in three kinds. A purpose that is not
+% listed (holding cash or quoted shares, for example) is not permitted.
+the table permitted_purposes is, with first match, with provenance CTA 2010 at section 18N(2):
+    row | purpose                                                     | kind        | confer
+    a   | "trading commercially"                                      | "own trade" | "for the purpose of carrying on a trade or trades on a commercial basis"
+    b   | "letting land"                                              | "land"      | "for the purpose of making investments in land"
+    c   | "holding shares in or lending to qualifying companies"      | "group"     | "for the purpose of holding shares in and securities of, or making loans to, one or more companies"
+    d   | "co-ordinating the administration of qualifying companies"  | "two"       | "for the purpose of co-ordinating the administration of two or more qualifying companies"
+    e   | "supporting the land investment of qualifying companies"    | "group"     | "for the purpose of the making of investments as mentioned in paragraph (b)"
+    f   | "supporting the trade of qualifying companies"              | "group"     | "for the purpose of a trade or trades carried on on a commercial basis"
+
+% ================================================================ is the company within Part 3A?
+
+section investment_companies is:
+
+rule within_part_3A with provenance CTA 2010 at section 18A(1),
+        confer "it is not a close investment-holding company in the period":
+a company is within the small profits rules
+    if the company is UK resident
+    and it is not the case that
+        the company is a close investment holding company.
+
+% ---------------------------------------------------------------- section 18N
+
+rule close_investment_holding_company with provenance CTA 2010 at section 18N(1) and (5),
+        confer "is a close investment-holding company in an accounting period unless throughout the period it exists wholly or mainly for one or more of the permitted purposes":
+a company is a close investment holding company
+    if the company is a close company
+    and it is not the case that
+        the company exists for a permitted purpose under a paragraph
+    and it is not the case that
+        the company is in the period after its winding up started
+        and the company was not a close investment holding company before its winding up.
+
+rule permitted_purpose_trade with provenance CTA 2010 at section 18N(2)(a),
+        confer "for the purpose of carrying on a trade or trades on a commercial basis":
+a company exists for a permitted purpose under a paragraph
+    if the main purpose of the company throughout the period is a purpose
+    and the purpose the purpose is of kind "own trade" under table permitted_purposes
+    and the paragraph is equal to "section 18N(2)(a)".
+
+rule permitted_purpose_land with provenance CTA 2010 at section 18N(2)(b),
+        confer "in cases where the land is, or is intended to be, let commercially":
+a company exists for a permitted purpose under a paragraph
+    if the main purpose of the company throughout the period is a purpose
+    and the purpose the purpose is of kind "land" under table permitted_purposes
+    and it is not the case that
+        the letting of the company is not commercial
+    and the paragraph is equal to "section 18N(2)(b)".
+
+rule permitted_purpose_group with provenance CTA 2010 at section 18N(2)(c), (e) and (f):
+a company exists for a permitted purpose under a paragraph
+    if the main purpose of the company throughout the period is a purpose
+    and the purpose the purpose is of kind "group" under table permitted_purposes
+    and a second company is a qualifying company for the company
+    and the paragraph is equal to "section 18N(2)(c), (e) or (f)".
+
+rule permitted_purpose_administration with provenance CTA 2010 at section 18N(2)(d),
+        confer "for the purpose of co-ordinating the administration of two or more qualifying companies":
+a company exists for a permitted purpose under a paragraph
+    if the main purpose of the company throughout the period is a purpose
+    and the purpose the purpose is of kind "two" under table permitted_purposes
+    and a second company is a qualifying company for the company
+    and a third company is a qualifying company for the company
+    and the second company is different from the third company
+    and the paragraph is equal to "section 18N(2)(d)".
+
+rule letting_to_connected_person with provenance CTA 2010 at section 18N(3)(a),
+        confer "a person connected with the candidate company":
+the letting of a company is not commercial
+    if the company lets its land to a tenant
+    and the tenant is connected with the company.
+
+rule letting_to_relative with provenance CTA 2010 at section 18N(3)(b),
+        confer "a relative of a connected person, or the spouse or civil partner of a relative of a connected person":
+the letting of a company is not commercial
+    if the company lets its land to a tenant
+    and a person is connected with the company
+    and the tenant is a relative or partner of the person.
+
+rule qualifying_company with provenance CTA 2010 at section 18N(6),
+        confer "is under the control of the candidate company or of a company which has control of the candidate company":
+a company is a qualifying company for a second company
+    if the main purpose of the company throughout the period is a purpose
+    and the purpose is in ["trading commercially", "letting land"]
+    and the company is different from the second company
+    and the second company has control of the company when the second company is compared with the company
+        or a parent has control of the second company when the second company is compared with the company
+            and the parent is incorporated
+            and the parent has control of the company when the second company is compared with the company.
+
+% ================================================================ which companies are associated?
+
+section associated_companies is:
+
+% ---------------------------------------------------------------- whose rights count (section 451)
+
+rule interest_as_holder:
+a person has an interest in some company
+    if the person holds a number out of a total of a right in a company.
+
+rule interest_through_nominee:
+a person has an interest in some company
+    if a holder is a nominee of the person.
+
+rule interdependent with provenance SI 2022 1203 at regulation 3,
+        confer "the degree to which the companies are financially interdependent":
+a company is commercially interdependent with a second company
+    if the commercial interdependence of the company and the second company is "substantial"
+    or the commercial interdependence of the second company and the company is "substantial".
+
+% The law asks for a judgment here. Until a scenario records the finding, the
+% rights of the relative or partner are left out, and this rule says that the
+% finding is missing.
+rule finding_needed with provenance SI 2022 1203 at regulation 3:
+a finding is needed on the commercial interdependence of a company and a second company
+    if the accounting period of the company runs from a date to a second date
+    and a person holds a number out of a total of a right in the company
+    and the person is a relative or partner of a second person
+        or the second person is a relative or partner of the person
+    and the second person holds a second number out of a second total of a second right in the second company
+    and the company is different from the second company
+    and it is not the case that
+        the commercial interdependence of the company and the second company is a finding
+        or the commercial interdependence of the second company and the company is a second finding.
+
+rule own_rights with provenance CTA 2010 at section 450(3):
+the rights of a holder count as those of a person when a first company is compared with a second company
+    if the person has an interest in some company
+    and the holder is equal to the person.
+
+rule rights_of_nominees with provenance CTA 2010 at section 451(3),
+        confer "possesses any rights or powers on behalf of another person (A)":
+the rights of a holder count as those of a person when a first company is compared with a second company
+    if the holder is a nominee of the person.
+
+rule rights_of_controlled_companies with provenance CTA 2010 at section 451(4)(a),
+        confer "of any company of which the person has, or the person and associates of the person have, control":
+the rights of a holder count as those of a person when a first company is compared with a second company
+    if the holder is incorporated
+    and the person has control of the holder when the first company is compared with the second company
+    and the holder is different from the person.
+
+% Section 18G: the rights of a relative or partner count only between two
+% companies whose relationship is one of substantial commercial interdependence.
+rule rights_of_associates with provenance CTA 2010 at section 18G(1) and (2) and section 451(4)(c),
+        confer "the relationship between the two companies is not one of substantial commercial interdependence":
+the rights of a holder count as those of a person when a first company is compared with a second company
+    if the holder is a relative or partner of the person
+        or the person is a relative or partner of the holder
+    and the first company is commercially interdependent with the second company.
+
+% ---------------------------------------------------------------- rights left out (sections 18H, 18I and 18J)
+
+rule connected_in_another_way with provenance CTA 2010 at section 18I(5) and section 18J(3),
+        confer "references to a connection between two companies include any dealings between them":
+a company and a second company are connected in another way
+    if there is another connection between the company and the second company
+    or there is another connection between the second company and the company.
+
+rule another_right:
+a holder has another right in a company than as a capacity
+    if the holder holds a number out of a total of a right in the company
+    and the capacity is in ["loan creditor", "trustee"]
+    and it is not the case that
+        the holder holds the right in the company as the capacity.
+
+rule fixed_rate_preference_shares with provenance CTA 2010 at section 18H(1),
+        confer "subscribed for the shares in the ordinary course of a business which includes the provision of finance":
+a right of a holder in a company is left out under a provision when a first company is compared with a second company
+    if the holder holds the right in the company as "fixed-rate preference shares"
+    and the holder is incorporated
+    and it is not the case that
+        the holder is a close company
+    and it is not the case that
+        the holder takes part in the management of the company
+    and the business of the holder includes the provision of finance
+    and the provision is equal to "section 18H".
+
+rule loan_creditor with provenance CTA 2010 at section 18I,
+        confer "relationship to A as a loan creditor arose in the ordinary course of a business which B carries on":
+a right of a holder in a company is left out under a provision when a first company is compared with a second company
+    if the holder holds the right in the company as "loan creditor"
+    and the first company is incorporated
+    and the second company is incorporated
+    and it is not the case that
+        the first company and the second company are connected in another way
+    and it is not the case that
+        the holder has another right in the first company than as "loan creditor"
+    and it is not the case that
+        the holder has another right in the second company than as "loan creditor"
+    and the holder lent to the company in the ordinary course of its business
+        or the holder is incorporated
+            and it is not the case that
+                the holder is a close company
+    and the provision is equal to "section 18I".
+
+rule trustee with provenance CTA 2010 at section 18J,
+        confer "are controlled by the same person by virtue of rights or powers (or both) held in trust by that person":
+a right of a holder in a company is left out under a provision when a first company is compared with a second company
+    if the holder holds the right in the company as "trustee"
+    and the first company is incorporated
+    and the second company is incorporated
+    and it is not the case that
+        the first company and the second company are connected in another way
+    and it is not the case that
+        the holder has another right in the first company than as "trustee"
+    and it is not the case that
+        the holder has another right in the second company than as "trustee"
+    and the provision is equal to "section 18J".
+
+% ---------------------------------------------------------------- control (section 450)
+
+rule control with provenance CTA 2010 at section 450(2) and (3),
+        confer "In particular, P is treated as having control of C if P possesses or is entitled to acquire":
+a person has control of a company when a first company is compared with a second company
+    if the first company is incorporated
+    and the second company is incorporated
+    and the person has an interest in some company
+    and a holder holds a number out of a total T of a right in the company
+    and the person is different from the company
+    and the right gives control under a paragraph under table control_tests
+    and a sum S is the sum of each N such that
+        a second holder holds N out of a second total of the right in the company
+        and it is not the case that
+            the right of the second holder in the company is left out under a provision when the first company is compared with the second company
+        and the rights of the second holder count as those of the person when the first company is compared with the second company
+    and S * 2 > T.
+
+rule control_together with provenance CTA 2010 at section 450(5),
+        confer "If two or more persons together satisfy any of the conditions in subsections (2) and (3), they are treated as having control of C.":
+a group leaving out a person has control of a company
+    if a holder holds a number out of a total T of a right in the company
+    and the holder is in the group
+    and the right gives control under a paragraph under table control_tests
+    and the person is equal to nobody
+        or the person is in the group
+    and a sum S is the sum of each N such that
+        a second holder holds N out of a second total of the right in the company
+        and the second holder is in the group
+        and the second holder is different from the person
+    and S * 2 > T.
+
+rule smallest_controlling_group with provenance the HMRC manual at CTM03941,
+        confer "a group of persons which has control of the company but which would not have control of it if any one of the persons were excluded from the group":
+a group is a smallest controlling group of a company
+    if the company is incorporated
+    and a list L is the list of each holder such that
+        the holder holds a number out of a total of a right in the company
+    and prolog combination_of(L, the group)
+    and the group leaving out nobody has control of the company
+    and it is not the case that
+        a person is in the group
+        and the group leaving out the person has control of the company.
+
+% ---------------------------------------------------------------- associated companies (section 18E)
+
+rule one_controls_the_other with provenance CTA 2010 at section 18E(4)(a),
+        confer "one of the two has control of the other":
+a company is an associated company of a second company because a ground
+    if the company is incorporated
+    and the second company is incorporated
+    and the company is different from the second company
+    and the second company has control of the company when the second company is compared with the company
+        or the company has control of the second company when the second company is compared with the company
+    and the ground is equal to "one controls the other".
+
+rule same_person_controls_both with provenance CTA 2010 at section 18E(4)(b),
+        confer "both are under the control of the same person or persons":
+a company is an associated company of a second company because a ground
+    if the company is incorporated
+    and the second company is incorporated
+    and the company is different from the second company
+    and a person has control of the second company when the second company is compared with the company
+    and the person is different from the company
+    and the person has control of the company when the second company is compared with the company
+    and the ground is equal to "the same person controls both".
+
+rule same_group_controls_both with provenance CTA 2010 at section 18E(4)(b),
+        confer "both are under the control of the same person or persons":
+a company is an associated company of a second company because a ground
+    if the company is incorporated
+    and the second company is incorporated
+    and the company is different from the second company
+    and a group is a smallest controlling group of the second company
+    and the group is a smallest controlling group of the company
+    and the ground is equal to "the same group of persons controls both".
+
+rule associated_by_rights with provenance CTA 2010 at section 18E(4):
+a company is associated with a second company between a date and a second date
+    if the company is an associated company of the second company because a ground.
+
+rule associated_as_stated with provenance CTA 2010 at section 18E(1),
+        confer "if it is an associated company (see subsection (4)) for any part of the accounting period":
+a company is associated with a second company between a date and a second date
+    if the company and the second company are under common control from a third date to a fourth date
+    and the third date is before or equal to the second date
+    and the fourth date is after or equal to the date.
+
+rule no_trade_or_business with provenance CTA 2010 at section 18E(3),
+        confer "it has not carried on a trade or business at any time in the accounting period":
+a company is ignored under a provision
+    if the company carried on no trade or business
+    and the provision is equal to "section 18E(3)".
+
+rule passive_company_ignored with provenance CTA 2010 at section 18F(2),
+        confer "The company is treated for the purposes of section 18E(3) as not carrying on a business at any time in the accounting period.":
+a company is ignored under a provision
+    if the company is a passive holding company
+    and the provision is equal to "section 18F".
+
+rule passive_holding_company with provenance CTA 2010 at section 18F(1), (3) and (4),
+        confer "it has no assets in that period, other than shares in companies which are its 51% subsidiaries":
+a company is a passive holding company
+    if the company carries on a business of making investments
+    and a second company is a 51 per cent subsidiary of the company
+    and a sum R is the sum of each X such that
+        the company received dividends of X
+    and a sum P is the sum of each Y such that
+        the company paid dividends of Y
+    and P >= R
+    and it is not the case that
+        the company carries on a trade
+        or the company has assets other than shares in its subsidiaries
+        or the company has income other than dividends
+        or the dividends received by the company are not exempt distributions
+        or the company has chargeable gains
+        or the company has expenses of management
+        or the company has deductible charitable donations.
+
+% ---------------------------------------------------------------- subsidiaries (sections 1154 and 18M)
+
+rule share_of_half_or_less:
+the share of a right of a company held by a holder is half or less
+    if the holder holds a number N out of a total T of a right in the company
+    and N * 2 <= T.
+
+rule subsidiary_51 with provenance CTA 2010 at section 1154(2) and section 18M(2),
+        confer "B would be beneficially entitled to more than 50% of any profits available for distribution to equity holders of A":
+a company is a 51 per cent subsidiary of a second company
+    if the second company is incorporated
+    and the second company holds a number N out of a total T of the "share capital" in the company
+    and N * 2 > T
+    and it is not the case that
+        the share of the "income on full distribution" of the company held by the second company is half or less
+    and it is not the case that
+        the share of the "assets on winding up" of the company held by the second company is half or less.
+
+% ================================================================ the accounting period (section 8 CTA 2009, section 1172)
+
+rule later_date:
+the later of a date and a second date is a third date
+    if the date is after the second date
+    and the third date is equal to the date
+    otherwise the third date is equal to the second date.
+
+rule earlier_date:
+the earlier of a date and a second date is a third date
+    if the date is before the second date
+    and the third date is equal to the date
+    otherwise the third date is equal to the second date.
+
+rule days_of_the_period:
+the accounting period of a company has a number D days
+    if the accounting period of the company runs from a date to a second date
+    and the second date is a number N days after the date
+    and D = N + 1.
+
+rule days_of_the_financial_year:
+financial year a year has a number D days
+    if financial year the year runs from a date to a second date
+    and the second date is a number N days after the date
+    and D = N + 1.
+
+rule days_in_a_financial_year with provenance CTA 2009 at section 8(5),
+        confer "must be apportioned between the financial years in which the accounting period falls":
+the accounting period of a company includes a number D days of financial year a year
+    if the accounting period of the company runs from a date to a second date
+    and financial year the year runs from a third date to a fourth date
+    and the third date is before or equal to the second date
+    and the fourth date is after or equal to the date
+    and the later of the date and the third date is a fifth date
+    and the earlier of the second date and the fourth date is a sixth date
+    and the sixth date is a number N days after the fifth date
+    and D = N + 1.
+
+% ================================================================ the limits (section 18D)
+
+rule lower_limit_of_the_year with provenance CTA 2010 at section 18D(2)(a),
+        confer "the lower limit is £50,000":
+the lower limit of financial year a year is an amount
+    if the small profits rate for financial year the year is a rate
+    and the lower limit is changed to the amount for financial year the year
+    otherwise the small profits rate for financial year the year is a second rate
+    and the amount = 50000.
+
+rule upper_limit_of_the_year with provenance CTA 2010 at section 18D(2)(b),
+        confer "the upper limit is £250,000":
+the upper limit of financial year a year is an amount
+    if the small profits rate for financial year the year is a rate
+    and the upper limit is changed to the amount for financial year the year
+    otherwise the small profits rate for financial year the year is a second rate
+    and the amount = 250000.
+
+rule limits_begin_during_the_period with provenance the HMRC manual at CTM03955,
+        confer "For accounting periods straddling 1 April 2023, the parts falling before and after 1 April 2023 are treated as separate accounting periods.":
+the limits change during the accounting period of a company
+    if the accounting period of the company includes a number days of financial year a year
+    and the accounting period of the company includes a second number days of financial year a second year
+    and the small profits rate for financial year the year is a rate
+    and it is not the case that
+        the small profits rate for financial year the second year is a second rate.
+
+rule limits_differ_during_the_period with provenance the HMRC manual at CTM03955,
+        confer "the two parts of the accounting period are treated as if they were separate accounting periods":
+the limits change during the accounting period of a company
+    if the accounting period of the company includes a number days of financial year a year
+    and the accounting period of the company includes a second number days of financial year a second year
+    and the year < the second year
+    and the lower limit of financial year the year is a number L1
+    and the lower limit of financial year the second year is a number L2
+    and the upper limit of financial year the year is a number U1
+    and the upper limit of financial year the second year is a number U2
+    and L1 != L2
+        or U1 != U2.
+
+rule counting_window with provenance the HMRC manual at CTM03955,
+        confer "The limits for one part are not to be reduced on account of a company that is associated only during the other part.":
+associated companies of a company for financial year a year are counted from a date to a second date
+    if the limits change during the accounting period of the company
+    and the accounting period of the company runs from a third date to a fourth date
+    and financial year the year runs from a fifth date to a sixth date
+    and the later of the third date and the fifth date is the date
+    and the earlier of the fourth date and the sixth date is the second date
+    otherwise the accounting period of the company runs from the date to the second date.
+
+rule counts_against_the_limits with provenance CTA 2010 at section 18E(1) and (3),
+        confer "But an associated company is ignored for the purposes of section 18D if":
+a company counts against the limits of a second company for financial year a year
+    if the accounting period of the second company includes a number days of financial year the year
+    and associated companies of the second company for financial year the year are counted from a date to a second date
+    and the company is associated with the second company between the date and the second date
+    and it is not the case that
+        the company is ignored under a provision.
+
+rule number_of_associated_companies with provenance CTA 2010 at section 18D(3),
+        confer "where N is the number of those associated companies":
+the number of associated companies of a company for financial year a year is a number
+    if the accounting period of the company includes a second number days of financial year the year
+    and the number is the count of each second company such that
+        the second company counts against the limits of the company for financial year the year.
+
+% The Act says only "proportionately reduced" (section 18D(4)). HMRC's manual
+% and its online calculator count days: the days of the period that fall in the
+% financial year, over the days of that financial year.
+rule scaling_days with provenance the HMRC manual at CTM03955,
+        confer "they are apportioned by reference to the number of days in the Financial Year":
+the days that scale the limits of a company for financial year a year are a number
+    if the limits change during the accounting period of the company
+    and financial year the year has the number days
+    otherwise financial year the year has a number F days
+    and the accounting period of the company has a number P days
+    and the number = max(F, P).
+
+rule lower_limit with provenance CTA 2010 at section 18D(3)(a) and (4),
+        confer "For an accounting period of less than 12 months the lower limit and the upper limit are proportionately reduced.":
+the lower limit of a company for financial year a year with a number N associated companies is an amount
+    if the lower limit of financial year the year is a number L
+    and the accounting period of the company includes a number D days of financial year the year
+    and the days that scale the limits of the company for financial year the year are a number Y
+    and a number X = L * D / Y / (1 + N)
+    and X to the millionth is the amount.
+
+rule upper_limit with provenance CTA 2010 at section 18D(3)(b) and (4),
+        confer "For an accounting period of less than 12 months the lower limit and the upper limit are proportionately reduced.":
+the upper limit of a company for financial year a year with a number N associated companies is an amount
+    if the upper limit of financial year the year is a number U
+    and the accounting period of the company includes a number D days of financial year the year
+    and the days that scale the limits of the company for financial year the year are a number Y
+    and a number X = U * D / Y / (1 + N)
+    and X to the millionth is the amount.
+
+% ================================================================ augmented profits (section 18L)
+
+rule excluded_from_subsidiary with provenance CTA 2010 at section 18L(3)(a),
+        confer "C is a 51% subsidiary of R or of a company of which R is a 51% subsidiary":
+the distributions of a payer to a company are excluded under a paragraph
+    if the payer is a 51 per cent subsidiary of the company
+        or the company is a 51 per cent subsidiary of a parent
+            and the payer is a 51 per cent subsidiary of the parent
+    and the paragraph is equal to "section 18L(3)(a)".
+
+rule consortium_member with provenance CTA 2010 at section 18M(7) and (8),
+        confer "beneficially owns at least 5% of that capital":
+a holder is a member of the consortium that owns a payer
+    if the holder is incorporated
+    and the holder holds a number N out of a total T of the "share capital" in the payer
+    and N * 20 >= T.
+
+rule consortium with provenance CTA 2010 at section 18M(7),
+        confer "at least 75% of the company's ordinary share capital is beneficially owned by two or more companies":
+a payer is owned by a consortium
+    if a first holder is a member of the consortium that owns the payer
+    and a number K is the count of each member such that
+        the member is a member of the consortium that owns the payer
+    and K >= 2
+    and a holder holds a number out of a total T of the "share capital" in the payer
+    and a sum S is the sum of each N such that
+        a second holder is a member of the consortium that owns the payer
+        and the second holder holds N out of a second total of the "share capital" in the payer
+    and S * 4 >= T * 3.
+
+rule subsidiary_75 with provenance CTA 2010 at section 1154(3),
+        confer "B is a 75% subsidiary of A if at least 75% of B's ordinary share capital is owned directly or indirectly by A.":
+a payer is a 75 per cent subsidiary of some company
+    if a holder is incorporated
+    and the holder holds a number N out of a total T of the "share capital" in the payer
+    and N * 4 >= T * 3.
+
+rule excluded_from_quasi_subsidiary with provenance CTA 2010 at section 18L(3)(b) and section 18M(6),
+        confer "C is a trading company or relevant holding company that is a quasi-subsidiary of R":
+the distributions of a payer to a company are excluded under a paragraph
+    if the payer is a trading company or relevant holding company
+    and the company is a member of the consortium that owns the payer
+    and the payer is owned by a consortium
+    and it is not the case that
+        the payer is a 75 per cent subsidiary of some company
+    and it is not the case that
+        there are arrangements for the payer to become a 75 per cent subsidiary
+    and the paragraph is equal to "section 18L(3)(b)".
+
+rule augmented_profits with provenance CTA 2010 at section 18L(1),
+        confer "any exempt distributions of a qualifying kind received by the company (“R”) that are not excluded":
+the augmented profits of a company are an amount
+    if the taxable total profits of the company are a number P
+    and a number E is the sum of each X such that
+        the company received exempt distributions of X from a payer
+        and it is not the case that
+            the distributions of the payer to the company are excluded under a paragraph
+    and the amount = P + E.
+
+% ================================================================ the tax
+
+section computation is:
+
+rule millionth:
+a number X to the millionth is a number R
+    if R = round(X * 1000000) / 1000000.
+
+rule penny:
+a number X to the penny is a number R
+    if R = round(round(X * 10000) / 100) / 100.
+
+rule profits_of_the_year with provenance CTA 2010 at section 1172(1),
+        confer "is to be made on a time basis according to the respective lengths of the periods":
+the profits of a company in financial year a year are an amount
+    if the taxable total profits of the company are a number P
+    and the accounting period of the company includes a number D days of financial year the year
+    and the accounting period of the company has a number T days
+    and a number X = P * D / T
+    and X to the millionth is the amount.
+
+rule augmented_profits_of_the_year with provenance CTA 2010 at section 1172(1),
+        confer "is to be made on a time basis according to the respective lengths of the periods":
+the augmented profits of a company in financial year a year are an amount
+    if the augmented profits of the company are a number P
+    and the accounting period of the company includes a number D days of financial year the year
+    and the accounting period of the company has a number T days
+    and a number X = P * D / T
+    and X to the millionth is the amount.
+
+rule basis_small_profits_rate with provenance CTA 2010 at section 18A(1),
+        confer "its augmented profits of the accounting period do not exceed the lower limit":
+a company pays a basis for financial year a year with a number N associated companies
+    if the company is within the small profits rules
+    and the lower limit of the company for financial year the year with N associated companies is a number L
+    and the augmented profits of the company in financial year the year are a number A
+    and A <= L
+    and the basis is equal to "the small profits rate".
+
+rule basis_marginal_relief with provenance CTA 2010 at section 18B(1),
+        confer "its augmented profits of the accounting period exceed the lower limit but do not exceed the upper limit":
+a company pays a basis for financial year a year with a number N associated companies
+    if the company is within the small profits rules
+    and the lower limit of the company for financial year the year with N associated companies is a number L
+    and the upper limit of the company for financial year the year with N associated companies is a number U
+    and the augmented profits of the company in financial year the year are a number A
+    and A > L
+    and A <= U
+    and the basis is equal to "the main rate less marginal relief".
+
+rule basis_above_the_limit with provenance CTA 2010 at section 3(1),
+        confer "Corporation tax is charged at the rate set by Parliament for the financial year as the main rate.":
+a company pays a basis for financial year a year with a number N associated companies
+    if the company is within the small profits rules
+    and the upper limit of the company for financial year the year with N associated companies is a number U
+    and the augmented profits of the company in financial year the year are a number A
+    and A > U
+    and the basis is equal to "the main rate".
+
+rule basis_outside_part_3A with provenance CTA 2010 at section 3(1),
+        confer "Corporation tax is charged at the rate set by Parliament for the financial year as the main rate.":
+a company pays a basis for financial year a year with a number N associated companies
+    if the accounting period of the company includes a number days of financial year the year
+    and it is not the case that
+        the company is within the small profits rules
+        and the small profits rate for financial year the year is a rate
+    and the basis is equal to "the main rate".
+
+rule marginal_relief_of_the_year with provenance CTA 2010 at section 18B(2),
+        confer "The corporation tax charged on the company's taxable total profits of the accounting period is reduced by an amount equal to":
+the marginal relief of a company for financial year a year with a number K associated companies is an amount R
+    if the company pays "the main rate less marginal relief" for financial year the year with K associated companies
+    and the marginal relief fraction for financial year the year is a fraction F
+    and the upper limit of the company for financial year the year with K associated companies is a number U
+    and the augmented profits of the company in financial year the year are a number A
+    and the profits of the company in financial year the year are a number N
+    and R = F * (U - A) * N / A.
+
+rule tax_at_small_profits_rate with provenance CTA 2010 at section 18A(1),
+        confer "Corporation tax is charged at the standard small profits rate":
+the tax of a company for financial year a year with a number K associated companies is an amount T
+    if the company pays "the small profits rate" for financial year the year with K associated companies
+    and the small profits rate for financial year the year is a rate R
+    and the profits of the company in financial year the year are a number N
+    and T = N * R.
+
+rule tax_at_main_rate with provenance CTA 2010 at section 3(1),
+        confer "Corporation tax is charged at the rate set by Parliament for the financial year as the main rate.":
+the tax of a company for financial year a year with a number K associated companies is an amount T
+    if the company pays "the main rate" for financial year the year with K associated companies
+    and the main rate for financial year the year is a rate R
+    and the profits of the company in financial year the year are a number N
+    and T = N * R.
+
+rule tax_less_marginal_relief with provenance CTA 2010 at section 18B(2),
+        confer "The corporation tax charged on the company's taxable total profits of the accounting period is reduced by an amount equal to":
+the tax of a company for financial year a year with a number K associated companies is an amount T
+    if the marginal relief of the company for financial year the year with K associated companies is a number M
+    and the main rate for financial year the year is a rate R
+    and the profits of the company in financial year the year are a number N
+    and T = N * R - M.
+
+rule basis_that_applies with provenance CTA 2010 at sections 18A, 18B and 3:
+a company pays a basis for financial year a year
+    if the number of associated companies of the company for financial year the year is a number N
+    and the company pays the basis for financial year the year with N associated companies.
+
+rule marginal_relief with provenance CTA 2010 at section 18B(2):
+the marginal relief of a company is an amount
+    if the accounting period of the company runs from a date to a second date
+    and a number S is the sum of each X such that
+        the number of associated companies of the company for financial year a year is a number N
+        and the marginal relief of the company for financial year the year with N associated companies is X
+    and S to the penny is the amount.
+
+rule gets_marginal_relief with provenance CTA 2010 at section 18B(1):
+a company gets marginal relief of an amount
+    if the marginal relief of the company is the amount
+    and the amount > 0.
+
+% Ring fence profits (oil and gas extraction) have their own rules in Chapter
+% 3A of Part 8, which are not in this program: it gives no answer for them.
+rule corporation_tax with provenance CTA 2009 at section 8(5),
+        confer "must be apportioned between the financial years in which the accounting period falls":
+the corporation tax of a company is an amount
+    if the accounting period of the company runs from a date to a second date
+    and it is not the case that
+        the company has ring fence profits
+    and a number S is the sum of each X such that
+        the number of associated companies of the company for financial year a year is a number N
+        and the tax of the company for financial year the year with N associated companies is X
+    and S to the penny is the amount.
+
+rule corporation_tax_alone:
+the corporation tax of a company without its associated companies would be an amount
+    if the accounting period of the company runs from a date to a second date
+    and it is not the case that
+        the company has ring fence profits
+    and a number S is the sum of each X such that
+        the accounting period of the company includes a number days of financial year a year
+        and the tax of the company for financial year the year with 0 associated companies is X
+    and S to the penny is the amount.
+
+rule cost_of_association:
+the associated companies of a company cost it an amount
+    if the corporation tax of the company is a number T
+    and the corporation tax of the company without its associated companies would be a number W
+    and a number D = T - W
+    and D to the penny is the amount.
+
+rule effective_rate:
+the effective rate of a company is a number E per cent
+    if the corporation tax of the company is a number T
+    and the taxable total profits of the company are a number P
+    and P > 0
+    and a number X = T * 100 / P
+    and X to the penny is E.
+
+% ================================================================ the adviser's screen
+
+the view tax desk is:
+    the title is "Corporation tax: small profits rate and marginal relief".
+    the case is a scenario.
+    the facts about "the company" are
+        a company is UK resident,
+        the accounting period of a company runs from a date to a second date,
+        the taxable total profits of a company are an amount,
+        a company received exempt distributions of an amount from a payer,
+        a company has ring fence profits,
+        a company is a close company,
+        the main purpose of a company throughout the period is a purpose.
+    the facts about "relatives, and the link between the businesses" are
+        a person is a relative or partner of a second person,
+        the commercial interdependence of a company and a second company is a finding.
+    the facts about "who holds what" are
+        a holder holds a number out of a total of the right in a company,
+        a holder is a nominee of a person,
+        a company and a second company are under common control from a date to a second date,
+        a company is incorporated.
+    the facts about "companies that may not count" are
+        a company carried on no trade or business,
+        a company carries on a business of making investments,
+        a company carries on a trade.
+    the other facts can be added.
+    every fact shows who states it.
+    the result is the answer to query tax, headed by the amount, in pounds.
+    the result shows its citations.
+    the case is flagged as "A finding on commercial interdependence is missing: the relative's company is left out until it is made" when query findings needed has an answer.
+    the answers to "which company pays which basis for financial year which year" are listed as "How the profits are charged".
+    the answers to "the marginal relief of which company is which amount" are listed as "Marginal relief".
+    the answers to "the effective rate of which company is which number per cent" are listed as "Effective rate".
+    the answers to "which company counts against the limits of which second company for financial year which year" are listed as "Associated companies that count".
+    the answers to "which company is ignored under which provision" are listed as "Companies ignored, and why".
+    the answers to "the associated companies of which company cost it which amount" are listed as "Extra tax because of the associated companies".
+    the result can be flipped.
+    the flip keeps the taxable total profits of a company are an amount, the accounting period of a company runs from a date to a second date, a company is incorporated, a company is UK resident, a holder holds a right in a company as a capacity, a company has ring fence profits, a company is a close company, the main purpose of a company throughout the period is a purpose.
+    the cases are listed with their results.
+
+% ================================================================ scenarios
+
+% ---------------------------------------------------------------- HMRC's own examples
+
+scenario ctm03925_marginal_relief is, as stated in the HMRC manual:
+    company one is UK resident.
+    the accounting period of company one runs from 2025-10-01 to 2026-09-30.
+    the taxable total profits of company one are 90000, confer "a company has profits of £90,000".
+    company one received exempt distributions of 8000 from an_unrelated_company, confer "has received £8,000 exempt distributions of a qualifying kind that are not excluded".
+    tax expects answers ["the corporation tax of company one is 20406.12"].
+    marginal relief expects answers ["the marginal relief of company one is 2093.88"].
+    augmented profits expects answers ["the augmented profits of company one are 98000"].
+
+scenario ctm03930_nine_months is, as stated in the HMRC manual:
+    company x is UK resident.
+    the accounting period of company x runs from 2024-01-01 to 2024-09-30, confer "9-month accounting period of 1 January 2024 to 30 September 2024".
+    the taxable total profits of company x are 55000.
+    tax expects answers ["the corporation tax of company x is 11762.49"].
+
+scenario ctm03935_three_associated_companies is, as stated in the HMRC manual:
+    company y is UK resident.
+    company y is incorporated.
+    the accounting period of company y runs from 2023-04-01 to 2024-03-31, confer "its accounting period is for the twelve months to 31 March 2024".
+    the taxable total profits of company y are 40000, as stated in an assumption of this program.
+    associate one is incorporated.
+    associate two is incorporated.
+    associate three is incorporated.
+    associate one and company y are under common control from 2023-04-01 to 2024-03-31.
+    associate two and company y are under common control from 2023-04-01 to 2024-03-31.
+    associate three and company y are under common control from 2023-04-01 to 2024-03-31.
+    number of associated companies expects answers ["the number of associated companies of company y for financial year 2023 is 3"].
+    limits expects answers ["the number of associated companies of company y for financial year 2023 is 3 and the lower limit of company y for financial year 2023 with 3 associated companies is 12500 and the upper limit of company y for financial year 2023 with 3 associated companies is 62500"].
+
+scenario ctm03955_straddling_april_2023 is, as stated in the HMRC manual:
+    company z is UK resident.
+    the accounting period of company z runs from 2023-01-01 to 2023-12-31.
+    the taxable total profits of company z are 175000, confer "The company has profits of £175,000 and two associated companies throughout the entire accounting period.".
+    associate one and company z are under common control from 2023-01-01 to 2023-12-31.
+    associate two and company z are under common control from 2023-01-01 to 2023-12-31.
+    tax expects answers ["the corporation tax of company z is 41160.96"].
+    basis expects answers ["company z pays the main rate for financial year 2022", "company z pays the main rate for financial year 2023"].
+
+scenario ctm03956_change_of_associates is, as stated in the HMRC manual:
+    company a is UK resident.
+    the accounting period of company a runs from 2023-10-01 to 2024-09-30.
+    the taxable total profits of company a are 55000.
+    associate one and company a are under common control from 2023-10-01 to 2024-09-30.
+    associate two and company a are under common control from 2024-04-01 to 2024-09-30, confer "It has one associated company for the first half of the accounting period and two for the second half.".
+    tax expects answers ["the corporation tax of company a is 13325"].
+
+scenario ctm03957_change_of_rates is, as stated in the HMRC manual:
+    company b is UK resident.
+    the accounting period of company b runs from 2028-01-01 to 2028-12-31.
+    the taxable total profits of company b are 45000.
+    associate one and company b are under common control from 2028-01-01 to 2028-12-31.
+    associate two and company b are under common control from 2028-01-01 to 2028-12-31.
+    associate three and company b are under common control from 2028-04-01 to 2028-12-31.
+    associate four and company b are under common control from 2028-04-01 to 2028-12-31.
+    the main rate for financial year 2028 is 0.26, confer "Assume that the CT main rate increases from 25% to 26% for FY 2028".
+    the small profits rate for financial year 2028 is 0.20.
+    the marginal relief fraction for financial year 2028 is 0.015.
+    tax expects answers ["the corporation tax of company b is 11513.11"].
+
+scenario ctm03958_change_of_limits is, as stated in the HMRC manual:
+    company c is UK resident.
+    the accounting period of company c runs from 2030-07-01 to 2031-06-30.
+    the taxable total profits of company c are 85000.
+    associate one and company c are under common control from 2030-07-01 to 2031-06-30.
+    associate two and company c are under common control from 2030-07-01 to 2031-03-31.
+    the main rate for financial year 2030 is 0.25.
+    the small profits rate for financial year 2030 is 0.19.
+    the marginal relief fraction for financial year 2030 is 0.015.
+    the main rate for financial year 2031 is 0.25.
+    the small profits rate for financial year 2031 is 0.19.
+    the marginal relief fraction for financial year 2031 is 0.012, confer "1.2% = 3/250".
+    the upper limit is changed to 300000 for financial year 2031, confer "the upper limit has been raised to £300,000".
+    % HMRC's page gives 21,055.56: it divides the days of the financial year 2031
+    % by 365, though that year has 366 days (CTM03955 says to use the days of the year).
+    tax expects answers ["the corporation tax of company c is 21056.76"].
+    basis expects answers ["company c pays the main rate for financial year 2030", "company c pays the main rate less marginal relief for financial year 2031"].
+
+scenario ctm03941_two_companies is, as stated in the HMRC manual:
+    company 1 is incorporated.
+    company 2 is incorporated.
+    mr a holds 50 out of 150 of the "share capital" in company 1.
+    ms b holds 50 out of 150 of the "share capital" in company 1.
+    mr c holds 50 out of 150 of the "share capital" in company 1.
+    mr a holds 50 out of 200 of the "share capital" in company 2.
+    ms b holds 50 out of 200 of the "share capital" in company 2.
+    mr c holds 50 out of 200 of the "share capital" in company 2.
+    mr d holds 50 out of 200 of the "share capital" in company 2.
+    associated companies expects answers [].
+    controlling groups expects answers ["[mr a, mr c] is a smallest controlling group of company 1", "[mr a, ms b] is a smallest controlling group of company 1", "[mr c, ms b] is a smallest controlling group of company 1", "[mr a, mr c, mr d] is a smallest controlling group of company 2", "[mr a, mr c, ms b] is a smallest controlling group of company 2", "[mr a, mr d, ms b] is a smallest controlling group of company 2", "[mr c, mr d, ms b] is a smallest controlling group of company 2"].
+
+scenario ctm03941_voting_power is, as stated in the HMRC manual:
+    company 1 is incorporated.
+    company 2 is incorporated.
+    mr a holds 50 out of 150 of the "share capital" in company 1.
+    ms b holds 50 out of 150 of the "share capital" in company 1.
+    mr c holds 50 out of 150 of the "share capital" in company 1.
+    mr a holds 50 out of 200 of the "share capital" in company 2.
+    ms b holds 50 out of 200 of the "share capital" in company 2.
+    mr c holds 50 out of 200 of the "share capital" in company 2.
+    mr d holds 50 out of 200 of the "share capital" in company 2.
+    mr a holds 30 out of 100 of the "voting power" in company 2, confer "A’s and B's shares together entitled them to the greater part of the voting power in Company 2".
+    ms b holds 30 out of 100 of the "voting power" in company 2.
+    mr c holds 20 out of 100 of the "voting power" in company 2.
+    mr d holds 20 out of 100 of the "voting power" in company 2.
+    associated companies expects answers ["company 1 is an associated company of company 2 because the same group of persons controls both", "company 2 is an associated company of company 1 because the same group of persons controls both"].
+
+% Ghelanis Superstore and Cash and Carry Ltd v HMRC (TC03251), as the manual
+% reports it. The holdings are the ones that give the percentages it states.
+scenario ghelanis_superstore is, as stated in the HMRC manual:
+    company x is incorporated.
+    company y is incorporated.
+    shareholder a holds 25 out of 100 of the "share capital" in company x.
+    shareholder b holds 25 out of 100 of the "share capital" in company x.
+    shareholder c holds 25 out of 100 of the "share capital" in company x.
+    shareholder d holds 25 out of 100 of the "share capital" in company x.
+    shareholder a holds 17 out of 100 of the "share capital" in company y.
+    shareholder b holds 33 out of 100 of the "share capital" in company y.
+    shareholder c holds 33 out of 100 of the "share capital" in company y.
+    shareholder d holds 17 out of 100 of the "share capital" in company y.
+    associated companies expects answers ["company x is an associated company of company y because the same group of persons controls both", "company y is an associated company of company x because the same group of persons controls both"].
+
+% CTM03950: a loan can associate the companies of two spouses.
+scenario ctm03950_loan_between_spouses is, as stated in the HMRC manual:
+    company h is incorporated.
+    company s is incorporated.
+    harry holds 100 out of 100 of the "share capital" in company h.
+    sam holds 100 out of 100 of the "share capital" in company s.
+    harry is a relative or partner of sam.
+    harry holds 100 out of 100 of the "assets on winding up" in company s, confer "as part of that loan is entitled to the company’s assets if it is wound up".
+    harry holds "assets on winding up" in company s as "loan creditor".
+    the commercial interdependence of company h and company s is "not substantial", confer "run two completely different and separate companies".
+    associated companies expects answers ["company h is an associated company of company s because the same person controls both", "company s is an associated company of company h because the same person controls both"].
+
+scenario calculator_test_six_months is, as stated in "HMRC's marginal relief calculator, MarginalReliefCalculatorSpec":
+    company t is UK resident.
+    the accounting period of company t runs from 2024-01-01 to 2024-06-30.
+    the taxable total profits of company t are 25000.
+    tax expects answers ["the corporation tax of company t is 4757.69"].
+
+% ---------------------------------------------------------------- cases written for this program
+
+% A family's companies. Anna controls the bakery and the cafes. Her husband Tom
+% owns a garage that has nothing to do with them. Two more of Anna's companies
+% do not count: one is dormant, the other only holds the shares of the cafes.
+scenario harbour_bakery is:
+    harbour bakery is UK resident.
+    harbour bakery is a close company.
+    the main purpose of harbour bakery throughout the period is "trading commercially", because "it bakes and sells bread".
+    the accounting period of harbour bakery runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of harbour bakery are 100000.
+    harbour bakery is incorporated.
+    harbour cafes is incorporated.
+    harbour holdings is incorporated.
+    old mill is incorporated.
+    oak garage is incorporated.
+    anna holds 60 out of 100 of the "share capital" in harbour bakery.
+    ben holds 40 out of 100 of the "share capital" in harbour bakery.
+    anna holds 100 out of 100 of the "share capital" in harbour holdings.
+    harbour holdings holds 100 out of 100 of the "share capital" in harbour cafes.
+    anna holds 100 out of 100 of the "share capital" in old mill.
+    tom holds 100 out of 100 of the "share capital" in oak garage.
+    tom is a relative or partner of anna, because "they are married".
+    the commercial interdependence of harbour bakery and oak garage is "not substantial", according to the tax adviser, because "no common customers, staff, premises or finance".
+    old mill carried on no trade or business.
+    harbour holdings carries on a business of making investments.
+    tax expects answers ["the corporation tax of harbour bakery is 24625"].
+    tax alone expects answers ["the corporation tax of harbour bakery without its associated companies would be 22750"].
+    cost of association expects answers ["the associated companies of harbour bakery cost it 1875"].
+    marginal relief expects answers ["the marginal relief of harbour bakery is 375"].
+    counted companies expects answers ["harbour cafes counts against the limits of harbour bakery for financial year 2026"].
+    ignored companies expects answers ["old mill is ignored under section 18E(3)", "harbour holdings is ignored under section 18F"].
+    effective rate expects answers ["the effective rate of harbour bakery is 24.63 per cent"].
+
+% The same family, when the garage and the bakery share staff and finance.
+scenario harbour_bakery_linked is:
+    harbour bakery is UK resident.
+    harbour bakery is a close company.
+    the main purpose of harbour bakery throughout the period is "trading commercially", because "it bakes and sells bread".
+    the accounting period of harbour bakery runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of harbour bakery are 100000.
+    harbour bakery is incorporated.
+    harbour cafes is incorporated.
+    oak garage is incorporated.
+    anna holds 60 out of 100 of the "share capital" in harbour bakery.
+    ben holds 40 out of 100 of the "share capital" in harbour bakery.
+    anna holds 100 out of 100 of the "share capital" in harbour cafes.
+    tom holds 100 out of 100 of the "share capital" in oak garage.
+    tom is a relative or partner of anna, because "they are married".
+    the commercial interdependence of harbour bakery and oak garage is "substantial", according to the tax adviser, because "the garage lends to the bakery and services its vans".
+    tax expects answers ["the corporation tax of harbour bakery is 25000"].
+    relief expects answers [].
+    counted companies expects answers ["harbour cafes counts against the limits of harbour bakery for financial year 2026", "oak garage counts against the limits of harbour bakery for financial year 2026"].
+
+% Nobody has decided yet whether the two businesses are linked.
+scenario harbour_bakery_undecided is:
+    harbour bakery is UK resident.
+    the accounting period of harbour bakery runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of harbour bakery are 100000.
+    harbour bakery is incorporated.
+    oak garage is incorporated.
+    anna holds 60 out of 100 of the "share capital" in harbour bakery.
+    tom holds 100 out of 100 of the "share capital" in oak garage.
+    tom is a relative or partner of anna.
+    associated companies expects answers [].
+    tax expects answers ["the corporation tax of harbour bakery is 22750"].
+    findings needed expects answers ["a finding is needed on the commercial interdependence of harbour bakery and oak garage"].
+
+% Exempt dividends count towards the limits, though no tax is due on them.
+scenario dividends_from_an_investment is:
+    larch tools is UK resident.
+    the accounting period of larch tools runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of larch tools are 45000.
+    larch tools received exempt distributions of 12000 from a_listed_company.
+    tax expects answers ["the corporation tax of larch tools is 8964.47"].
+    augmented profits expects answers ["the augmented profits of larch tools are 57000"].
+
+% ... unless they come from a subsidiary; but the subsidiary is an associated company.
+scenario dividends_from_a_subsidiary is:
+    larch tools is UK resident.
+    the accounting period of larch tools runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of larch tools are 45000.
+    larch tools received exempt distributions of 12000 from larch fittings.
+    larch tools is incorporated.
+    larch fittings is incorporated.
+    larch tools holds 80 out of 100 of the "share capital" in larch fittings.
+    tax expects answers ["the corporation tax of larch tools is 10050"].
+    augmented profits expects answers ["the augmented profits of larch tools are 45000"].
+
+% A joint venture owned by a consortium: its dividends are excluded too.
+scenario dividends_from_a_consortium_company is:
+    larch tools is UK resident.
+    the accounting period of larch tools runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of larch tools are 45000.
+    larch tools received exempt distributions of 12000 from river venture.
+    larch tools is incorporated.
+    birch metals is incorporated.
+    elm plastics is incorporated.
+    river venture is incorporated.
+    river venture is a trading company or relevant holding company.
+    larch tools holds 30 out of 100 of the "share capital" in river venture.
+    birch metals holds 35 out of 100 of the "share capital" in river venture.
+    elm plastics holds 35 out of 100 of the "share capital" in river venture.
+    tax expects answers ["the corporation tax of larch tools is 8550"].
+    augmented profits expects answers ["the augmented profits of larch tools are 45000"].
+
+% The same venture when one member has three quarters of it: no longer a quasi-subsidiary.
+scenario dividends_from_a_75_per_cent_subsidiary_of_another is:
+    larch tools is UK resident.
+    the accounting period of larch tools runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of larch tools are 45000.
+    larch tools received exempt distributions of 12000 from river venture.
+    larch tools is incorporated.
+    birch metals is incorporated.
+    elm plastics is incorporated.
+    river venture is incorporated.
+    river venture is a trading company or relevant holding company.
+    larch tools holds 20 out of 100 of the "share capital" in river venture.
+    birch metals holds 75 out of 100 of the "share capital" in river venture.
+    elm plastics holds 5 out of 100 of the "share capital" in river venture.
+    tax expects answers ["the corporation tax of larch tools is 8964.47"].
+    augmented profits expects answers ["the augmented profits of larch tools are 57000"].
+
+% A family company that holds quoted shares and cash pays the main rate on every pound.
+scenario investment_company is:
+    cedar savings is UK resident.
+    the accounting period of cedar savings runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of cedar savings are 40000.
+    cedar savings is a close company.
+    the main purpose of cedar savings throughout the period is "holding quoted shares and cash".
+    tax expects answers ["the corporation tax of cedar savings is 10000"].
+    close investment holding expects answers ["cedar savings is a close investment holding company"].
+    relief expects answers [].
+
+scenario letting_company is:
+    willow estates is UK resident.
+    the accounting period of willow estates runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of willow estates are 40000.
+    willow estates is a close company.
+    the main purpose of willow estates throughout the period is "letting land".
+    willow estates lets its land to a_student.
+    tax expects answers ["the corporation tax of willow estates is 7600"].
+    close investment holding expects answers [].
+
+% Letting the flat to the daughter of the owner is not commercial letting.
+scenario letting_to_the_owners_daughter is:
+    willow estates is UK resident.
+    the accounting period of willow estates runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of willow estates are 40000.
+    willow estates is a close company.
+    the main purpose of willow estates throughout the period is "letting land".
+    willow estates lets its land to daisy.
+    olive is connected with willow estates.
+    daisy is a relative or partner of olive.
+    tax expects answers ["the corporation tax of willow estates is 10000"].
+    close investment holding expects answers ["willow estates is a close investment holding company"].
+
+% A holding company exists for a permitted purpose when a company it controls trades.
+scenario group_holding_company is:
+    fir group is UK resident.
+    the accounting period of fir group runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of fir group are 40000.
+    fir group is a close company.
+    the main purpose of fir group throughout the period is "holding shares in or lending to qualifying companies".
+    fir group is incorporated.
+    fir joinery is incorporated.
+    fir group holds 100 out of 100 of the "share capital" in fir joinery.
+    the main purpose of fir joinery throughout the period is "trading commercially".
+    tax expects answers ["the corporation tax of fir group is 8725"].
+    close investment holding expects answers [].
+
+scenario company_being_wound_up is:
+    hazel printing is UK resident.
+    the accounting period of hazel printing runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of hazel printing are 40000.
+    hazel printing is a close company.
+    the main purpose of hazel printing throughout the period is "holding quoted shares and cash".
+    hazel printing is in the period after its winding up started.
+    hazel printing was not a close investment holding company before its winding up.
+    tax expects answers ["the corporation tax of hazel printing is 7600"].
+    close investment holding expects answers [].
+
+scenario not_uk_resident is:
+    the accounting period of aspen overseas runs from 2026-04-01 to 2027-03-31.
+    the taxable total profits of aspen overseas are 40000.
+    tax expects answers ["the corporation tax of aspen overseas is 10000"].
+
+% A fund with 60 per cent of the shares, all fixed-rate preference shares.
+scenario preference_share_investor is:
+    growth fund is incorporated.
+    robotics startup is incorporated.
+    growth fund holds 60 out of 100 of the "share capital" in robotics startup.
+    nina holds 40 out of 100 of the "share capital" in robotics startup.
+    growth fund holds "share capital" in robotics startup as "fixed-rate preference shares".
+    the business of growth fund includes the provision of finance.
+    associated companies expects answers [].
+
+scenario preference_share_investor_on_the_board is:
+    growth fund is incorporated.
+    robotics startup is incorporated.
+    growth fund holds 60 out of 100 of the "share capital" in robotics startup.
+    nina holds 40 out of 100 of the "share capital" in robotics startup.
+    growth fund holds "share capital" in robotics startup as "fixed-rate preference shares".
+    the business of growth fund includes the provision of finance.
+    growth fund takes part in the management of robotics startup.
+    associated companies expects answers ["growth fund is an associated company of robotics startup because one controls the other", "robotics startup is an associated company of growth fund because one controls the other"].
+
+% Two companies in debt to the same bank are not associated by that alone.
+scenario one_bank_two_borrowers is:
+    high street bank is incorporated.
+    borrower one is incorporated.
+    borrower two is incorporated.
+    high street bank holds 80 out of 100 of the "assets on winding up" in borrower one.
+    high street bank holds "assets on winding up" in borrower one as "loan creditor".
+    high street bank lent to borrower one in the ordinary course of its business.
+    high street bank holds 80 out of 100 of the "assets on winding up" in borrower two.
+    high street bank holds "assets on winding up" in borrower two as "loan creditor".
+    high street bank lent to borrower two in the ordinary course of its business.
+    associated companies expects answers [].
+    a permitted purpose without commercial letting expects answers ["there is no such case: the search covered every case"].
+
+scenario one_bank_two_connected_borrowers is:
+    high street bank is incorporated.
+    borrower one is incorporated.
+    borrower two is incorporated.
+    high street bank holds 80 out of 100 of the "assets on winding up" in borrower one.
+    high street bank holds "assets on winding up" in borrower one as "loan creditor".
+    high street bank lent to borrower one in the ordinary course of its business.
+    high street bank holds 80 out of 100 of the "assets on winding up" in borrower two.
+    high street bank holds "assets on winding up" in borrower two as "loan creditor".
+    high street bank lent to borrower two in the ordinary course of its business.
+    there is another connection between borrower one and borrower two.
+    associated companies expects answers ["borrower one is an associated company of borrower two because the same person controls both", "borrower two is an associated company of borrower one because the same person controls both"].
+
+scenario one_trustee_two_companies is:
+    pine trading is incorporated.
+    oak trading is incorporated.
+    solicitor holds 100 out of 100 of the "share capital" in pine trading.
+    solicitor holds "share capital" in pine trading as "trustee".
+    solicitor holds 100 out of 100 of the "share capital" in oak trading.
+    solicitor holds "share capital" in oak trading as "trustee".
+    associated companies expects answers [].
+
+% The shares that a nominee holds for Vera are Vera's.
+scenario shares_through_a_nominee is:
+    ash one is incorporated.
+    ash two is incorporated.
+    vera holds 100 out of 100 of the "share capital" in ash one.
+    nominee services holds 100 out of 100 of the "share capital" in ash two.
+    nominee services is a nominee of vera.
+    associated companies expects answers ["ash one is an associated company of ash two because the same person controls both", "ash two is an associated company of ash one because the same person controls both"].
+
+query tax is:
+    the corporation tax of which company is which amount.
+
+query relief is:
+    which company gets marginal relief of which amount.
+
+query tax alone is:
+    the corporation tax of which company without its associated companies would be which amount.
+
+query cost of association is:
+    the associated companies of which company cost it which amount.
+
+query marginal relief is:
+    the marginal relief of which company is which amount.
+
+query effective rate is:
+    the effective rate of which company is which number per cent.
+
+query basis is:
+    which company pays which basis for financial year which year.
+
+query number of associated companies is:
+    the number of associated companies of which company for financial year which year is which number.
+
+query limits is:
+    the number of associated companies of a company for financial year a year is a number N
+    and the lower limit of the company for financial year the year with N associated companies is an amount
+    and the upper limit of the company for financial year the year with N associated companies is a second amount.
+
+query counted companies is:
+    which company counts against the limits of which second company for financial year which year.
+
+query ignored companies is:
+    which company is ignored under which provision.
+
+query associated companies is:
+    which company is an associated company of which second company because which ground.
+
+query controlling groups is:
+    which group is a smallest controlling group of which company.
+
+query augmented profits is:
+    the augmented profits of which company are which amount.
+
+query close investment holding is:
+    which company is a close investment holding company.
+
+query findings needed is:
+    a finding is needed on the commercial interdependence of which company and which second company.
+
+query rights left out is:
+    which right of which holder in which company is left out under which provision when which first company is compared with which second company.
+
+% ---------------------------------------------------------------- what would change the answer
+
+query flip to marginal relief is:
+    which minimal change to the scenario makes it the case that
+        harbour bakery gets marginal relief of an amount.
+
+% ---------------------------------------------------------------- case searches: no scenario needed
+
+query cases of close investment holding is:
+    which cases make it the case that
+        a company is a close investment holding company.
+
+query cases of ignored companies is:
+    which cases make it the case that
+        a company is ignored under a provision.
+
+query cases of rights left out is:
+    which cases make it the case that
+        a right of a holder in a company is left out under a provision when a first company is compared with a second company.
+
+query cases of uncommercial letting is:
+    which cases make it the case that
+        the letting of a company is not commercial.
+
+query a permitted purpose without commercial letting is:
+    is there a case in which
+        the letting of a company is not commercial
+        and the company exists for a permitted purpose under "section 18N(2)(b)".
