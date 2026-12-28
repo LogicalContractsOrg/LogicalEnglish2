@@ -1,6 +1,6 @@
 # The assistants: language models in the editor
 
-*Kind: guide · Audience: users · Status: current (2026-09-16)*
+*Kind: guide · Audience: users · Status: current (2026-12-28)*
 
 Three functions of Logical English 2 (LE2) use a large language model (LLM) to write
 Logical English for you. An LLM is a program that learned from very large quantities
@@ -555,13 +555,29 @@ the assistant follows these steps:
    not in the **Draft** budget.)
 4. With the **Standard** and **Thorough** budgets, the model writes more than one
    program. The assistant keeps the program with the fewest problems.
-5. The model gives each predicate a *template*, the pattern of an English
+5. With the same two budgets, the assistant makes a *conflict check* on the program
+   that it kept. The model lists the passages of the document that deny or limit a
+   result, for example "This Regulation shall not apply to passengers travelling
+   free of charge". The assistant then changes the facts of your cases, runs the
+   program, and looks for a result that such a passage denies. There are two
+   reasons for such a conflict:
+   - The program missed an exception. The model repairs the program, and the
+     assistant keeps the repair only if all the tests still pass.
+   - Two passages of the document contradict each other, and the document does not
+     say which one prevails. The assistant does not decide this: you do.
+
+   The ledger lists both kinds, in the section *Outcomes that the document seems to
+   deny*. Read the repairs also, because no case of yours tests them. The idea for
+   this check comes from Luís C. Lamb's paper
+   [Agentic neurosymbolic AI in industry: A NeSyOps
+   methodology for safe AI deployment](https://doi.org/10.1002/aaai.70127).
+6. The model gives each predicate a *template*, the pattern of an English
    sentence. A predicate is one statement of the Prolog program, for example
    `household_size(Household, Number)`.
-6. The assistant writes the Logical English from the Prolog program and the
+7. The assistant writes the Logical English from the Prolog program and the
    templates. No model takes part in this step, so each rule of the Logical English
    is the same rule as in Prolog, and the tests have the same results.
-7. The assistant checks the Logical English. The model can then change the
+8. The assistant checks the Logical English. The model can then change the
    templates, or repair a rule in Prolog. The assistant keeps a change only if
    the result is better.
 
@@ -710,6 +726,10 @@ The result screen gives:
   passage of a rule. The ledger also gives a figure: the percentage of the clauses
   with rules that the program encodes. After this ledger, the ledger of a model
   that compared the document with the program is given as *the critic's reading*;
+- in the ledger, the **outcomes that the document seems to deny**: the
+  contradictions in the document that you must decide, and the exceptions that the
+  assistant added to the program after the
+  [conflict check](#how-the-assistant-writes-the-program);
 - for a legal opinion, an **index of the limits**: each sentence of the opinion
   that limits its scope (an exclusion, an assumption, a qualification), with the
   rule that quotes it, if there is one;
