@@ -570,7 +570,11 @@ the assistant follows these steps:
    deny*. Read the repairs also, because no case of yours tests them. The idea for
    this check comes from Luís C. Lamb's paper
    [Agentic neurosymbolic AI in industry: A NeSyOps
-   methodology for safe AI deployment](https://doi.org/10.1002/aaai.70127).
+   methodology for safe AI deployment](https://doi.org/10.1002/aaai.70127). Lamb
+   uses the system of An, Bayless and others,
+   [A Neurosymbolic Approach to Natural Language Formalization and
+   Verification](https://arxiv.org/abs/2511.09008), which also looks for rules that
+   contradict each other.
 6. The model gives each predicate a *template*, the pattern of an English
    sentence. A predicate is one statement of the Prolog program, for example
    `household_size(Household, Number)`.
