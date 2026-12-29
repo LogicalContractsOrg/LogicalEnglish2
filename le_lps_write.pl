@@ -1300,7 +1300,8 @@ le_lps_from_internal(Terms0, Options, LEText, Issues) :-
 	    le_lps_write:le_lps_from_internal_(Terms0, Options, LEText, Issues)).
 
 le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
-	set_aside_drawings(Terms0, TermsA, DrawIssues),
+	set_aside_drawings(Terms0, TermsD, DrawIssues),
+	set_aside_early(TermsD, TermsA, EarlyIssues),
 	maplist(clause_to_timeless, TermsA, TermsB),
 	normalise_declarations(TermsB, Terms1),
 	infer_declarations(Terms1, TermsC),
@@ -1336,7 +1337,7 @@ le_lps_from_internal_(Terms0, Options, LEText, Issues) :-
 	      le_lps_document(KB, TermsC, Body, [residue(true), kb_name(Name)]),
 	      comment_block(Options, Comment),
 	      atomics_to_string([Comment, Body], LEText),
-	      append([ClashIssues, DrawIssues, DropIssues, RegIssues, KindIssues,
+	      append([ClashIssues, DrawIssues, EarlyIssues, DropIssues, RegIssues, KindIssues,
 		      NestIssues, ArtIssues, CheckIssues], Issues) ),
 	    catch(le_kbs:le_kb_dispose(KB), _, true)).
 
@@ -1379,6 +1380,25 @@ set_aside_drawings(Terms0, Terms, Issues) :-
 
 drawing_term(T) :- nonvar(T), T = (H :- _), !, drawing_term(H).
 drawing_term(T) :- nonvar(T), functor(T, F, N), memberchk(F/N, [display/2, display3d/2]).
+
+%!	set_aside_early(+Terms0, -Terms, -Issues) is det.
+%
+%	An observation that ends before cycle 2 is never in a run, and LPS1
+%	and LPS2 leave it out; a document that has one is refused (le_lps.pl,
+%	lps_observed_too_early). So it is left out of the document, which then
+%	runs as the program does, and the reader is told.
+set_aside_early(Terms0, Terms, Issues) :-
+	partition(early_observation, Terms0, Early, Terms),
+	findall(issue(warning, lps_observed_too_early, M),
+		( member(observe(Es, T), Early),
+		  format(string(M),
+			 "the observation of ~w ends at cycle ~w, and a run observes \c
+			  its first event at cycle 2: the program never observes it, \c
+			  and it is not in this document",
+			 [Es, T]) ),
+		Issues).
+
+early_observation(T) :- nonvar(T), T = observe(_, C), integer(C), C < 2.
 
 %	A plain Prolog clause is what LPS calls a timeless rule; the older
 %	syntax leaves it as a clause, and the internal vocabulary has a name

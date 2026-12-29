@@ -116,8 +116,7 @@ le_grammar:parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic)
 	Wrapped = lps_becomes(Literal, Old, Expr),
 	(   Children == []
 	->  VMOut = VM3, Logic = Wrapped
-	;   le_grammar:hierarchy_to_logic(Children, Templates, VM3, VMOut, Kids),
-	    ( Kids == true -> Logic = Wrapped ; Logic = and(Wrapped, Kids) )
+	;   nested_conditions(Wrapped, Children, Templates, VM3, VMOut, Logic)
 	).
 
 %   "initiate <fluent>" / "terminate <fluent>" in a consequent.
@@ -130,8 +129,7 @@ le_grammar:parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic)
 	Wrapped =.. [Wrapper, Inner],
 	(   Children == []
 	->  VMOut = VM1, Logic = Wrapped
-	;   le_grammar:hierarchy_to_logic(Children, Templates, VM1, VMOut, Kids),
-	    ( Kids == true -> Logic = Wrapped ; Logic = and(Wrapped, Kids) )
+	;   nested_conditions(Wrapped, Children, Templates, VM1, VMOut, Logic)
 	).
 
 %   A temporal suffix. Stripped here, so the core of the line is parsed by the
@@ -157,9 +155,17 @@ le_grammar:parse_node_extension(Tokens, Children, Templates, VMIn, VMOut, Logic)
 	wrap_time(Suffix, Inner, Wrapped),
 	(   Children == []
 	->  VMOut = VM2, Logic = Wrapped
-	;   le_grammar:hierarchy_to_logic(Children, Templates, VM2, VMOut, Kids),
-	    ( Kids == true -> Logic = Wrapped ; Logic = and(Wrapped, Kids) )
+	;   nested_conditions(Wrapped, Children, Templates, VM2, VMOut, Logic)
 	).
+
+%   The lines under a line, each joined with its own connective (`and`, `or`,
+%   `otherwise`), as parse_node/6 joins them under a line of plain LE. Until 29
+%   December 2026 they were joined with `and` whatever they said, so `if the
+%   bell rings from a time to a second time / or bob speaks …` asked for both.
+nested_conditions(Logic0, Children0, Templates, VMIn, VMOut, Logic) :-
+	le_grammar:adopt_orphan_forall_markers(Children0, Children),
+	le_grammar:warn_or_then_and(Children),
+	le_grammar:fold_nodes(Logic0, Children, Templates, VMIn, VMOut, Logic).
 
 %   `… to 5` is the prospective form with an integer time — unless the `to`
 %   belongs to a template: `the amount is equal to 5` is le_equal_to/2, and
@@ -297,9 +303,10 @@ section_event_issue(_Kind, SectionLogic) :-
 if_is_when(Ante, Cons) :-
 	le_i18n:le_active_language(Lang),
 	le_i18n:kw_syn(Lang, _, lps_if_as_when, _),
-	conjuncts(Ante, As),
-	include(role_goal([event, action, prolog_event]), As, [_]),
-	\+ ( member(A, As), timed_goal(A) ),
+	forall(alternative(Ante, Ante1),
+	       ( conjuncts(Ante1, As),
+		 include(role_goal([event, action, prolog_event]), As, [_]),
+		 \+ ( member(A, As), timed_goal(A) ) )),
 	conjuncts(Cons, Cs),
 	Cs \== [],
 	forall(member(C, Cs), fluent_effect(C)).
@@ -1221,8 +1228,17 @@ bare_fluent(F, F).
 %   rule does: the IDE's explanations link "the observation" to it. Until
 %   December 2026 they carried none, and lps2 kept the line of the generated
 %   text instead, which in the editor is some line of the opening comments.
+%
+%   An event that ends before cycle 2 is refused: a run starts from the state
+%   at time 1, so LPS never observes it. Until 29 December 2026 it was left out
+%   of the run without a word.
 observations(KB, Es, Issues) :-
-	run_scenario(KB, Scenario, Issues),
+	run_scenario(KB, Scenario, Issues0),
+	findall(le_lps_issue(error, lps_observed_too_early, Desc, Src, 0),
+		( observed(KB, Scenario, _, T, Src), integer(T), T < 2,
+		  le_i18n:le_msg(lps_observed_too_early_desc, [time-T], Desc) ),
+		Early),
+	append(Issues0, Early, Issues),
 	findall(e(observe([Event], T2), Src),
 		( observed(KB, Scenario, Event0, T2, Src), rename(Event0, Event) ),
 		Es).
@@ -1280,6 +1296,79 @@ scenario_observation(fact_with_source(lps_observe(E, T1, T2), S, _), E, T1, T2, 
 	( integer(S), S > 0 -> Src = S ; Src = none ).
 scenario_observation(lps_observe(E, T1, T2), E, T1, T2, none).
 
+%!  alternative(+Body, -Alternative) is nondet.
+%!  alternative(+Body, -Alternative, -Earlier) is nondet.
+%
+%   LPS has no disjunction of conditions about time: written as `;`, its
+%   `holds/2` was called as a predicate that no program defines, and in a
+%   constraint the failure was silent. `C if A or B` is `C if A` and `C if B`,
+%   so a body with an `or` is one law, rule, constraint or definition for each
+%   alternative, all with the place of the one sentence. Alternative is each
+%   of them in turn, a body with no such `or`; a body without one is its own
+%   only alternative, unchanged.
+%
+%   `it is not the case that (A or B)` is both `it is not the case that A` and
+%   `it is not the case that B`. An `or` of comparisons and memberships only
+%   (`the amount < 0 or the amount > 10`) is a goal that LPS runs as it is
+%   written, and stays. An `or` that is left somewhere else (in a count, in a
+%   conclusion) is refused by lower/5.
+alternative(Body, Alternative) :-
+	alternative(Body, Alternative, _).
+
+%   Earlier: the alternatives before this one, in the order of the sentence.
+alternative(Body, Alternative, Earlier) :-
+	(   has_timed_or(Body)
+	->  alternatives(Body, Alts),
+	    append(Earlier, [Alternative|_], Alts)
+	;   Alternative = Body, Earlier = []
+	).
+
+has_timed_or(B) :- var(B), !, fail.
+has_timed_or(or(A, B)) :- !, \+ ( built_in_only(A), built_in_only(B) ).
+has_timed_or(B) :- condition_wrapper(B, Inner, _, _), !, has_timed_or(Inner).
+has_timed_or(not(A)) :- !, has_timed_or(A).
+has_timed_or(and(A, B)) :- ( has_timed_or(A) -> true ; has_timed_or(B) ).
+
+alternatives(B, [B]) :- \+ has_timed_or(B), !.
+alternatives(or(A, B), Alts) :- !,
+	alternatives(A, As), alternatives(B, Bs),
+	append(As, Bs, Alts).
+alternatives(and(A, B), Alts) :- !,
+	alternatives(A, As), alternatives(B, Bs),
+	findall(I-J, ( nth1(I, As, _), nth1(J, Bs, _) ), Pairs),
+	maplist(both(As, Bs), Pairs, Alts).
+alternatives(not(A), [Both]) :- !,
+	alternatives(A, As),
+	maplist(negated, As, Nots),
+	le_grammar:list_to_conj(Nots, Both).
+alternatives(B, Alts) :-
+	condition_wrapper(B, Inner, F, Args), !,
+	alternatives(Inner, Is),
+	maplist(rewrap(F, Args), Is, Alts).
+
+negated(A, not(A)).
+
+%   (not findall: it would copy the variables the alternatives share with the
+%   rest of the sentence)
+both(As, Bs, I-J, and(A, B)) :- nth1(I, As, A), nth1(J, Bs, B).
+
+rewrap(F, Args, Inner, B) :- B =.. [F, Inner|Args].
+
+%   A place or a time around a condition: condition_wrapper(+B, -Inner, -Name, -Args).
+condition_wrapper(le_at(G, S, E), G, le_at, [S, E]).
+condition_wrapper(lps_at(G, T), G, lps_at, [T]).
+condition_wrapper(lps_from_to(G, A, B), G, lps_from_to, [A, B]).
+condition_wrapper(lps_from(G, T), G, lps_from, [T]).
+condition_wrapper(lps_to(G, T), G, lps_to, [T]).
+
+built_in_only(G) :- var(G), !, fail.
+built_in_only(le_at(G, _, _)) :- !, built_in_only(G).
+built_in_only(not(G)) :- !, built_in_only(G).
+built_in_only(and(A, B)) :- !, built_in_only(A), built_in_only(B).
+built_in_only(or(A, B)) :- !, built_in_only(A), built_in_only(B).
+built_in_only(true) :- !.
+built_in_only(G) :- builtin(G, _), !.
+
 %!  timeless(+KB, -Entries, -Issues) is det.
 %
 %   Everything the author wrote as an ordinary LE fact or rule over templates
@@ -1311,7 +1400,8 @@ timeless_entry(KB, e(Term, Start)) :-
 	rename(Head, Head1),
 	(   Body == true
 	->  Term = Head1
-	;   strip_body(Body, Goals),
+	;   alternative(Body, Body1),
+	    strip_body(Body1, Goals),
 	    Term = l_timeless(Head1, Goals)
 	).
 
@@ -1330,12 +1420,15 @@ strip_body(Body, Goals) :-
 	maplist(plain_goal, Gs, Goals).
 
 plain_goal(G0, G) :- strip_le_at(G0, not(N0)), !, plain_goal(N0, N), G = not(N).
+plain_goal(G0, (A;B)) :- strip_le_at(G0, or(A0, B0)), !, plain_goal(A0, A), plain_goal(B0, B).
+plain_goal(G0, (A,B)) :- strip_le_at(G0, and(A0, B0)), !, plain_goal(A0, A), plain_goal(B0, B).
 plain_goal(G0, G) :- strip_le_at(G0, G1), builtin(G1, G2), !, G = G2.
 plain_goal(G0, G) :- strip_le_at(G0, G1), rename(G1, G).
 
 head_rules(KB, Es, Is) :-
 	findall(E-I,
-		( item(KB, head_rule, h(WHead, Body), Start),
+		( item(KB, head_rule, h(WHead, Body0), Start),
+		  alternative(Body0, Body),
 		  head_rule_entry(KB, WHead, Body, Start, E, I0), at_start(Start, I0, I) ),
 		Pairs),
 	unzip(Pairs, Es, Is).
@@ -1370,22 +1463,36 @@ body_goals(KB, Body, Ctx, Goals, Issues) :-
 %   `when <trigger and conditions> then <effects>`. One law per effect.
 causal_laws(KB, Es, Is) :-
 	findall(E-I,
-		( item(KB, when, r(Ante, Cons), Start),
-		  causal_entry(KB, Ante, Cons, Start, E, I0), at_start(Start, I0, I) ),
+		( item(KB, when, r(Ante0, Cons), Start),
+		  alternative(Ante0, Ante, Earlier),
+		  causal_entry(KB, Ante, Earlier, Cons, Start, E, I0), at_start(Start, I0, I) ),
 		Pairs),
 	unzip(Pairs, Es, Is).
 
-causal_entry(KB, Ante, Cons, Start, Entries, Issues) :-
+causal_entry(KB, Ante, Earlier, Cons, Start, Entries, Issues) :-
 	conjuncts(Ante, AnteGoals),
 	lower_all(KB, AnteGoals, when(T1, T2), Lowered, Is1),
 	partition(is_happens, Lowered, Triggers, Conditions),
 	(   Triggers = [happens(Ev, T1, T2)]
 	->  conjuncts(Cons, ConsGoals),
+	    (	member(C0, ConsGoals), bare_goal(C0, lps_becomes(_, _, _))
+	    ->	not_earlier(Earlier, KB, AnteGoals, when(T1, T2), Guards, Is2)
+	    ;	Guards = [], Is2 = []
+	    ),
 	    findall(e(Law, Start),
 		    ( member(C, ConsGoals),
-		      causal_law(KB, happens(Ev, T1, T2), Conditions, C, Law) ),
+		      (	  bare_goal(C, lps_becomes(_, _, _))
+		      ->  Guards \== never,
+			  append(Conditions, Guards, Conditions1)
+		      ;	  Conditions1 = Conditions
+		      ),
+		      causal_law(KB, happens(Ev, T1, T2), Conditions1, C, Law) ),
 		    Entries),
-	    Issues = Is1
+	    append(Is1, Is2, Is3),
+	    (	member(C, ConsGoals), has_timed_or(C)
+	    ->	or_issue(I), Issues = [I|Is3]
+	    ;	Issues = Is3
+	    )
 	;   length(Triggers, NT),
 	    le_i18n:le_msg(lps_when_no_trigger_desc, [count-NT], Desc),
 	    Entries = [],
@@ -1393,6 +1500,42 @@ causal_entry(KB, Ante, Cons, Start, Entries, Issues) :-
 	).
 
 is_happens(happens(_, _, _)).
+
+%   (the same goal, with the same variables: a lambda would copy them)
+also_in(Goals, G) :- member(G1, Goals), G1 == G, !.
+
+%!  not_earlier(+Earlier, +KB, +Goals, +Ctx, -Guards, -Issues) is det.
+%
+%   The laws made of the alternatives of one sentence (alternative/3) must
+%   change a value once: `when a person arrives and the person is tall or the
+%   person is loud then the count that is N becomes N + 1` counts one arrival
+%   of a person who is both. So an update of a later alternative (Goals) also
+%   asks, last, that no earlier one holds. Only what the earlier alternative
+%   asks and this one does not is denied. An earlier alternative with another
+%   event as its trigger is another happening, and changes the value by
+%   itself. Guards is `never` when the earlier one asks nothing more: this
+%   alternative then adds nothing.
+not_earlier([], _, _, _, [], []).
+not_earlier([E|Es], KB, Goals, Ctx, Guards, Issues) :-
+	conjuncts(E, EGoals),
+	exclude(also_in(Goals), EGoals, More),
+	not_earlier(Es, KB, Goals, Ctx, Guards1, Is1),
+	(   Guards1 == never
+	->  Guards = never, Issues = Is1
+	;   More == []
+	->  Guards = never, Issues = Is1
+	;   lower_all(KB, More, Ctx, Lowered, _),
+	    member(L, Lowered), is_happens(L)
+	->  Guards = Guards1, Issues = Is1
+	;   sub_term(A, More), compound(A), arg(1, A, Each), nonvar(Each), Each = [each|_]
+	->  or_issue(I), Guards = Guards1, Issues = [I|Is1]
+	;   More = [Only], bare_goal(Only, not(Positive))
+	->  lower_all(KB, [Positive], Ctx, Guard, Is2),
+	    append(Guard, Guards1, Guards), append(Is2, Is1, Issues)
+	;   le_grammar:list_to_conj(More, Conj),
+	    lower_all(KB, [not(Conj)], Ctx, Guard, Is2),
+	    append(Guard, Guards1, Guards), append(Is2, Is1, Issues)
+	).
 
 %   A value that arithmetic would refuse: a variable (whatever it holds, it
 %   is already the new value) or a word. Numbers and expressions keep the
@@ -1472,7 +1615,8 @@ worked_out_conclusions([C0|Cs0], Out) :-
 
 reactive_rules(KB, Es, Is) :-
 	findall(E-I,
-		( item(KB, if, r(Ante, Cons), Start),
+		( item(KB, if, r(Ante0, Cons), Start),
+		  alternative(Ante0, Ante),
 		  reactive_entry(KB, Ante, Cons, Start, E, I0), at_start(Start, I0, I) ),
 		Pairs),
 	unzip(Pairs, Es, Is).
@@ -1500,7 +1644,8 @@ consequent_start(A, T1, TC) :-
 
 denials(KB, Es, Is) :-
 	findall(E-I,
-		( item(KB, denial, Body, Start),
+		( item(KB, denial, Body0, Start),
+		  alternative(Body0, Body),
 		  denial_entry(KB, Body, Start, E, I0), at_start(Start, I0, I) ),
 		Pairs),
 	unzip(Pairs, Es, Is).
@@ -1614,7 +1759,13 @@ lower(KB, Agg, Ctx, goals(Out), Is) :-
 lower(KB, and(A, B), Ctx, ','(A1, B1), Is) :- !,
 	lower(KB, A, Ctx, A1, Is1), lower(KB, B, Ctx, B1, Is2), append(Is1, Is2, Is).
 lower(KB, or(A, B), Ctx, ';'(A1, B1), Is) :- !,
-	lower(KB, A, Ctx, A1, Is1), lower(KB, B, Ctx, B1, Is2), append(Is1, Is2, Is).
+	lower(KB, A, Ctx, A1, Is1), lower(KB, B, Ctx, B1, Is2), append(Is1, Is2, Is0),
+	%  alternative/2 took apart every `or` of a rule's own conditions: one of
+	%  fluents or events that is still here is where LPS has no reading of it
+	(   built_in_only(or(A, B))
+	->  Is = Is0
+	;   or_issue(I), Is = [I|Is0]
+	).
 
 lower(_, G, _, Out, []) :- builtin(G, Out), !.
 
@@ -1628,6 +1779,10 @@ lower(KB, G, Ctx, Out, []) :-
 	->  lps_literal(Role, G, Ctx, Out)
 	;   rename(G, Out)
 	).
+
+or_issue(le_lps_issue(error, not_lps, Desc, none, 0)) :-
+	le_i18n:le_msg(not_lps_or, [], What),
+	le_i18n:le_msg(not_lps_desc, [what-What], Desc).
 
 %   LE wraps an aggregate's element and result as var(Name, Var); the name is
 %   for explanations and has no place in a program.
