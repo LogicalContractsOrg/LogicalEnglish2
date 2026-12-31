@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — promissory-note.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -79,6 +79,22 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **#eval at line 167** (test) — the evaluator's answer is not a value LE writes: Money WITH Currency IS "USD", Value IS 2077.49370354708; in the program: . 
 - **#eval at line 169** (test) — the evaluator's answer is not a value LE writes: Money WITH Currency IS "USD", Value IS 27077.49370354708; in the program: . 
 - **#eval at line 173** (test) — the evaluator's answer is not a value LE writes: Money WITH Currency IS "USD", Value IS 2256.4578086289234; in the program: . 
+
+## Wording to review
+
+11 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a borrower* is an individual borrower`
+- `*a borrower* is a commercial borrower`
+- `*a lender* is an individual lender`
+- `*a lender* is a commercial lender`
+- `the account of *a company* is *a bank account*`
+- `the account of *a natural person* is *a bank account*`
+- `the individual of *an individual borrower* is *a natural person*`
+- `the individual of *an individual lender* is *a natural person*`
+- `the bank name of *a bank account* is *a text*`
+- `the account name of *a bank account* is *a text*`
+- `the account number of *a bank account* is *a text*`
 
 ## Source tests
 

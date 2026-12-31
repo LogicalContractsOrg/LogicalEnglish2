@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — Issue/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-13
+Date: 2026-12-31
 
 ## Summary
 
@@ -42,6 +42,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Issue/CopyToPolicyFields.xml BillingModeMV -> BillingMode | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | BillingMode |  |
 | Issue/CopyToPolicyFields.xml ModalPremiumMV -> ModalPremium | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | ModalPremium |  |
 | Issue/CopyToPolicyFields.xml ActiveStatusMV -> PolicyStatus | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | PolicyStatus |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the term premium rate for issue age *a issue age* and gender *a gender* and tobacco *a tobacco* is *a rate* under table term_premium`
 
 ## Source tests
 

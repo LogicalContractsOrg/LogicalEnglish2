@@ -15,8 +15,8 @@ the target language is: prolog.
 the functions are:
     the balance of *an account* is *a number*.
     the holder of *an account* is *a text*.
-    the person name of *a person* is *a text*.
-    the person age of *a person* is *a number*.
+    the name of *a person* is *a text*.
+    the age of *a person* is *a number*.
     the effective date of *a contract* is *a number*.
     the amount of *a contract* is *a number*.
     the age is *a number*; scenario element.
@@ -45,11 +45,11 @@ the double for a number N is a number M if
 
 the get balance for an acc is the balance of the acc.
 
-the johns name is the person name of john.
+the johns name is the name of john.
 
-the johns age is the person age of john.
+the johns age is the age of john.
 
-the name via genitive is the person name of john.
+the name via genitive is the name of john.
 
 the contract date is the effective date of the agreement.
 
@@ -64,9 +64,9 @@ L4's answer at line 45 is reproduced if
     the johns age * 100000000 >= 2999999999
     and the johns age * 100000000 <= 3000000001.
 
-the person name of john is "John".
+the name of john is "John".
 
-the person age of john is 30.
+the age of john is 30.
 
 scenario line_14 is, as stated in the source program at line 14:
     line_14 expects answers ["L4's answer at line 14 is reproduced"].

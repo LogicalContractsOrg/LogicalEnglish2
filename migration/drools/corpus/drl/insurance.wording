@@ -1,0 +1,6 @@
+% insurance.wording — how insurance.drl reads (src/syntax/lps_drools.pl of LPS2):
+% a fluent or event of the reading, its words, and the name LPS knows it by.
+driver: *a person* is a driver who is *an age* and whose record is *a status*
+policy: *a person* is insured as *a level* risk
+policy_starts: a policy starts for *a person* as *a level* risk
+policy_band_becomes: the policy of *a person* changes to *a level* risk

@@ -2,7 +2,7 @@
 
 Source: Covid Test Rule — sources/covid_test.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: Blawx: MIT
 
 ## Summary
@@ -40,6 +40,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | blawxtest can_fly | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | can_fly |  |
 | blawxtest good_test | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | good_test |  |
 | blawxtest old_test | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | old_test |  |
+
+## Wording to review
+
+2 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a person* took a covid test *a test*`
+- `the result of *a test* was *a test result*`
 
 ## Source tests
 

@@ -17,7 +17,7 @@ the functions are:
     the magi based income of *a payment* is *an amount*.
     the household member counted magi based income of *a person* is *an amount*.
     the state option available cash support included of *a person* is *an amount*.
-    the fpl five percentage point disregard rate is *a rate*.
+    the fpl five percentage point disregard rate is *a number*.
     the fpl five percentage point disregard amount of *a person* is *an amount*.
     the state plan child age threshold is *a number*.
     the state plan full time student age threshold is *a number*.
@@ -59,10 +59,10 @@ the functions are:
     the medicaid section 435 119 higher age minimum is *a number*.
     the medicaid section 435 119 higher age maximum is *a number*.
     the medicaid section 435 119 dependent child age threshold of *a person* is *a number*.
-    the payment amount of *a payment* is *an amount*; scenario element.
+    the amount of *a payment* is *an amount*; scenario element.
     the actually available cash support provided by claiming taxpayer of *a person* is *an amount*; scenario element.
     the federal poverty level for applicable family size of *a person* is *a number*; scenario element.
-    the person age of *a person* is *a number*; scenario element.
+    the age of *a person* is *a number*; scenario element.
     the household income under 26 cfr 1 36b 1 e as fpl ratio of *a person* is *a rate*; scenario element.
     the state elected 435 222 higher age of *a person* is *a number*; scenario element.
     the household income as fraction of fpl of *a person* is *a rate*; scenario element.
@@ -342,11 +342,11 @@ the magi based income of a payment is an amount N if
     the payment is income under section 36 B d 2 B methodologies
     and it is not the case that the payment is payment excluded from magi based income
     and it is not the case that the payment received as lump sum
-    and the payment amount of the payment is N
+    and the amount of the payment is N
     otherwise the payment is income under section 36 B d 2 B methodologies
     and it is not the case that the payment is payment excluded from magi based income
     and the lump sum of the payment received in current month
-    and the payment amount of the payment is N
+    and the amount of the payment is N
     otherwise the payment is a payment
     and N = 0.
 
@@ -437,13 +437,13 @@ the state plan full time student age threshold is 21, as stated in "42 CFR 435.6
 
 rule under_state_plan_age_1 with provenance "42 CFR 435.603(f)(3)(iv)":
 a person is under state plan age if
-    the person age of the person < the state plan child age threshold.
+    the age of the person < the state plan child age threshold.
 
 rule under_state_plan_age_2 with provenance "42 CFR 435.603(f)(3)(iv)":
 a person is under state plan age if
     the state plan of the person elects full time student age 21
     and the person is full time student
-    and the person age of the person < the state plan full time student age threshold.
+    and the age of the person < the state plan full time student age threshold.
 
 rule tax_dependent_exception_uses_non_filer_household_rules_1 with provenance "42 CFR 435.603(f)(2)(i)-(iii)":
 the tax dependent exception of a person uses non filer household rules if
@@ -642,8 +642,8 @@ the dependent child age threshold of a person is a number if
 rule adult_group_age_eligible with provenance "42 CFR 435.119(b)(1)",
         confer "Are age 19 or older and under age 65":
 a person is adult group age eligible if
-    the person age of the person >= the adult group minimum age
-    and the person age of the person < the adult group maximum age.
+    the age of the person >= the adult group minimum age
+    and the age of the person < the adult group maximum age.
 
 rule parent_or_caretaker_relative_blocked_by_dependent_child with provenance "42 CFR 435.119(c)(1)",
         confer "A State may not provide Medicaid under this section to a parent or other caretaker relative living with a dependent child if the child is under the age specified in paragraph (c)(2) of this section, unless such child is receiving benefits under Medicaid, the Children's Health Insurance Program under subchapter D of this chapter, or otherwise is enrolled in minimum essential coverage as defined in § 435.4 of this part.":
@@ -681,10 +681,7 @@ the required monthly contribution of a tax unit is an amount N if
 rule premium_assistance_amount with provenance "26 USC 36B(b)" at "(2)",
         confer "lesser of":
 the premium assistance amount of a tax unit is an amount N if
-    the maximum of 0 and the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of the tax unit is a number M
-    and a number K = the adjusted monthly premium for applicable second lowest cost silver plan of the tax unit - the required monthly contribution of the tax unit
-    and the maximum of 0 and K is a number P
-    and N = min(M, P).
+    N = min(max(0, the monthly premiums for exchange qualified health plans covering taxpayer spouse or dependents of the tax unit), max(0, the adjusted monthly premium for applicable second lowest cost silver plan of the tax unit - the required monthly contribution of the tax unit)).
 
 rule premium_assistance_credit_amount with provenance "paragraph (1)",
         confer "sum of the premium assistance amounts":

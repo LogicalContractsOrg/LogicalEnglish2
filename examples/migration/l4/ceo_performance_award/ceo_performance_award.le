@@ -29,20 +29,20 @@ the functions are:
     the outstanding shares of *a tesla performance metrics* is *a number*.
     the last closing price of *a tesla performance metrics* is *a number*.
     the per share consideration of *a tesla performance metrics* is *a number*.
-    the musk service status of *a CEO award state* is *a service status*.
+    the musk service status of *a CEO award state* is *a value*.
     the current date of *a CEO award state* is *a date*.
     the performance metrics of *a CEO award state* is *a tesla performance metrics*.
     the earned tranches of *a CEO award state* is *a list*.
     the earned dates of *a CEO award state* is *a list*.
-    the termination reason of *a CEO award state* is *a termination reason*.
-    the covered event type of *a CEO award state* is *a covered event type*.
+    the termination reason of *a CEO award state* is *a value*.
+    the covered event type of *a CEO award state* is *a value*.
     the tranche number of *a tranche status* is *a number*.
     the earn date of *a tranche status* is *a date*.
     the vesting category of *a tranche status* is *a vesting category*.
     the vesting date of *a tranche status* is *a date*.
     the name of *an award participant* is *a text*.
     the birthdate of *an award participant* is *a date*.
-    the service status of *a maintain eligible service status* is *a service status*.
+    the service status of *a maintain eligible service status* is *a value*.
     the tranche number of *an achieve market cap milestone* is *a number*.
     the market cap of *an achieve market cap milestone* is *a number*.
     the tranche number of *an achieve operational milestone* is *a number*.
@@ -300,8 +300,8 @@ deemed achievement applies for a tranche number with an award state if
 covered event affects product goals for a tranche number T with an award state if
     T >= 2
     and T <= 4
-    and the covered event type of the award state is a covered event type
-    and the covered event type is equal to external_event_affecting_product_goals.
+    and the covered event type of the award state is a value
+    and the value is equal to external_event_affecting_product_goals.
 
 the required market cap in all market cap averages met for a tranche number is the required market cap for tranche for the tranche number.
 
@@ -326,8 +326,9 @@ tranche can be earned for a tranche number with an award state if
     and issuance conditions met for the award state.
 
 musk in eligible service for an award state if
-    the musk service status of the award state is chief_executive_officer
-    or the musk service status of the award state is executive_officer_product_development.
+    the musk service status of the award state is any of the following:
+        chief_executive_officer; or
+        executive_officer_product_development.
 
 CEO succession framework required met for a tranche number T with an award state if
     T >= 11
@@ -371,28 +372,31 @@ tranche is vested for a tranche number with a date D with an earn date if
 section termination as well as change in control logic is:
 
 immediate vesting applies for an award state if
-    the termination reason of the award state is a termination reason
-    and it is not the case that nothing is equal to the termination reason
-    and without_cause is equal to the termination reason
-    otherwise the termination reason of the award state is a second termination reason
-    and it is not the case that nothing is equal to the second termination reason
-    and death is equal to the second termination reason
-    otherwise the termination reason of the award state is a third termination reason
-    and it is not the case that nothing is equal to the third termination reason
-    and disability is equal to the third termination reason
-    otherwise the termination reason of the award state is a fourth termination reason
-    and it is not the case that nothing is equal to the fourth termination reason
-    and change_in_control is equal to the fourth termination reason.
+    the termination reason of the award state is a value
+    and it is not the case that nothing is equal to the value
+    and without_cause is equal to the value
+    otherwise the termination reason of the award state is a second value
+    and it is not the case that nothing is equal to the second value
+    and death is equal to the second value
+    otherwise the termination reason of the award state is a third value
+    and it is not the case that nothing is equal to the third value
+    and disability is equal to the third value
+    otherwise the termination reason of the award state is a fourth value
+    and it is not the case that nothing is equal to the fourth value
+    and change_in_control is equal to the fourth value.
 
 forfeiture applies for an award state if
-    the termination reason of the award state is a termination reason
-    and it is not the case that nothing is equal to the termination reason
-    and for_cause is equal to the termination reason
-    otherwise the termination reason of the award state is a second termination reason
-    and it is not the case that nothing is equal to the second termination reason
-    and voluntary_resignation is equal to the second termination reason
+    the termination reason of the award state is a value
+    and it is not the case that nothing is equal to the value
+    and for_cause is equal to the value
+    otherwise the termination reason of the award state is a second value
+    and it is not the case that nothing is equal to the second value
+    and voluntary_resignation is equal to the second value
     otherwise it is not the case that musk in eligible service for the award state
-    otherwise the current date of the award state > the performance end date.
+    or the performance end date is a value V
+        and it is not the case that
+            it is not the case that musk in eligible service for the award state
+        and the current date of the award state > V.
 
 section offset amount calculations is:
 
@@ -424,7 +428,7 @@ the get an index of a tranche for a tranche list T is a number if
     and the index is equal to the item
         and the number is equal to T
         otherwise a tranche list N = T + 1
-        and the get the index of the list for N is the number.
+            and the get the index of the list for N is the number.
 
 the get date at an index N for a date list is a date if
     [] is equal to the date list
@@ -433,7 +437,7 @@ the get date at an index N for a date list is a date if
     and 0 is equal to N
         and the date is equal to the item
         otherwise an index M = N - 1
-        and the get date at M for the list is the date.
+            and the get date at M for the list is the date.
 
 section helper functions is:
 
@@ -487,58 +491,58 @@ product goals are same for a tranche1 T with a tranche2 N if
     and T is equal to N.
 
 the forfeiture reason for an award state is a text if
-    the termination reason of the award state is a termination reason
-    and it is not the case that nothing is equal to the termination reason
-    and for_cause is equal to the termination reason
+    the termination reason of the award state is a value
+    and it is not the case that nothing is equal to the value
+    and for_cause is equal to the value
     and the text is equal to "Termination For Cause"
-    otherwise the termination reason of the award state is a second termination reason
-    and it is not the case that nothing is equal to the second termination reason
-    and voluntary_resignation is equal to the second termination reason
+    otherwise the termination reason of the award state is a second value
+    and it is not the case that nothing is equal to the second value
+    and voluntary_resignation is equal to the second value
     and the text is equal to "Voluntary Resignation"
-    otherwise the termination reason of the award state is a third termination reason
-    and it is not the case that nothing is equal to the third termination reason
-    and without_cause is equal to the third termination reason
+    otherwise the termination reason of the award state is a third value
+    and it is not the case that nothing is equal to the third value
+    and without_cause is equal to the third value
     and the text is equal to "Should Not Forfeit"
-    otherwise the termination reason of the award state is a fourth termination reason
-    and it is not the case that nothing is equal to the fourth termination reason
-    and death is equal to the fourth termination reason
+    otherwise the termination reason of the award state is a fourth value
+    and it is not the case that nothing is equal to the fourth value
+    and death is equal to the fourth value
     and the text is equal to "Should Not Forfeit"
-    otherwise the termination reason of the award state is a fifth termination reason
-    and it is not the case that nothing is equal to the fifth termination reason
-    and disability is equal to the fifth termination reason
+    otherwise the termination reason of the award state is a fifth value
+    and it is not the case that nothing is equal to the fifth value
+    and disability is equal to the fifth value
     and the text is equal to "Should Not Forfeit"
-    otherwise the termination reason of the award state is a sixth termination reason
-    and it is not the case that nothing is equal to the sixth termination reason
-    and change_in_control is equal to the sixth termination reason
+    otherwise the termination reason of the award state is a sixth value
+    and it is not the case that nothing is equal to the sixth value
+    and change_in_control is equal to the sixth value
     and the text is equal to "Should Not Forfeit"
     otherwise it is not the case that musk in eligible service for the award state
     and the text is equal to "Cessation of Eligible Service"
     otherwise the text is equal to "Performance Period Expired".
 
 the immediate vesting reason for an award state is a text if
-    the termination reason of the award state is a termination reason
-    and it is not the case that nothing is equal to the termination reason
-    and without_cause is equal to the termination reason
+    the termination reason of the award state is a value
+    and it is not the case that nothing is equal to the value
+    and without_cause is equal to the value
     and the text is equal to "Termination Without Cause"
-    otherwise the termination reason of the award state is a second termination reason
-    and it is not the case that nothing is equal to the second termination reason
-    and death is equal to the second termination reason
+    otherwise the termination reason of the award state is a second value
+    and it is not the case that nothing is equal to the second value
+    and death is equal to the second value
     and the text is equal to "Death"
-    otherwise the termination reason of the award state is a third termination reason
-    and it is not the case that nothing is equal to the third termination reason
-    and disability is equal to the third termination reason
+    otherwise the termination reason of the award state is a third value
+    and it is not the case that nothing is equal to the third value
+    and disability is equal to the third value
     and the text is equal to "Disability"
-    otherwise the termination reason of the award state is a fourth termination reason
-    and it is not the case that nothing is equal to the fourth termination reason
-    and change_in_control is equal to the fourth termination reason
+    otherwise the termination reason of the award state is a fourth value
+    and it is not the case that nothing is equal to the fourth value
+    and change_in_control is equal to the fourth value
     and the text is equal to "Change In Control"
-    otherwise the termination reason of the award state is a fifth termination reason
-    and it is not the case that nothing is equal to the fifth termination reason
-    and for_cause is equal to the fifth termination reason
+    otherwise the termination reason of the award state is a fifth value
+    and it is not the case that nothing is equal to the fifth value
+    and for_cause is equal to the fifth value
     and the text is equal to "Should Not Vest Immediately"
-    otherwise the termination reason of the award state is a sixth termination reason
-    and it is not the case that nothing is equal to the sixth termination reason
-    and voluntary_resignation is equal to the sixth termination reason
+    otherwise the termination reason of the award state is a sixth value
+    and it is not the case that nothing is equal to the sixth value
+    and voluntary_resignation is equal to the sixth value
     and the text is equal to "Should Not Vest Immediately"
     otherwise the text is equal to "Should Not Vest Immediately".
 

@@ -20,10 +20,10 @@ the functions are:
     the name of *a person* is *a text*.
     the age of *a person* is *a number*.
     the convictions of *a person* is *a list*.
-    the age category for *an age* is *a text*.
+    the category for *an age* is *a text*.
     the letter grade for *a score* is *a text*.
     the amount category for *an amount* is *a text*.
-    the numbers above threshold for *a numbers* with *a threshold* is *a list*.
+    the above threshold for *a numbers* with *a threshold* is *a list*.
     the describe the list for *an items* is *a text*.
     the positive numbers is *a list*.
     the mixed numbers is *a list*.
@@ -46,7 +46,7 @@ the knowledge base module_3_examples includes:
 
 the text of the source program is at "sources/module-3-examples.l4".
 
-the age category for an age N is a text if
+the category for an age N is a text if
     N < 18
     and the text is equal to "minor"
     otherwise the text is equal to "adult".
@@ -90,7 +90,7 @@ some number is negative for a numbers if
     a number N is in the numbers
     and N < 0.
 
-the numbers above threshold for a numbers with a threshold T is a list L if
+the above threshold for a numbers with a threshold T is a list L if
     L is the list of each N such that
         a number N is in the numbers
         and N > T.
@@ -156,10 +156,10 @@ the age of young_person is 19.
 the convictions of young_person is [].
 
 scenario line_157 is, as stated in the source program at line 157:
-    line_157 expects answers ["the age category for 16 is minor"].
+    line_157 expects answers ["the category for 16 is minor"].
 
 scenario line_158 is, as stated in the source program at line 158:
-    line_158 expects answers ["the age category for 25 is adult"].
+    line_158 expects answers ["the category for 25 is adult"].
 
 scenario line_159 is, as stated in the source program at line 159:
     line_159 expects answers ["the letter grade for 85 is B"].
@@ -195,10 +195,10 @@ scenario line_184 is, as stated in the source program at line 184:
     line_184 expects answers [].
 
 query line_157 is:
-    the age category for 16 is which text.
+    the category for 16 is which text.
 
 query line_158 is:
-    the age category for 25 is which text.
+    the category for 25 is which text.
 
 query line_159 is:
     the letter grade for 85 is which text.

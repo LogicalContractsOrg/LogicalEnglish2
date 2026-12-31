@@ -22,7 +22,7 @@ the functions are:
     the student parent older child lower age threshold years is *a number*.
     the student parent older child upper age threshold years is *a number*.
     the student single parent child age threshold years is *a number*.
-    the person age years of *a person* is *a number*; scenario element.
+    the age years of *a person* is *a number*; scenario element.
     the program of study may be completed in years of *a person* is *a number*; scenario element.
     the employed hours per week of *a person* is *a value*; scenario element.
     the dependent child age years of *a person* is *a number*; scenario element.
@@ -110,11 +110,11 @@ the student single parent child age threshold years is 12, as stated in "7 U.S.C
 
 rule student_age_exception_applies_1 with provenance "7 U.S.C. 2015(e)(1)":
 the student age exception of a person applies if
-    the person age years of the person < the student under age exception threshold years.
+    the age years of the person < the student under age exception threshold years.
 
 rule student_age_exception_applies_2 with provenance "7 U.S.C. 2015(e)(1)":
 the student age exception of a person applies if
-    the person age years of the person >= the student older age exception threshold years.
+    the age years of the person >= the student older age exception threshold years.
 
 rule snap_employment_and_training_course_condition_applies_1 with provenance "7 U.S.C. 2015(e)(3)(B)":
 the snap employment and training course condition of a person applies if
@@ -217,7 +217,7 @@ scenario half_time_higher_education_student_with_no_exception_is_ineligible is, 
     the calculation date is 2026-01-01.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 25.
+    the age years of person_1 is 25.
     person_1 is enrolled at least half time in institution of higher education.
     person_1 is member of household otherwise eligible to participate under this section.
     the program of study of person_1 is at institution of higher education.
@@ -236,7 +236,7 @@ scenario under_age_18_student_exception_prevents_ineligibility is, as stated in 
     the calculation date is 2026-01-01.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 17.
+    the age years of person_1 is 17.
     person_1 is enrolled at least half time in institution of higher education.
     person_1 is member of household otherwise eligible to participate under this section.
     the program of study of person_1 is at institution of higher education.
@@ -250,7 +250,7 @@ scenario snap_employment_and_training_career_technical_program_exception_applies
     the calculation date is 2026-01-01.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 25.
+    the age years of person_1 is 25.
     person_1 is person assigned to or placed in ihe through or in compliance with snap employment and training program.
     person_1 is enrolled at least half time in institution of higher education.
     person_1 is member of household otherwise eligible to participate under this section.
@@ -267,7 +267,7 @@ scenario parent_and_single_parent_exceptions_apply is, as stated in "sources/us/
     the calculation date is 2026-01-01.
     the dependent child age years of person_1 is 5.
     the employed hours per week of person_1 is 20.
-    the person age years of person_1 is 25.
+    the age years of person_1 is 25.
     person_1 is enrolled at least half time in institution of higher education.
     person_1 is enrolled full time in institution of higher education as determined by institution.
     person_1 is member of household otherwise eligible to participate under this section.

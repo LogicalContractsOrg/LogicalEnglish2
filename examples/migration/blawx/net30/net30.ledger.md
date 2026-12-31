@@ -2,7 +2,7 @@
 
 Source: Net Thirty Act — sources/net30.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: Blawx: MIT
 
 ## Summary
@@ -29,6 +29,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | 30 blawx_as_of / blawx_during clauses | temporal boilerplate | encoded | left out: nothing reads it | nothing | Blawx writes these for every attribute and relationship; no rule or test of this project reads them |
 | 57 #pred annotations | natural language | encoded | the wording of each template; the holds / according_to / defeated forms are the rules themselves | the templates |  |
 | blawxtest payment | test | encoded | a Blawx test -> a scenario; its expected answers are Blawx's own (oracle.py) | payment |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the invoice date of *an invoice* is *a date*`
 
 ## Source tests
 

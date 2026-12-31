@@ -23,6 +23,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | DecisionAnd | literal expression | encoded | literal expression | DecisionAnd |  |
 | DecisionOr | literal expression | encoded | literal expression | DecisionOr |  |
 
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the value is *a value*`
+
 ## Source tests
 
 | Source test | Query | Result | Detail |

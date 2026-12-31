@@ -61,6 +61,12 @@ reviewed_sv(minterAllowed, minting_allowance, "the minting allowance of *a minte
 
 %   reviewed_fn(Name, Arity, Functor, Action, May, Gerund)
 %   The caller is the first place of each; the parameters follow in order.
+%   Anybody may call a function, and the contract's checks refuse those who
+%   may not: the caller of `removeMinter` is `a caller`, and the constraint
+%   says that a caller who is not the master minter cannot. (Until 31 December
+%   2026 it was called `a master minter`, and the constraint compared a
+%   master minter with the master minter.) Only where being the caller is
+%   what makes it the owner, the spender or the sender has it that name.
 reviewed_fn(transfer, 2, transfer,
             "*a sender* transfers *an amount* to *a recipient*",
             "*a sender* may transfer *an amount* to *a recipient*",
@@ -74,13 +80,13 @@ reviewed_fn(transferFrom, 3, transfer_from,
             "*a spender* may move *an amount* from *an owner* to *a recipient*",
             "*a spender* moving *an amount* from *an owner* to *a recipient*").
 reviewed_fn(mint, 2, mint,
-            "*a minter* mints *an amount* for *a recipient*",
-            "*a minter* may mint *an amount* for *a recipient*",
-            "*a minter* minting *an amount* for *a recipient*").
+            "*a caller* mints *an amount* for *a recipient*",
+            "*a caller* may mint *an amount* for *a recipient*",
+            "*a caller* minting *an amount* for *a recipient*").
 reviewed_fn(burn, 1, burn,
-            "*a minter* burns *an amount*",
-            "*a minter* may burn *an amount*",
-            "*a minter* burning *an amount*").
+            "*a caller* burns *an amount*",
+            "*a caller* may burn *an amount*",
+            "*a caller* burning *an amount*").
 reviewed_fn(airdrop, 2, airdrop,
             "*a sender* airdrops *an amount* to *a list*",
             "*a sender* may airdrop *an amount* to *a list*",
@@ -90,49 +96,49 @@ reviewed_fn(burnEach, 1, burn_each,
             "*a holder* may burn the amounts in *a list*",
             "*a holder* burning the amounts in *a list*").
 reviewed_fn(pause, 0, pause,
-            "*a pauser* pauses the token",
-            "*a pauser* may pause the token",
-            "*a pauser* pausing the token").
+            "*a caller* pauses the token",
+            "*a caller* may pause the token",
+            "*a caller* pausing the token").
 reviewed_fn(unpause, 0, unpause,
-            "*a pauser* unpauses the token",
-            "*a pauser* may unpause the token",
-            "*a pauser* unpausing the token").
+            "*a caller* unpauses the token",
+            "*a caller* may unpause the token",
+            "*a caller* unpausing the token").
 reviewed_fn(transferOwnership, 1, transfer_ownership,
-            "*an owner* hands the ownership to *a new owner*",
-            "*an owner* may hand the ownership to *a new owner*",
-            "*an owner* handing the ownership to *a new owner*").
+            "*a caller* hands the ownership to *a new owner*",
+            "*a caller* may hand the ownership to *a new owner*",
+            "*a caller* handing the ownership to *a new owner*").
 reviewed_fn(renounceOwnership, 0, renounce_ownership,
-            "*an owner* renounces the ownership",
-            "*an owner* may renounce the ownership",
-            "*an owner* renouncing the ownership").
+            "*a caller* renounces the ownership",
+            "*a caller* may renounce the ownership",
+            "*a caller* renouncing the ownership").
 reviewed_fn(blacklist, 1, blacklist,
-            "*a blacklister* blacklists *an account*",
-            "*a blacklister* may blacklist *an account*",
-            "*a blacklister* blacklisting *an account*").
+            "*a caller* blacklists *an account*",
+            "*a caller* may blacklist *an account*",
+            "*a caller* blacklisting *an account*").
 reviewed_fn(unBlacklist, 1, unblacklist,
-            "*a blacklister* clears *an account* from the blacklist",
-            "*a blacklister* may clear *an account* from the blacklist",
-            "*a blacklister* clearing *an account* from the blacklist").
+            "*a caller* clears *an account* from the blacklist",
+            "*a caller* may clear *an account* from the blacklist",
+            "*a caller* clearing *an account* from the blacklist").
 reviewed_fn(configureMinter, 2, configure_minter,
-            "*a master minter* allows *a minter* to mint up to *an amount*",
-            "*a master minter* may allow *a minter* to mint up to *an amount*",
-            "*a master minter* allowing *a minter* to mint up to *an amount*").
+            "*a caller* allows *an account* to mint up to *an amount*",
+            "*a caller* may allow *an account* to mint up to *an amount*",
+            "*a caller* allowing *an account* to mint up to *an amount*").
 reviewed_fn(removeMinter, 1, remove_minter,
-            "*a master minter* removes the minter *a minter*",
-            "*a master minter* may remove the minter *a minter*",
-            "*a master minter* removing the minter *a minter*").
+            "*a caller* removes *an account* from the minters",
+            "*a caller* may remove *an account* from the minters",
+            "*a caller* removing *an account* from the minters").
 reviewed_fn(updateMasterMinter, 1, update_master_minter,
-            "*an owner* appoints *an account* master minter",
-            "*an owner* may appoint *an account* master minter",
-            "*an owner* appointing *an account* master minter").
+            "*a caller* appoints *an account* as master minter",
+            "*a caller* may appoint *an account* as master minter",
+            "*a caller* appointing *an account* as master minter").
 reviewed_fn(updatePauser, 1, update_pauser,
-            "*an owner* appoints *an account* pauser",
-            "*an owner* may appoint *an account* pauser",
-            "*an owner* appointing *an account* pauser").
+            "*a caller* appoints *an account* as pauser",
+            "*a caller* may appoint *an account* as pauser",
+            "*a caller* appointing *an account* as pauser").
 reviewed_fn(updateBlacklister, 1, update_blacklister,
-            "*an owner* appoints *an account* blacklister",
-            "*an owner* may appoint *an account* blacklister",
-            "*an owner* appointing *an account* blacklister").
+            "*a caller* appoints *an account* as blacklister",
+            "*a caller* may appoint *an account* as blacklister",
+            "*a caller* appointing *an account* as blacklister").
 
 %   The order in which the reviewed wording places the parameters (after the
 %   caller): `transfer(to, value)` reads `*a sender* transfers *an amount*

@@ -45,6 +45,7 @@ source tests ──translator──▶ test(...) terms ──le_migration.pl─�
 |---|---|
 | `le_writer.pl` | Writes LE text from the Migration IR (§4, §5). It also turns a loaded LE program back into IR, for the exporters, and reads plain Prolog and s(CASP) into IR |
 | `le_migration.pl` | Adds the source's tests to the program as scenarios, writes the **ledger** (one row for each element of the source, saying how it was translated), runs the twin's tests against the source's expected answers, and puts the disclaimer at the top of every twin (§6, §9) |
+| `le_argument_names.pl` | Names the places of a twin's sentences, so that a sentence does not say the same word twice ([§5](#the-names-of-the-places-le_argument_namespl)) |
 | `le_import.pl` | The registry that the editor's File ▸ Open, File ▸ Export and the evaluators go through, with what every import gets for free: the originals kept beside the program and inside it, and a summary of the ledger (§3) |
 | `migration/le_importers.pl` | The rows of that registry for the translators of `migration/`: one row for each translator, which loads it only when a file of its kind is opened or a program is exported. `le_kbs.pl` loads this file when it is there |
 | `migration/le2_paths.pl` | Where LE2, LPS2 and the twins are, so that no translator holds a fixed path (below) |
@@ -222,7 +223,7 @@ migration(Meta, program(Header, Items), Ledger, Tests)
 `program(Header, Items)` is the Migration IR (§4). This is the end of
 `scasp_twin:twin_migration/3`, which fills `Meta`:
 
-<!-- from: migration/scasp/scasp_twin.pl lines 111-113 -->
+<!-- from: migration/scasp/scasp_twin.pl lines 119-121 -->
 ```prolog
     get_time(Now), format_time(atom(Date), '%Y-%m-%d', Now),
     Meta = [program(Name), source('an s(CASP) program'), artifacts([Copy]),
@@ -391,7 +392,7 @@ Some expected answers cannot be checked yet. They are written as
 and in the twin as a comment with its reason. This is a pending answer from
 `examples/migration/scasp/obligation/obligation.le`:
 
-<!-- from: examples/migration/scasp/obligation/obligation.le lines 63-64 -->
+<!-- from: examples/migration/scasp/obligation/obligation.le lines 62-63 -->
 ```le
     % pending — s(CASP) answers with a constraint, not a value:
     % query_1 expects answers [].
@@ -687,6 +688,7 @@ program(Header, Items)
 | `functions(auto)` | Every template of the form `... is *a value*` (`le_writer:function_shaped/1`) is declared a function, for a translator that does not say which of its templates are. `write_migration/5` writes the long form instead when the short one passes fewer source tests (since 9 December 2026) |
 | `library_functions(false)` | Keep a template marked `included` a plain template even when a library of `lib/` declares its words as a function. By default it becomes that function, so its value is written the short way (since 9 December 2026) |
 | `min_max(conditions)` | Write a `min`/`max` of the IR as the condition `the minimum of A and B is C`, as before December 2026. By default it stays arithmetic, `min(A, B)` and `max(A, B)` (language.md §7, since 20 December 2026), which LE for LPS can also translate |
+| `argument_names(false)` | Leave the names of the places in the program's sentences as the translator wrote them, for a translator whose sentences are written by hand. By default `write_migration/4` applies the rule of `le_argument_names.pl` ([§5](#the-names-of-the-places-le_argument_namespl), since 31 December 2026) |
 | `sugar(false)` | Keep the long forms. By default, an English program's text goes through `le_sugar.pl` after it is written: a condition that introduces a thing followed by that thing's membership in a written list is written as a list of values (language.md §18.1), and the conditions that all the rules of a `section … is:` start with become the section's conditions (§18.2) |
 
 ### Items
@@ -814,6 +816,44 @@ than 25 minutes. The programs left out, with their reasons, are
 listed in `excluded/2` of that file. `testing/test_le_writer.pl` runs a
 sample of the round trip, the IR forms one by one, and the Prolog path.
 
+### The names of the places (`le_argument_names.pl`)
+
+A translator names the places of its sentences after the fields of its
+source, and the sentence often has the same word already: `there is a
+customer called *a name* with tier *a tier*`. A rule then says `with tier a
+tier`, which reads badly. `write_migration/4` therefore applies one rule to
+the IR of every twin before it writes it: *a place is never named with a word
+that the sentence already has*. In a sentence that breaks the rule, the first
+of these that applies is done:
+
+1. A label that only repeats the name is dropped: `archives the token *a
+   token*` becomes `archives *a token*`. The label stays when the program has
+   another sentence that would then have the same words, or a view or a quoted
+   text that uses it.
+2. The place becomes `*a number*` or `*a date*` when every value the program
+   puts there is one, `*an amount*` when its name is a word for money, and
+   `*a value*` otherwise.
+3. The sentence stays as it is when the name is the type of the thing that
+   it, or another sentence of the program, is about (`the employer of *a
+   person* is *an employer*`, in a program that also has `the address of *an
+   employer*`), when it follows a preposition (`is related to *a household
+   member*`), and when two or more of its places would be `*a value*`: the
+   reader would have to count them.
+
+The names of types of value (`*a number*`, `*a date*`, `*an amount*`), the
+sentences that say what something is (`*a person* is a person`) and the
+templates of included libraries are never changed.
+
+The rule cannot find a good name, only avoid a bad one. Each sentence that
+got `*a value*`, or that still repeats a word, is therefore listed in the
+twin's ledger under "Wording to review", and in `ledger.json` as
+`wording_to_review`. The way to put one right is a wording of the
+translator's own: a `.wording` file beside a Drools source, the reviewed
+table of `migration/solidity/sol_names.pl`. When the twin passes fewer source
+tests with the labels dropped, `write_migration/5` keeps them. A translator
+that writes with `le_writer:le_write/2` directly, such as Rune's, does not go
+through the rule. Tests: `testing/test_argument_names.pl`.
+
 ### Reading s(CASP)
 
 The s(CASP) reader is LE's s(CASP) target read backwards
@@ -938,19 +978,18 @@ the date (the first day of the source test's period), and each version is a
 rule of its own whose conditions start with the date's range. This is from a
 RuleSpec twin of the Supplemental Security Income rules:
 
-<!-- from: examples/migration/rulespec/ssi/us_statutes_42_1382_a_3.le lines 30-40 -->
+<!-- from: examples/migration/rulespec/ssi/us_statutes_42_1382_a_3.le lines 30-39 -->
 ```le
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2250 if
-    the calculation date is a date D
-    and 1974-01-01 <= D
-    and D < 1985-01-01.
+    1974-01-01 <= the calculation date
+    and the calculation date < 1985-01-01.
 
-rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)(A)":
+rule resource_limit_amount_for_paragraph_1_B_i_and_paragraph_2_B with provenance "42 USC 1382(a)(3)" at "(A)",
+        confer "shall be $2,250 prior to January 1, 1985":
 the resource limit amount for paragraph 1 B i and paragraph 2 B is 2400 if
-    the calculation date is a date D
-    and 1985-01-01 <= D
-    and D < 1986-01-01.
+    1985-01-01 <= the calculation date
+    and the calculation date < 1986-01-01.
 ```
 
 The template is declared in the same twin as `the calculation date is *a

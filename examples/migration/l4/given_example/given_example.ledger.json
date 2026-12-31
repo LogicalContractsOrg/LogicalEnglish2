@@ -323,7 +323,7 @@
   },
   "meta": {
     "artifacts": ["given-example.l4" ],
-    "date":"2026-12-10",
+    "date":"2026-12-31",
     "licence":"Apache-2.0, Singapore Management University",
     "program":"given_example",
     "source":"an L4 program (smucclaw/l4-ide)",
@@ -331,5 +331,9 @@
   },
   "pending": [ {"query":"line_12","reason":"waits for residue r1","scenario":"line_12"} ],
   "pending_expectations":1,
-  "source_tests":9
+  "source_tests":9,
+  "wording_to_review": [
+    "the greet the person for *a person name* is *a value*",
+    "the distance squared between points for *a point* with *a second point* is *a number*"
+  ]
 }

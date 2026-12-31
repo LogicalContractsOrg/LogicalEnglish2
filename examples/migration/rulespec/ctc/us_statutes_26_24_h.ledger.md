@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/26/24/h.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -46,6 +46,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input ctc_person_satisfies_dependency_rules | input | encoded | a name no rule defines -> a fact the scenario states | the ctc person of *a person* satisfies dependency rules |  |
 | input noncitizen_exception_to_other_dependent_credit_under_subsection_h | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is noncitizen exception to other dependent credit under subsection h |  |
 | input filing_status | input | encoded | a name no rule defines -> a fact the scenario states | the filing status of *a tax unit* is *a code* |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the ctc person of *a person* satisfies dependency rules`
 
 ## Source tests
 

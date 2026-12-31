@@ -18,7 +18,7 @@ the functions are:
     the name of *a company* is *a text*.
     the address of *a company* is *a text*.
     the jurisdiction of *a company* is *a text*.
-    the company number of *a company* is *a text*.
+    the number of *a company* is *a text*.
     the account of *a company* is *a bank account*.
     the name of *a natural person* is *a text*.
     the address of *a natural person* is *a text*.
@@ -52,7 +52,7 @@ the functions are:
     the NO COLLATERAL is *a text*; scenario element.
     the lesser of *a number* with *a second number* is *a value*.
     the greater of *a number* with *a second number* is *a value*.
-    the base to the power of *a base* with *an exp* is *a number*.
+    the to the power of *a base* with *an exp* is *a number*.
     the USD for *a number* is *a value*.
     the EUR for *a number* is *a value*.
     the SGD for *a number* is *a value*.
@@ -98,7 +98,7 @@ the monthly interest rate is a number N if
 
 the compound factor is a number if
     a base B = 1 + the monthly interest rate
-    and the base to the power of B with the monthly installments is the number.
+    and the to the power of B with the monthly installments is the number.
 
 % RESIDUE r1 BEGIN: Monthly Installment Amount
 % TODO: translate the fragment below by hand, or with the Contract Assistant (residue mode); it was not translated automatically
@@ -149,7 +149,7 @@ the greater of a number N with a number M is a value if
     and the value is equal to N
     otherwise the value is equal to M.
 
-the base to the power of a base B with an exp E is a number M if
+the to the power of a base B with an exp E is a number M if
     0 is equal to E
     and M is equal to 1
     otherwise 0 is equal to B
@@ -160,10 +160,10 @@ the base to the power of a base B with an exp E is a number M if
     and M is equal to B
     otherwise E > 0
     and an exp K = E - 1
-    and the base to the power of B with K is a number P
+    and the to the power of B with K is a number P
     and M = B * P
     otherwise an exp Q = 0 - E
-    and the base to the power of B with Q is a number R
+    and the to the power of B with Q is a number R
     and M = 1 / R.
 
 a money is money at least equal within error for a second money if
@@ -223,7 +223,7 @@ the address of company_1 is "42 Jane Doe Rd #04-20, Singapore 420000".
 
 the jurisdiction of company_1 is "Singapore".
 
-the company number of company_1 is "UEN 200424242N".
+the number of company_1 is "UEN 200424242N".
 
 the bank name of bank_account_1 is "DBS Bank Ltd".
 

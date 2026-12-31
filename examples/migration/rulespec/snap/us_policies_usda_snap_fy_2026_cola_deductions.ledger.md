@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2012/j.yaml, sources/us/policies/usda/snap/fy-2026-cola/deductions.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -42,6 +42,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | us:policies/usda/snap/fy-2026-cola/deductions#snap_asset_limit | derived | encoded | derived value -> a rule, the formula's names as conditions, 1 version(s) guarded by the calculation date | the snap asset limit of *a household* is *an amount* |  |
 | input snap_member_is_elderly_or_disabled | input | encoded | a name no rule defines -> a fact the scenario states | the snap member of *a person* is elderly or disabled |  |
 | input household_size | input | encoded | a name no rule defines -> a fact the scenario states | the household size of *a household* is *a number* |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the snap household of *a household* has elderly or disabled member`
 
 ## Source tests
 

@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — FullSurrender/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-13
+Date: 2026-12-31
 
 ## Summary
 
@@ -33,6 +33,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | FullSurrender/Transaction.xml MathVariable SurrenderedStatusMV | mathvariable | encoded | VALUE -> the constant Surrendered | SurrenderedStatusMV |  |
 | FullSurrender/CopyToPolicyFields.xml ClosedValueMV -> AccountValue | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | AccountValue |  |
 | FullSurrender/CopyToPolicyFields.xml SurrenderedStatusMV -> PolicyStatus | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | PolicyStatus |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the surrender charge rate for duration *a duration* is *a value* under table surrender_charge`
 
 ## Source tests
 

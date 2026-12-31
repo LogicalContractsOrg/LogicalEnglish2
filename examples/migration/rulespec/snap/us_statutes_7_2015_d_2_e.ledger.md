@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/E.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -28,6 +28,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input employed_hours_per_week | input | encoded | a name no rule defines -> a fact the scenario states | the employed hours per week of *a person* is *a value* |  |
 | input weekly_earnings | input | encoded | a name no rule defines -> a fact the scenario states | the weekly earnings of *a person* is *an amount* |  |
 | input minimum_hourly_rate_under_fair_labor_standards_act | input | encoded | a name no rule defines -> a fact the scenario states | the minimum hourly rate under fair labor standards act of *a person* is *a rate* |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the minimum hourly rate under fair labor standards act of *a person* is *a value*`
 
 ## Source tests
 

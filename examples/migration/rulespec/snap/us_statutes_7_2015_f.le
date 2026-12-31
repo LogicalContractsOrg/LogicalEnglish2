@@ -26,7 +26,7 @@ the templates are:
     *a person* is individual ineligible for snap participation due to residence or status.
     *a person* is alien lawfully admitted for permanent residence as immigrant; scenario element.
     *a person* has been granted status of cuban and haitian entrant; scenario element.
-    the person lawfully of *a person* resides in united states in accordance with compact of free association; scenario element.
+    the lawfully of *a person* resides in united states in accordance with compact of free association; scenario element.
     *a person* is citizen of united states; scenario element.
     *a person* is national of united states; scenario element.
     *a person* is member of household otherwise eligible to participate under this section; scenario element.
@@ -67,7 +67,7 @@ a person is qualifying immigration or nationality status for snap participation 
 rule qualifying_immigration_or_nationality_status_for_snap_participation_4 with provenance "7 U.S.C. 2015(f)(2)(A)-(D)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 a person is qualifying immigration or nationality status for snap participation if
-    the person lawfully of the person resides in united states in accordance with compact of free association.
+    the lawfully of the person resides in united states in accordance with compact of free association.
 
 rule citizenship_or_nationality_qualifies_for_snap_participation_1 with provenance "7 U.S.C. 2015(f)(2)(A)",
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
@@ -98,8 +98,7 @@ the individual income considered for household eligibility and allotment of a pe
     and the person is state exercises income pro rata share option
         and the income pro rata share of the person is a rate R
         otherwise R = 0
-    and a number M = the individual income of the person - R
-    and N = max(0, M)
+    and N = max(0, the individual income of the person - R)
     otherwise the person is a person
     and N = 0.
 
@@ -107,7 +106,7 @@ rule individual_financial_resources_considered_for_household_eligibility_and_all
         confer "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.":
 the individual financial resources considered for household eligibility and allotment of a person is an amount N if
     the person is individual ineligible for snap participation due to residence or status
-    and the maximum of 0 and the individual financial resources of the person is N
+    and N = max(0, the individual financial resources of the person)
     otherwise the person is a person
     and N = 0.
 
@@ -170,7 +169,7 @@ scenario compact_of_free_association_resident_has_qualifying_status is, as state
     the calculation date is 2025-07-04.
     person_1 is member of household otherwise eligible to participate under this section.
     person_1 is resident of united states.
-    the person lawfully of person_1 resides in united states in accordance with compact of free association.
+    the lawfully of person_1 resides in united states in accordance with compact of free association.
     q_individual_ineligible_for_snap_participation_due_to_residence_or_status expects answers [].
     q_qualifying_immigration_or_nationality_status_for_snap_participation expects answers ["person_1 is qualifying immigration or nationality status for snap participation"].
 

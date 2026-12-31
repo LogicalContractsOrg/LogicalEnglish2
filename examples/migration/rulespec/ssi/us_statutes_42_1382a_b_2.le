@@ -26,7 +26,7 @@ the templates are:
     *a payment* received by individual; scenario element.
     *a payment* is program established prior to july first nineteen seventy three; scenario element.
     *a payment* is program established prior to july first nineteen seventy three and subsequently amended to conform to state or federal constitutional standards; scenario element.
-    the payment made by state of which receiving individual of *a payment* is resident; scenario element.
+    the made by state of which receiving individual of *a payment* is resident; scenario element.
     *a payment* is payment program eligibility not based on need; scenario element.
     *a payment* is payment program eligibility based solely on required age and state residency; scenario element.
     *a payment* is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five; scenario element.
@@ -47,8 +47,7 @@ the state age payment residency year requirement is 25, as stated in "42 USC 138
 rule annual_general_income_excluded with provenance "42 USC 1382a(b)(2)" at "(A)",
         confer "the first $240 per year ... of income ... other than income which is paid on the basis of ... need":
 the annual general income excluded of a person is an amount N if
-    the maximum of 0 and the annual income not paid on basis of need of the person is a number M
-    and the minimum of M and the annual general income exclusion limit is N.
+    N = min(max(0, the annual income not paid on basis of need of the person), the annual general income exclusion limit).
 
 rule state_age_residency_payment_excluded_1 with provenance "42 USC 1382a(b)(2)" at "(B)",
         confer "monthly (or other periodic) payments received by any individual":
@@ -56,7 +55,7 @@ a payment is state age residency payment excluded if
     the payment is monthly or other periodic
     and the payment received by individual
     and the payment is program established prior to july first nineteen seventy three
-    and the payment made by state of which receiving individual of the payment is resident
+    and the made by state of which receiving individual of the payment is resident
     and the payment is payment program eligibility not based on need
     and the payment is payment program eligibility based solely on required age and state residency
     and the payment is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five
@@ -68,7 +67,7 @@ a payment is state age residency payment excluded if
     the payment is monthly or other periodic
     and the payment received by individual
     and the payment is program established prior to july first nineteen seventy three and subsequently amended to conform to state or federal constitutional standards
-    and the payment made by state of which receiving individual of the payment is resident
+    and the made by state of which receiving individual of the payment is resident
     and the payment is payment program eligibility not based on need
     and the payment is payment program eligibility based solely on required age and state residency
     and the payment is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five
@@ -89,7 +88,7 @@ scenario qualifying_state_age_residency_payment_is_excluded is, as stated in "so
     payment_1 is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five.
     the individual residency years under program as in effect prior to january first nineteen eighty three of payment_1 is 25.
     payment_1 is monthly or other periodic.
-    the payment made by state of which receiving individual of payment_1 is resident.
+    the made by state of which receiving individual of payment_1 is resident.
     payment_1 is payment program eligibility based solely on required age and state residency.
     payment_1 is payment program eligibility not based on need.
     payment_1 received by individual.
@@ -101,7 +100,7 @@ scenario state_age_residency_payment_not_excluded_when_need_based is, as stated 
     payment_1 is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five.
     the individual residency years under program as in effect prior to january first nineteen eighty three of payment_1 is 25.
     payment_1 is monthly or other periodic.
-    the payment made by state of which receiving individual of payment_1 is resident.
+    the made by state of which receiving individual of payment_1 is resident.
     payment_1 is payment program eligibility based solely on required age and state residency.
     payment_1 received by individual.
     payment_1 is program established prior to july first nineteen seventy three.

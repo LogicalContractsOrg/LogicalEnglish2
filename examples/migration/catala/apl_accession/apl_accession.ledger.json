@@ -463,7 +463,7 @@
   },
   "meta": {
     "artifacts": ["sources/cat/apl_accession.yaml" ],
-    "date":"2026-12-13",
+    "date":"2026-12-31",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_apl_accession",
     "source":"Catala (catala-examples)",
@@ -496,5 +496,9 @@
     {"query":"q_mensualité_minimale","reason":"waits for residue r1","scenario":"Exemple4"}
   ],
   "pending_expectations":8,
-  "source_tests":4
+  "source_tests":4,
+  "wording_to_review": [
+    "*un tranche revenu* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26",
+    "*un tranche revenu décimal* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26 multipliées"
+  ]
 }

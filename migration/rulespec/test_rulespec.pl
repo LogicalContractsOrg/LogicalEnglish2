@@ -159,7 +159,7 @@ test(a_function_value_as_a_condition) :-
     read_file_to_string(LE, Text, []),
     assertion(\+ sub_string(Text, _, _, _, "RESIDUE")),
     assertion(sub_string(Text, _, _, _, "owes nothing if")),
-    assertion(sub_string(Text, _, _, _, "the maximum of N and M is a number K")),
+    assertion(sub_string(Text, _, _, _, "it is not the case that max(N, M) = 0")),
     delete_directory_and_contents(D).
 
 %   A condition used as a number is 1 or 0 (Python's True is 1):

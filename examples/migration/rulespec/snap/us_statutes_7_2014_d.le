@@ -19,7 +19,7 @@ the functions are:
     the student child income age limit is *a number*.
     the student child earned income excluded from snap income of *a person* is *an amount*.
     the irregular income amount in certification period of *a household* is *an amount*; scenario element.
-    the person age of *a person* is *a number*; scenario element.
+    the age of *a person* is *a number*; scenario element.
     the child earned income amount of *a person* is *an amount*; scenario element.
 
 the templates are:
@@ -40,8 +40,7 @@ rule irregular_income_excluded_from_snap_income with provenance "7 USC 2014(d)" 
         confer "any income in the certification period which is received too infrequently or irregularly to be reasonably anticipated, but not in excess of $30 in a quarter":
 the irregular income excluded from snap income of a household is an amount N if
     the income of the household received too infrequently or irregularly to be reasonably anticipated
-    and the irregular income amount in certification period of the household is an amount M
-    and the minimum of M and the irregular income quarter cap is N
+    and N = min(the irregular income amount in certification period of the household, the irregular income quarter cap)
     otherwise the household is a household
     and N = 0.
 
@@ -52,7 +51,7 @@ rule student_child_earned_income_excluded_from_snap_income with provenance "7 US
 the student child earned income excluded from snap income of a person is an amount N if
     the person is child member of household
     and the person is elementary or secondary school student
-    and the person age of the person <= the student child income age limit
+    and the age of the person <= the student child income age limit
     and the child earned income amount of the person is N
     otherwise the person is a person
     and N = 0.
@@ -79,7 +78,7 @@ scenario student_child_earned_income_excluded_at_age_limit is, as stated in "sou
     person_1 is a person.
     the calculation date is 2026-01-01.
     the child earned income amount of person_1 is 240.
-    the person age of person_1 is 17.
+    the age of person_1 is 17.
     person_1 is child member of household.
     person_1 is elementary or secondary school student.
     q_student_child_earned_income_excluded_from_snap_income expects answers ["the student child earned income excluded from snap income of person_1 is 240"].
@@ -89,7 +88,7 @@ scenario student_child_earned_income_not_excluded_over_age_limit is, as stated i
     person_1 is a person.
     the calculation date is 2026-01-01.
     the child earned income amount of person_1 is 240.
-    the person age of person_1 is 18.
+    the age of person_1 is 18.
     person_1 is child member of household.
     person_1 is elementary or secondary school student.
     q_student_child_earned_income_excluded_from_snap_income expects answers ["the student child earned income excluded from snap income of person_1 is 0"].
@@ -98,7 +97,7 @@ scenario student_income_not_excluded_if_not_household_child is, as stated in "so
     person_1 is a person.
     the calculation date is 2026-01-01.
     the child earned income amount of person_1 is 200.
-    the person age of person_1 is 16.
+    the age of person_1 is 16.
     person_1 is elementary or secondary school student.
     q_student_child_earned_income_excluded_from_snap_income expects answers ["the student child earned income excluded from snap income of person_1 is 0"].
 
@@ -106,7 +105,7 @@ scenario student_income_not_excluded_if_not_student is, as stated in "sources/us
     person_1 is a person.
     the calculation date is 2026-01-01.
     the child earned income amount of person_1 is 200.
-    the person age of person_1 is 16.
+    the age of person_1 is 16.
     person_1 is child member of household.
     q_student_child_earned_income_excluded_from_snap_income expects answers ["the student child earned income excluded from snap income of person_1 is 0"].
 

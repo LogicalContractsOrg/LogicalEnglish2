@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-6-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -60,6 +60,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 - **the annual return obligation** (contract) — the contracts half (step 3); in the program: the annual return obligation. 
 - **the correction period** (contract) — the contracts half (step 3); in the program: the correction period. 
+
+## Wording to review
+
+2 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a purpose* is an other purpose`
+- `the status of *a registered charity* is *a status*`
 
 ## Source tests
 

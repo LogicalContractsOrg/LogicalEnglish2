@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — consider-example.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -69,6 +69,15 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **#eval at line 48** (test) — a value with no LE form: (`length of list` OF (LIST "a", "b", "c")); in the program: . 
 - **#eval at line 90** (test) — a value that is not a constant: (`LEFT` OF "not found"); in the program: . 
 - **#eval at line 91** (test) — a value that is not a constant: (`RIGHT` OF 42); in the program: . 
+
+## Wording to review
+
+4 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the name of colour for *a colour* is *a text*`
+- `the area of shape for *a shape* is *a number*`
+- `the add pair values for *a pair num* is *a number*`
+- `the sum of maybe list for *a maybe list* is *a number*`
 
 ## Source tests
 

@@ -383,7 +383,7 @@ surrender charge is set to 0 after the seventh policy year:
       </MathIF>
 ```
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 88-94 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 90-96 -->
 ```le
 rule surrender_charge with provenance "Withdrawal/Transaction.xml" at MathVariable SurrenderChargeMV:
 the surrender charge of an activity is an amount N if
@@ -451,7 +451,7 @@ the table surrender_charge is loaded from surrender_charge.csv, with unique matc
     duration | rate
 ```
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 81-86 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 83-88 -->
 ```le
 rule surrender_charge_rate with provenance "Withdrawal/Transaction.xml" at MathVariable SurrenderChargeRateMV:
 the surrender charge rate of an activity is a number N if
@@ -483,7 +483,7 @@ Withdrawal transaction:
   <Expression TYPE="ErrorOnTrue" MESSAGE="A withdrawal of $$$GrossAmountMV$$$ exceeds the account value of $$$AccountValueMV$$$." ERRORNUMBER="W002">GrossAmountMV &gt; AccountValueMV</Expression>
 ```
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 109-112 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 111-114 -->
 ```le
 % A withdrawal of [the gross amount] exceeds the account value of [the account value].
 rule w002 with provenance "Withdrawal/ValidateExpressions.xml" at Expression W002:
@@ -495,7 +495,7 @@ The spawn and copy rules of a transaction with validations end with the
 condition `it is not the case that the activity fails the check a code`. A
 copy states what the policy field becomes after the activity:
 
-<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 120-122 -->
+<!-- from: examples/migration/oipa/annuity_withdrawal/annuity_withdrawal.le lines 122-124 -->
 ```le
 rule copy_account_value with provenance "Withdrawal/CopyToPolicyFields.xml" at Field AccountValue:
 the account value of the policy after an activity is the remaining value of the activity if

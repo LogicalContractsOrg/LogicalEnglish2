@@ -23,7 +23,7 @@ the functions are:
     the licensed vehicle countable resource amount under default rule of *an asset* is *an amount*.
     the prior unrounded household resource limit amount of *a household* is *an amount*; scenario element.
     the consumer price index change for 12 month period ending preceding june of *a household* is *a number*; scenario element.
-    the asset fair market value of *an asset* is *an amount*; scenario element.
+    the fair market value of *an asset* is *an amount*; scenario element.
 
 the templates are:
     *an asset* is vehicle excluded from financial resources under vehicle exceptions.
@@ -87,8 +87,8 @@ the licensed vehicle countable resource amount under default rule of an asset is
     and the asset is used for household transportation or to obtain or continue employment
     and it is not the case that the asset is vehicle excluded from financial resources under vehicle exceptions
     and it is not the case that the asset is state vehicle allowance standards apply in lieu of default vehicle rule
-    and the asset fair market value of the asset > the licensed vehicle resource fair market value threshold
-    and N = the asset fair market value of the asset - the licensed vehicle resource fair market value threshold
+    and the fair market value of the asset > the licensed vehicle resource fair market value threshold
+    and N = the fair market value of the asset - the licensed vehicle resource fair market value threshold
     otherwise the asset is an asset
     and N = 0.
 
@@ -111,7 +111,7 @@ scenario household_resource_limit_with_elderly_member_and_annual_adjustment is, 
 scenario licensed_vehicle_default_countable_amount is, as stated in "sources/us/statutes/7/2014/g.test.yaml" at case 2:
     asset_1 is an asset.
     the calculation date is 2026-10-01.
-    the asset fair market value of asset_1 is 5000.
+    the fair market value of asset_1 is 5000.
     asset_1 is licensed vehicle.
     asset_1 is used for household transportation or to obtain or continue employment.
     q_licensed_vehicle_countable_resource_amount_under_default_rule expects answers ["the licensed vehicle countable resource amount under default rule of asset_1 is 350"].
@@ -121,7 +121,7 @@ scenario licensed_vehicle_default_countable_amount is, as stated in "sources/us/
 scenario licensed_vehicle_state_alternative_displaces_default_rule is, as stated in "sources/us/statutes/7/2014/g.test.yaml" at case 3:
     asset_1 is an asset.
     the calculation date is 2026-10-01.
-    the asset fair market value of asset_1 is 5000.
+    the fair market value of asset_1 is 5000.
     asset_1 is licensed vehicle.
     asset_1 is used for household transportation or to obtain or continue employment.
     asset_1 is state vehicle allowance standards apply in lieu of default vehicle rule.
@@ -131,7 +131,7 @@ scenario licensed_vehicle_state_alternative_displaces_default_rule is, as stated
 scenario licensed_vehicle_earned_income_use_exclusion is, as stated in "sources/us/statutes/7/2014/g.test.yaml" at case 4:
     asset_1 is an asset.
     the calculation date is 2026-10-01.
-    the asset fair market value of asset_1 is 5000.
+    the fair market value of asset_1 is 5000.
     asset_1 is licensed vehicle.
     asset_1 is used for household transportation or to obtain or continue employment.
     asset_1 is vehicle used to produce earned income.

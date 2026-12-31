@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/e/2/B.yaml, sources/us/statutes/7/2014/e/2.yaml, sources/us/statutes/7/2014/e/6/A.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -35,6 +35,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input child_support_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the child support deduction of *a household* is *an amount* |  |
 | input medical_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the medical deduction of *a household* is *an amount* |  |
 | input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap excess shelter deduction of *a household* is *an amount* |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the snap monthly household income of *a household* is *an amount*`
 
 ## Source tests
 

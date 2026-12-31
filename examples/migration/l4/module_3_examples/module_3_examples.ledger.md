@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-3-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -86,6 +86,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **#eval at line 176** (test) — a value that is not a constant: `empty list`; in the program: . 
 - **#eval at line 177** (test) — a value that is not a constant: `single item`; in the program: . 
 - **#eval at line 178** (test) — a value that is not a constant: `multiple items`; in the program: . 
+
+## Wording to review
+
+2 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `some number is negative for *a numbers*`
+- `the above threshold for *a numbers* with *a threshold* is *a list*`
 
 ## Source tests
 

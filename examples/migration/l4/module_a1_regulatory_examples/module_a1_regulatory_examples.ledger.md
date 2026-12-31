@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-a1-regulatory-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -87,6 +87,32 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **charity must comply with notice** (contract) — the contracts half (step 3); in the program: charity must comply with notice. 
 - **governor reporting obligation** (contract) — the contracts half (step 3); in the program: governor reporting obligation. 
 - **commissioner may suspend** (contract) — the contracts half (step 3); in the program: commissioner may suspend. 
+
+## Wording to review
+
+21 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a misconduct type* is an other misconduct`
+- `*a charitable purpose* is an other charitable purpose`
+- `*an actor* is a charity actor`
+- `*an actor* is a governor actor`
+- `*an actor* is an applicant actor`
+- `the section of *a registered charity* is *a value*`
+- `the status of *a registered charity* is *a charity status*`
+- `the financials of *a registered charity* is *a core financial info*`
+- `the charity of *a charity actor* is *a registered charity*`
+- `the governor of *a governor actor* is *a governor*`
+- `the applicant of *an applicant actor* is *an applicant*`
+- `the matter of *a report reportable matter* is *a reportable matter*`
+- `the charity of *a charity registered* is *a registered charity*`
+- `the charity of *a charity moved to restricted* is *a registered charity*`
+- `the charity of *a charity deregistered* is *a registered charity*`
+- `the charity of *an annual return filed* is *a registered charity*`
+- `the charity of *a required steps notice issued* is *a registered charity*`
+- `the notice id of *a required steps notice issued* is *a text*`
+- `the governor of *a governor suspended* is *a governor*`
+- `the charity of *a governor suspended* is *a registered charity*`
+- `the purpose of *a purpose with date* is *a charitable purpose*`
 
 ## Source tests
 

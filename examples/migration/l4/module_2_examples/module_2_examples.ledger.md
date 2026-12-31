@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-2-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -51,6 +51,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 ## Residue
 
 - **#eval at line 119** (test) — a value that is not a constant: `education purpose`; in the program: . 
+
+## Wording to review
+
+8 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a purpose* is an other purpose`
+- `the bank name of *a bank account* is *a text*`
+- `the account number of *a bank account* is *a text*`
+- `the company name of *a company* is *a text*`
+- `the bank account of *a company* is *a bank account*`
+- `the person of *an individual* is *a person*`
+- `the company of *a corporation* is *a company*`
+- `the entitys name for *an entity* is *a text*`
 
 ## Source tests
 

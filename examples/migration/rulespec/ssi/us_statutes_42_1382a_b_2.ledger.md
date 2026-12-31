@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/42/1382a/b/2.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -37,6 +37,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input payment_program_eligibility_based_solely_on_required_age_and_state_residency | input | encoded | a name no rule defines -> a fact the scenario states | *a payment* is payment program eligibility based solely on required age and state residency |  |
 | input individual_first_became_eligible_individual_or_eligible_spouse_on_or_before_september_thirtieth_nineteen_eighty_five | input | encoded | a name no rule defines -> a fact the scenario states | *a payment* is individual first became eligible individual or eligible spouse on or before september thirtieth nineteen eighty five |  |
 | input individual_residency_years_under_program_as_in_effect_prior_to_january_first_nineteen_eighty_three | input | encoded | a name no rule defines -> a fact the scenario states | the individual residency years under program as in effect prior to january first nineteen eighty three of *a payment* is *a number* |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a payment* is state age residency payment excluded`
 
 ## Source tests
 

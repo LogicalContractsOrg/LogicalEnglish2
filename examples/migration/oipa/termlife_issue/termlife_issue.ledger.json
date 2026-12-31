@@ -339,12 +339,15 @@
   },
   "meta": {
     "artifacts": ["Issue/Transaction.xml" ],
-    "date":"2026-12-13",
+    "date":"2026-12-31",
     "program":"termlife_issue",
     "source":"an OIPA transaction (Rules Palette XML)",
     "translator":"LE2 migration/oipa (oipa_twin.pl)"
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":4
+  "source_tests":4,
+  "wording_to_review": [
+    "the term premium rate for issue age *a issue age* and gender *a gender* and tobacco *a tobacco* is *a rate* under table term_premium"
+  ]
 }

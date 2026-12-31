@@ -509,7 +509,7 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["module-a3-contracts-examples.l4" ],
-    "date":"2026-12-10",
+    "date":"2026-12-31",
     "licence":"Apache-2.0, Singapore Management University",
     "program":"module_a3_contracts_examples",
     "source":"an L4 program (smucclaw/l4-ide)",
@@ -517,5 +517,24 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":0
+  "source_tests":0,
+  "wording_to_review": [
+    "*a party* is a borrower party",
+    "*a party* is a lender party",
+    "*a borrower* is an individual borrower",
+    "*a borrower* is a corporate borrower",
+    "*a lender* is an individual lender",
+    "*a lender* is an institutional lender",
+    "*a milestone action* is a complete milestone",
+    "*a milestone action* is a pay milestone",
+    "the borrower of *a borrower party* is *a borrower*",
+    "the lender of *a lender party* is *a lender*",
+    "the person of *an individual borrower* is *a person*",
+    "the company of *a corporate borrower* is *a company*",
+    "the person of *an individual lender* is *a person*",
+    "the company of *an institutional lender* is *a company*",
+    "the penalty terms of *a loan terms* is *a penalty terms*",
+    "the milestone of *a complete milestone* is *a value*",
+    "the milestone of *a pay milestone* is *a value*"
+  ]
 }

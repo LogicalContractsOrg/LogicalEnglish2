@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/42/1382a/b/4.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -38,6 +38,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input individual_or_spouse_satisfies_disabled_not_blind_branch_status_condition | input | encoded | a name no rule defines -> a fact the scenario states | the individual or spouse of *a person* satisfies disabled not blind branch status condition |  |
 | input disability_work_expense_amount_necessary_and_within_commissioner_limits | input | encoded | a name no rule defines -> a fact the scenario states | the disability work expense amount necessary and within commissioner limits of *a person* is *an amount* |  |
 | input individual_or_spouse_has_attained_age_sixty_five_and_is_not_included_under_subparagraph_a_or_b | input | encoded | a name no rule defines -> a fact the scenario states | the individual or spouse of *a person* has attained age sixty five and is not included under subparagraph_a or b |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the earned income remainder exclusion rate is *a value*`
 
 ## Source tests
 

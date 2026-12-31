@@ -6917,7 +6917,7 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["sources/cat/calculette_globale.yaml" ],
-    "date":"2026-12-13",
+    "date":"2026-12-31",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_calculette_globale",
     "source":"Catala (catala-examples)",
@@ -6925,5 +6925,27 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":0
+  "source_tests":0,
+  "wording_to_review": [
+    "*une personne à charge* remplit la condition is in ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in ménage prestations reçues",
+    "*une personne à charge* remplit la condition is in éligibilité aide personnalisée logement ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in éligibilité aide personnalisée logement ménage prestations reçues",
+    "*une personne à charge* remplit la condition is in éligibilité aide personnalisée logement éligibilité commune ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in éligibilité aide personnalisée logement éligibilité commune ménage prestations reçues",
+    "*une personne à charge* remplit la condition is in éligibilité allocation logement ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in éligibilité allocation logement ménage prestations reçues",
+    "*une personne à charge* remplit la condition is in éligibilité allocation logement éligibilité commune ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in éligibilité allocation logement éligibilité commune ménage prestations reçues",
+    "le titulaire prêt de *un prêt* est *un code*",
+    "le type prêt de *un prêt* est *un code*",
+    "*un prêt* remplit la condition éligibilité aide personnalisée logement caractéristiques prêt l831 1 1",
+    "*un prêt* remplit la condition éligibilité aide personnalisée logement caractéristiques prêt l831 1 6",
+    "*un enfant prestations familiales* remplit la condition éligibilité aide personnalisée logement éligibilité commune prestations familiales conditions hors âge",
+    "*un enfant prestations familiales* remplit la condition éligibilité aide personnalisée logement éligibilité commune prestations familiales droit ouvert",
+    "*un enfant prestations familiales* remplit la condition éligibilité allocation logement prestations familiales conditions hors âge",
+    "*un enfant prestations familiales* remplit la condition éligibilité allocation logement prestations familiales droit ouvert",
+    "*un enfant prestations familiales* remplit la condition éligibilité allocation logement éligibilité commune prestations familiales conditions hors âge",
+    "*un enfant prestations familiales* remplit la condition éligibilité allocation logement éligibilité commune prestations familiales droit ouvert"
+  ]
 }

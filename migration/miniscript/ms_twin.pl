@@ -250,7 +250,9 @@ twin_migration(twin(Id, Opts), _Dir, migration(Meta, program(Header, Items), Led
         ignore(MUrl = _)
     ;   HeaderComment = HeaderComment0
     ),
-    Header = [kb(Id), comment(HeaderComment), includes([temporal])],
+    %  the sentences are written by hand here, and `the hash function of a
+    %  hash` is a term of the trade: no renaming by le_argument_names.pl
+    Header = [kb(Id), comment(HeaderComment), includes([temporal]), argument_names(false)],
     features(Policy, Features),
     templates(Features, Templates),
     Prov = [as_stated_in(Doc), confer(Quote)],

@@ -93,7 +93,7 @@ the target language is: prolog.
 
 the functions are:
     the calculation date is *a date*; scenario element.
-    the snap earned income deduction rate is *a rate*.
+    the snap earned income deduction rate is *a number*.
 
 the knowledge base us_statutes_7_2014_e_2_b includes:
 
@@ -114,7 +114,7 @@ scenario earned_income_deduction_rate_is_twenty_percent is, as stated in "source
     q_snap_earned_income_deduction_rate expects answers ["the snap earned income deduction rate is 0.2"].
 
 query q_snap_earned_income_deduction_rate is:
-    the snap earned income deduction rate is which rate.
+    the snap earned income deduction rate is which number.
 ```
 
 What the translator made of each part:
@@ -269,7 +269,7 @@ other rules of its twin start later, so each keeps its guard; their
 `source` fields quote the statute (`source: 7 USC 2017(a), "8 percent"`), so
 each is a labelled rule with a `confer`:
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2017_a.le lines 283-286 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2017_a.le lines 276-279 -->
 ```le
 rule snap_minimum_allotment_rate with provenance "7 USC 2017(a)",
         confer "8 percent":
@@ -332,12 +332,11 @@ In the twin, the two names that no rule declares,
 are inputs of the household, and each formula is the last condition of its
 rule:
 
-<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2.le lines 37-44 -->
+<!-- from: examples/migration/rulespec/snap/us_statutes_7_2014_e_2.le lines 37-43 -->
 ```le
 rule snap_earned_income_subject_to_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income subject to deduction of a household is an amount N if
-    a number M = the snap countable earned income of the household - the work supplementation earned income of the household
-    and the maximum of 0 and M is N.
+    N = max(0, the snap countable earned income of the household - the work supplementation earned income of the household).
 
 rule snap_earned_income_deduction with provenance "7 USC 2014(e)(2)":
 the snap earned income deduction of a household is an amount N if

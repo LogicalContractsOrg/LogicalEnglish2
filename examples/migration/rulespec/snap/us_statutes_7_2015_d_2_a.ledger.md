@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/A.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -30,6 +30,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input currently_subject_to_federal_state_unemployment_compensation_work_registration_requirement | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is currently subject to federal state unemployment compensation work registration requirement |  |
 | input complying_with_federal_state_unemployment_compensation_work_registration_requirement | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is complying with federal state unemployment compensation work registration requirement |  |
 | input person_fails_to_comply_with_any_work_requirement_to_which_person_is_subject | input | encoded | a name no rule defines -> a fact the scenario states | *a person* fails to comply with any work requirement to which person is subject |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a person* fails to comply with any work requirement to which person is subject`
 
 ## Source tests
 

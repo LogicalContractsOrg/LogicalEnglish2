@@ -56,6 +56,7 @@ le2_dir(D) :- le2_paths:le2_dir(D).
 lps2_dir(D) :- le2_paths:lps2_dir(D).
 
 :- use_module(le2(le_writer)).
+:- use_module(le2(le_argument_names)).
 :- use_module(le2(le_migration)).
 :- use_module(le2(le_lps)).
 :- use_module(sol_front).
@@ -436,7 +437,9 @@ twin_text(Name, Text, Ledger) :-
     %  docs/dev/migration.md): this translator writes its own text, and a
     %  rebuild lost it (December 2026)
     le_migration:with_disclaimer(H0, H),
-    le_write(program(H, Items), Text, Issues),
+    %  and the shared rule for the names of the places (le_argument_names.pl)
+    le_argument_names:argument_names(program(H, Items), IR, _),
+    le_write(IR, Text, Issues),
     forall(member(issue(error, C, M), Issues), print_message(error, format("~w: ~w", [C, M]))).
 
 %!  observation_lines(+IR, +Observations, -Lines) is det.

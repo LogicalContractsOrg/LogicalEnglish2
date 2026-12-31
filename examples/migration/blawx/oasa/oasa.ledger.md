@@ -2,7 +2,7 @@
 
 Source: Old Age Security Act — sources/oasa.yaml, https://github.com/Lexpedite/blawx/tree/3de892f67854292b304c9a55c5e2cd2058d3d418
 Translator: LE2 migration/blawx (blawx_twin.pl)
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: Blawx: MIT
 
 ## Summary
@@ -62,10 +62,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | holds(sec_4__subsec_1__para_b_section, satisfies_4_1_b, ...) | section conclusion | encoded | the conclusion of a section, read by a defeat, a fact or a test -> `... under <provision>` | *a person* satisfies section 4_1_b under *a provision* |  |
 | blawx_now / blawx_today (2026-09-14) | clock | approximated | the machine clock -> a fact of the day the twin was built (the oracle uses the same) | the date today | Blawx answers with the day it runs; the twin and the oracle with a fixed one |
 | according_to(sec_3__subsec_1__para_a_section, qualifies_s3_1_a, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_a |  |
-| according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24698):-not(pensioner_july... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_i_residue | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
-| according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24476):-not(pensioner_july... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_i_residue_2 | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
-| according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24254):-not(pensioner_july... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_i_residue_3 | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
-| according_to(sec_3__subsec_1__para_b__subpara_ii_section,meets_age_requirement_s3_1_b_ii,_23938):-blawx_today(_23948),bi... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_ii_residue | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
+| according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24702):-not(pensioner_july... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_i_residue | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
+| according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24480):-not(pensioner_july... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_i_residue_2 | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
+| according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24258):-not(pensioner_july... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_i_residue_3 | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
+| according_to(sec_3__subsec_1__para_b__subpara_ii_section,meets_age_requirement_s3_1_b_ii,_23942):-blawx_today(_23952),bi... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_b_ii_residue | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
 | according_to(sec_3__subsec_1__para_b_section, qualifies_s3_1_b, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_b |  |
 | according_to(sec_3__subsec_1__para_c_section, qualifies_s3_1_c, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_c |  |
 | according_to(sec_3__subsec_1_section, may_be_paid_full_monthly_pension, ...) :- ... | rule | encoded | a defeasible rule: guarded by the failure of its defeaters under their sections | section_3_1 |  |
@@ -73,7 +73,7 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | according_to(sec_3__subsec_1_section, may_be_paid_full_monthly_pension, ...) :- ... | rule | encoded | a defeasible rule: guarded by the failure of its defeaters under their sections | section_3_1_3 |  |
 | according_to(sec_3__subsec_1__para_b__subpara_iii_section, meets_residence_duration_requirement_s3_1_b_iii, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_b_iii |  |
 | according_to(sec_3__subsec_1__para_b__subpara_iii_section, meets_residence_duration_requirement_s3_1_b_iii, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_b_iii_2 |  |
-| according_to(sec_3__subsec_1__para_c__subpara_ii_section,meets_s3_1_c_ii,_22462):-blawx_today(_22472),birthdate(_22462,_... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_c_ii_residue | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
+| according_to(sec_3__subsec_1__para_c__subpara_ii_section,meets_s3_1_c_ii,_22466):-blawx_today(_22476),birthdate(_22466,_... | rule | residue | not translated: kept verbatim as a residue block | section_3_1_c_ii_residue | calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx |
 | according_to(sec_3__subsec_1__para_c__subpara_i_section, meets_s3_1_c_i, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_c_i |  |
 | according_to(sec_3__subsec_1__para_c__subpara_iii_section, meets_s3_1_c_iii, ...) :- ... | rule | encoded | a rule of the section, citing it | section_3_1_c_iii |  |
 | according_to(sec_4__subsec_1_section, -may_be_paid_full_monthly_pension, ...) :- ... | rule | encoded | a rule of the section, citing it | section_4_1 |  |
@@ -101,11 +101,11 @@ A source element is **encoded** when a documented mapping rule translated it wit
 
 ## Residue
 
-- **according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24698):-not(pensioner_july...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_i_residue. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
-- **according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24476):-not(pensioner_july...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_i_residue_2. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
-- **according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24254):-not(pensioner_july...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_i_residue_3. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
-- **according_to(sec_3__subsec_1__para_b__subpara_ii_section,meets_age_requirement_s3_1_b_ii,_23938):-blawx_today(_23948),bi...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_ii_residue. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
-- **according_to(sec_3__subsec_1__para_c__subpara_ii_section,meets_s3_1_c_ii,_22462):-blawx_today(_22472),birthdate(_22462,_...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_c_ii_residue. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
+- **according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24702):-not(pensioner_july...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_i_residue. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
+- **according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24480):-not(pensioner_july...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_i_residue_2. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
+- **according_to(sec_3__subsec_1__para_b__subpara_i_section,meets_residence_requirement_s3_1_b_i,_24258):-not(pensioner_july...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_i_residue_3. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
+- **according_to(sec_3__subsec_1__para_b__subpara_ii_section,meets_age_requirement_s3_1_b_ii,_23942):-blawx_today(_23952),bi...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_b_ii_residue. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
+- **according_to(sec_3__subsec_1__para_c__subpara_ii_section,meets_s3_1_c_ii,_22466):-blawx_today(_22476),birthdate(_22466,_...** (rule) — not translated: kept verbatim as a residue block; in the program: section_3_1_c_ii_residue. calls datetime_add, which Blawx v1.6.22's reasoner does not define: the rule never applies in Blawx
 
 ## Source tests
 

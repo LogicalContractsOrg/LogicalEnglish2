@@ -30,7 +30,7 @@ the functions are:
     the snap maximum allotment hawaii additional member is *an amount*.
     the snap maximum allotment virgin islands table for *a household size* is *an amount*.
     the snap maximum allotment virgin islands additional member is *an amount*.
-    the household size of *a household* is *a number*; scenario element.
+    the size of *a household* is *a number*; scenario element.
 
 the knowledge base us_policies_usda_snap_fy_2026_cola_maximum_allotments includes:
 
@@ -51,13 +51,9 @@ the snap maximum allotment additional member is 218, as stated in "USDA SNAP FY 
 
 rule snap_maximum_allotment with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap maximum allotment of a household is an amount N if
-    the household size of the household is a number M
-    and the minimum of M and 8 is a number K
-    and the maximum of K and 1 is a number P
-    and the snap maximum allotment table for P is an amount Q
-    and a number R = M - 8
-    and the maximum of R and 0 is a number S
-    and N = Q + S * the snap maximum allotment additional member.
+    a household size H = max(min(the size of the household, 8), 1)
+    and the snap maximum allotment table for H is an amount M
+    and N = M + max(the size of the household - 8, 0) * the snap maximum allotment additional member.
 
 rule snap_one_person_thrifty_food_plan_cost with provenance "USDA SNAP FY 2026 maximum allotments and deductions":
 the snap one person thrifty food plan cost of a household is the snap maximum allotment table for 1 if
@@ -136,20 +132,20 @@ it must not be true that
 scenario snap_maximum_allotment_for_one_person_household is, as stated in "sources/us/policies/usda/snap/fy-2026-cola/maximum-allotments.test.yaml" at case 1:
     household_1 is a household.
     the calculation date is 2026-01-01.
-    the household size of household_1 is 1.
+    the size of household_1 is 1.
     q_snap_maximum_allotment expects answers ["the snap maximum allotment of household_1 is 298"].
     q_snap_one_person_thrifty_food_plan_cost expects answers ["the snap one person thrifty food plan cost of household_1 is 298"].
 
 scenario snap_maximum_allotment_for_eight_person_household is, as stated in "sources/us/policies/usda/snap/fy-2026-cola/maximum-allotments.test.yaml" at case 2:
     household_1 is a household.
     the calculation date is 2026-01-01.
-    the household size of household_1 is 8.
+    the size of household_1 is 8.
     q_snap_maximum_allotment expects answers ["the snap maximum allotment of household_1 is 1789"].
 
 scenario snap_maximum_allotment_adds_each_additional_person is, as stated in "sources/us/policies/usda/snap/fy-2026-cola/maximum-allotments.test.yaml" at case 3:
     household_1 is a household.
     the calculation date is 2026-01-01.
-    the household size of household_1 is 9.
+    the size of household_1 is 9.
     q_snap_maximum_allotment expects answers ["the snap maximum allotment of household_1 is 2007"].
     q_snap_maximum_allotment_additional_member expects answers ["the snap maximum allotment additional member is 218"].
     q_snap_maximum_allotment_alaska_rural_1_additional_member expects answers ["the snap maximum allotment alaska rural 1 additional member is 360"].

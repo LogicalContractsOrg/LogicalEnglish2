@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2012/m/4.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -27,6 +27,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input individual_or_group_resides_in_boarding_house | input | encoded | a name no rule defines -> a fact the scenario states | the individual or group of *a household* resides in boarding house |  |
 | input individual_or_group_lives_with_others | input | encoded | a name no rule defines -> a fact the scenario states | the individual or group of *a household* lives with others |  |
 | input individual_or_group_pays_compensation_to_others_for_meals | input | encoded | a name no rule defines -> a fact the scenario states | the individual or group of *a household* pays compensation to others for meals |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a household* is individual or group shall not constitute household`
 
 ## Source tests
 

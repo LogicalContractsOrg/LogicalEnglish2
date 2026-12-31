@@ -2,7 +2,7 @@
 
 Source: an OIPA transaction (Rules Palette XML) — Withdrawal/Transaction.xml
 Translator: LE2 migration/oipa (oipa_twin.pl)
-Date: 2026-12-13
+Date: 2026-12-31
 
 ## Summary
 
@@ -41,6 +41,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Withdrawal/ValidateExpressions.xml W002 | validation | encoded | ValidateExpressions Expression -> `the activity fails the check` | W002 | A withdrawal of $$$GrossAmountMV$$$ exceeds the account value of $$$AccountValueMV$$$. |
 | Withdrawal/SpawnActivities.xml Spawn FullSurrender | spawn | encoded | Spawn -> `the activity spawns the transaction` (only an activity that fails no check) | FullSurrender |  |
 | Withdrawal/CopyToPolicyFields.xml RemainingValueMV -> AccountValue | copy | encoded | CopyToPolicyFields -> the policy field after the activity (only an activity that fails no check) | AccountValue |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the surrender charge rate for duration *a duration* is *a value* under table surrender_charge`
 
 ## Source tests
 

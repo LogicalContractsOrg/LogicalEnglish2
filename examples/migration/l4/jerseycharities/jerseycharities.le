@@ -27,9 +27,9 @@ the functions are:
     the name for *an entity* is *a name*; scenario element.
     the registration date for *a x23* is *a date*; scenario element.
     the deregistration date for *a x24* is *a date*; scenario element.
-    the registration section for *a x25* is *a register section*; scenario element.
-    the preserved charitable purposes for *a x100* is *a purpose*; scenario element.
-    the preserved public benefit statement for *a x101* is *a statement*; scenario element.
+    the registration section for *a x25* is *a value*; scenario element.
+    the preserved charitable purposes for *a x100* is *a value*; scenario element.
+    the preserved public benefit statement for *a x101* is *a value*; scenario element.
     the known charitable purposes is *a list*.
 
 the templates are:
@@ -144,21 +144,22 @@ the knowledge base jerseycharities includes:
 the text of the source program is at "sources/jerseyCharities.l4".
 
 a place is BOT if
-    the english name of the place is "Anguilla"
-    or the english name of the place is "Bermuda"
-    or the english name of the place is "British Antarctic Territory"
-    or the english name of the place is "British Indian Ocean Territory"
-    or the english name of the place is "Cayman Islands"
-    or the english name of the place is "Falkland Islands"
-    or the english name of the place is "Gibraltar"
-    or the english name of the place is "Hong Kong"
-    or the english name of the place is "Montserrat"
-    or the english name of the place is "Pitcairn, Henderson, Ducie and Oeno Islands"
-    or the english name of the place is "St Helena, Ascension and Tristan da Cunha"
-    or the english name of the place is "Sovereign Base Areas of Akrotiri and Dhekelia"
-    or the english name of the place is "South Georgia and the South Sandwich Islands"
-    or the english name of the place is "Turks and Caicos Islands"
-    or the english name of the place is "Virgin Islands".
+    the english name of the place is any of the following:
+        "Anguilla";
+        "Bermuda";
+        "British Antarctic Territory";
+        "British Indian Ocean Territory";
+        "Cayman Islands";
+        "Falkland Islands";
+        "Gibraltar";
+        "Hong Kong";
+        "Montserrat";
+        "Pitcairn, Henderson, Ducie and Oeno Islands";
+        "St Helena, Ascension and Tristan da Cunha";
+        "Sovereign Base Areas of Akrotiri and Dhekelia";
+        "South Georgia and the South Sandwich Islands";
+        "Turks and Caicos Islands"; or
+        "Virgin Islands".
 
 qualifying territory for a place if
     the place is BOT

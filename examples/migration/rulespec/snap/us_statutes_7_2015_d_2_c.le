@@ -22,7 +22,7 @@ the functions are:
     the student parent older child lower age threshold years is *a number*.
     the student parent older child upper age threshold years is *a number*.
     the student single parent child age threshold years is *a number*.
-    the person age years of *a person* is *a number*; scenario element.
+    the age years of *a person* is *a number*; scenario element.
     the program of study may be completed in years of *a person* is *a number*; scenario element.
     the employed hours per week of *a person* is *a value*; scenario element.
     the dependent child age years of *a person* is *a number*; scenario element.
@@ -115,11 +115,11 @@ the student single parent child age threshold years is 12, as stated in "7 U.S.C
 
 rule student_age_exception_applies_1 with provenance "7 U.S.C. 2015(e)(1)":
 the student age exception of a person applies if
-    the person age years of the person < the student under age exception threshold years.
+    the age years of the person < the student under age exception threshold years.
 
 rule student_age_exception_applies_2 with provenance "7 U.S.C. 2015(e)(1)":
 the student age exception of a person applies if
-    the person age years of the person >= the student older age exception threshold years.
+    the age years of the person >= the student older age exception threshold years.
 
 rule snap_employment_and_training_course_condition_applies_1 with provenance "7 U.S.C. 2015(e)(3)(B)":
 the snap employment and training course condition of a person applies if
@@ -245,7 +245,7 @@ scenario recognized_school_or_training_student_is_exempt is, as stated in "sourc
     person_1 is person otherwise required to comply with paragraph 1 requirements.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 25.
+    the age years of person_1 is 25.
     person_1 is member of household otherwise eligible to participate under this section.
     the program of study may be completed in years of person_1 is 5.
     q_bona_fide_student_half_time_enrollment_exemption_applies expects answers ["the bona fide student half time enrollment exemption of person_1 applies"].
@@ -258,7 +258,7 @@ scenario higher_education_student_with_no_subsection_e_exception_is_ineligible i
     person_1 is person otherwise required to comply with paragraph 1 requirements.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 25.
+    the age years of person_1 is 25.
     person_1 is enrolled at least half time in institution of higher education.
     person_1 is member of household otherwise eligible to participate under this section.
     the program of study of person_1 is at institution of higher education.
@@ -273,7 +273,7 @@ scenario higher_education_student_meeting_subsection_e_exception_is_not_ineligib
     person_1 is person otherwise required to comply with paragraph 1 requirements.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 17.
+    the age years of person_1 is 17.
     person_1 is enrolled at least half time in institution of higher education.
     person_1 is member of household otherwise eligible to participate under this section.
     the program of study of person_1 is at institution of higher education.
@@ -287,7 +287,7 @@ scenario no_bona_fide_half_time_student_status_no_branch_exemption is, as stated
     person_1 is person otherwise required to comply with paragraph 1 requirements.
     the dependent child age years of person_1 is 17.
     the employed hours per week of person_1 is 0.
-    the person age years of person_1 is 25.
+    the age years of person_1 is 25.
     person_1 is member of household otherwise eligible to participate under this section.
     the program of study may be completed in years of person_1 is 5.
     q_bona_fide_student_half_time_enrollment_exemption_applies expects answers [].

@@ -14,7 +14,7 @@ the target language is: prolog.
 
 the functions are:
     the calculation date is *a date*; scenario element.
-    the snap earned income deduction rate is *a rate*.
+    the snap earned income deduction rate is *a number*.
 
 the knowledge base us_statutes_7_2014_e_2_b includes:
 
@@ -35,5 +35,5 @@ scenario earned_income_deduction_rate_is_twenty_percent is, as stated in "source
     q_snap_earned_income_deduction_rate expects answers ["the snap earned income deduction rate is 0.2"].
 
 query q_snap_earned_income_deduction_rate is:
-    the snap earned income deduction rate is which rate.
+    the snap earned income deduction rate is which number.
 

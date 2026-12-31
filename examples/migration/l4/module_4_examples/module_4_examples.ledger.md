@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-4-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -123,6 +123,20 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | #EVAL at line 299 | test | encoded | a query and the evaluator's answer | line_299 |  |
 | #EVAL at line 300 | test | encoded | a query and the evaluator's answer | line_300 |  |
 | #EVAL at line 301 | test | encoded | a query and the evaluator's answer | line_301 |  |
+
+## Wording to review
+
+9 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the net income for *a gross income* with *an expenses* is *a number*`
+- `the taxpayers bracket for *a taxpayer* is *a text*`
+- `the taxable income for *a gross income* is *a number*`
+- `income requirement is met for *an income* with *a loan amount*`
+- `credit score is sufficient for *a credit score*`
+- `debt to income ratio is acceptable for *an income* with *a loan amount*`
+- `the age factor for *an insured age* is *a number*`
+- `tenant is in good standing for *a late payments* with *a years as tenant*`
+- `rent is at market rate for *a current rent* with *a market rent*`
 
 ## Source tests
 

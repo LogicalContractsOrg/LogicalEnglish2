@@ -1997,7 +1997,7 @@
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/cat/eligibilite_apl.yaml" ],
-    "date":"2026-12-13",
+    "date":"2026-12-31",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_eligibilite_apl",
     "source":"Catala (catala-examples)",
@@ -2005,5 +2005,17 @@
   },
   "pending": [ {"query":"q_éligibilité","reason":"waits for residue r1, r3","scenario":"Exemple1"} ],
   "pending_expectations":1,
-  "source_tests":1
+  "source_tests":1,
+  "wording_to_review": [
+    "*un prêt* remplit la condition caractéristiques prêt l831 1 1",
+    "*un prêt* remplit la condition caractéristiques prêt l831 1 6",
+    "*une personne à charge* remplit la condition is in ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in ménage prestations reçues",
+    "*une personne à charge* remplit la condition is in éligibilité commune ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in éligibilité commune ménage prestations reçues",
+    "le titulaire prêt de *un prêt* est *un code*",
+    "le type prêt de *un prêt* est *un code*",
+    "*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales conditions hors âge",
+    "*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales droit ouvert"
+  ]
 }

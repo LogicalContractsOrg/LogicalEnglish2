@@ -78,6 +78,7 @@
 :- use_module(library(http/json)).
 :- endif.
 :- use_module(le_writer).
+:- use_module(le_argument_names).
 :- use_module(le_kbs).
 
 		 /*******************************
@@ -583,7 +584,18 @@ write_ledger(Meta, Ledger, Tests, Fidelity) :-
                  format("- **~w** (~w) — ~w; in the program: ~w. ~w~n", [ElT, K, MT, InT, NT]) )),
         nl
     ),
+    write_wording_review(Meta),
     write_fidelity_detail(Fidelity).
+
+%   The sentences whose places the shared rule could not name well
+%   (le_argument_names.pl): each once, with what a person may do.
+write_wording_review(Meta) :-
+    (   option(wording_review(Rs), Meta), Rs = [_|_]
+    ->  findall(T, member(review(T, _), Rs), Ts0), list_to_set(Ts0, Ts), length(Ts, N),
+        format("## Wording to review~n~n~w sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.~n~n", [N]),
+        forall(member(T, Ts), format("- `~w`~n", [T])), nl
+    ;   true
+    ).
 
 is_residue(entry(_, _, residue, _, _, _)).
 
@@ -640,9 +652,14 @@ ledger_dict(Migration0, Fidelity, Dict) :-
               ( compound(Exp), arg(1, Exp, Q) -> json_text(Q, QS) ; QS = "" ),
               json_text(W, WS) ),
             Pending),
-    Dict = _{meta: MD, counts: Counts,
-             entries: Entries, source_tests: NT, pending_expectations: NPending,
-             pending: Pending, fidelity: FD}.
+    Dict0 = _{meta: MD, counts: Counts,
+              entries: Entries, source_tests: NT, pending_expectations: NPending,
+              pending: Pending, fidelity: FD},
+    (   option(wording_review(Rs), Meta), Rs = [_|_]
+    ->  findall(TS, ( member(review(T, _), Rs), format(string(TS), "~w", [T]) ), Ts0), list_to_set(Ts0, Ts),
+        Dict = Dict0.put(wording_to_review, Ts)
+    ;   Dict = Dict0
+    ).
 
 entry_dict(entry(El, K, V, M, In, N), _{element: ElS, kind: KS, verdict: VS,
                                         mapping: MS, in_program: InS, note: NS}) :-
@@ -658,7 +675,7 @@ row_dict(row(S, Q, R, D), _{scenario: SS, query: QS, result: RS, detail: DS}) :-
     maplist(json_text, [S, Q, R, D], [SS, QS, RS, DS]).
 
 meta_dict(Meta, D) :-
-    findall(K-V, ( member(M, Meta), M =.. [K, V0], meta_value(V0, V) ), Pairs),
+    findall(K-V, ( member(M, Meta), M =.. [K, V0], K \== wording_review, meta_value(V0, V) ), Pairs),
     dict_pairs(D, _, Pairs).
 
 meta_value(V0, V) :- is_list(V0), !, maplist(json_text, V0, V).
@@ -762,8 +779,50 @@ write_migration(Migration0, Dir, Base, Report) :-
 %   is too large to parse (the RSA twin of OpenFisca-France, 15 MB, overflowed
 %   the tokenizer as one file). A shorter program is one file, as without
 %   the option.
-write_migration(Migration0, Dir, Base, Options, report(LEFile, Issues, Counts, Fidelity)) :-
-    migration_pending(Migration0, Migration),
+write_migration(Migration0, Dir, Base, Options, Report) :-
+    migration_pending(Migration0, Migration1),
+    %  the places of the translator's sentences, named by the shared rule
+    %  (le_argument_names.pl); a form that passes fewer source tests than the
+    %  one before it is not kept (a test may quote a label that went)
+    named_migration(Migration1, [], Migration2),
+    write_named(Migration2, Dir, Base, Options, Report2),
+    Report2 = report(_, _, _, Fid2),
+    (   ( Migration2 == Migration1 ; all_pass(Fid2) )
+    ->  Report = Report2
+    ;   named_migration(Migration1, [labels(false)], Migration3),
+        write_named(Migration3, Dir, Base, Options, Report3),
+        Report3 = report(_, _, _, Fid3),
+        (   all_pass(Fid3)
+        ->  Report = Report3
+        ;   write_named(Migration1, Dir, Base, Options, Report1),
+            Report1 = report(_, _, _, Fid1),
+            maplist(passed_or_none, [Fid2, Fid3, Fid1], [P2, P3, P1]),
+            best_form([P2-Migration2, P3-Migration3, P1-Migration1], Best),
+            (   Best == Migration1
+            ->  Report = Report1
+            ;   write_named(Best, Dir, Base, Options, Report)
+            )
+        )
+    ).
+
+named_migration(migration(Meta0, IR0, Ledger, Tests), Opts, migration(Meta, IR, Ledger, Tests)) :-
+    le_argument_names:argument_names(IR0, Opts, IR, Review),
+    (   Review \== [], is_list(Meta0)
+    ->  Meta = [wording_review(Review)|Meta0]
+    ;   Meta = Meta0
+    ).
+
+all_pass(none).
+all_pass(fidelity(_, 0, 0, _)).
+
+passed_or_none(fidelity(P, _, _, _), P) :- !.
+passed_or_none(_, 0).
+
+%   The first form that passes the most source tests.
+best_form(Ps, Best) :-
+    findall(P, member(P-_, Ps), Counts), max_list(Counts, Max), memberchk(Max-Best, Ps).
+
+write_named(Migration, Dir, Base, Options, report(LEFile, Issues, Counts, Fidelity)) :-
     make_directory_path(Dir),
     atomic_list_concat([Dir, '/', Base, '.le'], LEFile),
     %  a shipped library the program includes is copied beside it (a

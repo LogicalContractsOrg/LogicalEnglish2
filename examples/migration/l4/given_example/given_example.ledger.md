@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — given-example.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -69,6 +69,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **length of list** (definition) — a value with no LE form; in the program: r2. 
 - **#eval at line 63** (test) — a value with no LE form: (`length of list` OF (LIST 1, 2, 3, 4, 5)); in the program: . 
 - **#eval at line 64** (test) — a value with no LE form: (`length of list` OF (LIST "a", "b", "c")); in the program: . 
+
+## Wording to review
+
+2 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the greet the person for *a person name* is *a value*`
+- `the distance squared between points for *a point* with *a second point* is *a number*`
 
 ## Source tests
 

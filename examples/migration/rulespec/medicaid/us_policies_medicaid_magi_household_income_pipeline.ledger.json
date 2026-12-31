@@ -4030,7 +4030,7 @@
       "sources/us/statutes/26/36B/b.yaml",
       "sources/us/policies/medicaid/magi_household_income_pipeline.yaml"
     ],
-    "date":"2026-12-12",
+    "date":"2026-12-31",
     "licence":"CC-BY-4.0 (rulespec-us, Axiom Foundation)",
     "program":"us_policies_medicaid_magi_household_income_pipeline",
     "source":"Axiom RuleSpec",
@@ -4084,5 +4084,10 @@
     }
   ],
   "pending_expectations":9,
-  "source_tests":43
+  "source_tests":43,
+  "wording_to_review": [
+    "*an individual* is related to *a household_member* by member of individuals household",
+    "*a tax unit* is related to *a coverage month* by coverage months",
+    "the premium assistance amount determined for coverage month of *a coverage month* is *a number*"
+  ]
 }

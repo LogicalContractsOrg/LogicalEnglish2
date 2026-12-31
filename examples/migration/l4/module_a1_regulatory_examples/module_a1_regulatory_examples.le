@@ -38,7 +38,7 @@ the functions are:
     the date of *a deregistered* is *a date*.
     the name of *a registered charity* is *a text*.
     the registration number of *a registered charity* is *a text*.
-    the section of *a registered charity* is *a register section*.
+    the section of *a registered charity* is *a value*.
     the status of *a registered charity* is *a charity status*.
     the constitution of *a registered charity* is *a text*.
     the purposes of *a registered charity* is *a list*.
@@ -75,7 +75,7 @@ the functions are:
     the period of *a governor suspended* is *a number*.
     the purpose of *a purpose with date* is *a charitable purpose*.
     the effective from of *a purpose with date* is *a date*.
-    the event effect for *an event* is *a text*.
+    the effect for *an event* is *a text*.
 
 the templates are:
     *a misconduct type* is an other misconduct.
@@ -124,7 +124,7 @@ section layer b deontic rules is:
 
 section layer c events as well as state transitions is:
 
-the event effect for an event is a text if
+the effect for an event is a text if
     the event is a charity registered
     and the charity of the event is a registered charity
     and the date of the event is a date
@@ -135,7 +135,7 @@ the event effect for an event is a text if
     and the date of the event is a second date
     and the event is retrospective
         and true is equal to a thing
-        otherwise false is equal to a thing
+        otherwise false is equal to the thing
     and true is equal to the thing
         and the text is equal to "Entry moved to historic; registration void from earlier date"
         otherwise the text is equal to "Entry moved to historic"
@@ -144,7 +144,7 @@ the event effect for an event is a text if
     and the year of the event is a number
     and the event was late
         and true is equal to a second thing
-        otherwise false is equal to a second thing
+        otherwise false is equal to the second thing
     and true is equal to the second thing
         and the text is equal to "Annual return logged with late flag"
         otherwise the text is equal to "Annual return logged"
@@ -288,10 +288,10 @@ scenario line_409 is, as stated in the source program at line 409:
     line_409 expects answers ["advancement_of_animal_welfare valid at date for 2025-06-01"].
 
 scenario line_413 is, as stated in the source program at line 413:
-    line_413 expects answers ["the event effect for registration_event is New active entry created in register"].
+    line_413 expects answers ["the effect for registration_event is New active entry created in register"].
 
 scenario line_417 is, as stated in the source program at line 417:
-    line_417 expects answers ["the event effect for late_filing_event is Annual return logged with late flag"].
+    line_417 expects answers ["the effect for late_filing_event is Annual return logged with late flag"].
 
 query line_400 is:
     meets acme_animal_shelter test.
@@ -306,8 +306,8 @@ query line_409 is:
     advancement_of_animal_welfare valid at date for 2025-06-01.
 
 query line_413 is:
-    the event effect for registration_event is which text.
+    the effect for registration_event is which text.
 
 query line_417 is:
-    the event effect for late_filing_event is which text.
+    the effect for late_filing_event is which text.
 

@@ -270,24 +270,20 @@ the ctc maximum before phaseout of a tax unit is an amount N if
 
 rule ctc_phaseout_amount with provenance "26 USC 24" at "(b)(1)":
 the ctc phaseout amount of a tax unit is an amount N if
-    a number M = the ctc modified adjusted gross income of the tax unit - the ctc phaseout threshold of the tax unit
-    and the maximum of 0 and M is a number K
-    and N = the ctc phaseout reduction per increment * ceiling(K / the ctc phaseout increment).
+    N = the ctc phaseout reduction per increment * ceiling(max(0, the ctc modified adjusted gross income of the tax unit - the ctc phaseout threshold of the tax unit) / the ctc phaseout increment).
 
 rule ctc_before_advance_payments with provenance "26 USC 24" at "(a), 24(b), 24(e), 24(f), 24(g), 24(h)":
 the ctc before advance payments of a tax unit is an amount N if
     the tax unit is ctc taxpayer identification requirement satisfied
     and the tax unit is ctc full taxable year requirement satisfied
     and the tax unit is ctc prior claim restriction satisfied
-    and a number M = the ctc maximum before phaseout of the tax unit - the ctc phaseout amount of the tax unit
-    and N = max(0, M)
+    and N = max(0, the ctc maximum before phaseout of the tax unit - the ctc phaseout amount of the tax unit)
     otherwise the tax unit is a tax_unit
     and N = 0.
 
 rule ctc_after_advance_payments with provenance "26 USC 24" at "(j)(1)":
 the ctc after advance payments of a tax unit is an amount N if
-    a number M = the ctc before advance payments of the tax unit - the ctc advance payments received of the tax unit
-    and N = max(0, M).
+    N = max(0, the ctc before advance payments of the tax unit - the ctc advance payments received of the tax unit).
 
 % Every rule of the twin applies from 2018-01-01: a case dated earlier is refused, not answered.
 it must not be true that

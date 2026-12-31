@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/calculette_globale.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-13
+Date: 2026-12-31
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -904,4 +904,29 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **cat:calculette_globale#éligibilité_allocation_logement_éligibilité_commune_nombre_personnes_logement** (derived) — residue block r13 with the rule's YAML; in the program: la éligibilité allocation logement éligibilité commune nombre personnes logement est *un nombre*. 
 - **cat:calculette_globale#éligibilité_allocation_logement_éligibilité_commune_nombre_personnes_à_charge_prises_en_compte** (derived) — residue block r14 with the rule's YAML; in the program: la éligibilité allocation logement éligibilité commune nombre personnes à charge prises en compte est *un nombre*. 
 - **cat:calculette_globale#éligibilité_allocation_logement_éligibilité_commune_personnes_à_charge_prises_en_compte** (derived) — residue block r15 with the rule's YAML; in the program: la éligibilité allocation logement éligibilité commune personnes à charge prises en compte est *un nombre*. 
+
+## Wording to review
+
+20 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*une personne à charge* remplit la condition is in ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in ménage prestations reçues`
+- `*une personne à charge* remplit la condition is in éligibilité aide personnalisée logement ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in éligibilité aide personnalisée logement ménage prestations reçues`
+- `*une personne à charge* remplit la condition is in éligibilité aide personnalisée logement éligibilité commune ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in éligibilité aide personnalisée logement éligibilité commune ménage prestations reçues`
+- `*une personne à charge* remplit la condition is in éligibilité allocation logement ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in éligibilité allocation logement ménage prestations reçues`
+- `*une personne à charge* remplit la condition is in éligibilité allocation logement éligibilité commune ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in éligibilité allocation logement éligibilité commune ménage prestations reçues`
+- `le titulaire prêt de *un prêt* est *un code*`
+- `le type prêt de *un prêt* est *un code*`
+- `*un prêt* remplit la condition éligibilité aide personnalisée logement caractéristiques prêt l831 1 1`
+- `*un prêt* remplit la condition éligibilité aide personnalisée logement caractéristiques prêt l831 1 6`
+- `*un enfant prestations familiales* remplit la condition éligibilité aide personnalisée logement éligibilité commune prestations familiales conditions hors âge`
+- `*un enfant prestations familiales* remplit la condition éligibilité aide personnalisée logement éligibilité commune prestations familiales droit ouvert`
+- `*un enfant prestations familiales* remplit la condition éligibilité allocation logement prestations familiales conditions hors âge`
+- `*un enfant prestations familiales* remplit la condition éligibilité allocation logement prestations familiales droit ouvert`
+- `*un enfant prestations familiales* remplit la condition éligibilité allocation logement éligibilité commune prestations familiales conditions hors âge`
+- `*un enfant prestations familiales* remplit la condition éligibilité allocation logement éligibilité commune prestations familiales droit ouvert`
 

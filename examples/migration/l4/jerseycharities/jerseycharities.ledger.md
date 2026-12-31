@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — jerseyCharities.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -266,4 +266,17 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **is undesirable** (definition) — no LE form found; in the program: r1. 
 - **excepted foreign charity** (definition) — no LE form found; in the program: r2. 
 - **may appeal to tribunal** (definition) — no LE form found; in the program: r3. 
+
+## Wording to review
+
+8 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `charitable purpose for *a purpose*`
+- `ancillary else incidental to charitable purpose for *a purpose*`
+- `*an entity* is a jersey entity`
+- `the constitution for *an entity* is *a constitution*`
+- `the name for *an entity* is *a name*`
+- `the registration section for *a x25* is *a value*`
+- `the preserved charitable purposes for *a x100* is *a value*`
+- `the preserved public benefit statement for *a x101* is *a value*`
 

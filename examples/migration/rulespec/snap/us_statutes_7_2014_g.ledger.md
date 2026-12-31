@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/g.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -41,6 +41,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input asset_is_used_for_household_transportation_or_to_obtain_or_continue_employment | input | encoded | a name no rule defines -> a fact the scenario states | *an asset* is used for household transportation or to obtain or continue employment |  |
 | input state_vehicle_allowance_standards_apply_in_lieu_of_default_vehicle_rule | input | encoded | a name no rule defines -> a fact the scenario states | *an asset* is state vehicle allowance standards apply in lieu of default vehicle rule |  |
 | input asset_fair_market_value | input | encoded | a name no rule defines -> a fact the scenario states | the asset fair market value of *an asset* is *an amount* |  |
+
+## Wording to review
+
+3 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the statutory household resource limit base amount of *a household* is *an amount*`
+- `the next annual household resource limit amount of *a household* is *an amount*`
+- `the prior unrounded household resource limit amount of *a household* is *an amount*`
 
 ## Source tests
 

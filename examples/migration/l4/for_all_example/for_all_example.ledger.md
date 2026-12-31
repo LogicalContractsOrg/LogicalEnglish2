@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — for-all-example.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -67,4 +67,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **#eval at line 147** (test) — a value with no LE form: (`myLength` OF `strings`); in the program: . 
 - **#eval at line 153** (test) — a value with no LE form: (`myMap` OF `double`, `numbers`); in the program: . 
 - **#eval at line 202** (test) — a value with no LE form: (`treeSize` OF `exampleTree`); in the program: . 
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the tree size for *a value* with *a tree* is *a number*`
 

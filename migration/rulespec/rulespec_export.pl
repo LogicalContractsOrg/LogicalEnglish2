@@ -1341,6 +1341,8 @@ value_expr(A - B, Env, E) :- var(A), var(B),
 value_expr(T, Env, E) :- T =.. [Op, A, B], memberchk(Op, [+, -, *, /, //]), !,
     value_expr(A, Env, EA), value_expr(B, Env, EB), E = bin(Op, EA, EB).
 value_expr(-(A), Env, neg(EA)) :- !, value_expr(A, Env, EA).
+value_expr(T, Env, call(Op, [EA, EB])) :- T =.. [Op, A, B], memberchk(Op, [max, min]), !,
+    value_expr(A, Env, EA), value_expr(B, Env, EB).
 value_expr(T, Env, call(G, [EA])) :- T =.. [F, A], fn(F, G), !, value_expr(A, Env, EA).
 value_expr(T, _, _) :- condition_text(T, S), throw(export_problem(none, format("arithmetic RuleSpec has no form for: ~w", [S]))).
 

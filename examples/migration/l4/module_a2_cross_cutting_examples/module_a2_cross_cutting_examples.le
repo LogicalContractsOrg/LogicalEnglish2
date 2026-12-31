@@ -14,7 +14,7 @@ the target language is: prolog.
 
 the functions are:
     the charity of *a charity actor* is *a registered charity*.
-    the holder name of *a holder* is *a text*.
+    the name of *a holder* is *a text*.
     the violation of *an issue warning notice* is *a text*.
     the notice of *a take required steps* is *a required steps notice*.
     the decision of *a lodge appeal against* is *a decision*.
@@ -24,11 +24,11 @@ the functions are:
     the total amount of *a pay with late fee* is *a number*.
     the description of *a violation* is *a text*.
     the penalty of *a violation* is *a number*.
-    the severity of *a violation* is *a severity*.
+    the severity of *a violation* is *a value*.
     the charity name of *a registered charity* is *a text*.
     the registration number of *a registered charity* is *a text*.
-    the status of *a registered charity* is *a charity status*.
-    the decision id of *a decision* is *a text*.
+    the status of *a registered charity* is *a value*.
+    the id of *a decision* is *a text*.
     the description of *a decision* is *a text*.
     the decision id of *a commissioner decision* is *a text*.
     the decision type of *a commissioner decision* is *a text*.
@@ -154,7 +154,7 @@ the severity of critical_violation is critical.
 
 test_holder is a holder.
 
-the holder name of test_holder is "Test Holder".
+the name of test_holder is "Test Holder".
 
 % The contracts of this file (appeal commissioner decision, enforcement response, escalation chain, licence renewal procedure, notice and cure, obligation after trigger, obligation within days, payment with grace, required steps procedure, right to appeal, suspensive appeal, varied decision takes effect) are twins of their own, written by step 3 of
 % the L4 translator: in LE for LPS, run by LPS2 (LPS2's examples/migration/l4/module_a2_cross_cutting_examples/module_a2_cross_cutting_examples.le,

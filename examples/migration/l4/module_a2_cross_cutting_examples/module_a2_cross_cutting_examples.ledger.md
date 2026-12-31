@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-a2-cross-cutting-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -96,4 +96,26 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **licence revoked** (definition) — a value with no LE form; in the program: r4. 
 - **appeal procedure** (definition) — a value with no LE form; in the program: r5. 
 - **licence renewal procedure** (contract) — the contracts half (step 3); in the program: licence renewal procedure. 
+
+## Wording to review
+
+17 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*an actor* is a charity actor`
+- `*an appeal outcome* is an appeal partially allowed`
+- `the charity of *a charity actor* is *a registered charity*`
+- `the notice of *a take required steps* is *a required steps notice*`
+- `the decision of *a lodge appeal against* is *a decision*`
+- `the decision of *a determine appeal against* is *a decision*`
+- `the decision of *a hear appeal* is *a commissioner decision*`
+- `the severity of *a violation* is *a value*`
+- `the charity name of *a registered charity* is *a text*`
+- `the status of *a registered charity* is *a value*`
+- `the decision id of *a commissioner decision* is *a text*`
+- `the decision type of *a commissioner decision* is *a text*`
+- `the affected charity of *a commissioner decision* is *a registered charity*`
+- `the new decision of *a varied* is *a decision*`
+- `the notice id of *a required steps notice* is *a text*`
+- `the steps of *a required steps notice* is *a list*`
+- `the to calendar days for *a business days* is *a number*`
 

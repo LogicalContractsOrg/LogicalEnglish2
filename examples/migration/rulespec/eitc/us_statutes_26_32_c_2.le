@@ -65,24 +65,23 @@ the amount excluded from gross income by reason of section 112 of a tax unit is 
         otherwise M = 0
     and the tax unit is commissioned officer in armed forces excluding commissioned warrant officer
         and the tax unit is served in combat zone during month
-        and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is an amount K
-        and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is a number P
+        and a thing T = min(the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit, the maximum enlisted amount for commissioned officer months of the tax unit)
         otherwise the tax unit is commissioned officer in armed forces excluding commissioned warrant officer
             and the tax unit is hospitalized resulting from combat zone wounds disease or injury
             and the months beginning after combatant activities termination of the tax unit <= the hospitalization after combat zone termination limit years
             and it is not the case that the tax unit is vietnam combat zone hospitalization month after january 1978
-            and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is K
+            and the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit is the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit
             and the maximum enlisted amount for commissioned officer months of the tax unit is the maximum enlisted amount for commissioned officer months of the tax unit
-            and the minimum of K and the maximum enlisted amount for commissioned officer months of the tax unit is P
-        otherwise P = 0
+            and T = min(the active service compensation as commissioned officer excluding pensions and retirement pay of the tax unit, the maximum enlisted amount for commissioned officer months of the tax unit)
+        otherwise T = 0
     and the tax unit is armed forces member in missing status during vietnam conflict as result of conflict
         and it is not the case that the tax unit is officially absent from post of duty without authority
-        and the armed forces missing status active service compensation of the tax unit is an amount Q
-        otherwise Q = 0
+        and the armed forces missing status active service compensation of the tax unit is an amount K
+        otherwise K = 0
     and the tax unit is civilian employee in missing status during vietnam conflict as result of conflict
-        and the civilian employee missing status active service compensation of the tax unit is an amount R
-        otherwise R = 0
-    and N = M + P + Q + R.
+        and the civilian employee missing status active service compensation of the tax unit is an amount P
+        otherwise P = 0
+    and N = M + T + K + P.
 
 
 % 26 U.S.C. 32(c)(2) — us:statutes/26/32/c/2
@@ -92,8 +91,7 @@ the text of "26 USC 32(c)(2)" is at "sources/us/statutes/26/32/c/2.yaml".
 rule earned_income_before_section_112_election with provenance "26 USC 32(c)(2)" at "(A), 26 USC 32(c)(2)(B)(i)-(v)",
         confer "wages, salaries, tips, and other employee compensation":
 the earned income before section 112 election of a tax unit is an amount N if
-    a number M = the employee compensation includible in gross income of the tax unit + the net earnings from self employment after self employment tax deduction of the tax unit - the pension or annuity amount of the tax unit - the nonresident alien income not connected with united states business of the tax unit - the penal institution service compensation of the tax unit - the subsidized state work activity service compensation of the tax unit
-    and N = max(0, M).
+    N = max(0, the employee compensation includible in gross income of the tax unit + the net earnings from self employment after self employment tax deduction of the tax unit - the pension or annuity amount of the tax unit - the nonresident alien income not connected with united states business of the tax unit - the penal institution service compensation of the tax unit - the subsidized state work activity service compensation of the tax unit).
 
 rule earned_income with provenance "26 USC 32(c)(2)" at "(A), 26 USC 32(c)(2)(B)(vi)",
         confer "a taxpayer may elect to treat amounts excluded from gross income by reason of section 112 as earned income":

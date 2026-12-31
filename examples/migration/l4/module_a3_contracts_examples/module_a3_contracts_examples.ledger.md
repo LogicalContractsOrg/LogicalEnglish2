@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — module-a3-contracts-examples.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -99,4 +99,26 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **delivery options** (contract) — the contracts half (step 3); in the program: delivery options. 
 - **credit payment** (contract) — the contracts half (step 3); in the program: credit payment. 
 - **milestone payments** (contract) — the contracts half (step 3); in the program: milestone payments. 
+
+## Wording to review
+
+17 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a party* is a borrower party`
+- `*a party* is a lender party`
+- `*a borrower* is an individual borrower`
+- `*a borrower* is a corporate borrower`
+- `*a lender* is an individual lender`
+- `*a lender* is an institutional lender`
+- `*a milestone action* is a complete milestone`
+- `*a milestone action* is a pay milestone`
+- `the borrower of *a borrower party* is *a borrower*`
+- `the lender of *a lender party* is *a lender*`
+- `the person of *an individual borrower* is *a person*`
+- `the company of *a corporate borrower* is *a company*`
+- `the person of *an individual lender* is *a person*`
+- `the company of *an institutional lender* is *a company*`
+- `the penalty terms of *a loan terms* is *a penalty terms*`
+- `the milestone of *a complete milestone* is *a value*`
+- `the milestone of *a pay milestone* is *a value*`
 

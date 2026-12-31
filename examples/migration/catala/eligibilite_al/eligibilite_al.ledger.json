@@ -2085,7 +2085,7 @@
   "fidelity": {"errors":0,"failed":0,"passed":0,"tests": []},
   "meta": {
     "artifacts": ["sources/cat/eligibilite_al.yaml" ],
-    "date":"2026-12-13",
+    "date":"2026-12-31",
     "licence":"Apache-2.0 (catala-examples, Inria and contributors)",
     "program":"cat_eligibilite_al",
     "source":"Catala (catala-examples)",
@@ -2096,5 +2096,15 @@
     {"query":"q_éligibilité","reason":"waits for residue r1","scenario":"Exemple3"}
   ],
   "pending_expectations":2,
-  "source_tests":2
+  "source_tests":2,
+  "wording_to_review": [
+    "*une personne à charge* remplit la condition is in ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in ménage prestations reçues",
+    "*une personne à charge* remplit la condition is in éligibilité commune ménage personnes à charge",
+    "*une prestation reçue* remplit la condition is in éligibilité commune ménage prestations reçues",
+    "*un enfant prestations familiales* remplit la condition prestations familiales conditions hors âge",
+    "*un enfant prestations familiales* remplit la condition prestations familiales droit ouvert",
+    "*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales conditions hors âge",
+    "*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales droit ouvert"
+  ]
 }

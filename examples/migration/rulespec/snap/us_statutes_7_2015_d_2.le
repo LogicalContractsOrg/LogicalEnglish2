@@ -30,11 +30,11 @@ the functions are:
     the waiver lower age option min child age years is *a number*.
     the waiver lower age option max child age years is *a number*.
     the dependent child age years of *a person* is *a number*; scenario element.
-    the person age years of *a person* is *a number*; scenario element.
+    the age years of *a person* is *a number*; scenario element.
     the program of study may be completed in years of *a person* is *a number*; scenario element.
     the employed hours per week of *a person* is *a value*; scenario element.
     the weekly earnings of *a person* is *an amount*; scenario element.
-    the minimum hourly rate under fair labor standards act of *a person* is *a rate*; scenario element.
+    the minimum hourly rate under fair labor standards act of *a person* is *a value*; scenario element.
     the years since state lowered age of *a person* is *a number*; scenario element.
     the lowered dependent child age years of *a person* is *a number*; scenario element.
 
@@ -195,11 +195,11 @@ the student single parent child age threshold years is 12, as stated in "7 U.S.C
 
 rule student_age_exception_applies_1 with provenance "7 U.S.C. 2015(e)(1)":
 the student age exception of a person applies if
-    the person age years of the person < the student under age exception threshold years.
+    the age years of the person < the student under age exception threshold years.
 
 rule student_age_exception_applies_2 with provenance "7 U.S.C. 2015(e)(1)":
 the student age exception of a person applies if
-    the person age years of the person >= the student older age exception threshold years.
+    the age years of the person >= the student older age exception threshold years.
 
 rule snap_employment_and_training_course_condition_applies_1 with provenance "7 U.S.C. 2015(e)(3)(B)":
 the snap employment and training course condition of a person applies if
@@ -353,22 +353,22 @@ the youth exemption upper age years is 18, as stated in "7 U.S.C. 2015(d)(2)(F)"
 rule youth_work_requirement_exemption_applies_1 with provenance "7 U.S.C. 2015(d)(2)(F)":
 the youth work requirement exemption of a person applies if
     the person is person otherwise required to comply with paragraph 1 requirements
-    and the person age years of the person >= the youth exemption lower age years
-    and the person age years of the person < the youth exemption upper age years
+    and the age years of the person >= the youth exemption lower age years
+    and the age years of the person < the youth exemption upper age years
     and it is not the case that the person is snap household head.
 
 rule youth_work_requirement_exemption_applies_2 with provenance "7 U.S.C. 2015(d)(2)(F)":
 the youth work requirement exemption of a person applies if
     the person is person otherwise required to comply with paragraph 1 requirements
-    and the person age years of the person >= the youth exemption lower age years
-    and the person age years of the person < the youth exemption upper age years
+    and the age years of the person >= the youth exemption lower age years
+    and the age years of the person < the youth exemption upper age years
     and the person is attending school at least half time.
 
 rule youth_work_requirement_exemption_applies_3 with provenance "7 U.S.C. 2015(d)(2)(F)":
 the youth work requirement exemption of a person applies if
     the person is person otherwise required to comply with paragraph 1 requirements
-    and the person age years of the person >= the youth exemption lower age years
-    and the person age years of the person < the youth exemption upper age years
+    and the age years of the person >= the youth exemption lower age years
+    and the age years of the person < the youth exemption upper age years
     and the person is enrolled in employment training program at least half time.
 
 
@@ -433,7 +433,7 @@ scenario care_responsibility_child_under_six_triggers_parent_exemption is, as st
     the employed hours per week of person_1 is 0.
     the minimum hourly rate under fair labor standards act of person_1 is 8.
     the weekly earnings of person_1 is 0.
-    the person age years of person_1 is 30.
+    the age years of person_1 is 30.
     person_1 is snap household head.
     q_paragraph_1_work_requirements_exemption_applies expects answers ["the paragraph 1 work requirements exemption of person_1 applies"].
     q_state_may_lower_dependent_child_age_for_care_responsibility_exemption expects answers [].
@@ -451,7 +451,7 @@ scenario title_iv_or_unemployment_noncompliance_counts_as_paragraph_1_failure is
     the employed hours per week of person_1 is 0.
     the minimum hourly rate under fair labor standards act of person_1 is 8.
     the weekly earnings of person_1 is 0.
-    the person age years of person_1 is 30.
+    the age years of person_1 is 30.
     person_1 is snap household head.
     q_paragraph_1_work_requirements_exemption_applies expects answers [].
     q_state_may_lower_dependent_child_age_for_care_responsibility_exemption expects answers [].
@@ -469,7 +469,7 @@ scenario denied_waiver_state_may_lower_dependent_child_age_within_limits is, as 
     the employed hours per week of person_1 is 0.
     the minimum hourly rate under fair labor standards act of person_1 is 8.
     the weekly earnings of person_1 is 0.
-    the person age years of person_1 is 30.
+    the age years of person_1 is 30.
     person_1 is snap household head.
     q_paragraph_1_work_requirements_exemption_applies expects answers [].
     q_state_may_lower_dependent_child_age_for_care_responsibility_exemption expects answers ["the state of person_1 may lower dependent child age for care responsibility exemption"].

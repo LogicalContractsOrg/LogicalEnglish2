@@ -378,7 +378,7 @@
   },
   "meta": {
     "artifacts": ["promissory-note.l4" ],
-    "date":"2026-12-10",
+    "date":"2026-12-31",
     "licence":"Apache-2.0, Singapore Management University",
     "program":"promissory_note",
     "source":"an L4 program (smucclaw/l4-ide)",
@@ -386,5 +386,18 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":1
+  "source_tests":1,
+  "wording_to_review": [
+    "*a borrower* is an individual borrower",
+    "*a borrower* is a commercial borrower",
+    "*a lender* is an individual lender",
+    "*a lender* is a commercial lender",
+    "the account of *a company* is *a bank account*",
+    "the account of *a natural person* is *a bank account*",
+    "the individual of *an individual borrower* is *a natural person*",
+    "the individual of *an individual lender* is *a natural person*",
+    "the bank name of *a bank account* is *a text*",
+    "the account name of *a bank account* is *a text*",
+    "the account number of *a bank account* is *a text*"
+  ]
 }

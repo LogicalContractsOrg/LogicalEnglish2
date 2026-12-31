@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/42/1382c/a/1.yaml, sources/us/statutes/42/1382/a/3.yaml, sources/us/statutes/42/1382f/a.yaml, sources/us/statutes/42/1382/a/2.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -63,6 +63,23 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input combined_annual_income_other_than_excluded_pursuant_to_section_1382a_b | input | encoded | a name no rule defines -> a fact the scenario states | the combined annual income other than excluded pursuant to section 1382a b of *a person* is *an amount* |  |
 | input combined_resources_other_than_excluded_pursuant_to_section_1382b_a | input | encoded | a name no rule defines -> a fact the scenario states | the combined resources other than excluded pursuant to section 1382b_a of *a person* is *an amount* |  |
 | amount_after_subsection_a_increase read by a rule of Person | entity | approximated | a value of StatutoryDollarAmount read for a Person: the engine evaluates it for the same identifier, and so does the twin | the amount after subsection_a increase of *a statutory dollar amount* is *an amount* |  |
+
+## Wording to review
+
+12 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the amount after paragraph 1 increase of *a statutory dollar amount* is *an amount*`
+- `the amount after subsection_a increase of *a statutory dollar amount* is *an amount*`
+- `the prior rounding carryover increase for section 1382 b 1 amount of *a statutory dollar amount* is *an amount*`
+- `the amount determined under section 1382f for section 1382 b 1 of *a statutory dollar amount* is *an amount*`
+- `the prior rounding carryover increase for section 1382 b 2 amount of *a statutory dollar amount* is *an amount*`
+- `the amount determined under section 1382f for section 1382 b 2 of *a statutory dollar amount* is *an amount*`
+- `the unrounded dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*`
+- `the dollar amount in effect for month of *a statutory dollar amount* is *a number*`
+- `the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*`
+- `the section 1382 b 1 dollar amount in effect for month of *a statutory dollar amount* is *a number*`
+- `the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of *a statutory dollar amount* is *a number*`
+- `the section 1382 b 2 dollar amount in effect for month of *a statutory dollar amount* is *a number*`
 
 ## Source tests
 

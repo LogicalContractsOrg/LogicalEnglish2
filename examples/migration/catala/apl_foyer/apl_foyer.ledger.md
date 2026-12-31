@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/apl_foyer.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-13
+Date: 2026-12-31
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -75,6 +75,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **cat:apl_foyer#calcul_équivalence_loyer_minimale_montant** (derived) — residue block r1 with the rule's YAML; in the program: le calcul équivalence loyer minimale montant est *un montant*. 
 - **cat:apl_foyer#is_in_calcul_équivalence_loyer_minimale_tranches_revenus_d832_26** (derived) — residue block r2 with the rule's YAML; in the program: *un tranche revenu* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26. 
 - **cat:apl_foyer#is_in_calcul_équivalence_loyer_minimale_tranches_revenus_d832_26_multipliées** (derived) — residue block r3 with the rule's YAML; in the program: *un tranche revenu décimal* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26 multipliées. 
+
+## Wording to review
+
+2 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*un tranche revenu* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26`
+- `*un tranche revenu décimal* remplit la condition is in calcul équivalence loyer minimale tranches revenus d832 26 multipliées`
 
 ## Source tests
 

@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2014/e/2/B.yaml, sources/us/statutes/7/2014/e/2.yaml, sources/us/statutes/7/2014/e/6/A.yaml, sources/us/policies/usda/snap/fy-2026-cola/maximum-allotments.yaml, sources/us/statutes/7/2017/a.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -61,6 +61,13 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input snap_excess_shelter_deduction | input | encoded | a name no rule defines -> a fact the scenario states | the snap excess shelter deduction of *a household* is *an amount* |  |
 | input household_size | input | encoded | a name no rule defines -> a fact the scenario states | the household size of *a household* is *a number* |  |
 | input snap_eligible | input | encoded | a name no rule defines -> a fact the scenario states | *a household* is snap eligible |  |
+
+## Wording to review
+
+2 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the snap household food contribution of *a household* is *an amount*`
+- `the snap monthly household income of *a household* is *an amount*`
 
 ## Source tests
 

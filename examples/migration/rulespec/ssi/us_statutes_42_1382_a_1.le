@@ -177,8 +177,7 @@ the annual rounding multiple is 12, as stated in "42 USC 1382f(a)" at "(2)", con
 rule prior_rounding_carryover_increase with provenance "42 USC 1382f(a)" at "(1)",
         confer "the amount which would have been in effect for such month ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase of a statutory dollar amount is an amount N if
-    a number M = the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the dollar amount in effect for month of the statutory dollar amount
-    and N = max(0, M).
+    N = max(0, the unrounded dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the dollar amount in effect for month of the statutory dollar amount).
 
 rule amount_after_paragraph_1_increase with provenance "42 USC 1382f(a)" at "(1)",
         confer "shall be increased by the amount (if any)":
@@ -189,8 +188,7 @@ rule subsection_a_applicable_increase_percentage with provenance "42 USC 1382f(a
         confer "the same percentage ... or, if greater ... the percentage ... on the basis of the CPI increase percentage":
 the subsection_a applicable increase percentage of a statutory dollar amount is a rate R if
     the subchapter ii increase of the statutory dollar amount was determined on wage increase percentage
-    and the subchapter ii benefit increase percentage for month of the statutory dollar amount is a number N
-    and the maximum of N and the cpi basis subchapter ii increase percentage for month of the statutory dollar amount is R
+    and R = max(the subchapter ii benefit increase percentage for month of the statutory dollar amount, the cpi basis subchapter ii increase percentage for month of the statutory dollar amount)
     otherwise the subchapter ii benefit increase percentage for month of the statutory dollar amount is R.
 
 rule amount_after_subsection_a_increase with provenance "42 USC 1382f(a)" at "(2)",
@@ -201,8 +199,7 @@ the amount after subsection_a increase of a statutory dollar amount is an amount
 rule prior_rounding_carryover_increase_for_section_1382_b_1_amount with provenance "42 USC 1382f(a)" at "(1)",
         confer "subsections ... (b)(1) ... of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 1 amount of a statutory dollar amount is an amount N if
-    a number M = the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount
-    and N = max(0, M).
+    N = max(0, the unrounded section 1382 b 1 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 1 dollar amount in effect for month of the statutory dollar amount).
 
 rule amount_determined_under_section_1382f_for_section_1382_b_1 with provenance "42 USC 1382f(a)" at "(1)-(2)",
         confer "subsections ... (b)(1) ... of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
@@ -212,8 +209,7 @@ the amount determined under section 1382 f for section 1382 b 1 of a statutory d
 rule prior_rounding_carryover_increase_for_section_1382_b_2_amount with provenance "42 USC 1382f(a)" at "(1)",
         confer "subsections ... (b)(2) of section 1382 ... the amount which would have been in effect ... but for the rounding ... exceeds ... the amount in effect":
 the prior rounding carryover increase for section 1382 b 2 amount of a statutory dollar amount is an amount N if
-    a number M = the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount
-    and N = max(0, M).
+    N = max(0, the unrounded section 1382 b 2 dollar amount that would have been in effect for month but for prior rounding of the statutory dollar amount - the section 1382 b 2 dollar amount in effect for month of the statutory dollar amount).
 
 rule amount_determined_under_section_1382f_for_section_1382_b_2 with provenance "42 USC 1382f(a)" at "(1)-(2)",
         confer "subsections ... (b)(2) of section 1382 ... shall be further increased ... and rounded ... to the next lower multiple of $12":
@@ -230,7 +226,7 @@ the individual annual income base limit is 1752, as stated in "42 USC 1382(a)(1)
 rule applicable_individual_annual_income_limit with provenance "42 USC 1382(a)(1)" at "(A)",
         confer "not more than $1,752 (or, if greater, the amount determined under section 1382f)":
 the applicable individual annual income limit of a person is an amount N if
-    the maximum of the individual annual income base limit and the amount after subsection_a increase of the person is N.
+    N = max(the individual annual income base limit, the amount after subsection_a increase of the person).
 
 rule eligible_individual_1 with provenance "42 USC 1382(a)(1)",
         confer "Each aged, blind, or disabled individual":

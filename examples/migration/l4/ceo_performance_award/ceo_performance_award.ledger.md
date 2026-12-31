@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — ceo-performance-award.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -190,6 +190,34 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **#eval at line 672** (test) — a value that is not a constant: `Fifth Anniversary`; in the program: . 
 - **#eval at line 673** (test) — a value that is not a constant: `Performance End Date`; in the program: . 
 - **#eval at line 699** (test) — a value that is not a constant: `Grant Date`; in the program: . 
+
+## Wording to review
+
+23 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the tesla vehicles delivered of *a tesla performance metrics* is *a number*`
+- `the musk service status of *a CEO award state* is *a value*`
+- `the performance metrics of *a CEO award state* is *a tesla performance metrics*`
+- `*a CEO award state* has CEO succession framework`
+- `the termination reason of *a CEO award state* is *a value*`
+- `the covered event type of *a CEO award state* is *a value*`
+- `the tranche number of *a tranche status* is *a number*`
+- `the vesting category of *a tranche status* is *a vesting category*`
+- `the service status of *a maintain eligible service status* is *a value*`
+- `the market cap of *an achieve market cap milestone* is *a number*`
+- `the milestone type of *an achieve operational milestone* is *a text*`
+- `the amount of *a pay offset amount* is *a number*`
+- `the required market cap for tranche for *a tranche number* is *a number*`
+- `tranche can be earned for *a tranche number* with *an award state*`
+- `tranche already earned for *a tranche number* with *an award state*`
+- `the determine vesting category for *an earn date* is *a vesting category*`
+- `the determine vesting date for *a vesting category* is *a date*`
+- `tranche is vested for *a tranche number* with *a current date* with *an earn date*`
+- `the offset amount for tranche for *a tranche number* is *a number*`
+- `the get date at *an index* for *a date list* is *a date*`
+- `any earned tranche uses same product goal for *a tranche number* with *an earned tranches*`
+- `the vesting category for *an earn date* is *a vesting category*`
+- `the vesting date for *an earn date* is *a date*`
 
 ## Source tests
 

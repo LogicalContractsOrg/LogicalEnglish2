@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/26/112.yaml, sources/us/statutes/26/32/c/2.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -47,6 +47,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input penal_institution_service_compensation | input | encoded | a name no rule defines -> a fact the scenario states | the penal institution service compensation of *a tax unit* is *an amount* |  |
 | input subsidized_state_work_activity_service_compensation | input | encoded | a name no rule defines -> a fact the scenario states | the subsidized state work activity service compensation of *a tax unit* is *an amount* |  |
 | input taxpayer_elects_to_treat_section_112_excluded_amounts_as_earned_income | input | encoded | a name no rule defines -> a fact the scenario states | the taxpayer of *a tax unit* elects to treat section 112 excluded amounts as earned income |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the net earnings from self employment after self employment tax deduction of *a tax unit* is *an amount*`
 
 ## Source tests
 

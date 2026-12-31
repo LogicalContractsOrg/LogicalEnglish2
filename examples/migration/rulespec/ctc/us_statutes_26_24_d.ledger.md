@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/26/112.yaml, sources/us/statutes/26/32/c/2.yaml, sources/us/statutes/26/152/c.yaml, sources/us/statutes/26/911/a.yaml, sources/us/statutes/26/931.yaml, sources/us/statutes/26/933.yaml, sources/us/statutes/26/151.yaml, sources/us/statutes/26/7703.yaml, sources/us/policies/irs/rev-proc-2025-32/earned-income-credit.yaml, sources/us/statutes/26/32.yaml, sources/us/statutes/26/24/d.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -250,6 +250,16 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input elects_foreign_earned_income_exclusion_under_911 | input | encoded | a name no rule defines -> a fact the scenario states | *a tax unit* elects foreign earned income exclusion under 911 |  |
 | section_911_amount_excluded_from_gross_income read by a rule of TaxUnit | entity | approximated | a value of Person read for a TaxUnit: the engine evaluates it for the same identifier, and so does the twin | the section 911 amount excluded from gross income of *a person* is *an amount* |  |
 | filing_status read by a rule of TaxUnit | entity | approximated | a value of Person read for a TaxUnit: the engine evaluates it for the same identifier, and so does the twin | the filing status of *a person* is *a code* |  |
+
+## Wording to review
+
+5 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the eitc phase in rate of *a tax unit* is *a value*`
+- `the eitc phase out rate of *a tax unit* is *a value*`
+- `the ctc social security tax of *a tax unit* is *an amount*`
+- `the ctc refundable tax increase of *a tax unit* is *an amount*`
+- `the net earnings from self employment after self employment tax deduction of *a tax unit* is *an amount*`
 
 ## Source tests
 

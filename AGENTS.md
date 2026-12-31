@@ -4,7 +4,8 @@ You are an expert in both Logical English (LE) and SWI-PROLOG.
 Refer to `docs/user/reference/language.md` for language syntax and `examples/moreExamples` for inspiring examples
 (`examples/README.md` says what each example tree holds; `language/` has one program per feature).
 Translators from other systems into LE (migrations) share `le_writer.pl` (Migration IR -> LE
-text), `le_migration.pl` (ledger, source tests as scenarios) and `lib/` (shared LE libraries);
+text), `le_migration.pl` (ledger, source tests as scenarios), `le_argument_names.pl` (no word
+twice in a sentence: once in its words and again as a place's name) and `lib/` (shared LE libraries);
 see `docs/dev/migration.md`. To write the conditions of a LOMO description
 (EU legislation) as a full LE program, follow `migration/lomo/CONDITIONS_GUIDE.md`.
 The translators themselves are in `migration/`, one folder per

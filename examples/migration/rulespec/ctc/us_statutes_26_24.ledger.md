@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/26/24/h.yaml, sources/us/statutes/26/24.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -92,6 +92,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input ctc_phaseout_separate_threshold_applies | input | encoded | a name no rule defines -> a fact the scenario states | the ctc phaseout separate threshold of *a tax unit* applies |  |
 | input ctc_subsection_h_special_rules_apply | input | encoded | a name no rule defines -> a fact the scenario states | *a tax unit* is ctc subsection h special rules apply |  |
 | input ctc_advance_payments_received | input | encoded | a name no rule defines -> a fact the scenario states | the ctc advance payments received of *a tax unit* is *an amount* |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the ctc person of *a person* satisfies dependency rules`
 
 ## Source tests
 

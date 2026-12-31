@@ -96,7 +96,7 @@ test(file_open_untranslated_rules, [setup(tmp_dir(D)), cleanup(delete_directory_
     read_file_to_string(LE, S, []),
     assertion(sub_string(S, _, _, _, "% RESIDUE rule_an_eval BEGIN")),
     assertion(sub_string(S, _, _, _, "`eval` is not translated")),
-    assertion(sub_string(S, _, _, _, "if there is an order with id an id and value a value")),
+    assertion(sub_string(S, _, _, _, "if there is an order with id a value and value a second value")),
     assertion(sub_string(N1, _, _, _, "1 rule(s) encoded, 0 approximated (salience, a rule attribute, a value computed in Java), 3 left as residue")).
 
 %   A pattern under `not` with a comparison is LPS2's negated conjunction,
@@ -143,7 +143,7 @@ test(rule_attributes, [setup(tmp_dir(D)), cleanup(delete_directory_and_contents(
     fixture_drl('attributes.drl', DRL),
     import_drl(DRL, D, imported(LE, [N1|_])),
     read_file_to_string(LE, S, []),
-    assertion(sub_string(S, _, _, _, "and the balance is different from 100")),
+    assertion(sub_string(S, _, _, _, "and the number is different from 100")),
     assertion(sub_string(S, _, _, _, "Rule \"switched off\" has `enabled false` in the source")),
     assertion(sub_string(S, _, _, _, "agenda-group \"audit\", date-expires \"01-Jan-2020\", timer (int: 1s)")),
     assertion(sub_string(N1, _, _, _, "2 rule(s) encoded, 3 approximated")),

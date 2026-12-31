@@ -18,7 +18,7 @@ the functions are:
     the welcome greeting is *a text*.
     the double a number for *a number* is *a second number*.
     the square of *a number* is *a second number*.
-    the age category for *an age* is *a text*.
+    the category for *an age* is *a text*.
     the person age is *a number*; scenario element.
     the area of circle with *a radius* is *a number*.
     the factorial of *a num* is *a number*.
@@ -54,7 +54,7 @@ the double a number for a number N is a number M if
 the square of a number N is a number M if
     M = N * N.
 
-the age category for an age N is a text if
+the category for an age N is a text if
     N < 13
     and the text is equal to "child"
     otherwise N < 20
@@ -127,10 +127,10 @@ scenario line_25 is, as stated in the source program at line 25:
     line_25 expects answers ["L4's answer at line 25 is reproduced"].
 
 scenario line_36 is, as stated in the source program at line 36:
-    line_36 expects answers ["the age category for 25 is adult"].
+    line_36 expects answers ["the category for 25 is adult"].
 
 scenario line_37 is, as stated in the source program at line 37:
-    line_37 expects answers ["the age category for 10 is child"].
+    line_37 expects answers ["the category for 10 is child"].
 
 scenario line_56 is, as stated in the source program at line 56:
     line_56 expects answers ["L4's answer at line 56 is reproduced"].
@@ -154,10 +154,10 @@ query line_25 is:
     L4's answer at line 25 is reproduced.
 
 query line_36 is:
-    the age category for 25 is which text.
+    the category for 25 is which text.
 
 query line_37 is:
-    the age category for 10 is which text.
+    the category for 10 is which text.
 
 query line_56 is:
     L4's answer at line 56 is reproduced.

@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2012/j.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -25,6 +25,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | us:statutes/7/2012/j#member_of_household | data_relation | encoded | data relation -> a two-place sentence the scenario states | *a person* is a member of *a household* |  |
 | us:statutes/7/2012/j#snap_household_has_elderly_or_disabled_member | derived | encoded | derived judgment -> a rule concluding a sentence | the snap household of *a household* has elderly or disabled member |  |
 | input snap_member_is_elderly_or_disabled | input | encoded | a name no rule defines -> a fact the scenario states | the snap member of *a person* is elderly or disabled |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the snap household of *a household* has elderly or disabled member`
 
 ## Source tests
 

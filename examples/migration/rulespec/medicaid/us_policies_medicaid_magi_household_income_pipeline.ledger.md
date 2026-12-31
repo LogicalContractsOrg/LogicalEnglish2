@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/regulations/42-cfr/435/603/e.yaml, sources/us/regulations/42-cfr/435/603/d.yaml, sources/us/regulations/42-cfr/435/603/f.yaml, sources/us/regulations/42-cfr/435/603/h.yaml, sources/us/regulations/42-cfr/435/603/i.yaml, sources/us/regulations/42-cfr/435/119.yaml, sources/us/statutes/26/36B/b.yaml, sources/us/policies/medicaid/magi_household_income_pipeline.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -289,6 +289,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input medicaid_dependent_child_has_minimum_essential_coverage | input | encoded | a name no rule defines -> a fact the scenario states | the medicaid dependent child of *a person* has minimum essential coverage |  |
 | input medicaid_applicant_is_spouse_of_parent_or_caretaker_relative_living_with_them | input | encoded | a name no rule defines -> a fact the scenario states | the medicaid applicant of *a person* is spouse of parent or caretaker relative living with them |  |
 | magi_based_income read by a rule of Person | entity | approximated | a value of Payment read for a Person: the engine evaluates it for the same identifier, and so does the twin | the magi based income of *a payment* is *an amount* |  |
+
+## Wording to review
+
+3 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*an individual* is related to *a household_member* by member of individuals household`
+- `*a tax unit* is related to *a coverage month* by coverage months`
+- `the premium assistance amount determined for coverage month of *a coverage month* is *a number*`
 
 ## Source tests
 

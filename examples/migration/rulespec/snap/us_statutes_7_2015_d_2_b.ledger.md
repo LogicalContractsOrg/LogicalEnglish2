@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/B.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -28,6 +28,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input person_is_parent_or_other_household_member_with_responsibility_for_care_of_dependent_child | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is parent or other household member with responsibility for care of dependent child |  |
 | input dependent_child_age_years | input | encoded | a name no rule defines -> a fact the scenario states | the dependent child age years of *a person* is *a number* |  |
 | input person_is_parent_or_other_household_member_with_responsibility_for_care_of_incapacitated_person | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is parent or other household member with responsibility for care of incapacitated person |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a person* is parent or other household member with responsibility for care of incapacitated person`
 
 ## Source tests
 

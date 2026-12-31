@@ -2,7 +2,7 @@
 
 Source: Catala (catala-examples) — sources/cat/eligibilite_al.yaml
 Translator: LE2 migration/catala
-Date: 2026-12-13
+Date: 2026-12-31
 Source licence: Apache-2.0 (catala-examples, Inria and contributors)
 
 ## Summary
@@ -292,6 +292,19 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **cat:eligibilite_al#éligibilité_commune_nombre_personnes_logement** (derived) — residue block r3 with the rule's YAML; in the program: la éligibilité commune nombre personnes logement est *un nombre*. 
 - **cat:eligibilite_al#éligibilité_commune_nombre_personnes_à_charge_prises_en_compte** (derived) — residue block r4 with the rule's YAML; in the program: la éligibilité commune nombre personnes à charge prises en compte est *un nombre*. 
 - **cat:eligibilite_al#éligibilité_commune_personnes_à_charge_prises_en_compte** (derived) — residue block r5 with the rule's YAML; in the program: la éligibilité commune personnes à charge prises en compte est *un nombre*. 
+
+## Wording to review
+
+8 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*une personne à charge* remplit la condition is in ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in ménage prestations reçues`
+- `*une personne à charge* remplit la condition is in éligibilité commune ménage personnes à charge`
+- `*une prestation reçue* remplit la condition is in éligibilité commune ménage prestations reçues`
+- `*un enfant prestations familiales* remplit la condition prestations familiales conditions hors âge`
+- `*un enfant prestations familiales* remplit la condition prestations familiales droit ouvert`
+- `*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales conditions hors âge`
+- `*un enfant prestations familiales* remplit la condition éligibilité commune prestations familiales droit ouvert`
 
 ## Source tests
 

@@ -2,7 +2,7 @@
 
 Source: Axiom RuleSpec — sources/us/statutes/7/2015/d/2/A.yaml, sources/us/statutes/7/2015/d/2/B.yaml, sources/us/statutes/7/2015/e.yaml, sources/us/statutes/7/2015/d/2/C.yaml, sources/us/statutes/7/2015/d/2/D.yaml, sources/us/statutes/7/2015/d/2/E.yaml, sources/us/statutes/7/2015/d/2/F.yaml, sources/us/statutes/7/2015/d/2.yaml
 Translator: LE2 migration/rulespec
-Date: 2026-12-12
+Date: 2026-12-31
 Source licence: CC-BY-4.0 (rulespec-us, Axiom Foundation)
 
 ## Summary
@@ -98,6 +98,14 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | input secretary_denied_waiver_as_of_august_1_1996 | input | encoded | a name no rule defines -> a fact the scenario states | *a person* is secretary denied waiver as of august 1 1996 |  |
 | input years_since_state_lowered_age | input | encoded | a name no rule defines -> a fact the scenario states | the years since state lowered age of *a person* is *a number* |  |
 | input lowered_dependent_child_age_years | input | encoded | a name no rule defines -> a fact the scenario states | the lowered dependent child age years of *a person* is *a number* |  |
+
+## Wording to review
+
+3 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a person* fails to comply with any work requirement to which person is subject`
+- `*a person* is parent or other household member with responsibility for care of incapacitated person`
+- `the minimum hourly rate under fair labor standards act of *a person* is *a value*`
 
 ## Source tests
 

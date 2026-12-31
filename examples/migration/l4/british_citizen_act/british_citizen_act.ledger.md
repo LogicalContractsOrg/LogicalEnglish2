@@ -2,7 +2,7 @@
 
 Source: an L4 program (smucclaw/l4-ide) — british-citizen-act.l4
 Translator: LE2 migration/l4 (l4_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 Source licence: Apache-2.0, Singapore Management University
 
 ## Summary
@@ -79,6 +79,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **is a British citizen (local)** (definition) — a condition with no LE form; in the program: r2. 
 - **for father or mother of** (definition) — a value with no LE form; in the program: r3. 
 - **is a British citizen (variant)** (definition) — a condition with no LE form; in the program: r4. 
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `*a person* is settled in the qualifying territory in what the person is born`
 
 ## Source tests
 

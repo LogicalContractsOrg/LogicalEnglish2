@@ -437,7 +437,7 @@
   "fidelity":null,
   "meta": {
     "artifacts": ["module-a2-cross-cutting-examples.l4" ],
-    "date":"2026-12-10",
+    "date":"2026-12-31",
     "licence":"Apache-2.0, Singapore Management University",
     "program":"module_a2_cross_cutting_examples",
     "source":"an L4 program (smucclaw/l4-ide)",
@@ -445,5 +445,24 @@
   },
   "pending": [],
   "pending_expectations":0,
-  "source_tests":0
+  "source_tests":0,
+  "wording_to_review": [
+    "*an actor* is a charity actor",
+    "*an appeal outcome* is an appeal partially allowed",
+    "the charity of *a charity actor* is *a registered charity*",
+    "the notice of *a take required steps* is *a required steps notice*",
+    "the decision of *a lodge appeal against* is *a decision*",
+    "the decision of *a determine appeal against* is *a decision*",
+    "the decision of *a hear appeal* is *a commissioner decision*",
+    "the severity of *a violation* is *a value*",
+    "the charity name of *a registered charity* is *a text*",
+    "the status of *a registered charity* is *a value*",
+    "the decision id of *a commissioner decision* is *a text*",
+    "the decision type of *a commissioner decision* is *a text*",
+    "the affected charity of *a commissioner decision* is *a registered charity*",
+    "the new decision of *a varied* is *a decision*",
+    "the notice id of *a required steps notice* is *a text*",
+    "the steps of *a required steps notice* is *a list*",
+    "the to calendar days for *a business days* is *a number*"
+  ]
 }
