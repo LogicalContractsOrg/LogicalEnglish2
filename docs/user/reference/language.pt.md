@@ -705,9 +705,9 @@ Ver `examples/moreExamples/language/memoization/` (`lattice_paths.le`,
 
   Enquanto o cenário está carregado, o sistema não prova nem assume a frase, mesmo que
   o modelo seja `; assumível`. É assim que um cenário diz que uma apreciação teve o
-  resultado contrário. Fora de um cenário, uma afirmação destas é um erro
-  (`negated_fact_outside_scenario`); numa regra, `não é o caso que` continua a ser uma
-  condição (§4).
+  resultado contrário. Na base de conhecimento, uma frase que começa com as mesmas
+  palavras é uma restrição de integridade (§3.3); numa regra, `não é o caso que`
+  continua a ser uma condição (§4).
 
 ### 3.1 Secções de regras
 As regras de uma base de conhecimento podem agrupar-se em **secções** com nome, embora
@@ -797,6 +797,10 @@ não pode ser verdade que
     e a pessoa é residente em um segundo país
     e o país é diferente de o segundo país.
 ```
+Uma restrição também pode começar por `não é o caso que`, com o mesmo significado. Num
+cenário, essas palavras enunciam um facto negado (§3) e levam uma só frase; com várias
+condições, o sistema dá o erro `negated_conditions_in_scenario`.
+
 - **Alvo prolog:** uma restrição verifica o que uma resposta **assume**, isto é, as
   frases dos modelos `; assumível` (§2.1.4). Quando o sistema encontra uma resposta
   porque assume alguma coisa, só a mantém se o caso respeitar todas as restrições.

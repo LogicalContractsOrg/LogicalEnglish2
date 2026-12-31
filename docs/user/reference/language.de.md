@@ -716,8 +716,9 @@ Englische Beispiele sind in `examples/moreExamples/language/memoization/`.
 
   Solange das Szenario geladen ist, beweist das System den Satz nicht und nimmt ihn auch
   nicht an, selbst wenn die Vorlage den Zusatz `; annehmbar` hat. So sagt ein Szenario,
-  dass eine Feststellung das gegenteilige Ergebnis hatte. Außerhalb eines Szenarios ist
-  eine solche Aussage ein Fehler (`negated_fact_outside_scenario`). In einer Regel bleibt
+  dass eine Feststellung das gegenteilige Ergebnis hatte. In der Wissensbasis
+  ist ein Satz, der mit denselben Wörtern beginnt, eine Integritätsbedingung (§3.3). In
+  einer Regel bleibt
   `es ist nicht der Fall, dass` eine Bedingung (§4). Die kurze Verneinung mit `nicht`
   (`Ben ist nicht traurig.`) gilt in einem Szenariofakt **nicht**: Das System liest
   `nicht traurig` als Teil eines Namens, meldet die Warnung `negation_in_name` und den
@@ -814,6 +815,11 @@ es darf nicht sein, dass
     und die Person in einem zweiten Land ansässig ist
     und das Land verschieden von dem zweiten Land ist.
 ```
+Eine Integritätsbedingung kann auch mit `es ist nicht der Fall, dass` beginnen; die
+Bedeutung ist dieselbe. In einem Szenario drücken diese Wörter einen verneinten Fakt aus
+(§3) und stehen vor einem einzigen Satz; bei mehreren Bedingungen meldet das System den
+Fehler `negated_conditions_in_scenario`.
+
 - **Prolog-Ziel:** Eine Integritätsbedingung prüft, was eine Antwort **annimmt**, also
   Sätze der Vorlagen mit dem Zusatz `; annehmbar` (§2.1.4). Findet das System eine
   Antwort, weil es etwas annimmt, behält es die Antwort nur, wenn der Fall alle

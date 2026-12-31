@@ -168,7 +168,8 @@ program brings in with `the knowledge base <name> includes these resources:`. Se
 [the reference, §14](language.md#14-included-resources).
 
 **Integrity constraint** — A sentence that says some conditions must never be true
-together: `it must not be true that …`. Nothing is concluded from it. See
+together: `it must not be true that …`, or `it is not the case that …` at the start of a
+sentence of the knowledge base. Nothing is concluded from it. See
 [the reference, §3.3](language.md#33-integrity-constraints-it-must-not-be-true-that-).
 
 ## J

@@ -369,6 +369,26 @@ rule_after_label(Head, Body, Indent, Start, End) -->
     ),
     { Indent = N }.
 
+%   What a label may stand before: a law, a reactive rule or a constraint, the
+%   last in either wording.
+lps_labelled_sentence(not_the_case(_, Body, Indent, Start, End), lps_denial(Body, Indent, Start, End)) :- !.
+lps_labelled_sentence(Item, Item) :- functor(Item, F, _), memberchk(F, [lps_rule, lps_denial]).
+
+%   The tokens of the fact, when what follows is one template instance and the
+%   end of the sentence; nothing is consumed.
+negated_fact_ahead(Head, S, S) :-
+    (   template_instance(Head0, S, S1),
+        any_indent(S1, S2), t(punctuation('.'), S2, _)
+    ->  Head = Head0
+    ;   Head = none
+    ).
+
+%   The conditions stand on several lines, the later ones opened by `and` or
+%   `or` (a template instance runs over the ends of lines).
+several_conditions(Tokens) :-
+    append(_, [indent(_, _), word(W, _)|_], Tokens),
+    ( le_i18n:class_member(and, W) ; le_i18n:class_member(or, W) ), !.
+
 is_rule_item(rule(_, _, _, _, _, _)).
 is_rule_item(rule_prov(_, _)).
 is_rule_item(label_fact(_, _, _, _)).
@@ -1247,7 +1267,7 @@ kb_item(expected(QueryName, Answers, Unknowns, Start, End)) -->
 kb_item(lps_labelled(Label, Item)) -->
     { lps_target },
     any_indent, kw(rule), ( t(word(Label)) | t(number(Label)) ), t(punctuation(':')),
-    kb_item(Item), { Item =.. [F|_], memberchk(F, [lps_rule, lps_denial]) }, !.
+    kb_item(Item0), { lps_labelled_sentence(Item0, Item) }, !.
 % The full label of §15.5 before a law, a reactive rule or a constraint:
 % `rule transfer_2 with provenance ERC20 at "function _update", confer
 % "ERC20InsufficientBalance":` (or `rule <label>, as stated in …:`). Until
@@ -1259,7 +1279,7 @@ kb_item(lps_labelled_prov(Label, ProvTokens, Item)) -->
     (   kw(with_provenance) -> [] ; t(punctuation(',')) ),
     rule_provenance_tokens(ProvTokens), { ProvTokens \== [] },
     t(punctuation(':')),
-    kb_item(Item), { Item =.. [F|_], memberchk(F, [lps_rule, lps_denial]) }, !.
+    kb_item(Item0), { lps_labelled_sentence(Item0, Item) }, !.
 
 % "this law replaces law <label> of <base>." / "this constraint replaces
 % constraint <label> of <base>." — the next law (constraint) of this knowledge
@@ -1292,7 +1312,8 @@ kb_item(lps_rule(if, Ante, Cons, Indent, Start, End)) -->
     kw(lps_then), !,
     body(Cons, End).
 
-% "it must not be true that <conditions>." — an integrity constraint.
+% "it must not be true that <conditions>." — an integrity constraint. `it is not
+% the case that <conditions>.` is the same sentence: not_the_case, below.
 kb_item(lps_denial(Body, Indent, Start, End)) -->
     { lps_target },
     any_indent(Indent), kw_start(lps_must_not, Start), !,
@@ -1399,18 +1420,24 @@ kb_item(rule(Head, Body, Indent, Start, End, ID)) -->
     ),
     { Indent = N, ID = _ }.
 
-% kb_item(negated_fact(Head, Start, End)) parses "it is not the case that <template
-% instance>." — in a scenario, that the sentence is NOT so: it is neither proved
-% nor assumed while the scenario is loaded (language.md §12, scenarios). Without
-% this, the line parsed as a fact of the template with "it" and "not the case
-% that <subject>" for arguments, and silently stated nothing.
-kb_item(negated_fact(Head, Start, End)) -->
+% kb_item(not_the_case(Head, Body, Indent, Start, End)) parses "it is not the case
+% that <conditions>." as a sentence of its own. What it states depends on where
+% it stands, which the second pass knows:
+%   - in a scenario, that a fact is NOT so: it is neither proved nor assumed
+%     while the scenario is loaded (language.md §12). Head is the fact's
+%     tokens, or `none` where the sentence is no single template instance;
+%   - in a knowledge base, an integrity constraint, the same as `it must not be
+%     true that <conditions>.` (§3.3). Body is the conditions.
+% Without this, the line parsed as a fact of the template with "it" and "not the
+% case that <subject>" for arguments, and silently stated nothing. The rule
+% above comes first: a sentence with an `if` is a rule.
+kb_item(not_the_case(Head, Body, Indent, Start, End)) -->
     %  one with a citation on its own line is fact_prov's, below: read here,
     %  the citation became words of the fact
     \+ sentence_has_trailer,
-    kw(not_the_case), template_instance(Head),
-    { Head = [First|_], get_token_start(First, Start) },
-    any_indent, t(punctuation('.', loc(_, End))).
+    any_indent(Indent), kw_start(not_the_case, Start),
+    negated_fact_ahead(Head),
+    body(Body, End).
 
 % kb_item(fact_prov(Head, Trailers, Full, Start, End)) parses a fact carrying
 % provenance trailers (docs/user/reference/language.md §17.1):
@@ -4460,14 +4487,20 @@ expectation_outside_scenario(Start, End, ActualID) :-
     le_i18n:le_msg(expectation_outside_scenario_fix, [], Fix),
     ( nonvar(M) -> assertz(M:le_issue(error, expectation_outside_scenario, Desc, Fix, Start, End)) ; true ).
 
-% Outside a scenario a negated fact states nothing a query reads: an error that
-% says so (and where to write it), rather than a sentence silently ignored.
-second_pass_item(_Templates, negated_fact(_Head, Start, End), clause(le_negated_fact_outside_scenario, true, Start, End, ActualID), _M) :-
-    format(atom(ActualID), 'rule_~w', [Start]),
-    le_kbs:current_compiling_module(M),
-    le_i18n:le_msg(negated_fact_outside_scenario_desc, [], Desc),
-    le_i18n:le_msg(negated_fact_outside_scenario_fix, [], Fix),
-    ( nonvar(M) -> assertz(M:le_issue(error, negated_fact_outside_scenario, Desc, Fix, Start, End)) ; true ).
+% `it is not the case that <conditions>.` in a knowledge base is an integrity
+% constraint: the same sentence as `it must not be true that <conditions>.`, in
+% both targets (language.md §3.3; le-for-lps.md §3.7). One fact with a citation
+% after it (fact_prov) comes here as negated_fact.
+second_pass_item(Templates, not_the_case(_, Body, Indent, Start, End), NewItem, M) :-
+    constraint_item(Templates, Body, Indent, Start, End, NewItem, M).
+second_pass_item(Templates, negated_fact(Body, Start, End), NewItem, M) :-
+    constraint_item(Templates, Body, 0, Start, End, NewItem, M).
+
+constraint_item(Templates, Body, Indent, Start, End, NewItem, M) :-
+    (   lps_target
+    ->  second_pass_item_extension(Templates, lps_denial(Body, Indent, Start, End), NewItem, M)
+    ;   second_pass_item(Templates, denial(Body, Indent, Start, End), NewItem, M)
+    ).
 
 second_pass_item(Templates, unknown_fact(Head, Start, End), clause(NewHead, NewBody, Start, End, ActualID), _M) :-
     format(atom(ActualID), 'rule_~w', [Start]),
@@ -4861,6 +4894,14 @@ second_pass_scenario_item(Templates, fact_image(Head, URL, UStart, UEnd, Start, 
 
 % "it is not the case that <fact>." in a scenario: le_neg(Fact), which the
 % reasoner reads as the fact being false — neither proved nor assumed.
+second_pass_scenario_item(Templates, not_the_case(Head, Body, _, Start, End), NewItem, M) :-
+    (   ( Head == none ; several_conditions(Body) )
+    ->  NewItem = clause(le_negated_conditions_in_scenario, true, Start, End, _),
+        le_i18n:le_msg(negated_conditions_in_scenario_desc, [], Desc),
+        le_i18n:le_msg(negated_conditions_in_scenario_fix, [], Fix),
+        ( nonvar(M) -> assertz(M:le_issue(error, negated_conditions_in_scenario, Desc, Fix, Start, End)) ; true )
+    ;   second_pass_scenario_item(Templates, negated_fact(Head, Start, End), NewItem, M)
+    ).
 second_pass_scenario_item(Templates, negated_fact(Head, Start, End), clause(le_neg(Literal), true, Start, End, _ID), _M) :-
     (   parse_literal(Head, Templates, [], _, Literal, _, true) -> true
     ;   Literal = unknown_template(Head)

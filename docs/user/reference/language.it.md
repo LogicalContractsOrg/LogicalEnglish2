@@ -713,9 +713,9 @@ Si vedano, in inglese, `examples/moreExamples/language/memoization/`
 
   Finché lo scenario è caricato, il sistema non dimostra la frase e non la assume,
   anche quando il modello ha l'aggiunta `; assumibile`. Con un'affermazione così uno
-  scenario dice che un accertamento ha avuto l'esito opposto. Fuori da uno scenario
-  l'affermazione è un errore (`negated_fact_outside_scenario`). In una regola,
-  `non è il caso che` resta una condizione (§4). La frase negata non deve cominciare
+  scenario dice che un accertamento ha avuto l'esito opposto. Nella base di conoscenza,
+  una frase che comincia con le stesse parole è un vincolo di integrità (§3.3). In una
+  regola, `non è il caso che` resta una condizione (§4). La frase negata non deve cominciare
   con una parola maiuscola: in `non è il caso che Ugo è radiato.` il sistema legge
   `Ugo` come una variabile e dà l'avviso `single_variable_fact` (lo stesso accade in
   inglese); si scrive `ugo`.
@@ -816,6 +816,10 @@ non deve essere vero che
     e la persona è residente in un secondo paese
     e il paese è diverso dal secondo paese.
 ```
+Un vincolo può cominciare anche con `non è il caso che`, con lo stesso significato. In uno
+scenario quelle parole enunciano un fatto negato (§3) e reggono una sola frase; con più
+condizioni il sistema dà l'errore `negated_conditions_in_scenario`.
+
 - **Destinazione Prolog:** un vincolo controlla ciò che una risposta **assume**, cioè
   i modelli con l'aggiunta `; assumibile` (§2.1.4). Quando il sistema trova una
   risposta perché assume qualcosa, la conserva solo se il caso rispetta tutti i

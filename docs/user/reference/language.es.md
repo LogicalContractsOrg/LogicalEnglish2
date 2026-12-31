@@ -742,9 +742,9 @@ responden a `cuál antepasado es antepasado de Carla` con `Bea es antepasado de 
 
   Mientras el escenario está cargado, el sistema no demuestra ni supone la frase, aunque
   la plantilla sea `; asumible`. Así dice un escenario que una apreciación tuvo el
-  resultado contrario. Fuera de un escenario, una afirmación así es un error
-  (`negated_fact_outside_scenario`); en una regla, `no es el caso que` sigue siendo una
-  condición (§4).
+  resultado contrario. En la base de conocimiento, una frase que empieza con las mismas
+  palabras es una restricción de integridad (§3.3); en una regla, `no es el caso que`
+  sigue siendo una condición (§4).
 
 ### 3.1 Secciones de reglas
 Las reglas de una base de conocimiento pueden agruparse en **secciones** con nombre,
@@ -836,6 +836,10 @@ no puede ser cierto que
     y la persona es residente en un segundo país
     y el país es diferente de el segundo país.
 ```
+Una restricción también puede empezar con `no es el caso que`, con el mismo significado.
+En un escenario, esas palabras enuncian un hecho negado (§3) y llevan una sola frase; con
+varias condiciones, el sistema da el error `negated_conditions_in_scenario`.
+
 - **Destino Prolog**: una restricción comprueba lo que una respuesta **supone**, es
   decir, las plantillas con el añadido `; asumible` (§2.1.4). Cuando el sistema
   encuentra una respuesta gracias a una suposición, solo la conserva si el caso respeta

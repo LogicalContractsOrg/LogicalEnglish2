@@ -658,9 +658,9 @@ répond `Anne est un ancêtre de Carla` et `Bruno est un ancêtre de Carla`. Voi
   ```
   Tant que le scénario est chargé, le système ne prouve pas la phrase et ne la
   suppose pas, même quand son modèle est supposable. Un scénario dit ainsi qu'une
-  constatation a eu le résultat contraire. Hors d'un scénario, un tel énoncé est une
-  erreur (`negated_fact_outside_scenario`) ; dans une règle, `il n'est pas vrai que`
-  reste une condition (§4).
+  constatation a eu le résultat contraire. Dans la base de connaissances, une phrase qui
+  commence par les mêmes mots est une contrainte d'intégrité (§3.3) ; dans une règle,
+  `il n'est pas vrai que` reste une condition (§4).
 
 ### 3.1 Sections de règles
 Les règles d'une base de connaissances peuvent être rangées en **sections** nommées,
@@ -742,6 +742,10 @@ il ne doit pas être vrai que
     et la personne réside en un deuxième pays
     et le pays est différent du deuxième pays.
 ```
+Une contrainte peut aussi commencer par `il n'est pas vrai que`, avec le même sens. Dans
+un scénario, ces mots énoncent un fait nié (§3) et n'acceptent qu'une phrase ; avec
+plusieurs conditions, le système signale l'erreur `negated_conditions_in_scenario`.
+
 - **Cible Prolog** : une contrainte contrôle ce qu'une réponse **suppose**, c'est-à-dire
   les phrases des modèles `; supposable` (§2.1.4). Quand le système trouve une réponse
   parce qu'il suppose quelque chose, il ne la garde que si le cas respecte toutes les

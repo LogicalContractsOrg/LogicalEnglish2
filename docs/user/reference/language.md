@@ -674,7 +674,7 @@ See `examples/moreExamples/language/memoization/` (`lattice_paths.le`,
 - **Negated Fact:** in a `scenario` section, a statement that one sentence of a template is *not* true: `it is not the case that`, followed by the sentence.
   - `it is not the case that portsmouth water limited is outside the water undertaker class.`
 
-  While the scenario is loaded, the system does not prove the sentence and does not assume it. This is also true when the template has the `; unknown` addition. With such a statement, a scenario says that a finding had the opposite result. Outside a scenario, such a statement is an error (`negated_fact_outside_scenario`). In a rule, `it is not the case that` stays a condition (§4).
+  While the scenario is loaded, the system does not prove the sentence and does not assume it. This is also true when the template has the `; unknown` addition. With such a statement, a scenario says that a finding had the opposite result. In the knowledge base, a sentence that starts with the same words is an integrity constraint (§3.3). In a rule, `it is not the case that` stays a condition (§4).
 
 ### 3.1 Rule Sections
 You can put the rules of a knowledge base into named **sections**, but this is not necessary. A section marker is a line of this form:
@@ -758,6 +758,20 @@ it must not be true that
     and the person is resident in a second country
     and the country is different from the second country.
 ```
+You can also start a constraint with `it is not the case that`. The two sentences
+have the same meaning, so you can choose the one that reads better:
+```le
+it is not the case that
+    a person is resident in a country
+    and the person is resident in a second country
+    and the country is different from the second country.
+```
+In a scenario, `it is not the case that` states a negated fact instead (§3), and it
+takes one sentence. With several conditions there, the system reports the error
+`negated_conditions_in_scenario`: write one negated fact for each sentence that is
+not true, or move the sentence to the knowledge base.
+
+What a constraint does depends on the target language:
 - **Prolog target**: a constraint checks what an answer **assumes**, that is,
   the templates that have the `; unknown` addition in §2. (Reasoning that assumes what
   it cannot prove is called abductive logic programming.) When the system finds an

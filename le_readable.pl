@@ -872,7 +872,8 @@ statement_kind(_, template(_), _, template_template) :- !.
 statement_kind(_, service, _, service) :- !.
 statement_kind(_, setting, _, setting) :- !.
 statement_kind(Sec, _, Toks, constraint) :-
-    Sec \== scenario, words_of(Toks, Ws), kw_prefix(lps_must_not, Ws), !.
+    Sec \== scenario, words_of(Toks, Ws),
+    ( kw_prefix(lps_must_not, Ws) -> true ; Sec == kb, kw_prefix(not_the_case, Ws) ), !.
 statement_kind(scenario, _, _, scenario_fact) :- !.
 statement_kind(query, _, _, query) :- !.
 statement_kind(resources, _, _, resource) :- !.
