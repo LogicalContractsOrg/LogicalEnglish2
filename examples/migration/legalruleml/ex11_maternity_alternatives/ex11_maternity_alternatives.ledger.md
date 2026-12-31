@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex11-maternity_alternatives-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-13
+Date: 2026-12-31
 
 ## Summary
 
@@ -33,4 +33,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | Alternatives maternity-alts | alternatives | encoded | Alternatives -> each alternative's rules hold when it is the interpretation adopted | maternity-alts |  |
 | Fun 80_percent_of_five-twelfths_of | function | approximated | a function the document names but does not define -> a relation between its arguments and its value, for the scenarios to state | 80_percent_of_five-twelfths_of |  |
 | deontic(obligation,none,true) | deontic | approximated | a deontic element with no content: nothing to conclude |  |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the interpretation adopted is *a value*`
 

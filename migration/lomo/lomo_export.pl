@@ -278,7 +278,10 @@ deontic(Head, Modality, Party, Sentence) :-
     ;   Modality = none, Party = none, Sentence = none
     ).
 deontic_functor(F, M) :-
-    member(F-M, [is_obliged_that-obligation, is_permitted_that-permission, is_forbidden_that-prohibition,
+    member(F-M, [it_is_obligatory_for_that-obligation, it_is_permitted_for_that-permission,
+                 it_is_forbidden_for_that-prohibition,
+                 %  a program with the library's wording until 31 December 2026
+                 is_obliged_that-obligation, is_permitted_that-permission, is_forbidden_that-prohibition,
                  has_the_right_that-right]), !.
 
 action_triples(R, Party, Sentence, Triples) :-

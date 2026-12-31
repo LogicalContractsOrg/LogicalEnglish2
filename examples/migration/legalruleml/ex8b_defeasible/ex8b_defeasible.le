@@ -23,7 +23,7 @@ the templates are:
     *a thing* is a rel2; scenario element.
     *a thing* is a rel3.
     *a thing* is not a rel3.
-    the statement *a statement* applies.
+    *a statement* applies.
 
 the knowledge base ex8b_defeasible includes:
 
@@ -34,7 +34,7 @@ rule cs1:
 x is a rel3 if
     x is a rel1
     and x is a rel2
-    and it is not the case that the statement cs2 applies.
+    and it is not the case that cs2 applies.
 
 % Blah blah.
 rule ps1:
@@ -44,7 +44,7 @@ x is not a rel3 if
         or x is a rel2.
 
 % defeater cs2: it concludes nothing; the rules whose conclusion it attacks do not apply when it does
-the statement cs2 applies if
+cs2 applies if
     x is a rel1
     and x is a rel2.
 

@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex9-alternatives-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-13
+Date: 2026-12-31
 
 ## Summary
 
@@ -49,4 +49,10 @@ A source element is **encoded** when a documented mapping rule translated it wit
 | source ls2 of cs_d-b_and_c | source | approximated | an Association names a source the document does not list: no provenance | cs_d-b_and_c |  |
 | source ls2 of cs_d-b | source | approximated | an Association names a source the document does not list: no provenance | cs_d-b |  |
 | source ls2 of cs_d-c | source | approximated | an Association names a source the document does not list: no provenance | cs_d-c |  |
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the interpretation adopted is *a value*`
 

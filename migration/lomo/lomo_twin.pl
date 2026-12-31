@@ -291,9 +291,9 @@ derived(lomo_last_date_for,    "the last date of *a temporal specification* for 
 derived(lomo_must_perform,     "*a party* must perform *an action* by *a date* under *a rule*").
 derived(lomo_met,              "*a party* met *an action* under *a rule*").
 derived(lomo_late,             "*a party* is late with *an action* under *a rule* on *a day*").
-derived(deontic_obliged,       "*a party* is obliged that *a sentence*").
-derived(deontic_permitted,     "*a party* is permitted that *a sentence*").
-derived(deontic_forbidden,     "*a party* is forbidden that *a sentence*").
+derived(deontic_obliged,       "it is obligatory for *a party* that *a sentence*").
+derived(deontic_permitted,     "it is permitted for *a party* that *a sentence*").
+derived(deontic_forbidden,     "it is forbidden for *a party* that *a sentence*").
 derived(deontic_right,         "*a party* has the right that *a sentence*").
 derived(deontic_violated,      "the obligation of *a party* that *a sentence* is violated").
 derived(lomo_happens_at,       "*an event* happens to *a party* at *a moment*").

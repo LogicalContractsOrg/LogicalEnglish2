@@ -491,9 +491,9 @@ library_template(F, Text) :- library_templates(Ts), member(template(F, T, _), Ts
 library_template(F, Text) :- library_templates(Ts), member(template(F, T0, _), Ts), atom_string(T0, T), T == Text.
 
 library_templates([
-    template(is_obliged_that/2, "*a party* is obliged that *a sentence*", [included]),
-    template(is_permitted_that/2, "*a party* is permitted that *a sentence*", [included]),
-    template(is_forbidden_that/2, "*a party* is forbidden that *a sentence*", [included]),
+    template(is_obliged_that/2, "it is obligatory for *a party* that *a sentence*", [included]),
+    template(is_permitted_that/2, "it is permitted for *a party* that *a sentence*", [included]),
+    template(is_forbidden_that/2, "it is forbidden for *a party* that *a sentence*", [included]),
     template(obligation_violated/2, "the obligation of *a party* that *a sentence* is violated", [included]),
     template(prohibition_violated/2, "the prohibition of *a party* that *a sentence* is violated", [included]),
     template(complies_with/2, "*a party* complies with the obligation that *a sentence*", [included]),

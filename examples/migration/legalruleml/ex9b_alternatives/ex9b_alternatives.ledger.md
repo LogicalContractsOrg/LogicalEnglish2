@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — ex9b-alternatives-normal.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-13
+Date: 2026-12-31
 
 ## Summary
 
@@ -41,6 +41,12 @@ A source element is **encoded** when a documented mapping rule translated it wit
 - **association_1 -> cs_d-b_and_c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
 - **association_1 -> cs_d-b** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
 - **association_1 -> cs_d-c** (context) — an Association or Context targets a key the document does not define: its properties (source, strength, period) apply to nothing; in the program: . 
+
+## Wording to review
+
+1 sentence(s) have a place without a good name: it is called *a value* because the source's own name repeats a word of the sentence, or it still repeats one. The meaning is not affected; a better wording is a person's to give.
+
+- `the interpretation adopted is *a value*`
 
 ## Source tests
 

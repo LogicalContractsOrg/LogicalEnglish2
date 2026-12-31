@@ -21,7 +21,7 @@ the knowledge base ex9b_alternatives includes these resources:
 the templates are:
     a holds; scenario element.
     b holds.
-    the interpretation adopted is *an interpretation*; scenario element.
+    the interpretation adopted is *a value*; scenario element.
 
 the knowledge base ex9b_alternatives includes:
 
@@ -29,7 +29,7 @@ the text of the source document is at "sources/ex9b-alternatives-normal.lrml".
 
 % This example demonstrates the use of the Alternatives expression to indicate mutually incompatible formalizations. The compact serialization is used.
 rule ps1:
-everyone is obliged that b holds if
+it is obligatory for everyone that b holds if
     a holds
     and the interpretation adopted is ps1.
 
@@ -42,7 +42,7 @@ scenario prescriptive_reading is:
     a holds.
     the interpretation adopted is ps1.
     b expects answers [].
-    obligations expects answers ["everyone is obliged that b holds"].
+    obligations expects answers ["it is obligatory for everyone that b holds"].
     violated_obligations expects answers ["the obligation of everyone that b holds is violated"].
     breaches expects answers ["everyone is in breach"].
 
@@ -58,7 +58,7 @@ query b is:
     b holds.
 
 query obligations is:
-    which party is obliged that which sentence.
+    it is obligatory for which party that which sentence.
 
 query violated_obligations is:
     the obligation of which party that which sentence is violated.

@@ -2,7 +2,7 @@
 
 Source: a LegalRuleML document (OASIS LegalRuleML Core 1.0) — section29.lrml
 Translator: LE2 migration/legalruleml (lrml_twin.pl)
-Date: 2026-12-10
+Date: 2026-12-31
 
 ## Summary
 

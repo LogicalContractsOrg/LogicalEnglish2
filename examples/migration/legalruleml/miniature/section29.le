@@ -31,20 +31,20 @@ ls1 is published at "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#para
 
 rule ps1 with provenance ls1 at param43,
         because "A person must not engage in a credit activity.":
-a party is forbidden that the party engages in a credit activity if
+it is forbidden for a party that the party engages in a credit activity if
     the party is a person
     and it is not the case that the party holds a credit licence.
 
 rule ps2 with provenance ls1 at param43,
         because "A person who holds a licence may engage in a credit activity.":
-a party is permitted that the party engages in a credit activity if
+it is permitted for a party that the party engages in a credit activity if
     the party holds a credit licence.
 
 scenario unlicensed is:
     % Alice engages in a credit activity without a licence.
     alice is a person.
     alice engages in a credit activity.
-    prohibitions expects answers ["alice is forbidden that alice engages in a credit activity"].
+    prohibitions expects answers ["it is forbidden for alice that alice engages in a credit activity"].
     permissions expects answers [].
     violated_prohibitions expects answers ["the prohibition of alice that alice engages in a credit activity is violated"].
     breaches expects answers ["alice is in breach"].
@@ -55,15 +55,15 @@ scenario licensed is:
     bob engages in a credit activity.
     bob holds a credit licence.
     prohibitions expects answers [].
-    permissions expects answers ["bob is permitted that bob engages in a credit activity"].
+    permissions expects answers ["it is permitted for bob that bob engages in a credit activity"].
     violated_prohibitions expects answers [].
     breaches expects answers [].
 
 query prohibitions is:
-    which party is forbidden that which sentence.
+    it is forbidden for which party that which sentence.
 
 query permissions is:
-    which party is permitted that which sentence.
+    it is permitted for which party that which sentence.
 
 query violated_prohibitions is:
     the prohibition of which party that which sentence is violated.

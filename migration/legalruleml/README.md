@@ -251,7 +251,7 @@ and `xmlns`), keys on the Associations, a FactualStatement's formula inside
 Still invalid: `ruleml:Reify` (a sentence as a value, which the compact
 schema has no place for: every export with a deontic sentence in a
 condition, such as ex3, ex5, ex12, citizenship, tea_party), and a deontic
-FactualStatement (ex3's `JaneDoe is obliged that …`), which should be a
+FactualStatement (ex3's `it is obligatory for JaneDoe that …`), which should be a
 PrescriptiveStatement.
 
 ## What is not translated

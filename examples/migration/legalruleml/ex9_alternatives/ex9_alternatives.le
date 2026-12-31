@@ -23,7 +23,7 @@ the templates are:
     b holds.
     c holds.
     d holds; scenario element.
-    the interpretation adopted is *an interpretation*; scenario element.
+    the interpretation adopted is *a value*; scenario element.
 
 the knowledge base ex9_alternatives includes:
 
@@ -39,7 +39,7 @@ ls3 is published at "ls3".
 
 % This example demonstrates the use of the Alternatives expression to indicate mutually incompatible formalizations. The compact serialization is used.
 rule ps1:
-everyone is obliged that b holds if
+it is obligatory for everyone that b holds if
     a holds
     and the interpretation adopted is ps1.
 
@@ -87,7 +87,7 @@ query c is:
     c holds.
 
 query obligations is:
-    which party is obliged that which sentence.
+    it is obligatory for which party that which sentence.
 
 query violated_obligations is:
     the obligation of which party that which sentence is violated.

@@ -144,7 +144,7 @@ scenario micro_entities is, as stated in the source description:
     tiny is of the type micro entities.
     applies expects answers ["norm dir 2013 34 art 1 general obligation applies to acme", "norm dir 2013 34 art 1 a micro entity applies to tiny"].
     set_aside expects answers ["norm dir 2013 34 art 1 general obligation is set aside for tiny by norm dir 2013 34 art 1 a micro entity"].
-    obliged expects answers ["acme is obliged that acme performs prepare the statements"].
+    obliged expects answers ["it is obligatory for acme that acme performs prepare the statements"].
 
 scenario consent_or_contract is, as stated in the source description:
     norm gdpr art 6 1 a consent produces process personal data.
@@ -178,8 +178,8 @@ scenario exempt_vehicles is, as stated in the source description:
     busco is of the type manufacturers.
     busco makes only vehicles of the exempt categories.
     applies expects answers ["norm eu 2019 1242 art 4 co 2 monitoring applies to truckco", "norm eu 2019 1242 art 5 4 vehicle derogation applies to busco"].
-    obliged expects answers ["truckco is obliged that truckco performs monitor the emissions"].
-    permitted expects answers ["busco is permitted that busco performs leave the vehicles unmonitored"].
+    obliged expects answers ["it is obligatory for truckco that truckco performs monitor the emissions"].
+    permitted expects answers ["it is permitted for busco that busco performs leave the vehicles unmonitored"].
 
 query applies is:
     which rule applies to which party.
@@ -218,13 +218,13 @@ query set_aside is:
     which rule is set aside for which party by which second rule.
 
 query obliged is:
-    which party is obliged that which sentence.
+    it is obligatory for which party that which sentence.
 
 query permitted is:
-    which party is permitted that which sentence.
+    it is permitted for which party that which sentence.
 
 query forbidden is:
-    which party is forbidden that which sentence.
+    it is forbidden for which party that which sentence.
 
 query holders_of_rights is:
     which party has the right that which sentence.

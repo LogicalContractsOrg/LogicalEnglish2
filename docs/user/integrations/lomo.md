@@ -261,13 +261,13 @@ is expected and does not stop the tests.
 
 In the scenario `six_controllers`, where `shop` is a controller with the
 consent of the data subject and five other controllers each have one of the
-other bases, the query `permitted` (`which party is permitted that which
-sentence`) gives six answers. The first is "shop is permitted that shop
+other bases, the query `permitted` (`it is permitted for which party that which
+sentence`) gives six answers. The first is "it is permitted for shop that shop
 performs process personal data". Its explanation, which the editor shows as a
 tree that opens one level at a time, reads as follows when written out:
 
 ```
-shop is permitted that shop performs process personal data, because
+it is permitted for shop that shop performs process personal data, because
     norm gdpr 6 1 has the modality permission
     and norm gdpr 6 1 applies to shop, because
         norm gdpr 6 1 reaches shop, because
@@ -289,7 +289,7 @@ shop is permitted that shop performs process personal data, because
 ```
 
 The sentences that the register does not contain come from its library,
-`lomo.le`, whose rules join the triples. `a party is permitted that the
+`lomo.le`, whose rules join the triples. `it is permitted for a party that the
 party performs an action` holds when a rule with the modality permission
 applies to the party and produces the action, which is why `produces` appears
 twice. A rule *reaches* a party that counts as the agent of the rule's
@@ -479,7 +479,7 @@ scenario case_one is, as stated in the source description:
     set_aside expects answers ["norm accounts 30 is set aside for tiny by norm micro 36"].
     must_perform expects answers ["acme must perform notify the breach by 2026-03-04 under norm gdpr 33", "acme must perform publish the statements by 2026-12-31 under norm accounts 30"].
     late_on_1_april_2026 expects answers ["acme is late with notify the breach under norm gdpr 33 on 2026-04-01"].
-    permitted expects answers ["tiny is permitted that tiny performs skip the publication"].
+    permitted expects answers ["it is permitted for tiny that tiny performs skip the publication"].
     violations expects answers ["the obligation of acme that acme performs publish the statements is violated"].
     rules_without_conditions expects answers ["norm gdpr 33 has no written conditions", "norm accounts 30 has no written conditions", "norm micro 36 has no written conditions"].
 ```

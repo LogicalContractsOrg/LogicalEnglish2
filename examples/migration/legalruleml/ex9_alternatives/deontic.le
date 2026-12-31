@@ -7,7 +7,7 @@
 % resource (a translator copies it beside the program it writes).
 %
 % A deontic statement is about a sentence — what the bearer must, may or must
-% not bring about: `the lender is obliged that the lender notifies the
+% not bring about: `it is obligatory for the lender that the lender notifies the
 % borrower`. Whether it came about is that sentence, proved like any other
 % condition (`the sentence is the case`). Violations and compliance follow
 % from the statements and the facts; what applies when one is violated (a
@@ -26,9 +26,9 @@
 % fulfilment terminates, and its deadline a constraint (not a library yet).
 
 the templates are:
-    *a party* is obliged that *a sentence*.
-    *a party* is permitted that *a sentence*.
-    *a party* is forbidden that *a sentence*.
+    it is obligatory for *a party* that *a sentence*; synonym *a party* is obliged that *a sentence*.
+    it is permitted for *a party* that *a sentence*; synonym *a party* is permitted that *a sentence*.
+    it is forbidden for *a party* that *a sentence*; synonym *a party* is forbidden that *a sentence*.
     the obligation of *a party* that *a sentence* is violated.
     the prohibition of *a party* that *a sentence* is violated.
     *a party* complies with the obligation that *a sentence*.
@@ -39,16 +39,16 @@ the templates are:
 the knowledge base deontic includes:
 
 the obligation of a party that a sentence is violated if
-    the party is obliged that the sentence
+    it is obligatory for the party that the sentence
     and it is not the case that
         the sentence is the case.
 
 the prohibition of a party that a sentence is violated if
-    the party is forbidden that the sentence
+    it is forbidden for the party that the sentence
     and the sentence is the case.
 
 a party complies with the obligation that a sentence if
-    the party is obliged that the sentence
+    it is obligatory for the party that the sentence
     and the sentence is the case.
 
 a party is in breach if
@@ -57,9 +57,9 @@ a party is in breach if
 a party is in breach if
     the prohibition of the party that a sentence is violated.
 
-a party is permitted that a sentence if
+it is permitted for a party that a sentence if
     the party has the right that the sentence.
 
-a second party is obliged that a sentence if
+it is obligatory for a second party that a sentence if
     a party has the right that the sentence
     and the right of the party that the sentence binds the second party.

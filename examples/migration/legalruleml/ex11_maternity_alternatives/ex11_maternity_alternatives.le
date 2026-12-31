@@ -23,7 +23,7 @@ the templates are:
     the maternity benefit is *an amount* in *a year*.
     *an income* is reported in *a year*.
     *a number* is 80 percent of five twelfths of *an income*; scenario element.
-    the interpretation adopted is *an interpretation*; scenario element.
+    the interpretation adopted is *a value*; scenario element.
 
 the knowledge base ex11_maternity_alternatives includes:
 
@@ -39,7 +39,7 @@ ex_ref1 is published at "http://example.org#ref1".
 % authority abit: http://example.org/authority#associationBar-Italy
 % jurisdiction it: http://example.org/jurisdiction#italy
 rule literal with provenance ex_ref1 at ref1:
-a party is obliged that the maternity benefit is an amount in a year Y if
+it is obligatory for a party that the maternity benefit is an amount in a year Y if
     a year N = Y - 2
     and an income is earned in N
     and a year M = Y - 2
@@ -63,7 +63,7 @@ query earned is:
     which income is earned in which year.
 
 query obligations is:
-    which party is obliged that which sentence.
+    it is obligatory for which party that which sentence.
 
 query reported is:
     which income is reported in which year.

@@ -38,7 +38,7 @@ the conditions of norm gdpr 33 hold for a controller if
 
 rule art_33_1_delay with provenance "http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj",
         confer "Where the notification to the supervisory authority is not made within 72 hours, it shall be accompanied by reasons for the delay.":
-a controller is obliged that the controller gives the reasons for the delay if
+it is obligatory for a controller that the controller gives the reasons for the delay if
     the controller must perform notify the breach by a due date under norm gdpr 33
     and the controller performs notify the breach on a date
     and the date is after the due date.
@@ -57,7 +57,7 @@ scenario three_breaches is:
     the personal data breach of safeco is unlikely to result in a risk to the rights and freedoms of natural persons.
     deadlines expects answers ["acme must perform notify the breach by 2026-03-04 under norm gdpr 33", "quickco must perform notify the breach by 2026-05-13 under norm gdpr 33"].
     met expects answers ["quickco met notify the breach under norm gdpr 33"].
-    reasons expects answers ["acme is obliged that acme gives the reasons for the delay"].
+    reasons expects answers ["it is obligatory for acme that acme gives the reasons for the delay"].
 
 query deadlines is:
     which party must perform notify the breach by which date under norm gdpr 33.
@@ -66,4 +66,4 @@ query met is:
     which party met which action under which rule.
 
 query reasons is:
-    which party is obliged that which party gives the reasons for the delay.
+    it is obligatory for which party that which party gives the reasons for the delay.

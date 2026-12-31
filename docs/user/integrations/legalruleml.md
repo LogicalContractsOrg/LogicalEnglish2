@@ -126,20 +126,20 @@ ls1 is published at "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#para
 
 rule ps1 with provenance ls1 at param43,
         because "A person must not engage in a credit activity.":
-a party is forbidden that the party engages in a credit activity if
+it is forbidden for a party that the party engages in a credit activity if
     the party is a person
     and it is not the case that the party holds a credit licence.
 
 rule ps2 with provenance ls1 at param43,
         because "A person who holds a licence may engage in a credit activity.":
-a party is permitted that the party engages in a credit activity if
+it is permitted for a party that the party engages in a credit activity if
     the party holds a credit licence.
 
 scenario unlicensed is:
     % Alice engages in a credit activity without a licence.
     alice is a person.
     alice engages in a credit activity.
-    prohibitions expects answers ["alice is forbidden that alice engages in a credit activity"].
+    prohibitions expects answers ["it is forbidden for alice that alice engages in a credit activity"].
     permissions expects answers [].
     violated_prohibitions expects answers ["the prohibition of alice that alice engages in a credit activity is violated"].
     breaches expects answers ["alice is in breach"].
@@ -150,15 +150,15 @@ scenario licensed is:
     bob engages in a credit activity.
     bob holds a credit licence.
     prohibitions expects answers [].
-    permissions expects answers ["bob is permitted that bob engages in a credit activity"].
+    permissions expects answers ["it is permitted for bob that bob engages in a credit activity"].
     violated_prohibitions expects answers [].
     breaches expects answers [].
 
 query prohibitions is:
-    which party is forbidden that which sentence.
+    it is forbidden for which party that which sentence.
 
 query permissions is:
-    which party is permitted that which sentence.
+    it is permitted for which party that which sentence.
 
 query violated_prohibitions is:
     the prohibition of which party that which sentence is violated.
@@ -179,7 +179,7 @@ level at a time, reads as follows in outline:
 
 ```
 the prohibition of alice that alice engages in a credit activity is violated   (deontic library)
-    alice is forbidden that alice engages in a credit activity                  (rule ps1, source ls1)
+    it is forbidden for alice that alice engages in a credit activity                  (rule ps1, source ls1)
         alice is a person
         it is not the case that alice holds a credit licence
             alice holds a credit licence: not proved
@@ -187,14 +187,14 @@ the prohibition of alice that alice engages in a credit activity is violated   (
 ```
 
 In the scenario `licensed` the same query has no answer, and `permissions`
-gives *bob is permitted that bob engages in a credit activity*.
+gives *it is permitted for bob that bob engages in a credit activity*.
 
 Each part of the document has a counterpart in the twin:
 
 - Each `lrml:PrescriptiveStatement` became a rule labelled with its key,
-  which concludes a sentence of the deontic library: *a party is forbidden
-  that …* for `lrml:Prohibition`, *a party is permitted that …* for
-  `lrml:Permission`.
+  which concludes a sentence of the deontic library: *it is forbidden
+  for a party that …* for `lrml:Prohibition`, *it is permitted for a party
+  that …* for `lrml:Permission`.
 - The `lrml:Override` of ps1 by ps2 became the last condition of ps1, an
   *exception*: the prohibition holds only where ps2's condition does not.
   See [Defeasibility](#defeasibility).
@@ -263,8 +263,8 @@ The table follows the elements of the specification.
 |---|---|---|
 | `lrml:Statements` | the rules and facts of one program | A block named `scenario-<name>`, as the exporter writes it, becomes a scenario |
 | `lrml:ConstitutiveStatement` | a rule labelled with the statement's key: `rule cs1:` | |
-| `lrml:PrescriptiveStatement` with `lrml:Obligation`, `lrml:Permission`, `lrml:Prohibition` | a rule that concludes *a party is obliged / permitted / forbidden that a sentence* | The party is the `lrml:Bearer`; without a bearer, the first argument of the sentence |
-| `lrml:Right` | *a party is permitted that a sentence* | The correlative duties of other parties are not written |
+| `lrml:PrescriptiveStatement` with `lrml:Obligation`, `lrml:Permission`, `lrml:Prohibition` | a rule that concludes *it is obligatory / permitted / forbidden for a party that a sentence* | The party is the `lrml:Bearer`; without a bearer, the first argument of the sentence |
+| `lrml:Right` | *it is permitted for a party that a sentence* | The correlative duties of other parties are not written |
 | `lrml:FactualStatement` | a fact | |
 | `lrml:SuborderList` | one rule for each element, labelled `<key>_1`, `<key>_2`, …; each element after the first has, as conditions, the violation of every element before it | See [Penalties and reparations](#penalties-and-reparations) |
 | `lrml:PenaltyStatement`, `lrml:ReparationStatement` with `lrml:Reparation` | rules that conclude the penalty's obligations from a violation of the statement that the reparation names | |
@@ -296,7 +296,7 @@ along the list. The second element:
 <!-- from: examples/migration/legalruleml/ex5_section29new/ex5_section29new.le lines 50-53 -->
 ```le
 rule reparation_1_2:
-a party is obliged that the party is imprisoned for 2 years if
+it is obligatory for a party that the party is imprisoned for 2 years if
     the prohibition of the party that the party engages in a credit activity is violated
     and the obligation of the party that the party pays 200 penalty units is violated.
 ```
@@ -332,20 +332,20 @@ to the line above it only: *rel2 is obliged or rel2 is permitted*.
 <!-- from: examples/migration/legalruleml/ex3_deontic/ex3_deontic.le lines 54-68 -->
 ```le
 rule ps1:
-y is forbidden that x is not a rel3 if
-    the statement ps0 is violated
-    and y is permitted that x is a rel1
-    and y is obliged that x is a rel2
-        or y is permitted that x is a rel2
-    and it is not the case that the statement ps2_1 applies
-    and it is not the case that the statement ps2_2 applies.
+it is forbidden for y that x is not a rel3 if
+    ps0 is violated
+    and it is permitted for y that x is a rel1
+    and it is obligatory for y that x is a rel2
+        or it is permitted for y that x is a rel2
+    and it is not the case that ps2_1 applies
+    and it is not the case that ps2_2 applies.
 
 % when ps2_1 applies, the rules it overrides or attacks do not
-the statement ps2_1 applies if
-    the statement ps0 is violated
-    and y is permitted that x is a rel1
-    and y is obliged that x is a rel2
-        or y is permitted that x is a rel2.
+ps2_1 applies if
+    ps0 is violated
+    and it is permitted for y that x is a rel1
+    and it is obligatory for y that x is a rel2
+        or it is permitted for y that x is a rel2.
 ```
 
 An `lrml:Defeater` concludes nothing of its own, so it is only such a
@@ -512,7 +512,7 @@ statement that the exporter writes for rule ps1 of the small example:
 ```xml
     <lrml:PrescriptiveStatement key="ps1">
       <ruleml:Rule key=":rule-ps1" closure="universal">
-	<lrml:Paraphrase>a party is forbidden that the party engages in a credit activity if the party is a person and it is not the case that the party holds a credit licence.</lrml:Paraphrase>
+	<lrml:Paraphrase>it is forbidden for a party that the party engages in a credit activity if the party is a person and it is not the case that the party holds a credit licence.</lrml:Paraphrase>
 	<lrml:hasStrength>
 	  <lrml:StrictStrength/>
 	</lrml:hasStrength>

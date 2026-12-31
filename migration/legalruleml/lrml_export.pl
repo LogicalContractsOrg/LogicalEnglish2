@@ -291,6 +291,10 @@ template_kind(Text, deontic(K)) :- library_operator(Text, K), !.
 template_kind(Text, library) :- library_relation(Text), !.
 template_kind(_, own).
 
+library_operator("it is obligatory for *a party* that *a sentence*", obligation).
+library_operator("it is permitted for *a party* that *a sentence*", permission).
+library_operator("it is forbidden for *a party* that *a sentence*", prohibition).
+%  the wording of lib/deontic.le until 31 December 2026, a synonym there now
 library_operator("*a party* is obliged that *a sentence*", obligation).
 library_operator("*a party* is permitted that *a sentence*", permission).
 library_operator("*a party* is forbidden that *a sentence*", prohibition).

@@ -235,7 +235,7 @@ scenario seven_undertakings is:
     publication expects answers ["norm publication obligation applies to acme", "norm publication obligation applies to midco", "norm publication obligation applies to smallco", "norm publication obligation applies to tinytoo", "norm publication obligation applies to fundco", "norm publication obligation applies to bankco"].
     exempt expects answers ["norm publication obligation is set aside for tiny by norm micro exemption"].
     deadlines expects answers ["acme must perform step publish full report by 2026-12-31 under norm publication obligation", "midco must perform step publish full report by 2026-12-31 under norm publication obligation", "smallco must perform step publish full report by 2026-12-31 under norm publication obligation", "tinytoo must perform step publish full report by 2026-12-31 under norm publication obligation", "fundco must perform step publish full report by 2026-12-31 under norm publication obligation", "bankco must perform step publish full report by 2026-12-31 under norm publication obligation"].
-    filing expects answers ["tiny is permitted that tiny performs file the balance sheet information"].
+    filing expects answers ["it is permitted for tiny that tiny performs file the balance sheet information"].
 
 query sizes is:
     which party is of the type which agent type.
@@ -250,4 +250,4 @@ query deadlines is:
     which party must perform which action by which date under which rule.
 
 query filing is:
-    which party is permitted that which sentence.
+    it is permitted for which party that which sentence.

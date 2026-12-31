@@ -94,7 +94,7 @@ scenario six_controllers is:
     club is of the type controllers.
     club processes the data for a legitimate interest.
     lawful expects answers ["the processing of shop is lawful", "the processing of insurer is lawful", "the processing of bank is lawful", "the processing of hospital is lawful", "the processing of registry is lawful", "the processing of club is lawful"].
-    permitted expects answers ["shop is permitted that shop performs process personal data", "insurer is permitted that insurer performs process personal data", "bank is permitted that bank performs process personal data", "hospital is permitted that hospital performs process personal data", "registry is permitted that registry performs process personal data", "club is permitted that club performs process personal data"].
+    permitted expects answers ["it is permitted for shop that shop performs process personal data", "it is permitted for insurer that insurer performs process personal data", "it is permitted for bank that bank performs process personal data", "it is permitted for hospital that hospital performs process personal data", "it is permitted for registry that registry performs process personal data", "it is permitted for club that club performs process personal data"].
 
 scenario no_basis is:
     broker is of the type controllers.
@@ -123,7 +123,7 @@ query addresses is:
     which thing is identified by which address.
 
 query permitted is:
-    which party is permitted that which sentence.
+    it is permitted for which party that which sentence.
 
 query conditions is:
     the conditions of which rule hold for which party.

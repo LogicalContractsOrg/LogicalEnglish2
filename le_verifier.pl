@@ -1035,7 +1035,7 @@ is_defined_real(KB, Literal) :-
 %   The predicate of Literal has a clause in the program: a rule or a fact of
 %   its own (dynamic), or a clause of a Prolog resource it includes (static,
 %   such as lib/temporal.pl's date arithmetic). Asked of the predicate, not of
-%   the call: `a party is obliged that the thing is a rel2` calls a defined
+%   the call: `it is obligatory for a party that the thing is a rel2` calls a defined
 %   predicate even when no rule concludes an obligation about rel2, and
 %   "undefined predicate is_obliged_that/2" would be false.
 safe_clause(KB, Literal) :-
@@ -1261,7 +1261,7 @@ template_used_(KB, F, A) :-
 template_used_(KB, F, A) :-
     safe_scenario_fact(KB, F, A), !.
 %   Used inside an embedded sentence, the argument of a template such as
-%   `*a party* is obliged that *a sentence*`: "y is obliged that x is a rel4"
+%   `it is obligatory for *a party* that *a sentence*`: "it is obligatory for y that x is a rel4"
 %   uses `*a thing* is a rel4` as much as a condition would.
 template_used_(KB, F, A) :-
     current_predicate(KB:Other/OA),
@@ -1451,7 +1451,7 @@ scenario_data_entry(Name, Item, I0, I) :-
 template_consumed(KB, F, A) :-
     body_functors(KB, Used),
     get_assoc(F/A, Used, _), !.
-%   A sentence the program talks about (`the lender is obliged that the
+%   A sentence the program talks about (`it is obligatory for the lender that the
 %   lender pays ...`, a place holding a literal) is read when the program
 %   asks whether a sentence is the case (le_holds/1, lib/deontic.le's
 %   violations and compliance).

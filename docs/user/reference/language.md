@@ -1290,14 +1290,15 @@ for the translators), so a program and its libraries are in one directory.
   `testing/fixtures/le/renewal/scales_test.le`).
 - **`lib/deontic.le`**: obligations, permissions and prohibitions (the
   deontic pattern library). The library has
-  `*a party* is obliged / permitted / forbidden that *a sentence*`,
+  `it is obligatory / permitted / forbidden for *a party* that *a sentence*` (or
+  `*a party* is obliged / permitted / forbidden that *a sentence*`),
   `the obligation (prohibition) of *a party* that *a sentence* is violated`,
   `*a party* complies with the obligation that *a sentence*`,
   `*a party* is in breach`. A program concludes the deontic statements. The library
   says when a statement is violated: the sentence of an obligation is not the case,
   or the sentence of a prohibition is the case. The reparation of a program is a rule
   that concludes a new obligation from a violation:
-  `a person is obliged that the person pays 200 penalty units if the prohibition of the person that the person engages in a credit activity is violated`.
+  `it is obligatory for a person that the person pays 200 penalty units if the prohibition of the person that the person engages in a credit activity is violated`.
   A right: `*a party* has the right that *a sentence*` is a permission of the
   holder, and `the right of *a party* that *a sentence* binds *a second party*`
   makes the obligation of the second party (the correlative duty).
