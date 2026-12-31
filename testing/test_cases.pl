@@ -175,4 +175,62 @@ test(tool_notes_a_fact_with_no_template, [nondet]) :-
     R.notes = [Note],
     sub_string(Note, _, _, _, "'ana is a pensioner' matches no template").
 
+%   Two people of a case whose identity is open are not one person. A denied
+%   proof that needs them to be the same is made to fail by keeping them
+%   different, not by losing the case: "there is no such case: the search
+%   covered every case" was the answer here.
+unknown_people("the target language is: prolog.
+
+the templates are:
+    *a person* is linked with *a second person*.
+    *a person* is close to *a second person*.
+    *a person* is a friend of *a second person*.
+    *a person* is married to *a second person*; undefined.
+    *a person* is a brother of *a second person*; undefined.
+
+the knowledge base unknown people includes:
+
+a person is close to a second person
+    if the person is married to the second person.
+
+a person is close to a second person
+    if the person is a brother of the second person.
+
+a person is linked with a second person
+    if the person is married to a third person
+    and the third person is a brother of the second person.
+
+a person is a friend of a second person
+    if the person is linked with the second person.
+
+query linked but not close is:
+    is there a case in which
+        a person is linked with a second person
+        and it is not the case that
+            the person is close to the second person.
+
+query linked but not a friend is:
+    is there a case in which
+        a person is linked with a second person
+        and it is not the case that
+            the person is a friend of the second person.
+").
+
+test(two_unknown_people_may_differ, [nondet]) :-
+    unknown_people(Text), load_text(Text, KB),
+    cases_of(KB, 'linked but not close', [cs(T, [], Scenario)]),
+    sub_atom(T, _, _, _, 'the second person is a brother of an other second person'),
+    %  the scenario names three people, and meets the case
+    sub_string(Scenario, _, _, _, "person_1 is married to second_person_1."),
+    sub_string(Scenario, _, _, _, "second_person_1 is a brother of second_person_2."),
+    format(string(Text1), "~w~n~w~n~nquery linked is:~n    which person is linked with which second person.~n~nquery close is:~n    which person is close to second_person_2.~n", [Text, Scenario]),
+    load_text(Text1, KB1),
+    answers(KB1, case_1, linked, ["person 1 is linked with second person 2"]),
+    answers(KB1, case_1, close, ["second person 1 is close to second person 2"]).
+
+test(a_property_of_unknown_people_that_holds) :-
+    unknown_people(Text), load_text(Text, KB),
+    cases_of(KB, 'linked but not a friend', [cs(T, none, none)]),
+    T == 'there is no such case: the search covered every case'.
+
 :- end_tests(cases).

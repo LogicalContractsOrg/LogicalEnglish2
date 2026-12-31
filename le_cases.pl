@@ -581,6 +581,8 @@ opposite(le_not_equal_to(X, Y), le_equal_to(X, Y)).
 %   assumed facts is not among the case's facts (nothing to do: a case says
 %   only what it says), or, for each way its facts match the case's, when
 %
+%   - it matches only if two of the case's unknowns are the same object, or
+%     one of them is a known one: the case keeps them different (dif/2);
 %   - one of its comparisons is false: the opposite comparison is added to
 %     the case (`the amount is less than or equal to 15000`);
 %   - a fact it needs absent is present: the fact is added;
@@ -678,13 +680,41 @@ violated(Dens, Pos, S, Match) :-
     \+ already_false(Match, Pos), !.
 
 %   A copy of S whose assumed facts are facts of the case, sharing the
-%   case's variables.
+%   case's variables. The match never binds a variable of the case: who is
+%   who is still open there, so a match that needs two unknowns to be the same
+%   object (`the third person` and `the second person`), or an unknown to be
+%   a given one, holds only on that condition. Match then starts with
+%   '$le_same'(Unknowns, Objects). (Binding them instead merged the two people,
+%   and the search lost every case in which they differ.)
 instance_of(S, Pos, Match) :-
     term_variables(Pos, PVs),
-    copy_term(PVs-S, PVs1-Match0, _),
+    copy_term(PVs-S, PVs1-S1, _),
     PVs1 = PVs,
-    match_facts(Match0, Pos),
-    Match = Match0.
+    copy_term(PVs-Pos-S1, Copies-Pos1-Match0, _),
+    match_facts(Match0, Pos1),
+    rejoin_unknowns(PVs, Copies, PVs),
+    same_objects(PVs, Copies, Unknowns, Objects),
+    (   Unknowns == []
+    ->  Match = Match0
+    ;   Match = ['$le_same'(Unknowns, Objects)|Match0]
+    ).
+
+%   Each copy that the match left open is the case's variable again; copies
+%   that the match made one are the first of their variables.
+rejoin_unknowns([], [], _).
+rejoin_unknowns([V|Vs], [C|Cs], PVs) :-
+    ( var(C), \+ ( member(W, PVs), W == C ) -> C = V ; true ),
+    rejoin_unknowns(Vs, Cs, PVs).
+
+same_objects([], [], [], []).
+same_objects([V|Vs], [C|Cs], Us, Os) :-
+    ( V == C -> Us = Us1, Os = Os1 ; Us = [V|Us1], Os = [C|Os1] ),
+    same_objects(Vs, Cs, Us1, Os1).
+
+%   What the match needs to be the same, as two lists (empty ones when it
+%   holds as it is).
+match_condition(Match, Us, Os) :-
+    ( memberchk('$le_same'(Us0, Os0), Match) -> Us = Us0, Os = Os0 ; Us = [], Os = [] ).
 
 match_facts([], _).
 match_facts([U|Us], Pos) :-
@@ -697,23 +727,32 @@ match_facts([U|Us], Pos) :-
 fact_assumption(U) :- \+ U = '$le_cmp'(_), \+ U = '$le_def'(_), \+ U = '$le_cond'(_),
     \+ U = '$le_denied'(_, _), \+ U = '$le_eq'(_, _), \+ U = '$le_denied_goal'(_).
 
-%   Under the match, S already fails: a comparison cannot hold together with
-%   the case's constraints, or a proof it denies goes through.
+%   Under the match, S already fails: the case keeps apart what the match
+%   needs to be the same, a comparison cannot hold together with the case's
+%   constraints, or a proof it denies goes through.
 already_false(Match, Pos) :-
-    (   member('$le_eq'(A, B), Match), \+ A = B
+    match_condition(Match, Us, Os),
+    (   \+ Us = Os
     ->  true
-    ;   member('$le_cmp'(C), Match), \+ \+ \+ post_cmp(C)
+    ;   member('$le_eq'(A, B), Match), \+ ( Us = Os, A = B )
+    ->  true
+    ;   member('$le_cmp'(C), Match), \+ ( Us = Os, post_cmp(C) )
     ->  true
     ;   member('$le_denied'(_, Ps), Match), member(P, Ps), matches_case(P, Pos),
         \+ \+ forall(member('$le_cmp'(C1), P), post_cmp(C1))
     ->  true
     ).
 
+%   S goes through in the case as it stands, whoever its unknowns are.
 matches_case(S, Pos) :-
-    \+ \+ instance_of(S, Pos, _).
+    \+ \+ ( instance_of(S, Pos, Match), match_condition(Match, [], []) ).
 
-%   Make the matched denied proof fail: one of its comparisons is made false,
-%   or one of the proofs it denies is made to go through.
+%   Make the matched denied proof fail: what it needs to be the same is kept
+%   different, one of its comparisons is made false, or one of the proofs it
+%   denies is made to go through.
+falsify(_S, Match, Pos, Others, Dens, Pos, Others, Dens) :-
+    member('$le_same'(Us, Os), Match),
+    dif(Us, Os).
 falsify(_S, Match, Pos, Others, Dens, Pos, Others, Dens) :-
     member('$le_eq'(A, B), Match),
     dif(A, B).
