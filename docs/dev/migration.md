@@ -852,7 +852,11 @@ translator's own: a `.wording` file beside a Drools source, the reviewed
 table of `migration/solidity/sol_names.pl`. When the twin passes fewer source
 tests with the labels dropped, `write_migration/5` keeps them. A translator
 that writes with `le_writer:le_write/2` directly, such as Rune's, does not go
-through the rule. Tests: `testing/test_argument_names.pl`.
+through the rule. One that writes the lines of a scenario as text, or further
+programs that extend the first, must call `argument_names/3` itself before it
+writes them, and set `argument_names(false)`: otherwise the new sentences and
+the old lines do not match, and LPS ignores the lines (see
+`daml_twin:project_migrations/3`). Tests: `testing/test_argument_names.pl`.
 
 ### Reading s(CASP)
 

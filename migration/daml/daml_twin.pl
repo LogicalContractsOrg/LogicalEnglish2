@@ -44,6 +44,7 @@
 :- use_module(daml_model).
 :- use_module('../le2_paths', []).
 :- use_module(le2(le_writer)).
+:- use_module(le2(le_argument_names), [argument_names/3]).
 :- use_module(le2(le_wording), [read_wording/2, wording_template/4]).
 
 		 /*******************************
@@ -943,14 +944,20 @@ project_migrations(project(Id, Title, Files), Options, Migs) :-
     compile_project(Model, Twin, Notes),
     findall(F, ( script_fun(Model, F), F = fun(_, _, [], _) ), Scripts0),
     main_first(Scripts0, Scripts),
-    base_items(Twin, Title, Options, Header0, Items0),
+    base_items(Twin, Title, Options, Header00, Items00),
+    %  the places are named here, once, before a script is written with the
+    %  sentences: the programs of the further scripts extend this one, and
+    %  have to say the same (le_migration is told not to do it again)
+    argument_names(program(Header00, Items00), program(_, Items0), Review),
+    Header0 = [argument_names(false)|Header00],
     (   Scripts = [S1|More]
     ->  script_scenario(Twin, Header0, Items0, S1, Options, Scen1, Sk1, MaxT1),
         Header = [setting(max_time, MaxT1)|Header0],
         append(Items0, Scen1, Items),
         ledger(Twin, Notes, [S1-Sk1], Ledger),
         meta(Id, Title, Options, Meta),
-        Base = mig(Id, migration(Meta, program(Header, Items), Ledger, [])),
+        BaseMeta = [wording_review(Review)|Meta],
+        Base = mig(Id, migration(BaseMeta, program(Header, Items), Ledger, [])),
         findall(mig(CId, migration(Meta, program([kb(CId), target(lps), extends([Id]), setting(max_time, MaxT), comment(C)], CItems), CLedger, [])),
                 ( member(S, More), S = fun(_, SN, _, _), snake(SN, SS), atomic_list_concat([Id, SS], '_', CId),
                   script_scenario(Twin, Header0, Items0, S, Options, CItems, Sk, MaxT),
@@ -960,7 +967,7 @@ project_migrations(project(Id, Title, Files), Options, Migs) :-
         Migs = [Base|Children]
     ;   Header = [setting(max_time, 2)|Header0],
         ledger(Twin, Notes, [], Ledger), meta(Id, Title, Options, Meta),
-        Migs = [mig(Id, migration(Meta, program(Header, Items0), Ledger, []))]
+        Migs = [mig(Id, migration([wording_review(Review)|Meta], program(Header, Items0), Ledger, []))]
     ).
 
 %   The script to run first: `setup`, `main`, a `test...`, else the first.
