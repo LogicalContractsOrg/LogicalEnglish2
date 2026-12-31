@@ -105,7 +105,10 @@ test.describe('Scenario Variations', () => {
         v.on('request', (r) => grab(r, (s) => (winSession = s)));
         page.on('request', (r) => grab(r, (s) => (edSession = s)));
 
-        // Run a query in the variations window…
+        // Run a query in the variations window, once it has its facts and the
+        // selected query (before that the button has nothing to run)…
+        await expect(v.locator('.fact-row input.field').first()).toBeVisible();
+        await expect(v.locator('.query-card')).toHaveCount(1);
         await v.locator('#btn-run').click();
         await expect(v.locator('.query-card .answer-item').first()).toBeVisible({ timeout: 60000 });
         // …and one in the editor's Query panel (scenario/query already selected).
