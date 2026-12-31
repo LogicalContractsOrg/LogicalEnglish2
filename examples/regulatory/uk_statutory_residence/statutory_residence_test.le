@@ -1,0 +1,2156 @@
+the target language is: prolog.
+
+% The statutory residence test: is an individual resident in the UK for a tax year?
+% Finance Act 2013, Schedule 45, Part 1 (the rules) and Part 2 (key concepts), as in
+% force from 1 April 2026. Written by hand, in Logical English.
+%
+% Sources (texts in sources/, taken from legislation.gov.uk and from HMRC's Residence
+% and FIG Regime Manual). They are Crown copyright and are used here under
+% the Open Government Licence v3.0:
+% Contains public sector information licensed under the Open Government Licence v3.0.
+%
+% Disclaimer: this is an example of a formalisation, not tax advice. No tax adviser and
+% nobody at HMRC has reviewed it. README.md says what it covers, what it leaves out and
+% how it was checked.
+%
+% HOW TO READ IT
+% A tax year has the name of the year it begins in: tax year 2025 runs from 6 April 2025
+% to 5 April 2026. A case (a scenario) states facts about a person in some tax years, and
+% names the person and the year that the question is about. "In the UK" and "overseas"
+% are the two places where work is done.
+%
+% COMPARED WITH THE BRITISH NATIONALITY ACT (examples/regulatory/bna.le)
+% The two Acts look alike: a person has a status or has not, and long defined conditions
+% decide it. Their logic is different, and so are the two programs. Notes marked
+% [BNA] in this file make the comparison where it matters. In short:
+%
+%  1. What the status depends on. Citizenship begins at an event (birth, adoption,
+%     registration) and lasts until another event ends it, so bna.le asks "on which date?".
+%     Residence is decided again for each tax year, from counts of days and hours, so this
+%     program asks "for which tax year?", and most of its rules do arithmetic.
+%  2. Recursion. A person's citizenship depends on the citizenship of a parent at the
+%     person's birth, and so on back through the generations. A person's residence depends
+%     on the person's OWN residence in the three years before, and on the residence of the
+%     family in the SAME year. The first goes back in time, as in bna.le. The second could go
+%     round in a circle, husband to wife to husband, and paragraph 33(2) cuts the circle:
+%     hence "leaving out a relative" in the rules about days, ties and tests.
+%  3. How a rule fails. In both programs "it is not the case that" does much of the work. In
+%     bna.le it separates the ways to be a citizen (section 3(1) is for a person who is not a
+%     citizen already). Here it sets the ORDER of the tests: one automatic overseas test
+%     defeats every automatic UK test, and the ties are counted only when no automatic test
+%     is met.
+%  4. What a person must decide. bna.le leaves "ordinarily resident", "of unsound mind" and
+%     the discretion of the Secretary of State to the case. This program leaves "home",
+%     "exceptional circumstances" and "reasonable" leave to it. Ordinary residence is what
+%     the two have in common: bna.le takes it as a bare fact, and until 2013 tax law asked
+%     about it too, with no definition in the statute. The Finance Act 2013 replaced that
+%     question, for tax, by the rules below; the 1981 Act still asks it.
+%  5. What is missing from the case. bna.le lists what an answer still needs as unknowns
+%     ("the secretary of state approves the case of peter"). This program does so in one
+%     place, and otherwise reports the gap through the query "missing".
+%  6. Text and tests. bna.le was recovered from the disk of a program of the 1980s; each of
+%     its rules names a section, and its test cases were written for it. Here a
+%     rule that states the Schedule also quotes its words (71 of the 77 do), the editor checks
+%     the quotation against the text, and about half of the test cases are HMRC's own examples.
+
+the templates are:
+
+% ---------------------------------------------------------------- the question
+the question is asked about *a person* for tax year *a year*; undefined.
+
+% ---------------------------------------------------------------- the answers
+*a person* is resident in the UK for tax year *a year*.
+*a person* is not resident in the UK for tax year *a year*.
+the residence of *a person* for tax year *a year* is decided by *a test*.
+*a person* meets *a test* for tax year *a year*.
+*a person* spends *a number* days in the UK in tax year *a year*.
+*a person* has *a number* UK ties for tax year *a year*.
+*a person* has *a tie* for tax year *a year*.
+*a person* needs *a number* UK ties to be resident for tax year *a year*.
+*a number* of the ties of *a person* are missing for tax year *a year*.
+the case does not say *a matter* of *a person* for tax year *a year*.
+
+% ---------------------------------------------------------------- what the case may take as settled
+% A real case often starts from something already decided: last year's status, or "none of
+% the automatic tests is met". These facts say so, and the rules then do not ask again.
+the record shows *a person* as resident in the UK for tax year *a year*; undefined.
+the record shows *a person* as not resident in the UK for tax year *a year*; undefined.
+the record shows *a person* meeting *a test* for tax year *a year*; undefined.
+the record shows *a person* meeting none of *a group of tests* for tax year *a year*; undefined.
+the record shows *a person* with *a number* UK ties other than a 90-day tie for tax year *a year*; undefined.
+the record shows *a person* working sufficient hours *a place* from *a date* to *a second date*; undefined.
+tax year *a year* was a split year for *a person* under Case *a number*; undefined.
+
+% ---------------------------------------------------------------- facts about travel
+% A stay begins on the day of arrival and ends on the day of departure. If the person is
+% still in the country when the period in question ends, give a later date.
+*a person* was in *a country* from *a date* to *a second date*; undefined.
+*a person* was in *a country* at the end of *a number* days in tax year *a year*; undefined.
+*a person* was in the UK for part of *a number* days in tax year *a year* but not at the end of them; undefined.
+*a person* arrived in the UK as a passenger on *a date*; undefined.
+the activities of *a person* after arriving on *a date* were substantially unrelated to passing through the UK; undefined.
+exceptional circumstances kept *a person* from leaving the UK as intended on *a number* days in tax year *a year*; undefined.
+exceptional circumstances kept *a person* from leaving the UK as intended from *a date* to *a second date*; undefined.
+*a person* died on *a date*; undefined.
+
+% ---------------------------------------------------------------- facts about homes and places to live
+% Whether somebody lives at a place "with sufficient permanence or stability" depends "on all
+% the circumstances of the case" (paragraph 25(2)): a person decides it.
+*a place* is located in *a country*; undefined.
+*a person* lived at *a place* with sufficient permanence or stability from *a date* to *a second date*; undefined.
+*a person* used *a place* only as a holiday home or temporary retreat; undefined.
+*a person* had moved out of *a place* from *a date* to *a second date*; undefined.
+*a person* was present at *a place* on *a number* days in tax year *a year*; undefined.
+*a place* was available to *a person* from *a date* to *a second date*; undefined.
+*a person* spent *a number* nights at *a place* in tax year *a year*; undefined.
+*a place* is the home of *a relative*; undefined.
+*a relative* is related to *a person* as *a relationship*; undefined.
+
+% ---------------------------------------------------------------- facts about the family
+*a person* and *a second person* are married or civil partners in tax year *a year*; undefined.
+*a person* and *a second person* are living together as a couple in tax year *a year*; undefined.
+*a person* and *a second person* have been separated since *a date* by *a ground*; undefined.
+*a child* is a child of *a person*; undefined.
+*a person* was born on *a date*; undefined.
+*a child* is under 18 for the whole of tax year *a year*; undefined.
+*a person* saw *a child* in the UK on *a number* days in tax year *a year*; undefined.
+*a child* is in full-time education in the UK in tax year *a year*; undefined.
+*a child* would not be resident in the UK for tax year *a year* without the time in full-time education; undefined.
+*a child* spent *a number* days in the UK outside term-time in tax year *a year*; undefined.
+term-time for *a child* runs from *a date* to *a second date*; undefined.
+
+% ---------------------------------------------------------------- facts about work
+% A working day is a day of more than 3 hours of work. The place is "in the UK", "overseas",
+% "crossing the UK border" (by air, by sea or through the tunnel, from boarding to
+% leaving) or, for a count of days, "anywhere".
+*a person* worked more than 3 hours *a place* on *a number* days from *a date* to *a second date*; undefined.
+*a person* worked *a number* hours *a place* on *a date*; undefined.
+*a person* travelled for work at a deductible cost for *a number* hours *a place* on *a date*; undefined.
+*a person* trained for work for *a number* hours *a place* on *a date*; undefined.
+% Hours, leave and gaps have the dates of their own block of time, not of the whole year: a case
+% that states the same sentence twice states it once.
+*a person* worked *a number* weeks of *a second number* hours *a place* from *a date* to *a second date*; undefined.
+*a person* took *a number* days of *a kind of leave* from *a date* to *a second date*; undefined.
+*a number* non-working days of *a person* fell between *a second number* and *a third number* days of leave from *a date* to *a second date*; undefined.
+*a person* had no work between two employments from *a date* to *a second date*; undefined.
+*a person* had no working day *a place* and was not on leave from *a date* to *a second date*; undefined.
+the UK work of *a person* is assessed from *a date* to *a second date*; undefined.
+the employment of *a person* consists of duties performed on board while travelling; undefined.
+the trade of *a person* consists of work done on board while travelling; undefined.
+the trade of *a person* needs *a person* to be on board while travelling; undefined.
+substantially every trip of *a person* for the job is a cross-border trip; undefined.
+*a person* made *a number* cross-border trips for the job beginning or ending in the UK in tax year *a year*; undefined.
+*a person* began a cross-border trip for the job in the UK on *a date*; undefined.
+*a person* ended a cross-border trip for the job in the UK on *a date*; undefined.
+
+% ---------------------------------------------------------------- the calendar
+tax year *a year* runs from *a date* to *a second date*.
+the later of *a date* and *a second date* is *a third date*.
+the earlier of *a date* and *a second date* is *a third date*.
+*a date* to *a second date* covers *a number* nights of tax year *a year*.
+*a date* to *a second date* shares *a number* days with *a third date* to *a fourth date*.
+*a date* falls in tax year *a year*.
+*a date* to *a second date* lies within *a third date* to *a fourth date*.
+
+% ---------------------------------------------------------------- the tests (paragraphs 3 to 17)
+*a test* is one of *a group of tests*.
+the record rules out *a test* for *a person* for tax year *a year*.
+the facts of *a person* satisfy *a test* for tax year *a year*.
+the days of *a person* satisfy *a test* for tax year *a year* leaving out *a relative*.
+*a person* meets *a test* for tax year *a year* leaving out *a relative*.
+*a person* meets some test among *a group of tests* for tax year *a year* leaving out *a relative*.
+no automatic overseas test is met by *a person* for tax year *a year* leaving out *a relative*.
+the days of *a person* in the UK in tax year *a year* are too many for the automatic overseas tests; unknown.
+*a person* is resident for tax year *a year* by *a test* leaving out *a relative*; memorable.
+*a person* is not resident for tax year *a year* by *a test* leaving out *a relative*.
+*a person* counts as resident for the earlier year *a year*.
+*a person* counts as not resident for the earlier year *a year*.
+*a person* was resident in one or more of the 3 tax years before *a year*.
+*a person* was not resident for the 2 tax years before *a year*.
+*a person* was not resident for the year before *a year* and left in the split year before it.
+*a person* met the automatic residence test for the earlier year *a year*.
+*a person* met the third automatic overseas test for the earlier year *a year*.
+
+% ---------------------------------------------------------------- the second automatic UK test
+*a place* is a home of *a person* on *a date*.
+*a date* may begin the 91 days for *a person* in tax year *a year*.
+*a person* had given up *a place* on some day from *a date* to *a second date*.
+an overseas home of *a person* stands in the way of the 91 days from *a date* to *a second date* in tax year *a year*.
+*a person* spent too much time at *a place* overseas in the tax year of death *a year*.
+
+% ---------------------------------------------------------------- work
+time spent *a place* counts as work *a second place*.
+work *a place* is the other side of work *a second place*.
+*a person* has *a number* hours recorded *a place* on *a date*.
+*a person* had *a number* hours of work *a place* on *a date*.
+*a person* had a working day *a place* on *a date*; memorable.
+*a person* had *a number* working days *a place* from *a date* to *a second date*; memorable.
+*a person* had some working day *a place* from *a date* to *a second date*.
+the net hours of *a person* working *a place* from *a date* to *a second date* are *a number*; memorable.
+the days off of *a person* from *a date* to *a second date* are *a number*; memorable.
+the reference period of *a person* working *a place* from *a date* to *a second date* is *a number* days; memorable.
+the work of *a person* is measured from *a date* to *a second date*; memorable.
+*a person* works sufficient hours *a place* from *a date* to *a second date*.
+*a person* had a significant break from work *a place* between *a date* and *a second date*.
+*a person* has a relevant job on board a vehicle aircraft or ship.
+the work tests do not apply to *a person* for tax year *a year*.
+*a person* meets the conditions of paragraph 14 for tax year *a year* with the hours from *a date* to *a second date*.
+
+% ---------------------------------------------------------------- days spent
+the travel of *a person* includes *a country*; memorable.
+*a person* has *a number* midnights in *a country* in tax year *a year*.
+the night of *a date* is a transit night of *a person*.
+*a person* has *a number* days in the UK before the deeming rule in tax year *a year*.
+*a person* has *a number* qualifying days in tax year *a year*.
+the deeming rule applies to *a person* for tax year *a year* leaving out *a relative*.
+*a person* spends *a number* days in the UK in tax year *a year* leaving out *a relative*; memorable.
+
+% ---------------------------------------------------------------- ties
+*a person* has *a tie* for tax year *a year* leaving out *a relative*; memorable.
+*a tie* counts whatever the days in earlier years.
+*a person* has *a number* UK ties other than a 90-day tie for tax year *a year* leaving out *a relative*.
+*a person* has *a number* UK ties for the deeming rule for tax year *a year* leaving out *a relative*.
+*a person* has *a number* UK ties for tax year *a year* leaving out *a relative*.
+*a person* has a relevant relationship with *a relative* in tax year *a year*.
+*a person* and *a second person* are separated before tax year *a year*.
+*a person* and *a second person* are a couple in tax year *a year*.
+*a relative* counts as resident for the family tie of *a person* for tax year *a year*.
+*a child* is treated as not resident for the family tie for tax year *a year*.
+*a child* has *a number* days in the UK outside term-time in tax year *a year*.
+*a place* gives *a person* a place to live from *a date* to *a second date*.
+*a place* is continuously available to *a person* from *a date* to *a second date* in tax year *a year*.
+*a person* needs *a number* nights at *a place* for an accommodation tie.
+*a relationship* makes a close relative.
+*a date* counts for the work tie of *a person*; memorable.
+*a person* had *a number* days counted for the work tie in tax year *a year*.
+*a country* outside the UK is named in the travel of *a person* in tax year *a year*.
+
+% ---------------------------------------------------------------- how many ties are sufficient
+more than *a number* and up to *a second number* days need *a third number* UK ties for a person *with a history*.
+the residence history of *a person* before tax year *a year* is *a history*.
+the limit of *a number* days for *a person* in tax year *a year* is *a second number* days.
+*a person* needs *a number* UK ties to be resident for tax year *a year* leaving out *a relative*.
+
+the knowledge base statutory_residence_test includes:
+
+% ================================================================ the documents
+
+Schedule 45 is published at "https://www.legislation.gov.uk/ukpga/2013/29/schedule/45".
+the text of Schedule 45 is at "sources/finance_act_2013_schedule_45.txt".
+the HMRC manual is published at "https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual".
+the text of the HMRC manual is at "sources/hmrc_residence_manual_examples.txt".
+
+% ================================================================ the outcome (paragraphs 3 to 5 and 17)
+
+section outcome is:
+
+% [BNA] The question of bna.le has a date ("the question is asked on 1990-01-01"). The
+% question here has a tax year, and one case can ask about several years: each year for
+% which the question is asked is decided by the rules, and later years then rely on it.
+rule resident with provenance Schedule 45 at paragraph 3,
+        confer "is resident in the UK for a tax year":
+a person is resident in the UK for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person is resident for tax year Y by a test leaving out nobody.
+
+rule not_resident with provenance Schedule 45 at paragraph 4,
+        confer "If neither of those tests is met for that year, P is not resident in the UK for that year.":
+a person is not resident in the UK for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person is not resident for tax year Y by a test leaving out nobody.
+
+rule deciding_test:
+the residence of a person for tax year a year Y is decided by a test
+    if the question is asked about the person for tax year Y
+    and the person is resident for tax year Y by the test leaving out nobody
+        or the person is not resident for tax year Y by the test leaving out nobody.
+
+rule tests_met:
+a person meets a test for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person meets the test for tax year Y leaving out nobody.
+
+% One automatic overseas test defeats every automatic UK test.
+rule automatic_residence_test with provenance Schedule 45 at paragraph 5,
+        confer "none of the automatic overseas tests.":
+a person is resident for tax year a year Y by a test leaving out a relative
+    if the test is one of the automatic UK tests
+    and the person meets the test for tax year Y leaving out the relative
+    and no automatic overseas test is met by the person for tax year Y leaving out the relative.
+
+rule sufficient_ties_test with provenance Schedule 45 at paragraph 17(1),
+        confer "P meets none of the automatic UK tests and none of the automatic overseas tests, but":
+a person is resident for tax year a year Y by a test leaving out a relative
+    if the person has a number T UK ties for tax year Y leaving out the relative
+    and the person needs a number N UK ties to be resident for tax year Y leaving out the relative
+    and T >= N
+    and it is not the case that
+        the person meets some test among the automatic UK tests for tax year Y leaving out the relative
+        or the person meets some test among the automatic overseas tests for tax year Y leaving out the relative
+    and the test is equal to the sufficient ties test.
+
+rule not_resident_overseas_test with provenance Schedule 45 at paragraphs 4 and 5(b):
+a person is not resident for tax year a year Y by a test leaving out a relative
+    if the test is one of the automatic overseas tests
+    and the person meets the test for tax year Y leaving out the relative.
+
+% This conclusion needs a count of days: without one, nothing shows that the tests fail.
+rule not_resident_no_test_met with provenance Schedule 45 at paragraph 4,
+        confer "If neither of those tests is met for that year":
+a person is not resident for tax year a year Y by a test leaving out a relative
+    if the person spends a number days in the UK in tax year Y leaving out the relative
+    and it is not the case that
+        the person meets some test among the automatic UK tests for tax year Y leaving out the relative
+        or the person meets some test among the automatic overseas tests for tax year Y leaving out the relative
+    and it is not the case that
+        the person has a number T UK ties for tax year Y leaving out the relative
+        and the person needs a number N UK ties to be resident for tax year Y leaving out the relative
+        and T >= N
+    and the test is equal to no test met.
+
+rule overseas_tests_recorded_as_failed:
+no automatic overseas test is met by a person for tax year a year Y leaving out a relative
+    if the record shows the person meeting none of the automatic overseas tests for tax year Y
+    and the relative is different from the person.
+
+rule overseas_tests_failed with provenance Schedule 45 at paragraph 5(b):
+no automatic overseas test is met by a person for tax year a year Y leaving out a relative
+    if the person spends a number days in the UK in tax year Y leaving out the relative
+    and it is not the case that
+        the person meets some test among the automatic overseas tests for tax year Y leaving out the relative.
+
+% [BNA] The one place where this program answers as bna.le does, on a condition: when the
+% case gives no count of days, the answer holds if the days are too many for the
+% automatic overseas tests, and it lists that sentence as unknown.
+rule overseas_tests_not_checked:
+no automatic overseas test is met by a person for tax year a year Y leaving out a relative
+    if the relative is different from the person
+    and it is not the case that
+        the record shows the person meeting none of the automatic overseas tests for tax year Y
+        or the person has a number days in the UK before the deeming rule in tax year Y
+        or the facts of the person satisfy the third automatic overseas test for tax year Y
+        or the facts of the person satisfy the fifth automatic overseas test for tax year Y
+    and the days of the person in the UK in tax year Y are too many for the automatic overseas tests.
+
+rule some_test:
+a person meets some test among a group of tests for tax year a year Y leaving out a relative
+    if a test is one of the group of tests
+    and the person meets the test for tax year Y leaving out the relative.
+
+rule meets_by_facts:
+a person meets a test for tax year a year Y leaving out a relative
+    if the facts of the person satisfy the test for tax year Y
+    and the relative is different from the person
+    and it is not the case that
+        the record rules out the test for the person for tax year Y.
+
+rule meets_by_days:
+a person meets a test for tax year a year Y leaving out a relative
+    if the days of the person satisfy the test for tax year Y leaving out the relative
+    and it is not the case that
+        the record rules out the test for the person for tax year Y.
+
+rule ruled_out:
+the record rules out a test for a person for tax year a year Y
+    if the record shows the person meeting none of a group of tests for tax year Y
+    and the test is one of the group of tests.
+
+the first automatic UK test is one of the automatic UK tests, as stated in Schedule 45 at paragraph 6, confer "There are 4 automatic UK tests.".
+the second automatic UK test is one of the automatic UK tests, as stated in Schedule 45 at paragraph 6.
+the third automatic UK test is one of the automatic UK tests, as stated in Schedule 45 at paragraph 6.
+the fourth automatic UK test is one of the automatic UK tests, as stated in Schedule 45 at paragraph 6.
+the first automatic UK test is one of the first three automatic UK tests.
+the second automatic UK test is one of the first three automatic UK tests.
+the third automatic UK test is one of the first three automatic UK tests.
+the first automatic overseas test is one of the automatic overseas tests, as stated in Schedule 45 at paragraph 11, confer "There are 5 automatic overseas tests.".
+the second automatic overseas test is one of the automatic overseas tests, as stated in Schedule 45 at paragraph 11.
+the third automatic overseas test is one of the automatic overseas tests, as stated in Schedule 45 at paragraph 11.
+the fourth automatic overseas test is one of the automatic overseas tests, as stated in Schedule 45 at paragraph 11.
+the fifth automatic overseas test is one of the automatic overseas tests, as stated in Schedule 45 at paragraph 11.
+
+% ================================================================ residence in earlier years
+
+section earlier_years is:
+
+% [BNA] The recursion through time. In bna.le, "a person is a british citizen by birth" asks
+% whether a parent was a citizen on the date of the birth, and that question asks about
+% the parent's parent. Here the question about tax year 2025 asks about 2024, 2023 and
+% 2022 for the same person. Both stop for the same reason: each step goes to an
+% earlier date, and the case says where to begin.
+rule earlier_year_recorded:
+a person counts as resident for the earlier year a year
+    if the record shows the person as resident in the UK for tax year the year.
+
+rule earlier_year_test_recorded:
+a person counts as resident for the earlier year a year
+    if the record shows the person meeting a test for tax year the year
+    and the test is in [the automatic residence test, the sufficient ties test]
+        or the test is one of the automatic UK tests.
+
+rule earlier_year_decided:
+a person counts as resident for the earlier year a year
+    if the question is asked about the person for tax year the year
+    and the person is resident for tax year the year by a test leaving out nobody.
+
+rule earlier_year_not_resident_recorded:
+a person counts as not resident for the earlier year a year
+    if the record shows the person as not resident in the UK for tax year the year.
+
+rule earlier_year_overseas_test_recorded:
+a person counts as not resident for the earlier year a year
+    if the record shows the person meeting a test for tax year the year
+    and the test is one of the automatic overseas tests.
+
+rule earlier_year_decided_not_resident:
+a person counts as not resident for the earlier year a year
+    if the question is asked about the person for tax year the year
+    and the person is not resident for tax year the year by a test leaving out nobody.
+
+rule resident_before with provenance Schedule 45 at paragraph 12(a),
+        confer "P was resident in the UK for one or more of the 3 tax years preceding year X":
+a person was resident in one or more of the 3 tax years before a year Y
+    if a number K is in [1, 2, 3]
+    and a year Z = Y - K
+    and the person counts as resident for the earlier year Z.
+
+rule not_resident_2_years with provenance Schedule 45 at paragraph 15(1)(b),
+        confer "P was resident in the UK for neither of the 2 tax years preceding year X":
+a person was not resident for the 2 tax years before a year Y
+    if a year Z = Y - 1
+    and the person counts as not resident for the earlier year Z
+    and a second year W = Y - 2
+    and the person counts as not resident for the earlier year W.
+
+rule met_automatic_residence_test:
+a person met the automatic residence test for the earlier year a year
+    if the record shows the person meeting a test for tax year the year
+    and the test is equal to the automatic residence test
+        or the test is one of the automatic UK tests.
+
+rule met_automatic_residence_test_decided:
+a person met the automatic residence test for the earlier year a year
+    if the question is asked about the person for tax year the year
+    and the person is resident for tax year the year by a test leaving out nobody
+    and the test is one of the automatic UK tests.
+
+rule met_third_overseas_test_recorded:
+a person met the third automatic overseas test for the earlier year a year
+    if the record shows the person meeting the third automatic overseas test for tax year the year.
+
+rule met_third_overseas_test_decided:
+a person met the third automatic overseas test for the earlier year a year
+    if the question is asked about the person for tax year the year
+    and the person meets the third automatic overseas test for tax year the year leaving out nobody.
+
+% ================================================================ the automatic UK tests (paragraphs 7 to 10)
+
+section automatic_uk_tests is:
+
+rule first_uk_test with provenance Schedule 45 at paragraph 7,
+        confer "P spends at least 183 days in the UK in year X.":
+the days of a person satisfy the first automatic UK test for tax year a year Y leaving out a relative
+    if the person spends a number N days in the UK in tax year Y leaving out the relative
+    and N >= 183.
+
+% ---------------------------------------------------------------- the second test: a home in the UK
+% The test asks for 91 days in a row, at least 30 of them in the tax year, with a home in
+% the UK and no overseas home that the person really uses. The rule tries the days on
+% which such a period can begin earliest; if the period fits anywhere, it fits there.
+rule second_uk_test with provenance Schedule 45 at paragraph 8,
+        confer "there is at least one period of 91 (consecutive) days in respect of which the following conditions are met":
+the facts of a person satisfy the second automatic UK test for tax year a year Y
+    if the person lived at a place with sufficient permanence or stability from a date A to a date B
+    and the place is located in the UK
+    and it is not the case that
+        the person used the place only as a holiday home or temporary retreat
+    and the person was present at the place on a number N days in tax year Y
+    and N >= 30
+    and tax year Y runs from a date F to a date G
+    and a date S may begin the 91 days for the person in tax year Y
+    and S is after or equal to A
+    and a date E is 90 days after S
+    and E is before or equal to B
+    and S to E shares a number D days with F to G
+    and D >= 30
+    and it is not the case that
+        the person had given up the place on some day from S to E
+    and it is not the case that
+        an overseas home of the person stands in the way of the 91 days from S to E in tax year Y.
+
+rule may_begin_with_a_home:
+a date may begin the 91 days for a person in tax year a year
+    if the person lived at a place with sufficient permanence or stability from the date to a second date.
+
+rule may_begin_after_a_home:
+a date may begin the 91 days for a person in tax year a year
+    if the person lived at a place with sufficient permanence or stability from a second date to a third date
+    and the date is 1 days after the third date.
+
+rule may_begin_when_moving_out:
+a date may begin the 91 days for a person in tax year a year
+    if the person had moved out of a place from the date to a second date.
+
+rule may_begin_when_moving_back:
+a date may begin the 91 days for a person in tax year a year
+    if the person had moved out of a place from a second date to a third date
+    and the date is 1 days after the third date.
+
+% The earliest 91 days that still have 30 days in the tax year begin 61 days before it.
+rule may_begin_before_the_year with provenance Schedule 45 at paragraph 8(1)(c)(ii),
+        confer "at least 30 days of that 91-day period fall within year X":
+a date may begin the 91 days for a person in tax year a year
+    if the person lived at a place with sufficient permanence or stability from a second date to a third date
+    and tax year the year runs from a fourth date to a fifth date
+    and the fourth date is 61 days after the date.
+
+rule given_up with provenance Schedule 45 at paragraph 25(5),
+        confer "does not continue to count as such merely because P continues to hold an estate or interest in it after P has moved out":
+a person had given up a place on some day from a date A to a date B
+    if the person had moved out of the place from a date C to a date D
+    and C is before or equal to B
+    and D is after or equal to A.
+
+rule overseas_home_in_the_way with provenance Schedule 45 at paragraph 8(3) and (5),
+        confer "each of those homes is a home where P spends no more than a permitted amount of time in year X.":
+an overseas home of a person stands in the way of the 91 days from a date S to a date E in tax year a year Y
+    if the person lived at a place with sufficient permanence or stability from a date A to a date B
+    and the place is located in a country
+    and the country is different from the UK
+    and it is not the case that
+        the person used the place only as a holiday home or temporary retreat
+    and the person was present at the place on a number N days in tax year Y
+    and N >= 30
+    and the later of A and S is a date L
+    and the earlier of B and E is a date M
+    and L is before or equal to M
+    and it is not the case that
+        the person had moved out of the place from a date C to a date D
+        and C is before or equal to L
+        and D is after or equal to M.
+
+rule home_on_a_day with provenance Schedule 45 at paragraph 25,
+        confer "somewhere that P uses periodically as nothing more than a holiday home or temporary retreat (or something similar) does not count as a home of P's.":
+a place is a home of a person on a date
+    if the person lived at the place with sufficient permanence or stability from a second date to a third date
+    and the date is after or equal to the second date
+    and the date is before or equal to the third date
+    and it is not the case that
+        the person used the place only as a holiday home or temporary retreat
+    and it is not the case that
+        the person had given up the place on some day from the date to the date.
+
+% ---------------------------------------------------------------- the third test: full-time work in the UK
+rule third_uk_test with provenance Schedule 45 at paragraph 9(1),
+        confer "P works sufficient hours in the UK, as assessed over a period of 365 days,":
+the facts of a person satisfy the third automatic UK test for tax year a year Y
+    if the UK work of the person is assessed from a date S to a date E
+    and E is 364 days after S
+    and tax year Y runs from a date F to a date G
+    and S to E shares a number D days with F to G
+    and D > 0
+    and the person works sufficient hours in the UK from S to E
+    and it is not the case that
+        the person had a significant break from work in the UK between S and E
+    and the person had a number U working days in the UK from S to E
+    and the person had a number O working days anywhere from S to E
+    and O >= U
+    and U * 100 > O * 75
+    and the later of S and F is a date L
+    and the earlier of E and G is a date M
+    and the person had some working day in the UK from L to M
+    and it is not the case that
+        the work tests do not apply to the person for tax year Y.
+
+% ---------------------------------------------------------------- the fourth test: death in the year
+rule fourth_uk_test with provenance Schedule 45 at paragraph 10(1),
+        confer "for each of the previous 3 tax years, P was resident in the UK by virtue of meeting the automatic residence test,":
+the facts of a person satisfy the fourth automatic UK test for tax year a year Y
+    if the person died on a date
+    and the date falls in tax year Y
+    and a year V = Y - 1
+    and the person met the automatic residence test for the earlier year V
+    and a second year W = Y - 2
+    and the person met the automatic residence test for the earlier year W
+    and a third year Z = Y - 3
+    and the person met the automatic residence test for the earlier year Z
+    and it is not the case that
+        tax year V was a split year for the person under Case a number
+    and a place is a home of the person on the date
+    and the place is located in the UK
+    and it is not the case that
+        the person spent too much time at a second place overseas in the tax year of death Y.
+
+rule too_much_time_overseas with provenance Schedule 45 at paragraph 10(2)(a),
+        confer "there were at least 30 days in year X when P was present there on that day":
+a person spent too much time at a place overseas in the tax year of death a year Y
+    if the person lived at the place with sufficient permanence or stability from a date A to a date B
+    and the place is located in a country
+    and the country is different from the UK
+    and the person was present at the place on a number N days in tax year Y
+    and N >= 30.
+
+rule every_day_overseas with provenance Schedule 45 at paragraph 10(2)(b),
+        confer "on each day of year X up to and including the day on which P died.":
+a person spent too much time at a place overseas in the tax year of death a year Y
+    if the person lived at the place with sufficient permanence or stability from a date A to a date B
+    and the place is located in a country
+    and the country is different from the UK
+    and the person was present at the place on a number N days in tax year Y
+    and the person died on a third date
+    and tax year Y runs from a date F to a date G
+    and the third date is a number D days after F
+    and N > D.
+
+% ================================================================ the automatic overseas tests (paragraphs 12 to 16)
+
+section automatic_overseas_tests is:
+
+rule first_overseas_test with provenance Schedule 45 at paragraph 12,
+        confer "the number of days in year X that P spends in the UK is less than 16, and":
+the days of a person satisfy the first automatic overseas test for tax year a year Y leaving out a relative
+    if the person was resident in one or more of the 3 tax years before Y
+    and the person spends a number N days in the UK in tax year Y leaving out the relative
+    and N < 16
+    and it is not the case that
+        the person died on a date
+        and the date falls in tax year Y.
+
+rule second_overseas_test with provenance Schedule 45 at paragraph 13,
+        confer "the number of days that P spends in the UK in year X is less than 46.":
+the days of a person satisfy the second automatic overseas test for tax year a year Y leaving out a relative
+    if the person spends a number N days in the UK in tax year Y leaving out the relative
+    and N < 46
+    and it is not the case that
+        the person was resident in one or more of the 3 tax years before Y.
+
+rule third_overseas_test with provenance Schedule 45 at paragraph 14(1),
+        confer "P works sufficient hours overseas, as assessed over year X,":
+the facts of a person satisfy the third automatic overseas test for tax year a year Y
+    if tax year Y runs from a date F to a date G
+    and the person meets the conditions of paragraph 14 for tax year Y with the hours from F to G.
+
+% The limit of 90 days ignores the days that the deeming rule adds (paragraph 14(2)(b)).
+rule paragraph_14 with provenance Schedule 45 at paragraph 14(1) and (2),
+        confer "the number of days in year X on which P does more than 3 hours' work in the UK is less than 31, and":
+a person meets the conditions of paragraph 14 for tax year a year Y with the hours from a date S to a date E
+    if the person works sufficient hours overseas from S to E
+    and it is not the case that
+        the person had a significant break from work overseas between S and E
+    and tax year Y runs from a date F to a date G
+    and the person had a number W working days in the UK from F to G
+    and W < 31
+    and the person has a number N days in the UK before the deeming rule in tax year Y
+    and N < 91
+    and it is not the case that
+        the work tests do not apply to the person for tax year Y.
+
+rule fourth_overseas_test with provenance Schedule 45 at paragraph 15(1),
+        confer "the number of days that P spends in the UK in year X is less than 46.":
+the days of a person satisfy the fourth automatic overseas test for tax year a year Y leaving out a relative
+    if the person died on a date
+    and the date falls in tax year Y
+    and the person was not resident for the 2 tax years before Y
+        or the person was not resident for the year before Y and left in the split year before it
+    and the person spends a number N days in the UK in tax year Y leaving out the relative
+    and N < 46.
+
+rule left_in_a_split_year with provenance Schedule 45 at paragraph 15(2),
+        confer "the tax year before that was a split year as respects P because the circumstances of the case fell within Case 1, Case 2 or Case 3":
+a person was not resident for the year before a year Y and left in the split year before it
+    if a year Z = Y - 1
+    and the person counts as not resident for the earlier year Z
+    and a second year W = Y - 2
+    and tax year W was a split year for the person under Case a number
+    and the number is in [1, 2, 3].
+
+% The hours are those from the start of the year to the day before the death.
+rule fifth_overseas_test with provenance Schedule 45 at paragraph 16(1) and (3),
+        confer "P would meet the third automatic overseas test for year X if paragraph 14 were read with the relevant modifications.":
+the facts of a person satisfy the fifth automatic overseas test for tax year a year Y
+    if the person died on a date
+    and the date falls in tax year Y
+    and a year Z = Y - 1
+    and the person met the third automatic overseas test for the earlier year Z
+    and a second year W = Y - 2
+    and the person met the third automatic overseas test for the earlier year W
+        or tax year W was a split year for the person under Case 1
+    and tax year Y runs from a date F to a date G
+    and the date is 1 days after a date E
+    and the person meets the conditions of paragraph 14 for tax year Y with the hours from F to E.
+
+% ================================================================ the sufficient ties test (paragraphs 17 to 20)
+
+section sufficient_ties is:
+
+more than 15 and up to 45 days need 4 UK ties for a person resident before, as stated in Schedule 45 at paragraph 18, confer "More than 15 but not more than 45: At least 4".
+more than 45 and up to 90 days need 3 UK ties for a person resident before, as stated in Schedule 45 at paragraph 18, confer "More than 45 but not more than 90: At least 3".
+more than 90 and up to 120 days need 2 UK ties for a person resident before, as stated in Schedule 45 at paragraph 18, confer "More than 90 but not more than 120: At least 2".
+more than 120 and up to 366 days need 1 UK ties for a person resident before, as stated in Schedule 45 at paragraph 18, confer "More than 120: At least 1".
+more than 45 and up to 90 days need 4 UK ties for a person not resident before, as stated in Schedule 45 at paragraph 19, confer "More than 45 but not more than 90: All 4".
+more than 90 and up to 120 days need 3 UK ties for a person not resident before, as stated in Schedule 45 at paragraph 19, confer "More than 90 but not more than 120: At least 3".
+more than 120 and up to 366 days need 2 UK ties for a person not resident before, as stated in Schedule 45 at paragraph 19, confer "More than 120: At least 2".
+
+rule history_resident with provenance Schedule 45 at paragraph 18:
+the residence history of a person before tax year a year Y is a history
+    if the person was resident in one or more of the 3 tax years before Y
+    and the history is equal to resident before.
+
+rule history_not_resident with provenance Schedule 45 at paragraph 19:
+the residence history of a person before tax year a year Y is a history
+    if the person has a number days in the UK before the deeming rule in tax year Y
+    and it is not the case that
+        the person was resident in one or more of the 3 tax years before Y
+    and the history is equal to not resident before.
+
+rule ties_needed with provenance Schedule 45 at paragraph 17(3),
+        confer "Whether P has “sufficient” UK ties for year X will depend on":
+a person needs a number N UK ties to be resident for tax year a year Y leaving out a relative
+    if the person spends a number D days in the UK in tax year Y leaving out the relative
+    and the residence history of the person before tax year Y is a history
+    and more than a number L and up to a number U days need N UK ties for a person the history
+    and the limit of L days for the person in tax year Y is a number M days
+    and D > M
+    and the limit of U days for the person in tax year Y is a number V days
+    and D <= V.
+
+rule ties_needed_answer:
+a person needs a number N UK ties to be resident for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person needs N UK ties to be resident for tax year Y leaving out nobody.
+
+rule ties_missing:
+a number K of the ties of a person are missing for tax year a year Y
+    if the person needs a number N UK ties to be resident for tax year Y
+    and the person has a number T UK ties for tax year Y
+    and T < N
+    and K = N - T.
+
+% ---------------------------------------------------------------- when the person dies in the year (paragraph 20)
+rule limit_in_an_ordinary_year:
+the limit of a number L days for a person in tax year a year Y is a number M days
+    if the person has a number days in the UK before the deeming rule in tax year Y
+    and it is not the case that
+        the person died on a date
+        and the date falls in tax year Y
+    and M = L.
+
+rule no_lower_limit_on_death with provenance Schedule 45 at paragraph 20(1),
+        confer "were omitted from the first column of the Table.":
+the limit of a number L days for a person in tax year a year Y is a number M days
+    if L = 15
+    and the person died on a date
+    and the date falls in tax year Y
+    and M = -1.
+
+% The months are the whole months after the month of the death, to the end of March.
+rule limit_reduced_on_death with provenance Schedule 45 at paragraph 20(2) to (4),
+        confer "if the death occurs before 1 March in year X":
+the limit of a number L days for a person in tax year a year Y is a number M days
+    if L != 15
+    and the person died on a date
+    and the date falls in tax year Y
+    and a number K = (Y - 2013) * 12
+    and a second date is K months after 2014-03-31
+    and the second date is a number A months after the date
+    and M = L - round(L * A / 12).
+
+% ================================================================ days spent in the UK (paragraphs 22 to 24)
+
+section days_spent is:
+
+rule tax_year:
+tax year a year Y runs from a date to a second date
+    if a number M = (Y - 2013) * 12
+    and the date is M months after 2013-04-06
+    and the second date is M months after 2014-04-05.
+
+rule falls_in_the_year:
+a date falls in tax year a year Y
+    if tax year Y runs from a second date to a third date
+    and the date is after or equal to the second date
+    and the date is before or equal to the third date.
+
+rule later_first:
+the later of a date and a second date is a third date
+    if the date is after or equal to the second date
+    and the third date is equal to the date.
+
+rule later_second:
+the later of a date and a second date is a third date
+    if the date is before the second date
+    and the third date is equal to the second date.
+
+rule earlier_first:
+the earlier of a date and a second date is a third date
+    if the date is before or equal to the second date
+    and the third date is equal to the date.
+
+rule earlier_second:
+the earlier of a date and a second date is a third date
+    if the date is after the second date
+    and the third date is equal to the second date.
+
+rule shared_days:
+a date A to a date B shares a number N days with a date C to a date D
+    if the later of A and C is a date L
+    and the earlier of B and D is a date M
+    and M is a number K days after L
+    and N = max(K + 1, 0).
+
+rule lies_within:
+a date A to a date B lies within a date C to a date D
+    if A is after or equal to C
+    and B is before or equal to D.
+
+% A stay from arrival to departure has one night for each day but the last.
+rule nights_of_a_stay with provenance Schedule 45 at paragraph 22(1),
+        confer "If P is present in the UK at the end of a day, that day counts as a day spent by P in the UK.":
+a date A to a date B covers a number N nights of tax year a year Y
+    if tax year Y runs from a date F to a date G
+    and a date H is 1 days after G
+    and the later of A and F is a date L
+    and the earlier of B and H is a date M
+    and M is a number K days after L
+    and N = max(K, 0).
+
+% [BNA] Both programs count days. bna.le is told how many days a person "was absent from
+% the UK" in each year (sections 1(4) and 3(3)(c)). This program accepts such a count, and it
+% also makes the count itself from the dates of arrival and departure.
+rule midnights_stated:
+a person has a number N midnights in a country in tax year a year Y
+    if the person was in the country at the end of N days in tax year Y.
+
+rule travel_recorded:
+the travel of a person includes a country
+    if the person was in the country from a date to a second date.
+
+rule midnights_counted:
+a person has a number N midnights in a country in tax year a year Y
+    if the travel of the person includes the country
+    and it is not the case that
+        the person was in the country at the end of a number days in tax year Y
+    and N is the sum of each number X such that
+        the person was in the country from a date A to a date B
+        and A to B covers X nights of tax year Y
+    and N > 0
+        or the question is asked about the person for tax year Y.
+
+rule transit_night with provenance Schedule 45 at paragraph 22(3),
+        confer "between arrival and departure, P does not engage in activities that are to a substantial extent unrelated to P's passage through the UK.":
+the night of a date is a transit night of a person
+    if the person was in the UK from the date to a second date
+    and the second date is 1 days after the date
+    and the person arrived in the UK as a passenger on the date
+    and it is not the case that
+        the activities of the person after arriving on the date were substantially unrelated to passing through the UK.
+
+rule days_before_deeming with provenance Schedule 45 at paragraph 22(2) and (6),
+        confer "the maximum number of days to which sub-paragraph (2) may apply in reliance on sub-paragraph (4) is limited to 60":
+a person has a number N days in the UK before the deeming rule in tax year a year Y
+    if the person has a number M midnights in the UK in tax year Y
+    and a number T is the count of each date such that
+        the night of the date is a transit night of the person
+        and the date falls in tax year Y
+    and a number A is the sum of each number X such that
+        exceptional circumstances kept the person from leaving the UK as intended on X days in tax year Y
+    and a number B is the sum of each number Z such that
+        exceptional circumstances kept the person from leaving the UK as intended from a date C to a date D
+        and C to D covers Z nights of tax year Y
+    and N = M - T - min(A + B, 60).
+
+% The day of departure is itself a day on which the person is in the UK, but not at the end
+% of it. So it is a qualifying day, unless the person comes back the same day.
+rule qualifying_days with provenance Schedule 45 at paragraph 23(3)(b),
+        confer "the number of days in that tax year when P is present in the UK at some point in the day but not at the end of the day":
+a person has a number N qualifying days in tax year a year Y
+    if the person has a number days in the UK before the deeming rule in tax year Y
+    and a number A is the sum of each number X such that
+        the person was in the UK for part of X days in tax year Y but not at the end of them
+    and a number B is the count of each date such that
+        the person was in the UK from a second date to the date
+        and the date falls in tax year Y
+        and it is not the case that
+            the person was in the UK from a third date to a fourth date
+            and the third date is before or equal to the date
+            and the fourth date is after the date
+    and N = A + B.
+
+rule deeming_rule with provenance Schedule 45 at paragraph 23(3),
+        confer "P has at least 3 UK ties for a tax year,":
+the deeming rule applies to a person for tax year a year Y leaving out a relative
+    if the person has a number Q qualifying days in tax year Y
+    and Q > 30
+    and the person was resident in one or more of the 3 tax years before Y
+    and the person has a number T UK ties for the deeming rule for tax year Y leaving out the relative
+    and T >= 3.
+
+rule days_with_deeming with provenance Schedule 45 at paragraph 23(4),
+        confer "each subsequent qualifying day in the tax year is to be treated as a day spent by P in the UK.":
+a person spends a number N days in the UK in tax year a year Y leaving out a relative
+    if the deeming rule applies to the person for tax year Y leaving out the relative
+    and the person has a number B days in the UK before the deeming rule in tax year Y
+    and the person has a number Q qualifying days in tax year Y
+    and N = B + Q - 30.
+
+rule days_without_deeming with provenance Schedule 45 at paragraph 23(1),
+        confer "that day does not count as a day spent by P in the UK.":
+a person spends a number N days in the UK in tax year a year Y leaving out a relative
+    if the person has N days in the UK before the deeming rule in tax year Y
+    and the relative is different from the person
+    and it is not the case that
+        the deeming rule applies to the person for tax year Y leaving out the relative.
+
+rule days_answer:
+a person spends a number N days in the UK in tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person spends N days in the UK in tax year Y leaving out nobody.
+
+% ================================================================ work (paragraphs 9(2), 14(3) and 26 to 30)
+
+section work is:
+
+work in the UK is the other side of work overseas.
+work overseas is the other side of work in the UK.
+
+time spent in the UK counts as work in the UK, as stated in Schedule 45 at paragraph 27(1), confer "Work is done where it is actually done, regardless of where the employment is held or the trade is carried on by P.".
+time spent overseas counts as work overseas, as stated in Schedule 45 at paragraph 27(1), confer "Work is done where it is actually done, regardless of where the employment is held or the trade is carried on by P.".
+time spent crossing the UK border counts as work overseas, as stated in Schedule 45 at paragraph 27(2), confer "is assumed to be done overseas even during the part of the journey in or over the UK.".
+time spent in the UK counts as work anywhere.
+time spent overseas counts as work anywhere.
+time spent crossing the UK border counts as work anywhere.
+
+% ---------------------------------------------------------------- a working day
+rule hours_worked with provenance Schedule 45 at paragraph 26(1),
+        confer "P is considered to be “working” (or doing “work”) at any time when P is doing something":
+a person has a number H hours recorded a place on a date
+    if the person worked H hours a second place on the date
+    and time spent the second place counts as work the place.
+
+% On a journey whose cost would not be deductible, only the work done on the way counts:
+% a case states it as hours worked.
+rule hours_travelled with provenance Schedule 45 at paragraph 26(4),
+        confer "Time spent travelling counts as time spent working":
+a person has a number H hours recorded a place on a date
+    if the person travelled for work at a deductible cost for H hours a second place on the date
+    and time spent the second place counts as work the place.
+
+rule hours_trained with provenance Schedule 45 at paragraph 26(5),
+        confer "Time spent undertaking training counts as time spent working if":
+a person has a number H hours recorded a place on a date
+    if the person trained for work for H hours a second place on the date
+    and time spent the second place counts as work the place.
+
+rule hours_of_a_day:
+a person had a number H hours of work a place on a date
+    if the person has a number hours recorded the place on the date
+    and H is the sum of each number X such that
+        the person has X hours recorded the place on the date.
+
+rule working_day with provenance Schedule 45 at paragraph 35(2),
+        confer "P works in the UK for a day if P does more than 3 hours' work in the UK on that day.":
+a person had a working day a place on a date
+    if the person had a number H hours of work the place on the date
+    and H > 3.
+
+rule working_days_stated:
+a person had a number N working days a place from a date S to a date E
+    if the person worked more than 3 hours the place on N days from S to E.
+
+rule working_days_counted:
+a person had a number N working days a place from a date S to a date E
+    if the person had some working day the place from S to E
+    and it is not the case that
+        the person worked more than 3 hours the place on a number days from S to E
+    and N is the count of each date such that
+        the person had a working day the place on the date
+        and the date is after or equal to S
+        and the date is before or equal to E.
+
+rule no_working_days:
+a person had a number N working days a place from a date S to a date E
+    if the question is asked about the person for tax year a year
+    and time spent a second place counts as work the place
+    and S is before or equal to E
+    and it is not the case that
+        the person had some working day the place from S to E
+        or the person worked more than 3 hours the place on a number days from S to E
+    and N = 0.
+
+rule some_working_day_stated:
+a person had some working day a place from a date S to a date E
+    if the person worked more than 3 hours the place on a number N days from a date C to a date D
+    and N > 0
+    and C is after or equal to S
+    and D is before or equal to E.
+
+rule some_working_day_dated:
+a person had some working day a place from a date S to a date E
+    if the person had a working day the place on a date
+    and the date is after or equal to S
+    and the date is before or equal to E.
+
+% ---------------------------------------------------------------- sufficient hours: the five steps
+% The same five steps serve twice: for work in the UK over 365 days (paragraph 9(2)), and for
+% work overseas over the tax year (paragraph 14(3)), with the two places exchanged.
+rule measured_over_the_year with provenance Schedule 45 at paragraph 14(1)(a),
+        confer "P works sufficient hours overseas, as assessed over year X,":
+the work of a person is measured from a date S to a date E
+    if the question is asked about the person for tax year a year Y
+    and tax year Y runs from S to E.
+
+rule measured_over_365_days with provenance Schedule 45 at paragraph 9(1)(a),
+        confer "P works sufficient hours in the UK, as assessed over a period of 365 days,":
+the work of a person is measured from a date S to a date E
+    if the UK work of the person is assessed from S to E.
+
+rule measured_until_the_death with provenance Schedule 45 at paragraph 16(3)(a),
+        confer "the period from the start of year X up to and including the day before the day of P's death":
+the work of a person is measured from a date S to a date E
+    if the question is asked about the person for tax year a year Y
+    and the person died on a date
+    and the date falls in tax year Y
+    and tax year Y runs from S to a second date
+    and the date is 1 days after E.
+
+rule sufficient_hours_recorded:
+a person works sufficient hours a place from a date S to a date E
+    if the record shows the person working sufficient hours the place from S to E.
+
+rule sufficient_hours with provenance Schedule 45 at paragraphs 9(2) and 14(3) step 5,
+        confer "Divide P's net overseas hours by the number resulting from step 4.":
+a person works sufficient hours a place from a date S to a date E
+    if the reference period of the person working the place from S to E is a number R days
+    and the net hours of the person working the place from S to E are a number H
+    and a number W = max(floor(R / 7), 1)
+    and H / W >= 35.
+
+% State the hours without those of the disregarded days (step 1 and step 2): the days of
+% more than 3 hours of work on the other side.
+rule net_hours with provenance Schedule 45 at paragraphs 9(2) and 14(3) step 2,
+        confer "but ignoring any hours that P works overseas on disregarded days.":
+the net hours of a person working a place from a date S to a date E are a number H
+    if the work of the person is measured from S to E
+    and the person worked a number weeks of a second number hours the place from a date C to a date D
+    and C to D lies within S to E
+    and H is the sum of each number X such that
+        the person worked a number W weeks of a number K hours the place from a date A to a date B
+        and A to B lies within S to E
+        and X = W * K.
+
+rule reference_period with provenance Schedule 45 at paragraphs 9(2) and 14(3) step 3,
+        confer "The result is referred to as the “reference period”.":
+the reference period of a person working a place from a date S to a date E is a number R days
+    if the work of the person is measured from S to E
+    and work the place is the other side of work a second place
+    and the person worked a number weeks of a second number hours the place from a date A to a date B
+    and A to B lies within S to E
+    and E is a number K days after S
+    and the person had a number D working days the second place from S to E
+    and the days off of the person from S to E are a number L
+    and R = K + 1 - D - L.
+
+% Leave counts only so far as it is reasonable, and never on a disregarded day (28(3)):
+% state the reasonable days that are left.
+rule days_off with provenance Schedule 45 at paragraph 28,
+        confer "if the gap lasts for more than 15 days, only 15 days may be subtracted, and":
+the days off of a person from a date S to a date E are a number L
+    if the work of the person is measured from S to E
+    and the person worked a number weeks of a second number hours a place from a date C to a date D
+    and C to D lies within S to E
+    and a number A is the sum of each number X such that
+        the person took X days of a kind of leave from a date F to a date G
+        and F to G lies within S to E
+        and the kind of leave is in [annual leave, parenting leave, sick leave]
+    and a number B is the sum of each number Z such that
+        Z non-working days of the person fell between a number P and a number Q days of leave from a date H to a date I
+        and H to I lies within S to E
+        and P >= 3
+        and Q >= 3
+    and a number J is the sum of each number V such that
+        the person had no work between two employments from a date M to a date N
+        and M to N shares a number K days with S to E
+        and V = min(K, 15)
+    and L = floor(A) + B + min(J, 30).
+
+rule significant_break with provenance Schedule 45 at paragraph 29,
+        confer "if at least 31 days go by and not one of those days is":
+a person had a significant break from work a place between a date S and a date E
+    if the person had no working day the place and was not on leave from a date A to a date B
+    and A to B shares a number N days with S to E
+    and N >= 31.
+
+% ---------------------------------------------------------------- jobs on board a vehicle, aircraft or ship
+rule relevant_job with provenance Schedule 45 at paragraph 30,
+        confer "substantially all of the trips made in performing those duties or carrying on those activities are ones that involve crossing an international boundary at sea, in the air or on land":
+a person has a relevant job on board a vehicle aircraft or ship
+    if substantially every trip of the person for the job is a cross-border trip
+    and the employment of the person consists of duties performed on board while travelling
+        or the trade of the person consists of work done on board while travelling
+            and the trade of the person needs the person to be on board while travelling.
+
+rule work_tests_do_not_apply with provenance Schedule 45 at paragraphs 9(3) and 14(4),
+        confer "at least 6 of the trips that P makes in year X as part of that job are cross-border trips that either begin in the UK, end in the UK or begin and end in the UK.":
+the work tests do not apply to a person for tax year a year Y
+    if the person has a relevant job on board a vehicle aircraft or ship
+    and the person made a number N cross-border trips for the job beginning or ending in the UK in tax year Y
+    and N >= 6.
+
+% ================================================================ the UK ties (paragraphs 31 to 38)
+
+section uk_ties is:
+
+rule tie_answer:
+a person has a tie for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person has the tie for tax year Y leaving out nobody.
+
+rule number_of_ties_answer:
+a person has a number N UK ties for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person has N UK ties for tax year Y leaving out nobody.
+
+% Each type of tie counts once, however many relatives or homes give it (31(4)).
+rule number_of_ties with provenance Schedule 45 at paragraph 31,
+        confer "each tie of P's must be of a different type.":
+a person has a number N UK ties for tax year a year Y leaving out a relative
+    if the person has a number A UK ties other than a 90-day tie for tax year Y leaving out the relative
+    and a number B is the count of each tie such that
+        the tie is equal to the 90-day tie
+        and the person has the tie for tax year Y leaving out the relative
+    and N = A + B.
+
+rule other_ties_recorded:
+a person has a number N UK ties other than a 90-day tie for tax year a year Y leaving out a relative
+    if the record shows the person with N UK ties other than a 90-day tie for tax year Y
+    and the relative is different from the person.
+
+rule other_ties_counted with provenance Schedule 45 at paragraph 31(2) and (3),
+        confer "each of the following types of tie counts as a UK tie":
+a person has a number N UK ties other than a 90-day tie for tax year a year Y leaving out a relative
+    if the relative is different from the person
+    and it is not the case that
+        the record shows the person with a number UK ties other than a 90-day tie for tax year Y
+    and N is the count of each tie such that
+        the tie counts whatever the days in earlier years
+        and the person has the tie for tax year Y leaving out the relative.
+
+the family tie counts whatever the days in earlier years.
+the accommodation tie counts whatever the days in earlier years.
+the work tie counts whatever the days in earlier years.
+the country tie counts whatever the days in earlier years.
+
+% ---------------------------------------------------------------- family tie (paragraphs 32 and 33)
+rule family_tie_couple with provenance Schedule 45 at paragraph 32(1),
+        confer "that other person is someone who is resident in the UK for year X.":
+a person has a tie for tax year a year Y leaving out a relative
+    if the person and a second person are a couple in tax year Y
+    and the second person is different from the relative
+    and the second person counts as resident for the family tie of the person for tax year Y
+    and the tie is equal to the family tie.
+
+% The relationship runs one way: a child under 18 gives a parent a family tie, but a parent
+% gives the child none (32(2)(c)). So a chain of family ties never comes back to
+% its start through a child.
+rule family_tie_child with provenance Schedule 45 at paragraph 32(2)(c) and (3),
+        confer "if P sees the child in the UK on fewer than 61 days (in total) in":
+a person has a tie for tax year a year Y leaving out a relative
+    if a child is a child of the person
+    and the person has a relevant relationship with the child in tax year Y
+    and the child is different from the relative
+    and the person saw the child in the UK on a number N days in tax year Y
+    and N >= 61
+    and the child counts as resident for the family tie of the person for tax year Y
+    and the tie is equal to the family tie.
+
+rule couple_married with provenance Schedule 45 at paragraph 32(2)(a),
+        confer "P and the other person are husband and wife or civil partners and, in either case, are not separated,":
+a person and a second person are a couple in tax year a year Y
+    if the person and the second person are married or civil partners in tax year Y
+        or the second person and the person are married or civil partners in tax year Y
+    and it is not the case that
+        the person and the second person are separated before tax year Y
+        or the second person and the person are separated before tax year Y.
+
+rule couple_living_together with provenance Schedule 45 at paragraph 32(2)(b),
+        confer "P and the other person are living together as if they were a married couple or civil partners, or":
+a person and a second person are a couple in tax year a year Y
+    if the person and the second person are living together as a couple in tax year Y
+        or the second person and the person are living together as a couple in tax year Y.
+
+% The tie needs the relationship "at any time" in the year, so a separation prevents it only
+% if it began before the year did.
+rule separated with provenance Schedule 45 at paragraph 32(5),
+        confer "in circumstances where the separation is likely to be permanent.":
+a person and a second person are separated before tax year a year Y
+    if the person and the second person have been separated since a date by a ground
+    and the ground is in [court order, deed of separation, likely permanent separation]
+    and tax year Y runs from a second date to a third date
+    and the date is before or equal to the second date.
+
+rule child_under_18 with provenance Schedule 45 at paragraph 32(2)(c),
+        confer "the other person is a child of P's and is under the age of 18.":
+a person has a relevant relationship with a child in tax year a year Y
+    if the child is a child of the person
+    and the child was born on a date
+    and tax year Y runs from a second date to a third date
+    and the date is before or equal to the third date
+    and a fourth date is 216 months after the date
+    and the fourth date is after the second date.
+
+rule child_under_18_stated with provenance Schedule 45 at paragraph 32(2)(c):
+a person has a relevant relationship with a child in tax year a year Y
+    if the child is a child of the person
+    and the child is under 18 for the whole of tax year Y.
+
+rule family_member_recorded:
+a relative counts as resident for the family tie of a person for tax year a year Y
+    if the record shows the relative as resident in the UK for tax year Y
+    and the relative is different from the person
+    and it is not the case that
+        the relative is treated as not resident for the family tie for tax year Y.
+
+% [BNA] The recursion through the family. In bna.le a child's citizenship asks about the
+% parents, who are older, so the questions come to an end. Here a husband's residence may
+% ask about the wife's for the same year, and hers about his. The Schedule stops this
+% itself: when it asks whether she is resident, it leaves out her tie with him.
+rule family_member_decided with provenance Schedule 45 at paragraph 33(2),
+        confer "is to be disregarded in deciding whether that family member is someone who is resident in the UK for year X.":
+a relative counts as resident for the family tie of a person for tax year a year Y
+    if the question is asked about the relative for tax year Y
+    and the relative is resident for tax year Y by a test leaving out the person
+    and it is not the case that
+        the relative is treated as not resident for the family tie for tax year Y.
+
+rule child_at_school with provenance Schedule 45 at paragraph 33(3) and (4),
+        confer "is resident in the UK for year X but would not be so resident if the time spent in full-time education in the UK in that year were disregarded.":
+a child is treated as not resident for the family tie for tax year a year Y
+    if the child is in full-time education in the UK in tax year Y
+    and the child would not be resident in the UK for tax year Y without the time in full-time education
+    and the child has a number N days in the UK outside term-time in tax year Y
+    and N < 21.
+
+rule days_outside_term_stated:
+a child has a number N days in the UK outside term-time in tax year a year Y
+    if the child spent N days in the UK outside term-time in tax year Y.
+
+rule days_outside_term_counted with provenance Schedule 45 at paragraph 33(6),
+        confer "half-term breaks and other breaks when teaching is not provided during a term are considered to form part of “term-time”.":
+a child has a number N days in the UK outside term-time in tax year a year Y
+    if term-time for the child runs from a date to a second date
+    and the date falls in tax year Y
+        or the second date falls in tax year Y
+    and it is not the case that
+        the child spent a number days in the UK outside term-time in tax year Y
+    and tax year Y runs from a date F to a date G
+    and the child has a number M midnights in the UK in tax year Y
+    and a number T is the sum of each number X such that
+        the child was in the UK from a date A to a date B
+        and B is 1 days after a date E
+        and term-time for the child runs from a date C to a date D
+        and the later of C and F is a date S
+        and the earlier of D and G is a date Z
+        and A to E shares X days with S to Z
+    and N = M - T.
+
+% ---------------------------------------------------------------- accommodation tie (paragraph 34)
+rule accommodation_tie with provenance Schedule 45 at paragraph 34(1),
+        confer "that place is available to P during year X for a continuous period of at least 91 days, and":
+a person has a tie for tax year a year Y leaving out a relative
+    if the relative is different from the person
+    and a place is continuously available to the person from a date S to a date E in tax year Y
+    and the place is located in the UK
+    and E is a number D days after S
+    and D + 1 >= 91
+    and the person spent a number N nights at the place in tax year Y
+    and the person needs a number K nights at the place for an accommodation tie
+    and N >= K
+    and the tie is equal to the accommodation tie.
+
+rule place_to_live_home with provenance Schedule 45 at paragraph 34(3)(a),
+        confer "P's home or at least one of P's homes (if P has more than one) is in the UK, or":
+a place gives a person a place to live from a date to a second date
+    if the person lived at the place with sufficient permanence or stability from the date to the second date.
+
+rule place_to_live_available with provenance Schedule 45 at paragraph 34(3) and (4),
+        confer "accommodation is otherwise available to P where P can live when P is in the UK.":
+a place gives a person a place to live from a date to a second date
+    if the place was available to the person from the date to the second date.
+
+rule available_in_the_year:
+a place is continuously available to a person from a date S to a date E in tax year a year Y
+    if the place gives the person a place to live from a date A to a date B
+    and tax year Y runs from a date F to a date G
+    and the later of A and F is S
+    and the earlier of B and G is E
+    and S is before or equal to E.
+
+rule available_with_a_gap with provenance Schedule 45 at paragraph 34(2),
+        confer "If there is a gap of fewer than 16 days between periods in year X when a particular place is available to P":
+a place is continuously available to a person from a date S to a date E in tax year a year Y
+    if the place gives the person a place to live from a date A to a date B
+    and A falls in tax year Y
+    and tax year Y runs from a date F to a date G
+    and the earlier of B and G is E
+    and the place gives the person a place to live from a date C to a date D
+    and D is before A
+    and the place is continuously available to the person from S to D in tax year Y
+    and A is a number K days after D
+    and K - 1 < 16.
+
+rule nights_needed_close_relative with provenance Schedule 45 at paragraph 34(5),
+        confer "If the accommodation is the home of a close relative of P's":
+a person needs a number K nights at a place for an accommodation tie
+    if the place is the home of a relative
+    and the relative is related to the person as a relationship
+    and the relationship makes a close relative
+    and K = 16.
+
+rule nights_needed with provenance Schedule 45 at paragraph 34(1)(c),
+        confer "P spends at least one night at that place in that year.":
+a person needs a number K nights at a place for an accommodation tie
+    if the person spent a number nights at the place in tax year a year
+    and it is not the case that
+        the place is the home of a relative
+        and the relative is related to the person as a relationship
+        and the relationship makes a close relative
+    and K = 1.
+
+parent makes a close relative, as stated in Schedule 45 at paragraph 34(6)(a), confer "a parent or grandparent,".
+grandparent makes a close relative, as stated in Schedule 45 at paragraph 34(6)(a), confer "a parent or grandparent,".
+brother makes a close relative, as stated in Schedule 45 at paragraph 34(6)(b), confer "a brother or sister,".
+sister makes a close relative, as stated in Schedule 45 at paragraph 34(6)(b), confer "a brother or sister,".
+adult child makes a close relative, as stated in Schedule 45 at paragraph 34(6)(c), confer "a child aged 18 or over, or".
+adult grandchild makes a close relative, as stated in Schedule 45 at paragraph 34(6)(d), confer "a grandchild aged 18 or over,".
+
+% ---------------------------------------------------------------- work tie (paragraphs 35 and 36)
+rule work_tie with provenance Schedule 45 at paragraph 35(1),
+        confer "P works in the UK for at least 40 days (whether continuously or intermittently) in year X.":
+a person has a tie for tax year a year Y leaving out a relative
+    if the relative is different from the person
+    and the person had a number N days counted for the work tie in tax year Y
+    and N >= 40
+    and the tie is equal to the work tie.
+
+rule work_tie_days:
+a person had a number N days counted for the work tie in tax year a year Y
+    if tax year Y runs from a date F to a date G
+    and it is not the case that
+        the person has a relevant job on board a vehicle aircraft or ship
+    and the person had N working days in the UK from F to G.
+
+rule work_tie_days_on_board with provenance Schedule 45 at paragraph 36(2):
+a person had a number N days counted for the work tie in tax year a year Y
+    if the person has a relevant job on board a vehicle aircraft or ship
+    and tax year Y runs from a date F to a date G
+    and a number A is the sum of each number X such that
+        the person worked more than 3 hours in the UK on X days from F to G
+    and a number B is the count of each date such that
+        the date counts for the work tie of the person
+        and the date falls in tax year Y
+    and N = A + B.
+
+rule trip_begins_in_the_uk with provenance Schedule 45 at paragraph 36(3)(a) and (6),
+        confer "if the trip begins in the UK, P is assumed to do more than 3 hours' work in the UK on the day on which it begins,":
+a date counts for the work tie of a person
+    if the person began a cross-border trip for the job in the UK on the date.
+
+rule trip_ends_in_the_uk with provenance Schedule 45 at paragraph 36(3)(b),
+        confer "if the trip ends in the UK, P is assumed to do fewer than 3 hours' work in the UK on the day on which it ends.":
+a date counts for the work tie of a person
+    if the person had a working day in the UK on the date
+    and it is not the case that
+        the person ended a cross-border trip for the job in the UK on the date.
+
+% ---------------------------------------------------------------- 90-day tie (paragraph 37)
+% Read literally, the days of the earlier years include any that the deeming rule added in
+% them. They are left out only when the 90-day tie is counted for the deeming
+% rule itself (paragraph 23(5)).
+rule ninety_day_tie with provenance Schedule 45 at paragraph 37,
+        confer "P has a 90-day tie for year X if P has spent more than 90 days in the UK in":
+a person has a tie for tax year a year Y leaving out a relative
+    if the relative is different from the person
+    and a number K is in [1, 2]
+    and a year Z = Y - K
+    and the person spends a number N days in the UK in tax year Z leaving out nobody
+    and N > 90
+    and the tie is equal to the 90-day tie.
+
+rule ties_for_deeming with provenance Schedule 45 at paragraph 23(5),
+        confer "qualifying days in excess of 30 are not to be treated as days spent by P in the UK":
+a person has a number N UK ties for the deeming rule for tax year a year Y leaving out a relative
+    if the person has a number A UK ties other than a 90-day tie for tax year Y leaving out the relative
+    and a year V = Y - 1
+    and a year W = Y - 2
+    and a number B is the count of each year such that
+        the year is in [V, W]
+        and the person has a number D days in the UK before the deeming rule in tax year the year
+        and D > 90
+    and N = A + min(B, 1).
+
+% ---------------------------------------------------------------- country tie (paragraph 38)
+% It counts midnights, so a night that does not count as a day spent in the UK (a transit
+% night, for example) still counts here. It is a UK tie only for a person who was resident in
+% one of the 3 earlier years (31(2)).
+rule country_tie with provenance Schedule 45 at paragraph 38,
+        confer "P has a country tie for year X if the country in which P meets the midnight test for the greatest number of days in year X is the UK.":
+a person has a tie for tax year a year Y leaving out a relative
+    if the relative is different from the person
+    and the person has a number M midnights in the UK in tax year Y
+    and M > 0
+    and M * 2 > 366
+        or a country outside the UK is named in the travel of the person in tax year Y
+    and it is not the case that
+        a second country outside the UK is named in the travel of the person in tax year Y
+        and the person has a number X midnights in the second country in tax year Y
+        and X > M
+    and the person was resident in one or more of the 3 tax years before Y
+    and the tie is equal to the country tie.
+
+rule country_named_in_a_count:
+a country outside the UK is named in the travel of a person in tax year a year
+    if the person was in the country at the end of a number days in tax year the year
+    and the country is different from the UK.
+
+rule country_named_in_a_stay:
+a country outside the UK is named in the travel of a person in tax year a year
+    if the person was in the country from a date A to a date B
+    and the country is different from the UK
+    and A to B covers a number N nights of tax year the year
+    and N > 0.
+
+% ================================================================ what the case does not say
+
+section gaps_in_the_case is:
+
+% [BNA] The original program of bna.le stopped and asked the user for a missing fact. Here a
+% missing fact counts as false, as in any Logical English program, and these rules
+% report the gaps that could change the answer.
+rule missing_days:
+the case does not say a matter of a person for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and it is not the case that
+        the person has a number days in the UK before the deeming rule in tax year Y
+        or the record shows the person meeting none of the automatic overseas tests for tax year Y
+    and the matter is equal to the days in the UK.
+
+rule missing_residence_in_an_earlier_year:
+the case does not say a matter of a person for tax year a year Z
+    if the question is asked about the person for tax year a year Y
+    and a number K is in [1, 2, 3]
+    and Z = Y - K
+    and it is not the case that
+        the person was resident in one or more of the 3 tax years before Y
+        or the person counts as not resident for the earlier year Z
+    and the matter is equal to the residence in the UK.
+
+rule missing_days_at_an_overseas_home:
+the case does not say a matter of a person for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person lived at a place with sufficient permanence or stability from a date A to a date B
+    and the place is located in a country
+    and the country is different from the UK
+    and A to B covers a number N nights of tax year Y
+    and N > 0
+    and it is not the case that
+        the person was present at the place on a number days in tax year Y
+    and the matter is equal to the days present at an overseas home.
+
+rule missing_days_in_other_countries:
+the case does not say a matter of a person for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person has a number M midnights in the UK in tax year Y
+    and M > 15
+    and M * 2 <= 366
+    and the person was resident in one or more of the 3 tax years before Y
+    and it is not the case that
+        a country outside the UK is named in the travel of the person in tax year Y
+        or the record shows the person with a number UK ties other than a 90-day tie for tax year Y
+    and the matter is equal to the midnights in other countries.
+
+rule missing_days_with_a_child:
+the case does not say a matter of a person for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and the person has a relevant relationship with a child in tax year Y
+    and the child counts as resident for the family tie of the person for tax year Y
+    and it is not the case that
+        the person saw the child in the UK on a number days in tax year Y
+    and the matter is equal to the days with a child in the UK.
+
+rule missing_working_days_in_the_uk:
+the case does not say a matter of a person for tax year a year Y
+    if the question is asked about the person for tax year Y
+    and tax year Y runs from a date F to a date G
+    and the person works sufficient hours overseas from F to G
+    and it is not the case that
+        the person worked more than 3 hours in the UK on a number days from F to G
+        or the person had some working day in the UK from F to G
+    and the matter is equal to the working days in the UK.
+
+% ================================================================ the adviser's screen
+
+the view residence desk is:
+    the title is "Statutory residence test".
+    the case is a scenario, with the documents it is stated in.
+    the facts about "the question, and what is already settled" are
+        the question is asked about a person for tax year a year,
+        the record shows a person as resident in the UK for tax year a year,
+        the record shows a person as not resident in the UK for tax year a year,
+        the record shows a person meeting a test for tax year a year,
+        the record shows a person meeting none of a group of tests for tax year a year,
+        the record shows a person with a number UK ties other than a 90-day tie for tax year a year.
+    the facts about "days in the UK and elsewhere" are
+        a person was in a country from a date to a second date,
+        a person was in a country at the end of a number days in tax year a year,
+        a person was in the UK for part of a number days in tax year a year but not at the end of them,
+        a person arrived in the UK as a passenger on a date,
+        exceptional circumstances kept a person from leaving the UK as intended on a number days in tax year a year,
+        exceptional circumstances kept a person from leaving the UK as intended from a date to a second date.
+    the facts about "homes and places to live" are
+        a place is located in a country,
+        a person lived at a place with sufficient permanence or stability from a date to a second date,
+        a person was present at a place on a number days in tax year a year,
+        a place was available to a person from a date to a second date,
+        a person spent a number nights at a place in tax year a year.
+    the facts about "family" are
+        a person and a second person are married or civil partners in tax year a year,
+        a person and a second person have been separated since a date by a ground,
+        a child is a child of a person,
+        a child was born on a date,
+        a person saw a child in the UK on a number days in tax year a year.
+    the facts about "work" are
+        a person worked more than 3 hours a place on a number days from a date to a second date,
+        a person worked a number weeks of a second number hours a place from a date to a second date.
+    the other facts can be added.
+    every fact shows who states it.
+    the result is the answer to query residence, headed by the test.
+    the result shows its citations.
+    the case is flagged as "The case leaves out a fact that could change the answer: see the list below." when query missing has an answer.
+    the answers to "which person is resident in the UK for tax year which year" are listed as "Resident in the UK".
+    the answers to "which person is not resident in the UK for tax year which year" are listed as "Not resident in the UK".
+    the answers to "which person spends which number days in the UK in tax year which year" are listed as "Days spent in the UK".
+    the answers to "which person has which tie for tax year which year" are listed as "UK ties".
+    the answers to "which person needs which number UK ties to be resident for tax year which year" are listed as "Ties needed for that number of days".
+    the answers to "which person meets which test for tax year which year" are listed as "Automatic tests met".
+    the answers to "the case does not say which matter of which person for tax year which year" are listed as "What the case does not say".
+    the cases are listed with their results.
+
+% ================================================================ scenarios
+
+% ---------------------------------------------------------------- start here
+
+% Amara left the UK in 2024 and comes back for visits. She has a flat in Bristol. In 2025 she
+% spends 89 nights in the UK, of which a storm that closed the airports accounts for 2. She has
+% 2 ties, and with 87 days she would need 3.
+scenario amara_visits_the_uk is:
+    the question is asked about amara for tax year 2025.
+    the record shows amara as resident in the UK for tax year 2023.
+    the record shows amara as not resident in the UK for tax year 2024.
+    amara was in the UK at the end of 210 days in tax year 2023.
+    amara was in the UK at the end of 60 days in tax year 2024.
+    amara was in the UK from 2025-04-20 to 2025-05-10.
+    amara was in the UK from 2025-06-15 to 2025-07-05.
+    amara was in the UK from 2025-09-01 to 2025-09-19.
+    amara was in the UK from 2025-12-18 to 2026-01-08.
+    amara was in the UK from 2026-02-10 to 2026-02-20.
+    exceptional circumstances kept amara from leaving the UK as intended from 2026-01-06 to 2026-01-08.
+    amara was in Portugal at the end of 260 days in tax year 2025.
+    the bristol flat is located in the UK.
+    the bristol flat was available to amara from 2025-04-06 to 2026-04-05.
+    amara spent 70 nights at the bristol flat in tax year 2025.
+    amara worked more than 3 hours in the UK on 35 days from 2025-04-06 to 2026-04-05.
+    residence expects answers ["the residence of amara for tax year 2025 is decided by no test met"].
+    not resident expects answers ["amara is not resident in the UK for tax year 2025"].
+    days expects answers ["amara spends 87 days in the UK in tax year 2025"].
+    ties expects answers ["amara has the accommodation tie for tax year 2025", "amara has the 90-day tie for tax year 2025"].
+    ties needed expects answers ["amara needs 3 UK ties to be resident for tax year 2025"].
+    ties missing expects answers ["1 of the ties of amara are missing for tax year 2025"].
+    missing expects answers [].
+
+% The same year with a longer last visit. The 4 more days bring her to 91, where 2 ties are enough.
+scenario amara_stays_four_more_days is:
+    the question is asked about amara for tax year 2025.
+    the record shows amara as resident in the UK for tax year 2023.
+    the record shows amara as not resident in the UK for tax year 2024.
+    amara was in the UK at the end of 210 days in tax year 2023.
+    amara was in the UK at the end of 60 days in tax year 2024.
+    amara was in the UK from 2025-04-20 to 2025-05-10.
+    amara was in the UK from 2025-06-15 to 2025-07-05.
+    amara was in the UK from 2025-09-01 to 2025-09-19.
+    amara was in the UK from 2025-12-18 to 2026-01-08.
+    amara was in the UK from 2026-02-10 to 2026-02-24.
+    exceptional circumstances kept amara from leaving the UK as intended from 2026-01-06 to 2026-01-08.
+    amara was in Portugal at the end of 256 days in tax year 2025.
+    the bristol flat is located in the UK.
+    the bristol flat was available to amara from 2025-04-06 to 2026-04-05.
+    amara spent 74 nights at the bristol flat in tax year 2025.
+    amara worked more than 3 hours in the UK on 35 days from 2025-04-06 to 2026-04-05.
+    residence expects answers ["the residence of amara for tax year 2025 is decided by the sufficient ties test"].
+    days expects answers ["amara spends 91 days in the UK in tax year 2025"].
+    ties needed expects answers ["amara needs 2 UK ties to be resident for tax year 2025"].
+
+% ---------------------------------------------------------------- HMRC's own examples
+% The facts are those of the example. A fact that the example takes for granted, or that it
+% leaves out and the law needs, is marked "as stated in an assumption of this program".
+
+% RFIG20140. Alex's contract in Dubai ends on 28 February 2017, and he is back at work on 7 April.
+scenario alex_break_from_work is, as stated in the HMRC manual:
+    the question is asked about alex for tax year 2016.
+    the record shows alex working sufficient hours overseas from 2016-04-06 to 2017-04-05, as stated in an assumption of this program.
+    alex had no working day overseas and was not on leave from 2017-03-01 to 2017-04-06, confer "As Alex has not worked overseas in the period 1 March to 5 April 2017, a period of 36 days, he will have a significant break from overseas work".
+    alex was in the UK from 2017-03-01 to 2017-04-06, confer "Alex arrives back in the UK on 1 March 2017".
+    tests met expects answers ["alex meets the second automatic overseas test for tax year 2016"].
+    significant break expects answers ["alex had a significant break from work overseas between 2016-04-06 and 2017-04-05"].
+
+% RFIG20160, the example with the arithmetic of the reference period.
+scenario mayling_hours_in_italy is, as stated in the HMRC manual:
+    the question is asked about mayling for tax year 2025.
+    mayling was in the UK at the end of 0 days in tax year 2025, confer "MayLing spends no time in the UK in the tax year.".
+    mayling worked more than 3 hours in the UK on 0 days from 2025-04-06 to 2026-04-05, confer "MayLing has no disregarded days".
+    mayling worked 18 weeks of 40 hours overseas from 2025-04-06 to 2025-08-23, confer "18 full weeks and only 1 day in another week".
+    mayling worked 1 weeks of 8 hours overseas from 2025-04-06 to 2025-08-23.
+    mayling took 9 days of annual leave from 2025-04-06 to 2025-08-23, confer "9 days leave Employer 1".
+    mayling had no work between two employments from 2025-08-24 to 2025-09-22, confer "Gaps between employments 15 days (total gap 30 days but the amount deducted is limited to 15 days)".
+    mayling worked 21 weeks of 42 hours overseas from 2025-09-23 to 2026-04-05, confer "21 weeks at ((4 days x 9.5 hours) + 4 hours) = 882 hours".
+    mayling worked 3 weeks of 32.5 hours overseas from 2025-09-23 to 2026-04-05.
+    mayling worked 1 weeks of 23 hours overseas from 2025-09-23 to 2026-04-05.
+    mayling took 15 days of annual leave from 2025-09-23 to 2026-04-05, confer "15 days leave Employer 2".
+    mayling took 5 days of sick leave from 2025-09-23 to 2026-04-05, confer "5 days continuous sick leave".
+    2 non-working days of mayling fell between 5 and 5 days of leave from 2025-09-23 to 2026-04-05, confer "with 2 embedded non-working days".
+    reference period expects answers ["the reference period of mayling working overseas from 2025-04-06 to 2026-04-05 is 319 days"].
+    net hours expects answers ["the net hours of mayling working overseas from 2025-04-06 to 2026-04-05 are 1730.5"].
+    sufficient hours expects answers ["mayling works sufficient hours overseas from 2025-04-06 to 2026-04-05"].
+
+% RFIG20340, example 1.
+scenario stan_moves_to_london is, as stated in the HMRC manual:
+    the question is asked about stan for tax year 2013.
+    the australian house is located in Australia.
+    the london flat is located in the UK.
+    stan lived at the australian house with sufficient permanence or stability from 2000-01-01 to 2014-01-10, confer "He sells his Australian house (his only home), on 10 January 2014".
+    stan lived at the london flat with sufficient permanence or stability from 2014-02-01 to 2015-01-31, confer "moves in on 1 February 2014".
+    stan was present at the australian house on 250 days in tax year 2013, confer "Stan is present in his Australian home on 250 days".
+    stan was present at the london flat on 55 days in tax year 2013, confer "he is present in his London flat on 55 days.".
+    the record shows stan meeting none of the automatic overseas tests for tax year 2013, confer "As Stan does not meet any of the automatic overseas tests".
+    residence expects answers ["the residence of stan for tax year 2013 is decided by the second automatic UK test"].
+    resident expects answers ["stan is resident in the UK for tax year 2013"].
+
+% RFIG20340, example 5. The house in New Zealand is let for 92 days, just enough.
+scenario rosa_lets_her_house is, as stated in the HMRC manual:
+    the question is asked about rosa for tax year 2015.
+    the dorking house is located in the UK.
+    the new zealand house is located in New Zealand.
+    rosa lived at the dorking house with sufficient permanence or stability from 2015-05-01 to 2015-08-31, confer "She rents a house in Dorking for 4 months, commencing on 1 May 2015.".
+    rosa lived at the new zealand house with sufficient permanence or stability from 2010-01-01 to 2017-01-01.
+    rosa had moved out of the new zealand house from 2015-06-01 to 2015-08-31, confer "For that period the New Zealand house is not Rosa's home.".
+    rosa was present at the dorking house on 100 days in tax year 2015, confer "She is present in her Dorking home on 100 days in 2015-2016.".
+    rosa was present at the new zealand house on 200 days in tax year 2015, confer "She is present in that house on 200 days in 2015-2016.".
+    tests met expects answers ["rosa meets the second automatic UK test for tax year 2015"].
+
+% RFIG20370, example 1. The example gives no count of days, so the answer depends on one.
+scenario henri_works_in_the_uk is, as stated in the HMRC manual:
+    the question is asked about henri for tax year 2013.
+    the UK work of henri is assessed from 2013-07-01 to 2014-06-30, confer "Over the 365 day period to 30 June 2014".
+    the record shows henri working sufficient hours in the UK from 2013-07-01 to 2014-06-30, confer "Henri calculates that he worked full-time in the UK".
+    henri worked more than 3 hours anywhere on 240 days from 2013-07-01 to 2014-06-30, confer "Henri works for over 3 hours on 240 days".
+    henri worked more than 3 hours in the UK on 196 days from 2013-07-01 to 2014-06-30, confer "are days when Henri worked for more than 3 hours in the UK".
+    henri worked more than 3 hours in the UK on 1 days from 2013-07-02 to 2013-07-02, confer "At least 1 day when Henri does more than 3 hours work in the UK falls within tax year 2013-2014".
+    residence expects answers ["the residence of henri for tax year 2013 is decided by the third automatic UK test"] and unknowns ["the days of henri in the UK in tax year 2013 are too many for the automatic overseas tests"].
+    missing expects answers ["the case does not say the days in the UK of henri for tax year 2013", "the case does not say the residence in the UK of henri for tax year 2012", "the case does not say the residence in the UK of henri for tax year 2011", "the case does not say the residence in the UK of henri for tax year 2010"].
+
+% RFIG20540. The Schedule counts the days between the end of term and the journey home;
+% the example has 14 of them, and the dates give 15 nights. Both are fewer than 21.
+scenario yok_lin_at_school is, as stated in the HMRC manual:
+    the question is asked about the father for tax year 2013.
+    yok lin is a child of the father.
+    yok lin is under 18 for the whole of tax year 2013, as stated in an assumption of this program.
+    the record shows yok lin as resident in the UK for tax year 2013, as stated in an assumption of this program.
+    yok lin is in full-time education in the UK in tax year 2013, confer "Yok Lin attends boarding school in the UK.".
+    yok lin would not be resident in the UK for tax year 2013 without the time in full-time education, as stated in an assumption of this program.
+    the father saw yok lin in the UK on 70 days in tax year 2013, as stated in an assumption of this program.
+    term-time for yok lin runs from 2013-04-06 to 2013-07-05, confer "Saturday 6 April to Friday 5 July".
+    term-time for yok lin runs from 2013-09-03 to 2013-12-15, confer "3 September to Friday 15 December".
+    term-time for yok lin runs from 2014-01-07 to 2014-03-23, confer "7 January to Friday 23 March".
+    yok lin was in the UK from 2013-04-06 to 2013-07-21, confer "travelling home to Thailand on 21 July".
+    yok lin was in the UK from 2013-09-03 to 2013-12-16.
+    yok lin was in the UK from 2014-01-07 to 2014-03-24.
+    ties expects answers [].
+    outside term expects answers ["yok lin has 15 days in the UK outside term-time in tax year 2013"].
+
+% RFIG20570, example 2.
+scenario finn_90_days is, as stated in the HMRC manual:
+    the question is asked about finn for tax year 2017.
+    finn was in the UK at the end of 98 days in tax year 2015, confer "98 days spent in the UK".
+    finn was in the UK at the end of 51 days in tax year 2016, confer "51 days spent in the UK".
+    ties expects answers ["finn has the 90-day tie for tax year 2017"].
+
+% RFIG20720, example 1. Tax year 2025 is an assumption.
+scenario angharad_deeming_rule is, as stated in the HMRC manual:
+    the question is asked about angharad for tax year 2025.
+    the record shows angharad as resident in the UK for tax year 2024, confer "she was resident in the previous tax year".
+    the record shows angharad with 3 UK ties other than a 90-day tie for tax year 2025, confer "has at least 3 ties under the sufficient ties test".
+    angharad was in the UK at the end of 35 days in tax year 2025, confer "She spent 35 days in the UK where she was present at the end of the day".
+    angharad was in the UK for part of 57 days in tax year 2025 but not at the end of them, confer "was also present in the UK on 57 other days, leaving the UK before the end of the day".
+    days expects answers ["angharad spends 62 days in the UK in tax year 2025"].
+    residence expects answers ["the residence of angharad for tax year 2025 is decided by the sufficient ties test"].
+
+% RFIG20720, example 2.
+scenario benedict_no_deeming is, as stated in the HMRC manual:
+    the question is asked about benedict for tax year 2016.
+    the record shows benedict as resident in the UK for tax year 2015, confer "he was resident in the UK in the 2015-2016 tax year.".
+    the record shows benedict with 2 UK ties other than a 90-day tie for tax year 2016, confer "For the purposes of this example assume he has 2 other ties".
+    benedict was in the UK at the end of 85 days in tax year 2016, confer "85 days at midnight".
+    benedict was in the UK for part of 50 days in tax year 2016 but not at the end of them.
+    benedict was in the UK at the end of 80 days in tax year 2015, confer "in the UK at the end of the day on 80 days".
+    benedict was in the UK for part of 45 days in tax year 2015 but not at the end of them.
+    benedict was in the UK at the end of 70 days in tax year 2014, confer "in the UK at the end of the day on 70 days".
+    benedict was in the UK for part of 39 days in tax year 2014 but not at the end of them.
+    days expects answers ["benedict spends 85 days in the UK in tax year 2016"].
+    number of ties expects answers ["benedict has 2 UK ties for tax year 2016"].
+    not resident expects answers ["benedict is not resident in the UK for tax year 2016"].
+    residence expects answers ["the residence of benedict for tax year 2016 is decided by no test met"].
+
+% RFIG20730, example 1. A Monday in June 2025 is an assumption.
+scenario holly_in_transit is, as stated in the HMRC manual:
+    the question is asked about holly for tax year 2025.
+    holly was in the UK from 2025-06-02 to 2025-06-03, confer "Holly's flight lands at 23.05 on Monday evening.".
+    holly arrived in the UK as a passenger on 2025-06-02.
+    days expects answers ["holly spends 0 days in the UK in tax year 2025"].
+    transit nights expects answers ["the night of 2025-06-02 is a transit night of holly"].
+
+% RFIG20750, example 1. HMRC counts the time from leaving the plane at 6am. The return to
+% Heathrow would add to it.
+scenario maalav_comes_for_a_meeting is, as stated in the HMRC manual:
+    the question is asked about maalav for tax year 2025.
+    maalav travelled for work at a deductible cost for 6 hours crossing the UK border on 2025-06-02, as stated in an assumption of this program.
+    maalav travelled for work at a deductible cost for 2.75 hours in the UK on 2025-06-02, confer "Time spent travelling from disembarkation at Heathrow to the place of his business meeting counts as work done in the UK".
+    maalav worked 2 hours in the UK on 2025-06-02, confer "The meeting lasts for 2 hours".
+    working day in the UK expects answers ["maalav had a working day in the UK on 2025-06-02"].
+    hours of work expects answers ["maalav had 4.75 hours of work in the UK on 2025-06-02", "maalav had 6 hours of work overseas on 2025-06-02", "maalav had 10.75 hours of work anywhere on 2025-06-02"].
+
+% RFIG20780, example 1.
+scenario angela_at_the_airport is, as stated in the HMRC manual:
+    the question is asked about angela for tax year 2025.
+    angela worked more than 3 hours in the UK on 200 days from 2025-04-06 to 2026-04-05, as stated in an assumption of this program.
+    substantially every trip of the pilot for the job is a cross-border trip, as stated in an assumption of this program.
+    the employment of the pilot consists of duties performed on board while travelling, as stated in an assumption of this program.
+    relevant job expects answers ["the pilot has a relevant job on board a vehicle aircraft or ship"].
+
+% RFIG20950, example 1.
+scenario fred_dies_on_holiday is, as stated in the HMRC manual:
+    the question is asked about fred for tax year 2015.
+    fred died on 2015-04-10, confer "On 10 April 2015 Fred dies whilst on a 2 week holiday to Spain.".
+    the house is located in the UK, as stated in an assumption of this program.
+    fred lived at the house with sufficient permanence or stability from 2000-01-01 to 2015-04-10, as stated in an assumption of this program.
+    the record shows fred meeting the automatic residence test for tax year 2012, as stated in an assumption of this program.
+    the record shows fred meeting the automatic residence test for tax year 2013, as stated in an assumption of this program.
+    the record shows fred meeting the automatic residence test for tax year 2014, as stated in an assumption of this program.
+    the record shows fred meeting none of the automatic overseas tests for tax year 2015.
+    the record shows fred meeting none of the first three automatic UK tests for tax year 2015.
+    residence expects answers ["the residence of fred for tax year 2015 is decided by the fourth automatic UK test"].
+
+% RFIG22140, example 1.
+scenario jim_in_a_mobile_home is, as stated in the HMRC manual:
+    the mobile home is located in the UK.
+    jim lived at the mobile home with sufficient permanence or stability from 2025-01-01 to 2026-12-31, confer "It is where Jim and his wife spend most of their time when Jim is not working.".
+    home in june expects answers ["the mobile home is a home of jim on 2025-06-30"].
+
+% RFIG22150, example 1. The dates are an assumption.
+scenario ivan_lets_his_flat is, as stated in the HMRC manual:
+    the flat is located in the UK.
+    ivan lived at the flat with sufficient permanence or stability from 2020-01-01 to 2027-12-31.
+    ivan had moved out of the flat from 2025-01-01 to 2026-12-31, confer "For the period his property was let, it is not his home.".
+    home in june expects answers [].
+
+% RFIG22160. The cousin is not a close relative, so one night is enough.
+scenario peter_stays_with_his_cousin is, as stated in the HMRC manual:
+    the question is asked about peter for tax year 2025.
+    the cousin's house is located in the UK.
+    the cousin's house is the home of the cousin.
+    the cousin is related to peter as cousin.
+    the cousin's house was available to peter from 2025-04-06 to 2026-04-05, confer "he could stay with her on any occasion he was in the UK.".
+    peter spent 20 nights at the cousin's house in tax year 2025, confer "He made 2 visits to the UK this year, each for 10 days, and stayed with her.".
+    ties expects answers ["peter has the accommodation tie for tax year 2025"].
+
+% RFIG22170, example 3.
+scenario sacha_at_wimbledon is, as stated in the HMRC manual:
+    the question is asked about sacha for tax year 2025.
+    the wimbledon flat is located in the UK.
+    the wimbledon flat was available to sacha from 2025-07-01 to 2025-07-04, confer "stay at his flat for 3 nights rather than use a hotel".
+    sacha spent 3 nights at the wimbledon flat in tax year 2025.
+    ties expects answers [].
+
+% RFIG22170, example 5. The two years are assumptions, and so are the 60 nights of "the whole summer".
+scenario ravi_and_his_grandparents is, as stated in the HMRC manual:
+    the question is asked about ravi for tax year 2024.
+    the question is asked about ravi for tax year 2025.
+    the grandmother's house is located in the UK.
+    the uncle's house is located in the UK.
+    the grandmother's house is the home of the grandmother.
+    the uncle's house is the home of the uncle.
+    the grandmother is related to ravi as grandparent.
+    the uncle is related to ravi as uncle.
+    the grandmother's house was available to ravi from 2024-04-06 to 2026-04-05, confer "They will put him up for more than 91 days if he wishes.".
+    the uncle's house was available to ravi from 2024-06-15 to 2024-08-14, confer "a one-off visit to his uncle".
+    ravi spent 14 nights at the grandmother's house in tax year 2024, confer "Ravi stayed with his grandparents for only 14 days".
+    ravi spent 60 nights at the uncle's house in tax year 2024.
+    ravi spent 60 nights at the grandmother's house in tax year 2025, as stated in an assumption of this program.
+    ties expects answers ["ravi has the accommodation tie for tax year 2025"].
+
+% RFIG22240, example 1. 202 nights, of which about 150 are in hospital; at most 60 are ignored.
+scenario anna_in_hospital is, as stated in the HMRC manual:
+    the question is asked about anna for tax year 2025.
+    anna was in the UK at the end of 202 days in tax year 2025, confer "Anna has been in the UK for 202 days.".
+    exceptional circumstances kept anna from leaving the UK as intended on 150 days in tax year 2025, confer "where she remains for 5 months".
+    days expects answers ["anna spends 142 days in the UK in tax year 2025"].
+
+% RFIG22250. The year is an assumption.
+scenario philip_leaves_a_war is, as stated in the HMRC manual:
+    the question is asked about philip for tax year 2025.
+    philip was in the UK at the end of 103 days in tax year 2025, confer "Philip was in the UK for 103 days during this period".
+    exceptional circumstances kept philip from leaving the UK as intended on 103 days in tax year 2025, confer "The days Philip spent in the UK were due to an exceptional circumstance beyond his control".
+    days expects answers ["philip spends 43 days in the UK in tax year 2025"].
+
+% RFIG22330, example 1. The days of the 2 earlier years are an assumption.
+scenario jurgen_and_his_son is, as stated in the HMRC manual:
+    the question is asked about jurgen for tax year 2025.
+    the record shows jurgen as not resident in the UK for tax year 2024, confer "He was not resident in the UK for any of the last 3 years.".
+    the record shows jurgen as not resident in the UK for tax year 2023.
+    the record shows jurgen as not resident in the UK for tax year 2022.
+    jurgen was in the UK at the end of 125 days in tax year 2025, confer "Jurgen visited the UK for 125 days".
+    jurgen was in the UK at the end of 80 days in tax year 2024, as stated in an assumption of this program.
+    jurgen was in the UK at the end of 80 days in tax year 2023, as stated in an assumption of this program.
+    jurgen worked more than 3 hours in the UK on 104 days from 2025-04-06 to 2026-04-05, confer "104 of which were days on which he worked for more than 3 hours in the UK".
+    the son is a child of jurgen.
+    the son is under 18 for the whole of tax year 2025, confer "17 year-old son".
+    the record shows the son as resident in the UK for tax year 2025, confer "lives and works full-time in the UK and is UK resident".
+    jurgen saw the son in the UK on 21 days in tax year 2025, confer "was 3 weeks in the summer".
+    ties expects answers ["jurgen has the work tie for tax year 2025"].
+    number of ties expects answers ["jurgen has 1 UK ties for tax year 2025"].
+    ties needed expects answers ["jurgen needs 2 UK ties to be resident for tax year 2025"].
+    residence expects answers ["the residence of jurgen for tax year 2025 is decided by no test met"].
+    missing expects answers [].
+
+% RFIG22330, example 3.
+scenario clara_at_boarding_school is, as stated in the HMRC manual:
+    the question is asked about the mother for tax year 2025.
+    clara is a child of the mother.
+    clara was born on 2011-09-01, as stated in an assumption of this program, because "Clara is 14 years old".
+    the record shows clara as resident in the UK for tax year 2025, confer "even though Clara herself is resident for tax purposes in the UK".
+    clara is in full-time education in the UK in tax year 2025, confer "send her to boarding school in the UK".
+    clara would not be resident in the UK for tax year 2025 without the time in full-time education, as stated in an assumption of this program.
+    clara spent 17 days in the UK outside term-time in tax year 2025, confer "Clara has therefore spent 17 days in the UK outside term-time".
+    the mother saw clara in the UK on 70 days in tax year 2025, as stated in an assumption of this program.
+    ties expects answers [].
+
+% ---------------------------------------------------------------- cases written for this program
+
+% Each of the two would be resident if the other were. Paragraph 33(2) leaves out her tie with him
+% when it decides about her, and his tie with her when it decides about him, so neither
+% residence can hold the other up.
+scenario mira_and_theo is:
+    the question is asked about mira for tax year 2025.
+    the question is asked about theo for tax year 2025.
+    mira and theo are married or civil partners in tax year 2025.
+    the record shows mira as resident in the UK for tax year 2024.
+    the record shows theo as resident in the UK for tax year 2024.
+    mira was in the UK at the end of 85 days in tax year 2024.
+    theo was in the UK at the end of 85 days in tax year 2024.
+    mira was in the UK at the end of 100 days in tax year 2025.
+    theo was in the UK at the end of 100 days in tax year 2025.
+    mira was in France at the end of 200 days in tax year 2025.
+    theo was in France at the end of 200 days in tax year 2025.
+    the cottage is located in the UK.
+    the cottage was available to mira from 2025-04-06 to 2026-04-05.
+    the cottage was available to theo from 2025-04-06 to 2026-04-05.
+    mira spent 100 nights at the cottage in tax year 2025.
+    theo spent 100 nights at the cottage in tax year 2025.
+    residence expects answers ["the residence of mira for tax year 2025 is decided by no test met", "the residence of theo for tax year 2025 is decided by no test met"].
+    ties expects answers ["mira has the accommodation tie for tax year 2025", "theo has the accommodation tie for tax year 2025"].
+    ties missing expects answers ["1 of the ties of mira are missing for tax year 2025", "1 of the ties of theo are missing for tax year 2025"].
+
+% The same couple, but Theo works 60 days in the UK. He is now resident without counting
+% Mira, which gives her a family tie, and that makes her resident too. She still gives him none:
+% leaving him out, she would not be resident.
+scenario mira_and_theo_who_works is:
+    the question is asked about mira for tax year 2025.
+    the question is asked about theo for tax year 2025.
+    mira and theo are married or civil partners in tax year 2025.
+    the record shows mira as resident in the UK for tax year 2024.
+    the record shows theo as resident in the UK for tax year 2024.
+    mira was in the UK at the end of 85 days in tax year 2024.
+    theo was in the UK at the end of 85 days in tax year 2024.
+    mira was in the UK at the end of 100 days in tax year 2025.
+    theo was in the UK at the end of 100 days in tax year 2025.
+    mira was in France at the end of 200 days in tax year 2025.
+    theo was in France at the end of 200 days in tax year 2025.
+    the cottage is located in the UK.
+    the cottage was available to mira from 2025-04-06 to 2026-04-05.
+    the cottage was available to theo from 2025-04-06 to 2026-04-05.
+    mira spent 100 nights at the cottage in tax year 2025.
+    theo spent 100 nights at the cottage in tax year 2025.
+    theo worked more than 3 hours in the UK on 60 days from 2025-04-06 to 2026-04-05.
+    residence expects answers ["the residence of mira for tax year 2025 is decided by the sufficient ties test", "the residence of theo for tax year 2025 is decided by the sufficient ties test"].
+    number of ties expects answers ["mira has 2 UK ties for tax year 2025", "theo has 2 UK ties for tax year 2025"].
+
+% Separated by a court order before the year began: no family tie.
+scenario mira_separated_from_theo is:
+    the question is asked about mira for tax year 2025.
+    mira and theo are married or civil partners in tax year 2025.
+    theo and mira have been separated since 2025-01-15 by court order.
+    the record shows theo as resident in the UK for tax year 2025.
+    mira was in the UK at the end of 100 days in tax year 2025.
+    ties expects answers [].
+
+% Separated during the year: the relationship existed "at any time" in it.
+scenario mira_separated_in_the_year is:
+    the question is asked about mira for tax year 2025.
+    mira and theo are married or civil partners in tax year 2025.
+    theo and mira have been separated since 2025-09-15 by deed of separation.
+    the record shows theo as resident in the UK for tax year 2025.
+    mira was in the UK at the end of 100 days in tax year 2025.
+    ties expects answers ["mira has the family tie for tax year 2025"].
+
+% Four years in a row. Each year's answer is a fact for the next.
+scenario nora_over_four_years is:
+    the question is asked about nora for tax year 2022.
+    the question is asked about nora for tax year 2023.
+    the question is asked about nora for tax year 2024.
+    the question is asked about nora for tax year 2025.
+    the record shows nora as not resident in the UK for tax year 2021.
+    the record shows nora as not resident in the UK for tax year 2020.
+    the record shows nora as not resident in the UK for tax year 2019.
+    nora was in the UK from 2022-05-01 to 2022-11-17.
+    nora was in the UK at the end of 100 days in tax year 2023.
+    nora was in the UK at the end of 40 days in tax year 2024.
+    nora was in the UK at the end of 14 days in tax year 2025.
+    nora was in Spain at the end of 220 days in tax year 2023.
+    nora was in Spain at the end of 300 days in tax year 2024.
+    nora was in Spain at the end of 340 days in tax year 2025.
+    the leeds flat is located in the UK.
+    the leeds flat was available to nora from 2022-05-01 to 2026-04-05.
+    nora spent 90 nights at the leeds flat in tax year 2023.
+    nora spent 40 nights at the leeds flat in tax year 2024.
+    days expects answers ["nora spends 200 days in the UK in tax year 2022", "nora spends 100 days in the UK in tax year 2023", "nora spends 40 days in the UK in tax year 2024", "nora spends 14 days in the UK in tax year 2025"].
+    residence expects answers ["the residence of nora for tax year 2022 is decided by the first automatic UK test", "the residence of nora for tax year 2023 is decided by the sufficient ties test", "the residence of nora for tax year 2024 is decided by no test met", "the residence of nora for tax year 2025 is decided by the first automatic overseas test"].
+    missing expects answers [].
+
+% Death on 15 August: 7 whole months follow, so the limits 45, 90 and 120 become 19, 37 and 50.
+scenario oscar_dies_in_august is:
+    the question is asked about oscar for tax year 2025.
+    oscar died on 2025-08-15.
+    the record shows oscar as resident in the UK for tax year 2024.
+    the record shows oscar with 2 UK ties other than a 90-day tie for tax year 2025.
+    oscar was in the UK at the end of 38 days in tax year 2025.
+    ties needed expects answers ["oscar needs 2 UK ties to be resident for tax year 2025"].
+    residence expects answers ["the residence of oscar for tax year 2025 is decided by the sufficient ties test"].
+
+% One day fewer, and 3 ties are needed.
+scenario oscar_one_day_fewer is:
+    the question is asked about oscar for tax year 2025.
+    oscar died on 2025-08-15.
+    the record shows oscar as resident in the UK for tax year 2024.
+    the record shows oscar with 2 UK ties other than a 90-day tie for tax year 2025.
+    oscar was in the UK at the end of 37 days in tax year 2025.
+    ties needed expects answers ["oscar needs 3 UK ties to be resident for tax year 2025"].
+    residence expects answers ["the residence of oscar for tax year 2025 is decided by no test met"].
+
+% Death in March: the limits stay as they are, but the first row of the Table begins at 0 days.
+scenario pam_dies_in_march is:
+    the question is asked about pam for tax year 2025.
+    pam died on 2026-03-10.
+    the record shows pam as resident in the UK for tax year 2024.
+    the record shows pam with 4 UK ties other than a 90-day tie for tax year 2025.
+    pam was in the UK at the end of 10 days in tax year 2025.
+    ties needed expects answers ["pam needs 4 UK ties to be resident for tax year 2025"].
+    residence expects answers ["the residence of pam for tax year 2025 is decided by the sufficient ties test"].
+
+% Death after two years of full-time work abroad: the hours are counted to 30 November.
+scenario quentin_dies_abroad is:
+    the question is asked about quentin for tax year 2025.
+    quentin died on 2025-12-01.
+    the record shows quentin meeting the third automatic overseas test for tax year 2024.
+    the record shows quentin meeting the third automatic overseas test for tax year 2023.
+    quentin was in the UK at the end of 60 days in tax year 2025.
+    quentin worked more than 3 hours in the UK on 10 days from 2025-04-06 to 2026-04-05.
+    quentin worked more than 3 hours in the UK on 10 days from 2025-04-06 to 2025-11-30.
+    quentin worked 30 weeks of 40 hours overseas from 2025-04-06 to 2025-11-30.
+    reference period expects answers ["the reference period of quentin working overseas from 2025-04-06 to 2026-04-05 is 355 days", "the reference period of quentin working overseas from 2025-04-06 to 2025-11-30 is 229 days"].
+    residence expects answers ["the residence of quentin for tax year 2025 is decided by the fifth automatic overseas test"].
+
+% Death in the year after a year that was split because she left the UK (Case 1).
+scenario rita_left_and_dies is:
+    the question is asked about rita for tax year 2025.
+    rita died on 2025-10-01.
+    the record shows rita as resident in the UK for tax year 2023.
+    tax year 2023 was a split year for rita under Case 1.
+    the record shows rita as not resident in the UK for tax year 2024.
+    rita was in the UK at the end of 45 days in tax year 2025.
+    residence expects answers ["the residence of rita for tax year 2025 is decided by the fourth automatic overseas test"].
+
+% A gap of 15 days between two lettings does not break the 91 days.
+scenario sven_and_two_lettings is:
+    the question is asked about sven for tax year 2025.
+    the studio is located in the UK.
+    the studio was available to sven from 2025-05-01 to 2025-06-15.
+    the studio was available to sven from 2025-07-01 to 2025-08-15.
+    sven spent 30 nights at the studio in tax year 2025.
+    ties expects answers ["sven has the accommodation tie for tax year 2025"].
+
+% A gap of 16 days does.
+scenario sven_and_a_longer_gap is:
+    the question is asked about sven for tax year 2025.
+    the studio is located in the UK.
+    the studio was available to sven from 2025-05-01 to 2025-06-15.
+    the studio was available to sven from 2025-07-02 to 2025-08-15.
+    sven spent 30 nights at the studio in tax year 2025.
+    ties expects answers [].
+
+% A pilot. A trip that begins in the UK makes a UK working day, and one that ends there does not,
+% however long the day: 38 stated days and the days of 2 departures make 40.
+scenario tessa_the_pilot is:
+    the question is asked about tessa for tax year 2025.
+    the employment of tessa consists of duties performed on board while travelling.
+    substantially every trip of tessa for the job is a cross-border trip.
+    tessa made 150 cross-border trips for the job beginning or ending in the UK in tax year 2025.
+    the record shows tessa working sufficient hours overseas from 2025-04-06 to 2026-04-05.
+    the record shows tessa as resident in the UK for tax year 2024.
+    tessa was in the UK at the end of 80 days in tax year 2025.
+    tessa worked more than 3 hours in the UK on 38 days from 2025-04-06 to 2026-04-05.
+    tessa began a cross-border trip for the job in the UK on 2025-06-02.
+    tessa ended a cross-border trip for the job in the UK on 2025-06-04.
+    tessa worked 8 hours in the UK on 2025-06-04.
+    tessa began a cross-border trip for the job in the UK on 2025-06-09.
+    ties expects answers ["tessa has the work tie for tax year 2025"].
+    tests met expects answers [].
+
+% The next two cases were written because the case searches at the end of this file listed them
+% as covered by no scenario.
+scenario victor_sings_on_a_ferry is:
+    the question is asked about victor for tax year 2025.
+    the trade of victor consists of work done on board while travelling.
+    the trade of victor needs victor to be on board while travelling.
+    substantially every trip of victor for the job is a cross-border trip.
+    relevant job expects answers ["victor has a relevant job on board a vehicle aircraft or ship"].
+
+scenario wanda_lives_with_xavier is:
+    the question is asked about wanda for tax year 2025.
+    wanda and xavier are living together as a couple in tax year 2025.
+    the record shows xavier as resident in the UK for tax year 2025.
+    wanda was in the UK at the end of 100 days in tax year 2025.
+    ties expects answers ["wanda has the family tie for tax year 2025"].
+
+% The deeming rule on dates: a commuter who flies home every evening. Each day of
+% departure is a qualifying day.
+scenario uma_and_the_day_trips is:
+    the question is asked about uma for tax year 2025.
+    the record shows uma as resident in the UK for tax year 2024.
+    the record shows uma with 3 UK ties other than a 90-day tie for tax year 2025.
+    uma was in the UK from 2025-05-01 to 2025-05-11.
+    uma was in the UK from 2025-06-01 to 2025-06-11.
+    uma was in the UK from 2025-06-15 to 2025-06-15.
+    uma was in the UK for part of 40 days in tax year 2025 but not at the end of them.
+    days expects answers ["uma spends 33 days in the UK in tax year 2025"].
+    residence expects answers ["the residence of uma for tax year 2025 is decided by no test met"].
+
+% Holly again, but she goes to a business meeting on the way.
+scenario holly_has_a_meeting is:
+    the question is asked about holly for tax year 2025.
+    holly was in the UK from 2025-06-02 to 2025-06-03.
+    holly arrived in the UK as a passenger on 2025-06-02.
+    the activities of holly after arriving on 2025-06-02 were substantially unrelated to passing through the UK.
+    days expects answers ["holly spends 1 days in the UK in tax year 2025"].
+
+% Clara again, with 21 days of holidays in the UK: now she gives her mother a family tie.
+scenario clara_with_longer_holidays is:
+    the question is asked about the mother for tax year 2025.
+    clara is a child of the mother.
+    clara was born on 2011-09-01.
+    the record shows clara as resident in the UK for tax year 2025.
+    clara is in full-time education in the UK in tax year 2025.
+    clara would not be resident in the UK for tax year 2025 without the time in full-time education.
+    clara spent 21 days in the UK outside term-time in tax year 2025.
+    the mother saw clara in the UK on 70 days in tax year 2025.
+    ties expects answers ["the mother has the family tie for tax year 2025"].
+
+% Rosa again, but her house in New Zealand is let for 90 days only: one day short.
+scenario rosa_lets_for_a_shorter_time is:
+    the question is asked about rosa for tax year 2015.
+    the dorking house is located in the UK.
+    the new zealand house is located in New Zealand.
+    rosa lived at the dorking house with sufficient permanence or stability from 2015-05-01 to 2015-08-31.
+    rosa lived at the new zealand house with sufficient permanence or stability from 2010-01-01 to 2017-01-01.
+    rosa had moved out of the new zealand house from 2015-06-01 to 2015-08-29.
+    rosa was present at the dorking house on 100 days in tax year 2015.
+    rosa was present at the new zealand house on 200 days in tax year 2015.
+    tests met expects answers [].
+
+% ================================================================ queries
+
+query residence is:
+    the residence of which person for tax year which year is decided by which test.
+
+query resident is:
+    which person is resident in the UK for tax year which year.
+
+query not resident is:
+    which person is not resident in the UK for tax year which year.
+
+query tests met is:
+    which person meets which test for tax year which year.
+
+query days is:
+    which person spends which number days in the UK in tax year which year.
+
+query ties is:
+    which person has which tie for tax year which year.
+
+query number of ties is:
+    which person has which number UK ties for tax year which year.
+
+query ties needed is:
+    which person needs which number UK ties to be resident for tax year which year.
+
+query ties missing is:
+    which number of the ties of which person are missing for tax year which year.
+
+query missing is:
+    the case does not say which matter of which person for tax year which year.
+
+query reference period is:
+    the reference period of which person working which place from which date to which second date is which number days.
+
+query net hours is:
+    the net hours of which person working which place from which date to which second date are which number.
+
+query sufficient hours is:
+    which person works sufficient hours which place from which date to which second date.
+
+query significant break is:
+    which person had a significant break from work overseas between 2016-04-06 and 2017-04-05.
+
+query working day in the UK is:
+    which person had a working day in the UK on which date.
+
+query hours of work is:
+    which person had which number hours of work which place on which date.
+
+query relevant job is:
+    which person has a relevant job on board a vehicle aircraft or ship.
+
+query transit nights is:
+    the night of which date is a transit night of which person.
+
+query outside term is:
+    which child has which number days in the UK outside term-time in tax year 2013.
+
+query home in june is:
+    which place is a home of which person on 2025-06-30.
+
+% ---------------------------------------------------------------- case searches: no scenario needed
+
+query cases of a relevant job is:
+    which cases make it the case that
+        a person has a relevant job on board a vehicle aircraft or ship.
+
+query cases of a couple is:
+    which cases make it the case that
+        a person and a second person are a couple in tax year 2025.
