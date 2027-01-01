@@ -63,14 +63,31 @@ programmers who use the word themselves.
 
 ### Sentences
 
-Give each sentence one main idea, and keep that idea's condition and reason
-with it: "If the source has its own tests, the translator writes them as
-scenarios" is one idea, not two. Keep the words that carry the reasoning
-(*if*, *because*, *so*, *but*, *which*, *although*). There is no limit on
-words; a sentence past thirty words deserves a second look, and so does a
-paragraph in which every sentence has the same length. Put the familiar idea
-first and the new one last. Prefer a subject that acts: "the editor checks
-the document" rather than "the document is checked".
+The reader should never have to work out how a sentence is connected with the
+one before it. A run of short sentences with one idea each makes the reader do
+that, because the connections are what was cut out to make them short. Do not
+shorten sentences for its own sake. Keep an idea together with its condition
+and its reason: "If the source has its own tests, the translator writes them as
+scenarios" is one idea, not two. Keep the words that carry the reasoning (*if*,
+*because*, *so*, *but*, *which*, *although*). There is no limit on words; a
+sentence past thirty words deserves a second look, and so does a paragraph in
+which every sentence has the same length.
+
+**Start with the familiar idea, and end with the new one.** The best way to
+connect two sentences is to start the second with something that the reader
+already has in mind, which is often the idea that the first one ended with. The
+new idea comes last, where the next sentence can pick it up:
+
+| Hard to follow | Easy to follow |
+|---|---|
+| The translator writes a ledger. Each element of the source has a row. Verdicts are of three kinds. The guide explains them. | The translator also writes a *ledger*, which has one row for each element of the source. Each row gives a *verdict*, which says how well that element was translated. The three verdicts are explained in the guide. |
+
+The sentences on the right are longer and there are fewer of them, but what
+makes them easy is their order: *ledger* ends one idea and *row* continues it,
+*row* leads to *verdict*, and *verdict* to the guide. The last one is in the
+passive voice, and rightly so, because the passive puts the familiar idea
+first. Where neither order is more familiar, prefer a subject that acts: "the
+editor checks the document" rather than "the document is checked".
 
 ### Pronouns
 
@@ -81,19 +98,42 @@ bare "this" would be vague.
 
 ### Words
 
-Choose the word a careful writer would choose. Call each thing by one name
-throughout a document, and by the same name across documents (the glossary,
-`user/reference/glossary.md`, is the list). That rule is about the names of
-things; verbs and connectives vary as they do in ordinary writing. Use the
-other system's own words for its things, and ours for ours.
+Choose the word that the readers of this document would use. A language model
+has read the whole of the internet and draws on all of it, so it easily picks a
+word that is correct but is not common in the field of the document. Such a
+word is often only an elegant rewording of one that the document already uses,
+and it costs the reader some effort to find out that nothing new was meant.
+
+**Keep to one vocabulary, and a small one.** Before you write a new term, look
+for the one that is already there: in this document, in the glossary
+(`user/reference/glossary.md`, which is the list for all our documents), or in
+the field's own literature. Call each thing by that one name throughout a
+document, and by the same name across documents. Use the other system's own
+words for its things, and ours for ours. This holds for verbs too, when the
+verb names something that matters to the argument: a program that is
+*translated* in the first section is not *rendered*, *ported*, *carried over*
+or *read into* another language in the third. To repeat a term is not a fault
+of style. Ordinary verbs and connectives can vary, as they do in any good
+writing.
 
 Address the reader as *you*. Write *see* for a cross-reference, and "follow
 these steps" or "To do X:" before a procedure. Spell out an abbreviation the
-first time each document uses it. Do not make software think, feel or want:
-a translator *writes*, *reads*, *reports*; it does not *believe* or
-*decide*. Avoid inflated phrases ("serves as", "plays a crucial role") and
-words that are only there to sound formal (*thus*, *utilise*, *tells* for
-*says*).
+first time each document uses it. Avoid inflated phrases ("serves as", "plays a
+crucial role") and words that are only there to sound formal (*thus*,
+*utilise*, *tells* for *says*).
+
+### Verbs that bring things to life
+
+English often gives an inanimate thing a verb of action, and in most cases this
+is natural: *the table shows*, *the rule says*, *section 3 describes*, *the
+translator writes*. It is easily overdone, and then it is one of the signs by
+which a reader recognises text that a machine wrote: a format that *refuses*,
+numbers that *tell a story*, a sentence that *earns its place*, two languages
+that *meet*. When the verb needs a person, name the person ("we chose the
+format because…"), name the program that does the work, or say it with the
+passive or with *is* and *has*. In the same way, do not make software think,
+feel or want: a translator *writes*, *reads*, *reports*; it does not *believe*
+or *decide*.
 
 ### Numbers
 
@@ -178,11 +218,14 @@ translated once, in the document, and then kept.
 ### What to look for when revising
 
 Read the page aloud. Then look for: the same noun as the subject of three
-sentences in a row; a run of short sentences that should be one; a
-definition of something this reader knows; the same fact in two sections; a
-number without its unit; a bullet list where a paragraph or a table would say
-it better; a bold label at the start of every bullet; a closing sentence that
-repeats the paragraph; a word that is only there because a list approved it.
+sentences in a row; a run of short sentences that should be one; a definition
+of something this reader knows; a sentence that starts with something new, and
+leaves its connection with the sentence before to the end or to the reader; a
+second word for something that already has a name; a verb that a thing cannot
+do; the same fact in two sections; a number without its unit; a bullet list
+where a paragraph or a table would say it better; a bold label at the start of
+every bullet; a closing sentence that repeats the paragraph; a word that is
+only there because a list approved it.
 `python3 testing/check_docs.py` reports some of these; it warns, it does not
 rewrite.
 
