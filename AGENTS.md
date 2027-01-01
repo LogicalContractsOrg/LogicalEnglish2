@@ -29,7 +29,14 @@ be a lawyer), a guide for a user at work, a reference for someone looking one
 thing up, a migration guide for an expert in the other system (do not explain
 their own system to them), text the software shows (menu tips, explanations,
 the assistants' replies) for anyone. Plain, adult prose: keep *if*/*because*/
-*so* in the sentence they belong to; use a pronoun when its noun is clear;
+*so* in the sentence they belong to; do not cut a text into short sentences
+whose connections the reader has to guess; start a sentence with what the
+reader already has in mind, often the end of the sentence before, and end it
+with what is new; keep to one small vocabulary, so that a thing (or an
+operation that matters, such as *translate*) has one name throughout, with no
+elegant rewording and no word that is rare in the field; do not overdo verbs
+that bring things to life (a format that *refuses*, numbers that *tell a
+story*); use a pronoun when its noun is clear;
 a number says what it counts, out of what, against what and when; take
 examples from files; say each thing once; numbered steps for procedures. The
 names of Logical English's own ideas (a template, a scenario, a fluent) are
