@@ -110,8 +110,9 @@ documents say where they are published and where their text is (`HTSUS
 Chapter 61 is published at "https://hts.usitc.gov/...#page=1"`, `the text of
 ruling NY N362700 is at "sources/cbp/N362700.txt"`), so
 
-- the verifier checks that each of the 3,028 quotations is in its document's
-  text (`quote_not_found` otherwise);
+- the verifier checks that each quotation is in its document's text
+  (`quote_not_found` otherwise). In September 2026 there were 3,028, of which
+  2,450 in the scenarios and 578 in the rules;
 - in the editor, the **§** badge of an explanation node opens the cited
   document with the passage highlighted, and *Open original* opens the
   published page. (Browser text anchors do not reach the exact sentence on
@@ -269,15 +270,25 @@ the subheading of the Pom Pom Launcher is 3924.90
 
 ## Results
 
-| Set | Goods | Same six-digit code | No code | Conditional | Different code |
-|---|---:|---:|---:|---:|---:|
-| Chapter 39, CBP (45 rulings) | 62 | 52 | 6 | 0 | 4 |
-| Chapter 61, CBP (50 rulings) | 103 | 94 | 2 | 0 | 7 |
-| Chapter 62, CBP (30 rulings) | 64 | 57 | 0 | 2 | 5 |
-| **Scale-up, in sample** | **229** | **203 (89%)** | **8** | **2** | **16** |
-| Scale-up, held out (25 rulings) | 47 | 45 (96%) | 0 | 0 | 2 |
-| First prototype, in sample (under the full tariff) | 95 | 90 (95%) | 0 | 0 | 5 |
-| First prototype, held out | 15 | 13 | 0 | 0 | 2 |
+| Set | Goods | Same six-digit code | Same code, on a condition | Several codes, CBP's among them | No code | Different code |
+|---|---:|---:|---:|---:|---:|---:|
+| Chapter 39, CBP (45 rulings) | 62 | 51 | 4 | 1 | 2 | 4 |
+| Chapter 61, CBP (50 rulings) | 103 | 94 | 0 | 0 | 2 | 7 |
+| Chapter 62, CBP (30 rulings) | 64 | 57 | 0 | 2 | 0 | 5 |
+| **Scale-up, in sample** | **229** | **202 (88%)** | **4** | **3** | **4** | **16** |
+| Scale-up, held out (25 rulings) | 47 | 45 (96%) | 0 | 0 | 0 | 2 |
+| First prototype, in sample (under the full tariff) | 95 | 90 (95%) | 0 | 0 | 0 | 5 |
+| First prototype, held out | 15 | 13 | 0 | 0 | 0 | 2 |
+
+The goods of the scale-up were counted again on 2 January 2027. In September
+2026, the count was 203 with the same code, 8 with no code, 2 conditional and
+16 different. The new count differs for two reasons. Since 21 November 2026, a negation over a
+judgment that nobody made holds on a condition, so that four printed plastics
+goods, which had no code, have CBP's code on the condition that their printing
+is merely subsidiary. Besides, one good that had been counted as the same, the
+spray foam of NY N343968, has three codes: CBP's (3909.50) and those of its
+two components, because the ruling does not state which component gives the
+foam its essential character.
 
 The held-out figure needs a caveat: the agents' reports showed the held-out
 outcomes before the rules were revised. The revisions were driven by the
@@ -288,10 +299,12 @@ the same gaps occurred in held-out rulings and the revisions reached them too.
 **Every disagreement of the scale-up, classified** (the scenario comments give
 each case):
 
-- *A judgment needed and not recorded* (7 goods): five printed plastics
+- *A judgment needed and not recorded* (8 goods): five printed plastics
   goods whose rulings do not say whether the printing is merely subsidiary
-  (Section VII note 2) — no code — and two composite tops whose ruling
-  states no essential character — conditional.
+  (Section VII note 2) — four have CBP's code on that condition, and the
+  fifth, which would also have to be builders' ware, has no code — and two
+  composite tops and a two-component foam whose rulings state no essential
+  character, which have several codes.
 - *A fact the model needs that the ruling does not state* (8): the
   plasticizer content of a PVC tape (3920.43), whether a pipe is rigid
   (3917.23), the decitex of two tights' yarn (given only as less or more
@@ -409,7 +422,7 @@ say) would be misclassified.
 | Lines of LE (rule programs) | 964 | 3,256 |
 | Labelled rules / decision-table rows | 62 / 33 | 217 / 354 |
 | Templates | 84 | 153 |
-| Scenario files / scenarios / quotations checked | 6 / 87 / 937 | 10 / 241 / 3,028 |
+| Scenario files / scenarios / quotations checked, in scenarios and rules | 6 / 81 / 937 | 10 / 231 / 3,028 |
 | Load of the model (`tariff.le`; before: `apparel.le` + `plastics.le`) | 0.5 s | 7.6 s, 3.1 s after the fixes below |
 | Load of a 50-scenario file in the editor (cold) | — | 17.6 s, 10.7 s after the fixes below |
 | One scenario's `subheading` query (5 goods) | — | 0.9 s, 0.5 s after the fixes below |

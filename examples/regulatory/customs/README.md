@@ -56,7 +56,7 @@ presumptions; with trade usage too.
 
 ## More
 
-- [Details](DETAILS.md): the files, how the model reads a good, the method, the results (203 of 229 goods across 125 new CBP rulings get CBP's code), and its limits.
+- [Details](DETAILS.md): the files, how the model reads a good, the method, the results (202 of 229 goods across 125 new CBP rulings get CBP's code without conditions, and 7 more get it on a judgment that the ruling does not state), and its limits.
 - The official texts: the [HTSUS](https://hts.usitc.gov/), CBP's rulings in [CROSS](https://rulings.cbp.gov/), and the EU's [EBTI database](https://ec.europa.eu/taxation_customs/dds2/ebti/).
 - The manual: [the executive view](/docs/user/guide/executive-view) and [LE Views](/docs/user/tutorials/views).
 

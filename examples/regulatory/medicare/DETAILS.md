@@ -190,13 +190,18 @@ each transcribed from its text with every fact quoting a passage, the
 practitioner's findings as the record shows them and the Council's as its
 own, the outcome never a fact:
 
-| File | Decisions | Same outcome | Different | Not comparable |
-|---|---:|---:|---:|---:|
-| `council_pmd.le` — power mobility | 13 | 7 | 6 | 0 |
-| `council_other.le` — beds, glucose testing, a nebulizer drug, wheelchair options | 8 | 4 (+1 in part) | 2 | 1 |
-| `council_more.le` — joint stimulators, wound pumps, a defibrillator, an alert dog, wheelchairs | 9 | 7 | 2 | 0 |
-| `council_supplies.le` — surgical dressings, insulin pods | 6 | 5 (+1 in part) | 0 | 0 |
-| **Total** | **36** | **23 (+2)** | **10** | **1** |
+| File | Decisions | Same outcome | Same, on a condition | Same in part | Different | Not comparable |
+|---|---:|---:|---:|---:|---:|---:|
+| `council_pmd.le` — power mobility | 13 | 6 | 2 | 0 | 5 | 0 |
+| `council_other.le` — beds, glucose testing, a nebulizer drug, wheelchair options | 8 | 4 | 0 | 1 | 2 | 1 |
+| `council_more.le` — joint stimulators, wound pumps, a defibrillator, an alert dog, wheelchairs | 9 | 7 | 0 | 0 | 2 | 0 |
+| `council_supplies.le` — surgical dressings, insulin pods | 6 | 5 | 0 | 1 | 0 | 0 |
+| **Total** | **36** | **22** | **2** | **2** | **9** | **1** |
+
+The decisions were counted again on 2 January 2027. The two that are the same
+on a condition (`11-332` and `keelers`) agree with the Council if findings that
+the decision does not report are made. Until then, one of them was counted as
+the same and the other as different.
 
 Every difference is explained in its file. By kind: a fact the decision
 does not state that the current LCD needs (a beneficiary's weight for the
